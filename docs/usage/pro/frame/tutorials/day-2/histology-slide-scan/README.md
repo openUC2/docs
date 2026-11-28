@@ -5,7 +5,7 @@ sidebar_position: 25
 
 # Scan the tissue on histology slides
 
-In this tutorial you scan every tissue section on up to four slides with the 4x objective. You select the slides, and the FRAME takes a quick colour overview of them, the *prescan*. On the prescan it finds the tissue and plans one scan area per section, places focus points on the tissue and picks a spot of clear glass to correct the illumination. Then it scans the tissue and nothing else.
+In this tutorial you scan every tissue section on up to four slides with the 4x objective, or parts of them with the 20x. You select the slides, and the FRAME takes a quick colour overview of them, the *prescan*. On the prescan it finds the tissue and plans one scan area per section, places focus points on the tissue and picks a spot of clear glass to correct the illumination. Then it scans the tissue and nothing else.
 
 Everything happens in the *Wellplate* app. The steps build on the tutorial [Run a large-area (stitched) scan on a slide](../stitching-scan-on-a-slide/README.md); read that one first if the app is new to you. *Why* each step works the way it does is explained in [How whole-slide scanning works](../../../explanations/whole-slide-scanning/README.md).
 
@@ -24,7 +24,7 @@ Everything happens in the *Wellplate* app. The steps build on the tutorial [Run 
 
 - In the *Live View* app, move to a section, switch on the *LED* and bring the section into focus.
 - Set the exposure so that the glass is bright but not white: nothing in the histogram may sit at the right end. On our FRAME 0.25 ms worked. At 0.28 ms parts of the glass were saturated, and the shading reference (step 7) is refused when more than 0.2 % of its pixels are.
-- The prescan uses the light exactly as it is set here.
+- The FRAME remembers this exposure for the objective in use: when the turret comes back to it, the exposure comes back too.
 
 ## Step 2 — Select the slides
 
@@ -34,6 +34,8 @@ Everything happens in the *Wellplate* app. The steps build on the tutorial [Run 
 
 ## Step 3 — Prescan
 
+- Under *Channels* (step 5), the *LED* must be on: the prescan switches on the first channel's light by itself and switches it back afterwards. Without a channel it leaves the light as it is.
+- *Prescan with* chooses the objective for the prescan, normally the 4x. If another objective is in the beam, the FRAME switches to the prescan objective, with its stored focus and exposure, and back afterwards.
 - Press *Prescan*. The stage sweeps the selected slides line by line at full speed, and the overview appears under the plate map line by line. Two slides take about 4 minutes. Leave the stage alone while it runs.
 - The first lines may look shifted sideways while the prescan runs. The FRAME measures the delay between the camera and the moving stage on the way, and lays the early lines out again when the prescan ends.
 - *Strobe*, next to the buttons, only works on FRAMEs whose electronics flash the LED for every frame. Otherwise leave it as it is.
@@ -44,11 +46,11 @@ Everything happens in the *Wellplate* app. The steps build on the tutorial [Run 
 
   > 5 tissue region(s) added. focus map on, 22 focus point(s) on the tissue. 15 pen mark(s) left out. shading correction on, reference on clear glass.
 
-- What happened:
-  - Each section became one scan area in the position list, named after its slide (*Slide2_tissue1*, …). Sections closer than 3 mm to each other share one area, and so one image. The outline of an area follows the tissue with a margin, and the area is tiled again when you change the objective.
+- What happened, on the plate map (the legend under the map names each colour):
+  - Each section became one scan area in the position list, named after its slide (*Slide2_tissue1*, …). Its outline is the dashed blue line; the tissue found is green. Sections closer than 3 mm to each other share one area, and so one image. The outline of an area follows the tissue with a margin, and the area is tiled again when you change the objective.
   - The slide selections from step 2 were removed.
   - Focus points were placed on the tissue, shown as crosses on the plate map, and the focus map was switched on.
-  - Pen marks were left out, a spot of clear glass was chosen for the shading reference, and the shading correction was switched on.
+  - Pen marks were left out, a spot of clear glass (cyan ring) was chosen for the shading reference, and the shading correction was switched on.
 - Check the result: zoom into the plate map. Remove an area you do not want with the bin icon in the position list. If a piece of tissue is missing, add it with *Area* or *Freehand*.
 - With a greyscale camera, delete the areas that cover pen marks.
 
@@ -63,10 +65,6 @@ Everything happens in the *Wellplate* app. The steps build on the tutorial [Run 
 - Under *Advanced Settings*, *Range (±μm)* and *Resolution (μm)* define each focus search. At 4x, ±150 µm in steps of 15 µm worked; one focus point takes about 8 seconds. When the best focus lies just outside the range, the FRAME searches once more, centred on that edge.
 - On the *Focus Map* tab, *Enable Focus Mapping* must be on. *Planned Grid Points* lists the focus points of each area.
 
-:::note
-*Enable Focus Mapping* is switched off again when the page is reloaded. Check it before you press *Start*.
-:::
-
 ## Step 7 — Check the shading correction
 
 - On the *Output* tab, the card *Shading Correction (flat-field)* must be on. It shows the clear-glass spot from step 4. At the start of the scan the FRAME takes the reference there: 9 frames of the glass and one with the light off, in about 10 seconds.
@@ -79,9 +77,9 @@ Everything happens in the *Wellplate* app. The steps build on the tutorial [Run 
 
 Press *Start*. The scan runs in three phases:
 
-1. **Focus map:** the FRAME searches the focus at every focus point, about 8 seconds each. The status shows *idle* during this phase.
+1. **Focus map:** the FRAME searches the focus at every focus point, about 8 seconds each.
 2. **Shading reference** on the clear glass, about 10 seconds.
-3. **Tiles**, one area after the other, about 0.7 seconds per tile at 4x.
+3. **Tiles**, one area after the other, about 0.7 seconds per tile at 4x. Tiles already taken turn solid blue on the plate map.
 
 On our FRAME, 5 sections on two slides with 22 focus points and 268 tiles took 4 minutes for the focus map and 3 minutes for the tiles.
 
@@ -99,6 +97,21 @@ Open the OME-Zarr in the *OME-Zarr Viewer* app, or the OME-TIFF in QuPath or Fij
 
 *One section of the test run, 195 tiles at 4x, shading-corrected and kept in focus by the focus map.*
 
+## Scan with the 20x after a 4x prescan
+
+The 4x finds the tissue; the 20x then scans it at 0.13 µm per pixel. Before the first time on a FRAME:
+
+1. **Store the focus of both objectives on the same spot.** *Keep focus* moves Z by the difference between the two stored foci when the turret switches. In the *Objective* panel, focus the 4x on tissue and save its Z. Lower Z, switch to the 20x with *Keep focus* off, focus it on the same tissue from below and save its Z. On our FRAME the 20x focus lay 8.26 mm above the 4x focus; the value stored before was 10.38 mm, which would have driven the 20x into the slide.
+2. **Set the 20x exposure once** in *Live View*. The FRAME keeps it for the 20x and the 4x exposure for the 4x: on our FRAME 4 ms and 0.25 ms with the LED at full power.
+
+Then, with the 20x in the beam and focused:
+
+- Run steps 2–4 with *Prescan with* set to 4x. The FRAME prescans with the 4x and comes back to the 20x; the scan areas get the 20x focus.
+- Positions also follow when you switch the objective yourself with *Keep focus* on.
+- *Z / Focus*, *Advanced Settings*: *Range (±μm)* 60, *Resolution (μm)* 6, *Two-Stage Focus* on. Each focus point then takes about 8 seconds.
+- Set a tile overlap of 10–15 % and stitch with Ashlar. At 0.13 µm per pixel, a stage error of 1–2 µm is already a visible seam between tiles placed edge to edge.
+- Check the size: a whole section at 20x is thousands of tiles (3532 for the 1.3 × 3.4 cm section above, about 30 MB each). Scan a part with *Area*, or make room on the disk first.
+
 ## If something looks wrong
 
 | You see | Likely cause | What to do |
@@ -109,6 +122,10 @@ Open the OME-Zarr in the *OME-Zarr Viewer* app, or the OME-TIFF in QuPath or Fij
 | The prescan's lines still zig-zag at the end | the delay between camera and stage could not be measured, e.g. on nearly empty slides | run the prescan again |
 | The prescan shows the slides beside their outlines on the plate map | the stage has lost its position | home the stage, then prescan again ([more](../../../guides/troubleshooting/motion-homing/README.md#slides-sit-beside-their-outlines-after-a-prescan)) |
 | Pen marks were scanned | greyscale camera | delete those areas before you start |
+| The prescan or the 20x images are white or black | the objective has no stored exposure yet | set the exposure once in Live View with that objective in the beam |
+| After switching to the 20x the image is far out of focus | the stored foci of the two objectives do not belong together | store both foci on the same spot (section *Scan with the 20x*) |
+| Parts of a 20x scan are soft | a thick section has more than one sharp layer, and the focus points picked different ones | add focus points on the same structure, or scan a few Z planes |
+| Seams between 20x tiles | the tiles touch without overlap | set 10–15 % overlap and stitch with Ashlar |
 
 :::danger One ImSwitch per FRAME
 Never run two ImSwitch programs on one FRAME at the same time, for example a second one started while the first still runs. Both send commands to the stage, and the stage can lose its position. In a test this shifted the X axis by 22 mm, and only homing fixed it. Newer ImSwitch versions refuse to start when another one already uses their port ([port in use](../../../guides/troubleshooting/software-imswitch/README.md#imswitch-exits-at-start-port-in-use)).
