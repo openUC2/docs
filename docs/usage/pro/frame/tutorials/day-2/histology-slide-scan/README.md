@@ -23,6 +23,7 @@ Everything happens in the *Wellplate* app. The steps build on the tutorial [Run 
 ## Step 1 — Focus and set the light in Live View
 
 - In the *Live View* app, move to a section, switch on the *LED* and bring the section into focus.
+- If you cannot find the focus, for example on a new slide or in another holder, press *Find sample* in the *Wellplate* app or in the autofocus panel of *Live View*. The window shows how far Z will move before anything starts. Z moves up in coarse steps from *From Z* and never goes above *To Z*, then stops at the sharpest plane. Other sharp planes, such as dust on the coverslip, are listed with a *Go to* button. In the *Wellplate* app the light of the first channel is switched on for the search.
 - Set the exposure so that the glass is bright but not white: nothing in the histogram may sit at the right end. On our FRAME 0.25 ms worked. At 0.28 ms parts of the glass were saturated, and the shading reference (step 7) is refused when more than 0.2 % of its pixels are.
 - The FRAME remembers this exposure for the objective in use: when the turret comes back to it, the exposure comes back too.
 
@@ -39,6 +40,7 @@ Everything happens in the *Wellplate* app. The steps build on the tutorial [Run 
 - Press *Prescan*. The stage sweeps the selected slides line by line at full speed, and the overview appears under the plate map line by line. Two slides take about 4 minutes. Leave the stage alone while it runs.
 - The first lines may look shifted sideways while the prescan runs. The FRAME measures the delay between the camera and the moving stage on the way, and lays the early lines out again when the prescan ends.
 - *Strobe*, next to the buttons, only works on FRAMEs whose electronics flash the LED for every frame. Otherwise leave it as it is.
+- If the *Stage Map* app is still mapping, the prescan stops it and says so.
 
 ## Step 4 — Detect tissue
 
@@ -51,7 +53,8 @@ Everything happens in the *Wellplate* app. The steps build on the tutorial [Run 
   - The slide selections from step 2 were removed.
   - Focus points were placed on the tissue, shown as crosses on the plate map, and the focus map was switched on.
   - Pen marks were left out, a spot of clear glass (cyan ring) was chosen for the shading reference, and the shading correction was switched on.
-- Check the result: zoom into the plate map. Remove an area you do not want with the bin icon in the position list. If a piece of tissue is missing, add it with *Area* or *Freehand*.
+- Check the result: zoom into the plate map. Remove an area you do not want with the bin icon in the position list.
+- Correct an area with *Brush* in the tool row. *Add* paints tissue that was missed, and *Erase* removes what is not tissue, such as a smear or a pen mark next to a section. Set the size of the brush in *Brush radius (µm)*. A stroke changes the area it starts in. The scan outline keeps its margin around the green tissue, and the tiles and focus points follow when you let go. A stroke away from all areas makes a new area. Erasing a whole area removes it.
 - With a greyscale camera, delete the areas that cover pen marks.
 
 ## Step 5 — Check the channel
@@ -91,7 +94,7 @@ Each run gets its own folder, `ExperimentController/<date>_<time>` in the data f
 - `flatfield_LED`, the shading reference the run used,
 - the protocol `…_experiment_protocol.json` with all settings, and `step_timings.json`.
 
-Open the OME-Zarr in the *OME-Zarr Viewer* app, or the OME-TIFF in QuPath or Fiji.
+When the scan has finished, the bar under *Start* shows the last scan. *Open image* opens it in the *OME-Zarr Viewer* app, and *Show in File Manager* opens its folder. Open the OME-TIFF in QuPath or Fiji.
 
 ![One section of the test run, scanned at 4x](./IMAGES/slide2-result.jpg)
 
@@ -116,7 +119,7 @@ Then, with the 20x in the beam and focused:
 
 | You see | Likely cause | What to do |
 |---|---|---|
-| Part of a section is not scanned | the tissue there is too pale to be found | add the missing part with *Area* or *Freehand* before you start |
+| Part of a section is not scanned | the tissue there is too pale to be found | paint the missing part with *Brush* (*Add*) before you start |
 | A grid of stripes in the stitched image | the shading reference was taken on unusual glass (a smear, the edge of the mounting medium) or on saturated glass | move to clean glass, press *Clear glass is here*; lower the exposure |
 | Some sections are blurred | their focus lies outside the search range, or a focus point sits on glass | increase *Range (±μm)*; remove focus points that are not on tissue |
 | The prescan's lines still zig-zag at the end | the delay between camera and stage could not be measured, e.g. on nearly empty slides | run the prescan again |
@@ -126,6 +129,8 @@ Then, with the 20x in the beam and focused:
 | After switching to the 20x the image is far out of focus | the stored foci of the two objectives do not belong together | store both foci on the same spot (section *Scan with the 20x*) |
 | Parts of a 20x scan are soft | a thick section has more than one sharp layer, and the focus points picked different ones | add focus points on the same structure, or scan a few Z planes |
 | Seams between 20x tiles | the tiles touch without overlap | set 10–15 % overlap and stitch with Ashlar |
+| In a 20x scan the rows seem to be in the wrong order, and the tissue does not continue from one row of tiles to the next | the pixel calibration of the 20x mirrors the image; the *Pixel calibration* tab in FRAME settings warns that the objectives disagree on the image flip | calibrate the 20x again; scans already taken have every tile upside down |
+| *Find sample* says it found no focus | the light was off, or the slide's focus lies outside the window | switch the light on, or widen *From Z*/*To Z* carefully |
 
 :::danger One ImSwitch per FRAME
 Never run two ImSwitch programs on one FRAME at the same time, for example a second one started while the first still runs. Both send commands to the stage, and the stage can lose its position. In a test this shifted the X axis by 22 mm, and only homing fixed it. Newer ImSwitch versions refuse to start when another one already uses their port ([port in use](../../../guides/troubleshooting/software-imswitch/README.md#imswitch-exits-at-start-port-in-use)).
