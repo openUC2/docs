@@ -27,13 +27,15 @@ in the recorded tests, where the noise is 15 to 30 counts. The rest level itself
 
 | Mode | Rest level | Trips when |
 |---|---|---|
-| **AUTO** (default) | a baseline that follows the signal slowly (time constant ≈ 10 s) | the deviation exceeds **min(6 σ, threshold)** on 2 readings in a row (σ = the noise the board learns) |
+| **AUTO** (default) | a baseline that follows the signal slowly (time constant ≈ 10 s) | the deviation exceeds **6 σ, kept between threshold/2 and threshold**, on `sensitivity` readings in a row (σ = the noise the board learns) |
 | **MANUAL** | a fixed reference you calibrate at rest | the deviation exceeds **threshold** on `sensitivity` readings in a row |
 
-In AUTO the **threshold caps the trip band**: a deviation that large always counts as a collision,
-however noisy the signal has been. Once a deviation passes half the band, the baseline only follows
-it 16 times slower and σ stops learning, so a push that builds up over seconds is not absorbed.
-Threshold 0 switches the cap off.
+In AUTO the **threshold bounds the trip band** on both sides. A deviation as large as the threshold
+always counts as a collision, however noisy the signal has been. A quiet sensor never trips below
+half of it: moving the turret shakes the objective holder by 40 to 150 counts, which used to trip a
+quiet sensor. If turret moves still trip, raise the threshold. Once a deviation passes half the band,
+the baseline only follows it 16 times slower and σ stops learning, so a push that builds up over
+seconds is not absorbed. Threshold 0 leaves only a floor of 30 counts.
 
 Earlier firmware had no cap: σ grew with the deviation itself, the trip band with it, and slower
 collisions after the first one went unseen. The recordings of the collision tests
