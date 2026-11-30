@@ -53,7 +53,10 @@ FRAME with the new firmware.
 
 ## Settings
 
-*FRAME Settings* app, tab **Collision Detection**:
+*FRAME Settings* app, tab **Collision Detection**. At the top a live graph shows what the board
+sees, laid out like the plots above: the signal, its rest level and the deviation against the trip
+limit, red while it reports a collision. The sensor is read five times a second while the tab is
+open, and not at all otherwise.
 
 - **Mode**: AUTO or MANUAL. Both are stored on the GPIO board and survive a restart.
 - **Threshold** (counts): the AUTO cap or the MANUAL band. Take it from the contact probe below.
