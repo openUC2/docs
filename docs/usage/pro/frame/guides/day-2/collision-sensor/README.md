@@ -17,7 +17,9 @@ ImSwitch can then stop every motor at once. The feature is experimental and **of
   every trip and clear. The readings themselves stay on the board; ImSwitch asks for them when it
   needs them.
 - ImSwitch keeps the crash latched until you reset it. If the **auto-stop** is armed, a trip also
-  cuts the CAN bus power and stops all motors.
+  cuts the CAN bus power and stops all motors. With firmware from 30 November 2026 the CAN master
+  does this itself as soon as the trip arrives, without waiting for ImSwitch; arming the auto-stop
+  in ImSwitch arms it on the master too.
 
 ## How the board decides
 
@@ -62,7 +64,8 @@ open, and not at all otherwise.
 
 - **Mode**: AUTO or MANUAL. Both are stored on the GPIO board and survive a restart.
 - **Threshold** (counts): the AUTO cap or the MANUAL band. Take it from the contact probe below.
-- **Arm auto-stop**: a collision cuts bus power and stops all motors.
+- **Arm auto-stop**: a collision cuts bus power and stops all motors. The line below the switch
+  says whether the CAN master stops on its own as well (it needs the new master firmware).
 - **Arm the auto-stop whenever ImSwitch starts** (experimental): kept in the setup file as
   `uc2Config.collisionAutoStopOnStart`.
 - **Re-zero sensor**: AUTO starts its baseline again at the current level (MANUAL: the reference
