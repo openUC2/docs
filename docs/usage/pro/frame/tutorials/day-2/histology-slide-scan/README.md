@@ -7,7 +7,7 @@ sidebar_position: 25
 
 In this tutorial you scan every tissue section on up to four slides with the 4x objective. You select the slides, and the FRAME takes a quick colour overview of them, the *prescan*. On the prescan it finds the tissue and plans one scan area per section, places focus points on the tissue and picks a spot of clear glass to correct the illumination. Then it scans the tissue and nothing else.
 
-Everything happens in the *Wellplate* app. The steps build on the tutorial [Run a large-area (stitched) scan on a slide](../stitching-scan-on-a-slide/README.md); read that one first if the app is new to you. *Why* each step works the way it does is explained in [How whole-slide scanning works](../../../explanations/whole-slide-scanning/README.md).
+Everything happens in the *Wellplate* app. The steps build on the tutorial [Run a large-area (stitched) scan on a slide](../stitching-scan-on-a-slide/README.md); read that one first if the app is new to you. *Why* each step works the way it does is explained in [How scanning works](../../../explanations/how-scanning-works/README.md).
 
 ![The Wellplate app after Detect tissue](./IMAGES/wellplate-after-detect-tissue.jpg)
 
@@ -116,7 +116,7 @@ Never run two ImSwitch programs on one FRAME at the same time, for example a sec
 
 ## Related
 
-- [How whole-slide scanning works](../../../explanations/whole-slide-scanning/README.md)
+- [How scanning works](../../../explanations/how-scanning-works/README.md)
 - [Run a large-area (stitched) scan on a slide](../stitching-scan-on-a-slide/README.md)
 - [Keep a big scan in focus with a focus map](../focus-map/README.md)
 - [Data output](../../../guides/day-2/data-output/README.md)

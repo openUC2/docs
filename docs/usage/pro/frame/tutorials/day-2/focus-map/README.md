@@ -47,4 +47,4 @@ Focus-map point placement UI. Notion source:
 
 - [Autofocus how-to](../../../guides/day-2/autofocus/README.md)
 - [Autofocus explained](../../../explanations/autofocus-explained/README.md)
-- [Focus across slides](../../../explanations/whole-slide-scanning/README.md#focus-across-slides): how far the focus moves over a slide holder, and how the focus map follows it
+- [Focus over a large area](../../../explanations/how-scanning-works/README.md#focus-over-a-large-area): why the focus drifts across a slide, and the ways to follow it

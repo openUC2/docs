@@ -10,7 +10,7 @@ description: Why a random-looking black-and-white pattern turns into a picture i
 
 ## Calculated, not recorded
 
-A normal hologram is **recorded**: an object wave and a reference wave interfere, and the pattern is stored (see [What is a hologram?](./what-is-a-hologram.md)). In 1966 Byron Brown and Adolf Lohmann realised that the object doesn't have to exist. If you can **calculate** the pattern, you can draw it, and light will rebuild the wave just the same. They drew their holograms with a pen plotter and shrank them photographically. For a simple one, an office laser printer is fine enough today. Such a pattern is called a **computer-generated hologram (CGH)**.
+A normal hologram is **recorded**: an object wave and a reference wave interfere, and the pattern is stored (see [What is a hologram?](./what-is-a-hologram.md)). In 1966 Byron Brown and Adolf Lohmann realised that the object doesn't have to exist. If you can **calculate** the pattern, you can draw it, and light will rebuild the wave just the same. They drew their holograms with a pen plotter and shrank them photographically. For a simple one, an office laser printer is fine enough today, as long as the pixels aren't too small (see [How fine can a printer print?](#how-fine-can-a-printer-print)). Such a pattern is called a **computer-generated hologram (CGH)**.
 
 ## The wall shows the Fourier transform of the mask
 
@@ -30,6 +30,7 @@ The finest grating a printer can make has a period of two pixels, so the pixel s
 |---|---|---|
 | 600 dpi | 42.3 µm | 12.6 mm |
 | 1200 dpi | 21.2 µm | 25.1 mm |
+| 1200 dpi, 4 dots per pixel | 84.7 µm | 6.3 mm |
 
 Small pixels mean big angles. A printer's pixels are huge compared to the wavelength, which is why the picture is small and the wall should be a few metres away.
 
@@ -109,8 +110,46 @@ On the wall, each picture point is as big as the focused laser spot, about $\lam
 
 Repeating the tile has a second benefit: every tile contains the whole picture, so dust, scratches or a badly printed corner only make it a little dimmer.
 
+## How fine can a printer print?
+
+"1200 dpi" is the grid on which a printer *places* its dots, not the size of the smallest dot it can make. For the hologram, every pixel has to come out as a clean square: clear where the mask says clear, toner where it says toner. If the printer turns the pattern into random blobs, the wall shows the Fourier transform of those blobs, which is speckle.
+
+We checked this with an HP LaserJet Pro 3001 (1200 dpi, quality "high", toner saving off) and laser transparency film. We printed the default hologram, with 1 printer dot per pixel (21 µm pixels), scanned the foil under a microscope and compared it with the mask:
+
+![](../tutorials/IMAGES/CGH/cgh-print-check.png)
+*From left: 0.4 mm of the printed foil, the same area of the mask as it should look, the mask with 4 printer dots per pixel, and how well two copies of the same tile on the foil agree, sorted by structure size.*
+
+- **There is no pixel grid.** The toner consists of grains about 10 µm in size, which clump into irregular patches up to 0.2 mm across. A random pattern of 21 µm pixels practically never contains patches that big.
+- **There is far too much toner.** It covers 77 % of the foil instead of 50 %, so the narrow clear gaps fill up.
+- **Large structures print reliably, fine ones don't.** The tile is printed 64 times, so two copies of it can be compared. Patches larger than 100 µm agree well; below 50 µm the copies have almost nothing in common. Where the fine detail ends up is decided by where the grains happen to land.
+- **The foil itself gives only speckle.** The Fourier transform of the scan, which is what the wall shows, contains no picture at all, just like the wall in the experiment.
+
+A simple printer model reproduces the agreement curve: blur the mask by about 20 µm, add grainy toner and make 77 % of it black. It predicts how much brighter the picture is than the background around it:
+
+| Dots per pixel | Pixel size at 1200 dpi | Contrast in the model |
+|---|---|---|
+| 1 | 21 µm | 3:1, lost in speckle |
+| 2 | 42 µm | 11:1 |
+| 4 | 85 µm | 16:1 |
+| 6 | 127 µm | 18:1 |
+| perfect print | | 22:1 |
+
+So this printer needs at least 2, better 4, printer dots per hologram pixel. That agrees with the printed holograms that worked elsewhere: Kilpatrick used 42 µm pixels and Walker 85 µm (see the references). Coarser pixels have a price: the picture gets smaller, because the repeat distance $\lambda d / p$ shrinks as $p$ grows, and the tile gets bigger, so a wider beam is needed to cover it.
+
+Other laser printers differ in detail, but hardly any print isolated single dots cleanly. The tutorial shows how to [check your own print](../tutorials/print-a-hologram.md#check-the-print) with a magnifying glass or a microscope.
+
+### What about an inkjet printer?
+
+We haven't tested one yet. Inkjet ink has no toner grains, so the edges should be cleaner. On the other hand, every droplet spreads into a dot several tens of µm wide on the film, and the ink-absorbing coating of inkjet film scatters some light. Expect a limit similar to the laser printer, and start with pixels of 40–85 µm. Things to watch:
+
+- Use **inkjet** transparency film, print on the coated (slightly rough) side, and let it dry. Never put inkjet film into a laser printer.
+- Set the dpi in the generator to the printer's own grid: 720 dpi for most Epson printers, 600 or 1200 dpi for Canon and HP. With any other value, the driver resamples the pattern and destroys it.
+- Print black only, at the best quality, with "photo enhance" and smoothing options switched off.
+- Check the print under a magnifier, just like a laser print.
+
 ## Beyond the laser printer
 
+- **Film plotters.** The machines that make the films for printed circuit boards and screen printing write at several thousand dpi with sharp edges. Many PCB and screen-printing shops sell single sheets. This is the easiest way to get clean pixels of 20 µm and below.
 - **Smaller pixels, bigger pictures.** Industrial holograms are written with electron or laser beams, with pixels below 1 µm.
 - **Phase instead of amplitude.** An amplitude mask throws away at least half the light. A *phase* hologram, made of etched glass, embossed plastic or a liquid-crystal display (spatial light modulator, SLM), delays the light instead of blocking it. With two levels it reaches about 40 % efficiency, with many levels over 90 %. The pattern caps for laser pointers that project stars or arrows are exactly such phase holograms. The IFTA stays the same; only step 3 changes.
 - **The same algorithm, the other way round.** The HoloBox reconstruction software uses Gerchberg–Saxton-style iterations to fight the twin image in inline holography: there, the brightness on the camera is known and the missing phase is searched for.
