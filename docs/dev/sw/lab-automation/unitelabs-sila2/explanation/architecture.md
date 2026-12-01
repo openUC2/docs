@@ -60,10 +60,14 @@ For the microscope, *Prepare* means: switch every light off and drive the stage 
 The microscope keeps track of the sequence and refuses calls out of order, so a scheduler bug
 cannot make it move under a gripper that is still holding a plate.
 
-Teaching happens once per instrument (loading position) and once per plate type (plate origin:
-where well A1 sits on the stage). Both are saved in the setup file, so a restart does not lose
-them. With the plate origin and the plate type's well layout, "image B2 to B4" becomes stage
-positions.
+Teaching happens once per instrument (loading position) and once per plate type (plate
+placement: where well A1 lies on the stage and by how much the plate is turned, measured at two
+wells far apart). Both are saved in the setup file, so a restart does not lose them. The
+placement is the same one the ImSwitch plate map uses, so a plate type placed by hand in
+ImSwitch is taught for the workcell too. With the placement and the plate type's well layout,
+"image B2 to B4" becomes stage positions. How the stage coordinates, the placement and the
+corner the stage homes to fit together:
+[Stage coordinates, plates and the home corner](../../../../../usage/pro/frame/explanations/stage-coordinates/README.md).
 
 ## The lock
 

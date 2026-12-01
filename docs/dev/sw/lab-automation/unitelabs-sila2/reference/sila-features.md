@@ -6,8 +6,10 @@ description: Every SiLA 2 feature, command, property and error the ImSwitch serv
 
 # SiLA features of ImSwitch
 
-*Reference.* Positions are µm in the ImSwitch user frame (the frame the UI shows), except the
-loading position (device frame, as stored in the setup). Times are ms unless noted. An empty
+*Reference.* Positions are stage µm, the coordinates the ImSwitch UI shows
+([stage coordinates](../../../../../usage/pro/frame/explanations/stage-coordinates/README.md)).
+The loading position is stored in the setup in the motor (device) frame; the LoadingPosition
+property reports it in stage µm like every other position. Times are ms unless noted. An empty
 detector or illumination name means the first one of the setup. Observable commands report
 progress and return when done.
 
@@ -56,15 +58,26 @@ progress and return when done.
 | Element | Kind | Parameters → responses | Errors |
 |---|---|---|---|
 | Labware | property | → plate load names the microscope knows | NotAvailable |
-| CalibratedLabware | property | → plate types with a taught origin | |
+| CalibratedLabware | property | → plate types with a placement, also those taught as an origin before December 2026 | |
 | ExperimentStatus | property | → idle, running, paused, stopping | NotAvailable |
 | LastDataPath | property | → folder of the last experiment | NotAvailable |
 | ExperimentSchema | property | → JSON schema of StartExperiment's input | |
-| SetPlateOrigin | command | Labware, Well; the stage is centred over the well; saved | UnknownDevice, NotAvailable |
-| MoveToWell | command | Labware, Well → Position | UnknownDevice, PlateNotCalibrated, StageLimitReached, InstrumentBusy, NotAvailable |
-| ImageWells | observable command | Labware, Wells (at least one, e.g. `["A1", "B2:B4"]`), Illumination, Intensity, ExposureTime, Autofocus → DataPath (one OME-Zarr per well; light off afterwards; the stage stays at the last well) | UnknownDevice, PlateNotCalibrated, InstrumentBusy, NotAvailable, ValidationError |
+| SetPlateOrigin | command | Labware, Well; the stage is centred over that well (usually A1). Sets where the plate lies; its angle stays as measured before, for a new plate type as the ImSwitch plate map draws plates. Moves nothing; saved | UnknownDevice, NotAvailable |
+| SetPlateOrientation | command | Labware, Well; the stage is centred over a second well far from the first, e.g. the last one (P24 on a 384-well plate). Fits position and angle to the wells measured for this plate type. Moves nothing; saved | UnknownDevice, PlateNotCalibrated, NotAvailable, ValidationError |
+| MoveToWell | command | Labware, Well (one well) → Position; X and Y move, Z stays | UnknownDevice, PlateNotCalibrated, StageLimitReached, InstrumentBusy, NotAvailable |
+| ImageWells | observable command | Labware, Wells, Illumination, Intensity, ExposureTime, Autofocus → DataPath. One field at the centre of each well | UnknownDevice, PlateNotCalibrated, InstrumentBusy, NotAvailable, ValidationError |
+| ScanWells | observable command | Labware, Wells, FieldsX, FieldsY (1–50 each), Overlap (0–0.9 of a field), Illumination, Intensity, ExposureTime, Autofocus → DataPath. FieldsX × FieldsY fields around the centre of each well, with the field of the objective in the beam; 1 × 1 is the centre | UnknownDevice, PlateNotCalibrated, InstrumentBusy, NotAvailable, ValidationError |
 | StartExperiment | command | Experiment (JSON, as ImSwitch's `startWellplateExperiment`) → Name; returns at once | InstrumentBusy, NotAvailable, ValidationError |
 | PauseExperiment, ResumeExperiment, StopExperiment | command | | NotAvailable |
+
+The placement is the one the ImSwitch plate map uses (*Place plate*): a plate type placed in
+either is taught for both. `Wells` is a list with at least one entry; each entry is a well
+(`"B3"`), a range (`"A1:B3"`, the block from A1 to B3), a row (`"C"`), a column (`"12"`) or
+`"all"`. ImageWells and ScanWells run one ImSwitch experiment with one region and one OME-Zarr
+per well; with Autofocus the software autofocus runs at each well (±50 µm in 5 µm steps). The
+light is off afterwards and the stage stays at the last well. How to teach a plate type:
+[Connect a FRAME to a workcell](../how-to/connect-frame-to-workcell.md#4-teach-each-plate-type-motion);
+the same from the plate map: [Work with a well plate](../../../../../usage/pro/frame/guides/day-2/well-plates/README.md).
 
 ## Job Controller
 
@@ -120,11 +133,11 @@ advisory.
 | InstrumentBusy | Another acquisition, job or calibration runs |
 | UnknownDevice | No camera, light, labware, well, objective or job of that name |
 | NotAvailable | The setup has no hardware or controller for this |
-| PlateNotCalibrated | No taught origin for this plate type |
+| PlateNotCalibrated | No placement for this plate type (SetPlateOrigin, or *Place plate* in the plate map); from SetPlateOrientation also when no well was measured yet, as for an origin taught before December 2026 |
 | NotConfirmed | The job has ask-first steps; run it with Confirmed |
 | JobFailed | The job ended failed or aborted, or asked an operator question |
 | InvalidCommandSequence | Hand-over calls out of order |
-| ValidationError (SiLA) | Malformed input: bad JSON, an empty well list, an intensity out of range, an unknown handover position |
+| ValidationError (SiLA) | Malformed input: bad JSON, an empty well list, FieldsX, FieldsY or Overlap out of range, an intensity out of range, an unknown handover position; from SetPlateOrientation the well SetPlateOrigin was taught at, or two wells more than 5 % farther apart or closer than on the plate (a well named wrong) |
 
 ## Setup keys {#setup}
 
@@ -140,18 +153,27 @@ advisory.
 | `tls`, `certificateChain`, `privateKey` | off | TLS |
 | `cloudEndpoint`, `cloudPort` | none, 443 | UniteLabs cloud connection; none = local network only |
 | `handoverPositionName` | `Stage` | Name of the handover position |
-| `plateOrigins` | `{}` | Written by SetPlateOrigin |
+| `plateOrigins` | `{}` | Before December 2026 SetPlateOrigin wrote `[dx, dy]` µm per plate type here. Read as the position of the plate's first well, with the plate map's angle, while the plate type has no placement; no longer written |
 
-The loading position is `sampleLoadingPositionX/Y/Z` in the positioner's `managerProperties`.
+The loading position is `sampleLoadingPositionX/Y/Z` in the positioner's `managerProperties`
+(device frame). Plate placements are kept in the `experiment` block, shared with the plate map:
+`experiment.platePlacements` holds per plate type `a1` (stage µm of the first well),
+`angle_deg`, the measured `wells` and when they were measured; `experiment.plateMapRotationDeg`
+(0 or 180) turns the plate map and is the angle a plate type gets when it is placed at one well
+before its angle was measured.
 
 ## HTTP endpoints
 
 | Endpoint | Does |
 |---|---|
-| `GET SiLa2Controller/getSiLA2Status` | Server state, UUID, address, lock, plate on the stage, plate origins |
+| `GET SiLa2Controller/getSiLA2Status` | Server state, UUID, address, lock, plate on the stage, plate types with a placement (`calibratedPlates`) |
 | `POST SiLa2Controller/releaseWorkcellLock` | Frees a lock left by a crashed workcell |
 | `GET PositionerController/getSampleLoadingPosition` | The loading position (device frame) |
 | `POST PositionerController/setSampleLoadingPosition` | Teach it (`useCurrent=true`, or `x`, `y`, `z`) |
+| `GET ExperimentController/getPlatePlacement?load_name=…` | A plate type's placement: first well, `a1` (stage µm), `angle_deg`, whether it was measured |
+| `POST ExperimentController/setPlatePlacement` | Measure it from wells the stage was centred over, `{"load_name": …, "wells": {"A1": [x, y], "P24": [x, y]}}`, or from three points on one well's rim (`rim_well`, `rim_points`); moves nothing |
+| `GET ExperimentController/resetPlatePlacement?load_name=…` | Forget it |
+| `GET ExperimentController/getPlateWells?load_name=…&wells=A1:B3` | Stage µm of typed wells, where the placement puts them |
 
 ## Check client flags
 
@@ -166,7 +188,7 @@ microscope.
 | (none) | Properties, every feature definition, snaps, exposure, the refusals, the lock; nothing moves, no light |
 | `--motion` | Small relative moves, loading position, MoveToWell, the objective, the hand-over |
 | `--light` | Illumination at `--intensity` |
-| `--motion --light` | Autofocus, ImageWells, RunJob (`--job`) |
-| `--teach` | Overwrites the plate origin and the loading position; toggles the server-initiated connection mode and sets it back |
+| `--motion --light` | Autofocus, ImageWells (A1, A2), ScanWells (A1, 2 × 2 fields), RunJob (`--job`) |
+| `--teach` | Overwrites the loading position and the placement of the 96-well plate type: SetPlateOrigin at A1 (the current position), with `--motion` also SetPlateOrientation at A2. The plate map uses the same placement. Toggles the server-initiated connection mode and sets it back |
 | `--home` | Homing |
 | `--json FILE` | Writes the results |

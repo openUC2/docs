@@ -61,8 +61,15 @@ imswitch-sila-check --port 50052 --motion --light --teach --intensity 10
 [ok  ] ImagingController.SnapImage                             UnknownDevice: No detector 'no-such-camera'. …
 …
 [skip] StageController.Home                                    needs --home
-61 ok, 0 failed, 1 skipped
+…
 ```
+
+The last line counts the results as `ok`, `failed` and `skipped`; look for `0 failed`. With these
+flags two elements are skipped: homing, which needs `--home`, and
+`ConnectionConfigurationService.ConnectSiLAClient`, which connects the server out to a client
+and depends on the site. `--teach` also teaches the 96-well plate type: SetPlateOrigin with A1
+at the current stage position and, after a MoveToWell, SetPlateOrientation at A2. That is
+harmless here; on a real FRAME it overwrites the placement the plate map uses too.
 
 On a real FRAME you start without any flag; see the
 [how-to](../how-to/connect-frame-to-workcell.md#check).
@@ -106,8 +113,8 @@ async def main():
                 LabwareType=PLATE, LabwareUniqueID="plate-001"))
             await transfer.LabwareDelivered(HandoverPosition=STAGE)
 
-            # 3. Image two wells. Needs a taught plate origin (see the how-to);
-            #    on the virtual microscope, teach one here.
+            # 3. Image two wells. Needs a taught plate placement (see the how-to);
+            #    on the virtual microscope, take the current position as A1.
             if PLATE not in await experiment.CalibratedLabware.read():
                 await experiment.SetPlateOrigin(Labware=PLATE, Well="A1")
             result = await finish(await experiment.ImageWells(
@@ -136,7 +143,14 @@ Images in /home/you/ImSwitchConfig/data/ExperimentController/20261125_231748
 ```
 
 The folder holds one OME-Zarr image per well, which opens in napari, Fiji or the ImSwitch file
-manager.
+manager. For more than one field per well, call `ScanWells` in place of `ImageWells`, with
+`FieldsX=2, FieldsY=2, Overlap=0.1` for 2 × 2 fields around each well's centre; each well is
+still one image.
+
+On the virtual microscope the current position is as good as any for A1. On a real FRAME the
+plate type is taught once at two wells, with `SetPlateOrigin` and `SetPlateOrientation`, or in
+the ImSwitch plate map with *Place plate*: both write the same placement
+([how-to](../how-to/connect-frame-to-workcell.md#4-teach-each-plate-type-motion)).
 
 ![The calls of this tutorial in a real workcell](../img/plate-handover-sequence.svg)
 

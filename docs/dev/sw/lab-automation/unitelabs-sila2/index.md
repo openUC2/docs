@@ -28,13 +28,15 @@ The microscope is the *passive* device in this picture. It does not plan the exp
 exposes what it can do - move, focus, illuminate, image, run saved acquisition jobs, take and
 release a plate - with units, clear refusals and a lock, so that the workflow can drive it.
 ImSwitch keeps what only the instrument knows: its stage frame and travel limits, the taught
-positions, its objectives and its saved jobs.
+positions (the loading position, and where each plate type lies on the stage), its objectives
+and its saved jobs.
 
 | You want to | Start here |
 |---|---|
 | See it work without hardware | [A plate through the virtual microscope](./tutorials/virtual-workcell.md) |
 | Click through it in UniteLabs GroundControl | [Try the FRAME in GroundControl](./how-to/try-in-groundcontrol.md) |
 | Put a FRAME into a workcell | [Connect a FRAME to a workcell](./how-to/connect-frame-to-workcell.md) |
+| Place plates so that wells can be named | [Work with a well plate](../../../../usage/pro/frame/guides/day-2/well-plates/README.md) · [Stage coordinates, plates and the home corner](../../../../usage/pro/frame/explanations/stage-coordinates/README.md) |
 | Look up a command, error or setting | [SiLA features of ImSwitch](./reference/sila-features.md) |
 | Understand the design and the plan | [Architecture](./explanation/architecture.md) · [Vision](./explanation/vision.md) |
 
@@ -44,7 +46,7 @@ positions, its objectives and its saved jobs.
 |---|---|
 | Stage Controller | Position, moves in µm, travel limits, loading position, homing, stop |
 | Imaging Controller | Snap (JPEG preview), save (OME-TIFF), exposure, illumination, autofocus, objectives |
-| Experiment Controller | Plate types, plate origin, move to a well, image a list of wells, any ImSwitch experiment |
+| Experiment Controller | Plate types, where a plate lies (shared with the ImSwitch plate map), move to a well, image wells (the centre or a grid of fields), any ImSwitch experiment |
 | Job Controller | Run a saved ImSwitch job (Aufgaben) by name with parameters |
 | Labware Transfer Site Controller | SiLA standard plate hand-over with a robot |
 | Lock Controller | SiLA standard lock: the workcell claims the microscope, the ImSwitch UI can only watch and stop |

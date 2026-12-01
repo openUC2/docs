@@ -1,7 +1,7 @@
 ---
 title: Connect a FRAME to a workcell
 sidebar_position: 2
-description: Switch on the SiLA 2 server of a FRAME, put it on the workcell network, teach the hand-over position and plate origins, and check it step by step.
+description: Switch on the SiLA 2 server of a FRAME, put it on the workcell network, teach the hand-over position and where each plate type lies, and check it step by step.
 ---
 
 # Connect a FRAME to a workcell
@@ -56,20 +56,53 @@ The robot puts the plate on the stage at the **loading position**. Teach it once
 curl -X POST "http://<frame>:8001/imswitch/api/PositionerController/setSampleLoadingPosition?useCurrent=true"
 ```
 
-It is stored in the setup (`sampleLoadingPositionX/Y/Z` of the positioner). From now on
+It is stored in the setup (`sampleLoadingPositionX/Y/Z` of the positioner, in the motor frame:
+teach it again after the corner the stage homes to was changed). From now on
 `PrepareForInput` and `PrepareForOutput` switch the light off and drive there.
 
 ## 4. Teach each plate type (motion)
 
-So that the workcell can say "well B3", the microscope must know where plates of a type sit:
+So that the workcell can say "well B3", the microscope must know where plates of a type lie on
+its stage: the position of the first well and the angle by which the plate is turned, the plate's
+*placement*. It is measured once per plate type and kept in the setup
+(`experiment.platePlacements`). The ImSwitch plate map uses the same placement: a plate type
+placed there with *Place plate* is taught for the workcell too, and the other way round
+([Work with a well plate](../../../../../usage/pro/frame/guides/day-2/well-plates/README.md)).
+Why the placement is separate from the stage coordinates:
+[Stage coordinates, plates and the home corner](../../../../../usage/pro/frame/explanations/stage-coordinates/README.md).
 
-1. Put a plate of the type on the stage, centre a well you can recognise (e.g. A1) in the live
-   view.
-2. Call `ExperimentController/SetPlateOrigin(Labware, Well)` with the plate's load name (see the
-   `Labware` property, e.g. `corning_96_wellplate_360ul_flat`) and that well.
+1. Put a plate of the type on the stage. Move the stage in the ImSwitch UI until the first
+   well, A1, is centred in the live view.
+2. Call `ExperimentController/SetPlateOrigin(Labware, Well)` with the plate's load name (see
+   the `Labware` property, e.g. `corning_384_wellplate_112ul_flat`) and `A1`. This sets where
+   the plate lies.
+3. Move the stage in the ImSwitch UI to a well far from it, best the last one (`P24` on a
+   384-well plate, `H12` on a 96-well plate), centre it in the live view and call
+   `ExperimentController/SetPlateOrientation(Labware, Well)` with that well. This measures the
+   angle.
+4. Check with `MoveToWell` at a few wells spread over the plate (motion): each should be
+   centred in the live view.
 
-The origin is saved per plate type in the setup (`sila2.plateOrigins`); `CalibratedLabware`
-lists the taught types. Teach again after you change the stage insert.
+SetPlateOrigin and SetPlateOrientation take the current stage position and move nothing.
+SetPlateOrientation is refused (validation error) when the distance between the two wells is
+more than 5 % off the plate's, which means a well was named wrong. A well next to the named one
+is not caught that way: check step 4.
+
+:::caution Before SetPlateOrientation
+Until the angle is measured, the plate is assumed to lie the way the ImSwitch plate map draws
+plates. If the plate map does not show plates the way they lie, with A1 at the bottom right
+instead of the top left (a FRAME whose stage homes at the front right, see
+[the home corner](../../../../../usage/pro/frame/explanations/stage-coordinates/README.md#home-corner)),
+every well but the taught one lies on the wrong side: do not call MoveToWell before
+SetPlateOrientation, or turn the plate map round first.
+:::
+
+`CalibratedLabware` lists the taught plate types. Teach again after you change the stage insert,
+after the stage offset was measured again (FRAME Calibration app) and after the corner the stage
+homes to was changed. A plate origin taught before December 2026 (`sila2.plateOrigins`) is read
+as the position of the plate's first well, with the angle of the plate map. If it was taught at
+another well than A1, teach the plate type again; in any case call SetPlateOrigin once more
+before SetPlateOrientation, since such an origin has no measured well.
 
 ## 5. Check it, in three rounds {#check}
 
@@ -106,9 +139,9 @@ and only on purpose, because it drives every axis to its end switch:
 imswitch-sila-check --host <frame> --port 50052 --home
 ```
 
-`--teach` would overwrite the taught plate origin and loading position; leave it off on a taught
-instrument. `--json report.json` writes the results to a file. Every `FAIL` line names the
-command and the error.
+`--teach` would overwrite the loading position and the placement of the 96-well plate type,
+which the ImSwitch plate map uses too; leave it off on a taught instrument. `--json report.json`
+writes the results to a file. Every `FAIL` line names the command and the error.
 
 ## 6. Hand it to the workcell
 
@@ -123,8 +156,11 @@ while locked, the ImSwitch UI can watch and stop but not move or light up.
 | The UI says *423 Locked* | A workcell holds the lock. Wait for its workflow, or after a crash free it: `curl -X POST http://<frame>:8001/imswitch/api/SiLa2Controller/releaseWorkcellLock` |
 | Discovery finds nothing | Multicast blocked; connect by address. Check that `discovery` is `true`. |
 | GroundControl lists the FRAME, but every request fails | The FRAME announced `127.0.0.1` (ImSwitch before 27 November 2026); see [GroundControl troubleshooting](./try-in-groundcontrol.md#troubleshooting). |
-| `StageLimitReached` | The target lies outside the stage travel limits; the limit is the answer, check the plate origin or the position. |
-| `PlateNotCalibrated` | Teach the plate type (step 4). |
+| `StageLimitReached` | The target lies outside the stage travel limits; the limit is the answer, check the plate placement or the position. |
+| `PlateNotCalibrated` | Teach the plate type (step 4). From SetPlateOrientation: call SetPlateOrigin first, also for a plate type taught before December 2026. |
+| Validation error from SetPlateOrientation | The two wells are more than 5 % farther apart or closer than on the plate, or it is the well SetPlateOrigin was taught at: check the well name and centre the well again. |
+| MoveToWell ends beside the well, the more the farther from A1 | The angle was not measured, or measured at a neighbour of the well named: SetPlateOrientation again (step 4). |
+| MoveToWell misses every well by about the same amount | The plate sits differently than when it was taught, or the stage offset was measured again since: SetPlateOrigin again. |
 | `InstrumentBusy` | An acquisition, job or calibration runs in ImSwitch; wait or stop it. |
 | `NotConfirmed` on RunJob | The job homes or changes the objective; run it with `Confirmed` set. |
 | `getSiLA2Status` shows an `error` | The server did not start, e.g. the port is taken; the ImSwitch log has the details. |
