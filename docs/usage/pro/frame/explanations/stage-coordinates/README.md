@@ -23,7 +23,7 @@ All three levels are about X and Y. A position is where the objective looks on t
 
 Each motor counts steps. ImSwitch multiplies the count by the step size of the axis (`stepsizeX`, `stepsizeY`: 0.3125 µm per step on a FRAME, with a sign that sets which way the count grows) and calls the result the device frame. Homing drives an axis to its end switch and sets the count to zero there. The count survives a restart of ImSwitch. After the FRAME was switched on, after a crash or when the stage has lost steps, home the stage again ([homing](../../guides/day-2/homing/README.md)).
 
-Two settings are kept in this frame because they belong to the machine, not to a sample: the travel limits, which refuse moves beyond the ends of travel, and the loading position, where a lab robot puts a plate on the stage.
+Three settings are kept in this frame because they belong to the machine, not to a sample: the travel limits, which refuse moves beyond the ends of travel, the loading position, where a lab robot puts a plate on the stage, and the transport position, where the stage is parked to bolt on the locking blocks. (ImSwitch before December 2026 saved the transport position in stage µm but drove to it as a motor position, so the stage stopped one stage offset away; save it once more with a newer ImSwitch.)
 
 ### Stage µm
 
@@ -35,7 +35,7 @@ The stage offset is one pair of numbers, X and Y, per FRAME. The FRAME Calibrati
 
 That is why the holder layouts of the plate map (*4 Slide Heidstar*, *Ropod*, …) can have fixed stage positions, and why a plate that is not measured yet already lies near its real place.
 
-When the offset changes, every position stored in stage µm names a different place on the stage. Positions kept in the device frame (travel limits, loading position) stay where they are. In the ImSwitch UI two things change the offset: the FRAME Calibration app, and on a holder layout the plate map's right-click *We are here (shift stage coordinates)*, after a confirmation. Over HTTP, `PositionerController/setStageOffsetAxis` and `resetStageOffsetAxis` change it.
+When the offset changes, every position stored in stage µm names a different place on the stage. Positions kept in the device frame (travel limits, loading and transport position) stay where they are. In the ImSwitch UI two things change the offset: the FRAME Calibration app, and on a holder layout the plate map's right-click *We are here (shift stage coordinates)*, after a confirmation. Over HTTP, `PositionerController/setStageOffsetAxis` and `resetStageOffsetAxis` change it.
 
 ### Plate
 
@@ -85,7 +85,7 @@ Everything measured with the old corner is then turned by 180° and has to be do
 | Camera calibration of every objective | the stage now moves the image the other way: both image flips change, and with the old calibration every tile of a stitched scan is upside down | FRAME Calibration app, which calibrates each objective; or *FRAME Settings* → *Automatic Pixel Calibration* for each objective |
 | Plate placements | stage µm from the old frame | *Place plate* for each plate type, or SiLA |
 | Saved positions | position lists, focus maps and saved experiments are stage µm from the old frame | add them again |
-| Transport position | taught in the old frame; the safe homing in *Frame Homing & Transport* ends at its X and Y | *FRAME Settings* → *Frame Homing & Transport* → *Save Current as Transport Position* |
+| Transport position | kept in the device frame, so it now lies at the wrong end; the safe homing in *Frame Homing & Transport* ends at its X and Y | *FRAME Settings* → *Frame Homing & Transport* → *Save Current as Transport Position* |
 | Loading position (lab automation) | kept in the device frame | SiLA `TeachLoadingPosition`, see [Connect a FRAME to a workcell](../../../../../dev/sw/lab-automation/unitelabs-sila2/how-to/connect-frame-to-workcell.md#3-teach-the-hand-over-position-motion) |
 | Turned map | only needed for the old corner | *Layers*: untick *Turned round* |
 
