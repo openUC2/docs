@@ -102,7 +102,7 @@ export default function HologramMaker() {
   const set = (key, cast = Number) => (e) => setOpt({...opt, [key]: cast(e.target.value)});
   const pitch = (25.4 / opt.dpi) * opt.dots; // mm per hologram pixel
   const side = opt.size * opt.tiles * pitch; // printed square in mm
-  const clamp = (v, page) => Math.round(Math.min(page - MARGIN - side, Math.max(MARGIN, v - side / 2)));
+  const clamp = (v, page) => Math.floor(Math.min(page - MARGIN - side, Math.max(MARGIN, v - side / 2)));
   const place = {x: clamp(spot ? spot[0] : A4[0] / 2, A4[0]), y: clamp(spot ? spot[1] : A4[1] / 2, A4[1])}; // top-left in mm
   const fits = side <= A4[0] - 2 * MARGIN;
 
