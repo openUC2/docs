@@ -4,6 +4,8 @@ sidebar_position: 80
 description: The all-in-one controller of the Discovery boxes - ESP32, four TMC2209 stepper slots, three star-LED drivers, laser header, endstops, I2C and a CAN port. Pinout, firmware, revisions.
 ---
 
+import StandaloneOverview from '@site/src/components/StandaloneOverview';
+
 # Standalone board
 
 ![Standalone board Rev. H](./img/mainboard-iso.webp)
@@ -24,6 +26,12 @@ The controller for the Discovery boxes and for any small setup that does not nee
 The quickest reference is the board itself: every jack is labelled on the silkscreen. The most complete one is the schematic, which is full of the designer's notes.
 
 ![Top view with silkscreen](./img/mainboard-top.webp)
+
+## From the computer to the pins
+
+<StandaloneOverview />
+
+The computer sends serial JSON to the ESP32, and the ESP32 drives the motors, LEDs and lasers through its own pins. In a [FRAME](../README.mdx) the same commands go to the HAT+, which forwards each one over CAN to a satellite. Here nothing sits in between, unless you plug satellites into the CAN jack. In a newswitch device file the board is one `controller` with `protocol: uc2-rest`, and each output is a row of its `mapping`, for example `{type: serial-motor, id: 1}` for X. [`uc2-serial.yaml`](https://github.com/openUC2/newswitch/blob/main/backend/configs/demos/uc2-serial.yaml) is a complete example. The firmware and its command set are published in the [UC2-ESP paper](https://doi.org/10.1111/jmi.70147) (J. Microsc., 2026).
 
 ## ESP32 pinout
 
