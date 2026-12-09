@@ -12,7 +12,7 @@ const TRUNK_X = 330;
 const rows = [
   {y: 70, to: 'stepper-drivers', title: 'Stepper slots A · X · Y · Z', sub: 'step on GPIO 15 · 16 · 14 · 0, TMC2209', node: 'motor id 0 · 1 · 2 · 3   serial-motor'},
   {y: 170, to: 'star-led-drivers', title: 'Star-LED drivers 1 · 2 · 3', sub: 'PWM 1–3 on GPIO 12 · 4 · 2, ZXLD1360', node: 'laser id 1 · 2 · 3   serial-laser'},
-  {y: 270, to: 'laser-header', title: 'Laser header', sub: 'same pins as the LED drivers, plus laser 4 (GPIO 17)', node: 'laser id 1 · 2 · 3   serial-laser'},
+  {y: 270, to: 'laser-header', title: 'Laser header', sub: 'LED-driver pins; GPIO 17 unused (laser 4 → node 30)', node: 'laser id 1 · 2 · 3   serial-laser'},
   {y: 370, to: 'esp32-pinout', title: 'NeoPixel matrix', sub: 'GPIO 13', node: 'LED array   serial-led-matrix, id 0'},
   {y: 470, to: 'endstops', title: 'Endstops X · Y · Z, I2C', sub: 'XL9535 expander 0x27 on GPIO 21 / 22', node: 'read by the firmware when homing'},
   {y: 570, to: 'can', title: 'CAN jack → satellites', sub: 'SN65HVD230 on GPIO 32 / 33, 12 V + CAN', node: 'laser 4, LED array → node 30'},

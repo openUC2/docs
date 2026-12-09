@@ -41,10 +41,11 @@ This PCB connects a Seeed Studio Xiao ESP32S3 module to the openUC2 modular cube
 ### **Key Connections:**
 
 1. **Microcontroller:**
-   - Pin PA4_A1_D1: Connects to motor driver IN1.
-   - Pin PA5_A2_D2: Connects to motor driver IN2.
-   - Pin PB08_TX: Connects to Neopixel DIN for LED control.
-   - I2C_SDA (PA8_A4) and I2C_SCL (PA9_A5) pins are connected to the I2C bus for external communication.
+   - D2 / D3: motor driver 1, IN1 / IN2.
+   - D9 / D10: motor driver 2, IN1 / IN2.
+   - D6 (TX): Neopixel DIN.
+   - D4 (SDA) and D5 (SCL): I2C bus.
+   - D7 / D8: servo connectors 1 / 2.
 
 2. **Peripherals:**
    - Neopixel connected to **TX/A6** of Xiao.
@@ -57,8 +58,7 @@ This PCB connects a Seeed Studio Xiao ESP32S3 module to the openUC2 modular cube
    - Capacitance to handle high inrush current (max. 470uF).
 
 ### **Firmware Integration:**
-   - The board runs on the UC2-ESP firmware, leveraging the ESP32S3's capabilities to control motors, Neopixel LEDs, and servos while communicating over I2C.
-   - Firmware includes support for both **manual control** via touch inputs and **automated sequences** for driving motors and lighting.
+   - The board runs its own firmware with a Wi-Fi web interface and a UC2-ESP compatible JSON serial interface. See [Tutorial for the new firmware](#tutorial-for-the-new-firmware).
 
 ### **Usage Notes:**
    - Ensure all components are connected before powering the system via USB.
@@ -93,22 +93,22 @@ It gets as easy as placing the PCB inside a cube. Et voila:
 ## Pin Table
 
 
-| **ESP32S3 Pin**        | **PCB Port/Component**                    | **Function**                              |
-|------------------------|-------------------------------------------|-------------------------------------------|
-| **D6 (TX)**             | Neopixel                                  | Neopixel data pin                         |
-| **D0 (GPIO1)**          | Touch Button 1                            | Touch input 1 using `touchRead`           |
-| **D1 (GPIO2)**          | Touch Button 2                            | Touch input 2 using `touchRead`           |
-| **D3 (GPIO0)**          | Motor Driver 1 (IN1)                     | Motor 1 control                           |
-| **D4 (GPIO9)**          | Motor Driver 1 (IN2)                     | Motor 1 control                           |
-| **D9 (GPIO10)**         | Motor Driver 2 (IN1)                     | Motor 2 control                           |
-| **D10 (GPIO3)**         | Motor Driver 2 (IN2)                     | Motor 2 control                           |
-| **D4 (GPIO4)**          | I2C SDA                                  | I2C Data Line                             |
-| **D5 (GPIO5)**          | I2C SCL                                  | I2C Clock Line                            |
-| **D7 (GPIO8)**          | Servo Connector 1 (PWM)                  | Servo 1 PWM signal                        |
-| **D8 (GPIO11)**         | Servo Connector 2 (PWM)                  | Servo 2 PWM signal                        |
-| **3.3V**                | Power Supply                             | Powers Xiao and connected components      |
-| **5V**                  | Power Supply (Neopixel and Motor Drivers)| Powers high-power components like motors  |
-| **GND**                 | Ground                                   | Common ground for all components          |
+| **XIAO Pin**   | **PCB Port/Component**                     | **Function**                         |
+|----------------|--------------------------------------------|--------------------------------------|
+| **D0**         | Touch Button 1                             | Touch input 1 (ESP32S3 only)         |
+| **D1**         | Touch Button 2                             | Touch input 2 (ESP32S3 only)         |
+| **D2**         | Motor Driver 1 (IN1)                       | Motor 1 control                      |
+| **D3**         | Motor Driver 1 (IN2)                       | Motor 1 control                      |
+| **D4**         | I2C SDA                                    | I2C data line                        |
+| **D5**         | I2C SCL                                    | I2C clock line                       |
+| **D6 (TX)**    | Neopixel                                   | Neopixel data pin                    |
+| **D7**         | Servo Connector 1                          | Servo 1 PWM / laser 3                |
+| **D8**         | Servo Connector 2                          | Servo 2 PWM / laser 4                |
+| **D9**         | Motor Driver 2 (IN1)                       | Motor 2 control                      |
+| **D10**        | Motor Driver 2 (IN2)                       | Motor 2 control                      |
+| **3.3V**       | Power Supply                               | Powers Xiao and connected components |
+| **5V**         | Power Supply (Neopixel and Motor Drivers)  | Powers high-power components         |
+| **GND**        | Ground                                     | Common ground for all components     |
 
 ## Sample Programm for the Arduino IDE
 
@@ -122,14 +122,14 @@ Here’s a simple Arduino sketch for the ESP32S3 on the Seeed Studio Xiao module
 #define NEOPIXEL_PIN D6         // Neopixel data pin (TX)
 #define TOUCH_PIN_1 D0          // Touch Button 1 (Touch Pad 1)
 #define TOUCH_PIN_2 D1          // Touch Button 2 (Touch Pad 2)
-#define MOTOR_1_IN1 D3          // Motor 1 IN1 (GPIO0)
-#define MOTOR_1_IN2 D4          // Motor 1 IN2 (GPIO9)
-#define MOTOR_2_IN1 D9          // Motor 2 IN1 (GPIO10)
-#define MOTOR_2_IN2 D10         // Motor 2 IN2 (GPIO3)
-#define I2C_SDA D4              // I2C SDA (GPIO4)
-#define I2C_SCL D5              // I2C SCL (GPIO5)
-#define SERVO_PIN_1 D7          // Servo 1 PWM (GPIO8)
-#define SERVO_PIN_2 D8          // Servo 2 PWM (GPIO11)
+#define MOTOR_1_IN1 D2          // Motor 1 IN1
+#define MOTOR_1_IN2 D3          // Motor 1 IN2
+#define MOTOR_2_IN1 D9          // Motor 2 IN1
+#define MOTOR_2_IN2 D10         // Motor 2 IN2
+#define I2C_SDA_PIN D4          // I2C SDA
+#define I2C_SCL_PIN D5          // I2C SCL
+#define SERVO_PIN_1 D7          // Servo 1 PWM
+#define SERVO_PIN_2 D8          // Servo 2 PWM
 
 #define PWM_CHANNEL_SERVO_1 0
 #define PWM_CHANNEL_SERVO_2 1
@@ -148,8 +148,8 @@ int pwm_resolution = 16;
 const int i2cAddress = 0x3C;
 
 // Touch thresholds
-int touchThreshold1 = 30;
-int touchThreshold2 = 30;
+int touchThreshold1 = 40000;  // ESP32S3: value rises when touched
+int touchThreshold2 = 40000;
 
 void setup() {
   // Initialize Serial for debugging
@@ -166,7 +166,7 @@ void setup() {
   pinMode(MOTOR_2_IN2, OUTPUT);
 
   // Initialize I2C
-  Wire.begin(I2C_SDA, I2C_SCL);
+  Wire.begin(I2C_SDA_PIN, I2C_SCL_PIN);
 
   // Configure PWM for servos
   configurePWM(SERVO_PIN_1, pwm_resolution, PWM_CHANNEL_SERVO_1, pwm_frequency);
@@ -217,10 +217,10 @@ void touchTest() {
   Serial.print("Touch Button 2: ");
   Serial.println(touchValue2);
 
-  if (touchValue1 < touchThreshold1) {
+  if (touchValue1 > touchThreshold1) {
     Serial.println("Touch Button 1 activated!");
   }
-  if (touchValue2 < touchThreshold2) {
+  if (touchValue2 > touchThreshold2) {
     Serial.println("Touch Button 2 activated!");
   }
 }
@@ -281,19 +281,19 @@ void setupLaser(int pin, int channel, int frequency, int resolution) {
 ```
 ## GPIO converter
 
-| **Pin Label**  | **ESP32S3 GPIO**  | **PCB Port/Component**                    | **Function**                              |
-|----------------|-------------------|-------------------------------------------|-------------------------------------------|
-| **D0**         | **GPIO1**          | Touch Button 1                            | Touch input 1 using `touchRead`           |
-| **D1**         | **GPIO2**          | Touch Button 2                            | Touch input 2 using `touchRead`           |
-| **D2**         | **GPIO3**          | Motor Driver 2 (IN2)                      | Motor 2 control                           |
-| **D3**         | **GPIO4**          | Motor Driver 1 (IN1)                      | Motor 1 control                           |
-| **D4**         | **GPIO5**          | Motor Driver 1 (IN2)                      | Motor 1 control                           |
-| **D5**         | **GPIO6**          | I2C SCL                                  | I2C Clock Line                            |
-| **D6**         | **GPIO7**          | Neopixel                                  | Neopixel data pin                         |
-| **D7**         | **GPIO8**          | Servo Connector 1 (PWM)                  | Servo 1 PWM signal                        |
-| **D8**         | **GPIO9**          | Servo Connector 2 (PWM)                  | Servo 2 PWM signal                        |
-| **D9**         | **GPIO10**         | Motor Driver 2 (IN1)                      | Motor 2 control                           |
-| **D10**        | **GPIO11**         | I2C SDA                                  | I2C Data Line                             |
+| **Pin Label** | **ESP32S3 GPIO** | **ESP32C3 GPIO** | **PCB Port/Component** |
+|---------------|------------------|------------------|------------------------|
+| **D0**        | GPIO1            | GPIO2            | Touch Button 1         |
+| **D1**        | GPIO2            | GPIO3            | Touch Button 2         |
+| **D2**        | GPIO3            | GPIO4            | Motor Driver 1 (IN1)   |
+| **D3**        | GPIO4            | GPIO5            | Motor Driver 1 (IN2)   |
+| **D4**        | GPIO5            | GPIO6            | I2C SDA                |
+| **D5**        | GPIO6            | GPIO7            | I2C SCL                |
+| **D6**        | GPIO43           | GPIO21           | Neopixel               |
+| **D7**        | GPIO44           | GPIO20           | Servo Connector 1      |
+| **D8**        | GPIO7            | GPIO8            | Servo Connector 2      |
+| **D9**        | GPIO8            | GPIO9            | Motor Driver 2 (IN1)   |
+| **D10**       | GPIO9            | GPIO10           | Motor Driver 2 (IN2)   |
 
 ### Get Pin numbers from Macros
 
@@ -309,7 +309,7 @@ void loop() {
   Serial.print("D0: ");
   Serial.println(D0);
   Serial.print("D1: ");
-  Serial.println(D2);
+  Serial.println(D1);
   Serial.print("D2: ");
   Serial.println(D2);    
   Serial.print("D3: ");
@@ -344,6 +344,8 @@ void loop() {
 
 The firmware is available here https://github.com/youseetoo/openuc2-seeed-xiaos3-microscopy-board
 
+It builds for the XIAO ESP32S3 and the XIAO ESP32C3 (no touch buttons on the C3).
+
 ![](./IMAGES/IMG_20260504_092458.jpg)
 
 <div style={{position: 'relative', paddingBottom: '56.25%', height: 0, overflow: 'hidden'}}>
@@ -359,6 +361,124 @@ The firmware is available here https://github.com/youseetoo/openuc2-seeed-xiaos3
 
 
 
-## Troubleshoot
+### Flashing
+
+**In the browser:** open the [UC2 flasher](https://youseetoo.github.io/uc2-flasher/) in Chrome or Edge, choose *Other firmware* and then *XIAO ESP32-S3 Microscopy Board* or *XIAO ESP32-C3 Microscopy Board*.
+
+**With PlatformIO:**
+
+```bash
+pio run -e seeed_xiao_esp32s3 -t upload
+```
+
+Use `-e seeed_xiao_esp32c3` for the C3.
+
+### Web interface
+
+Connect to the open Wi-Fi network `openUC2-Microscope`. The page opens as a captive portal, or go to `http://192.168.4.1`. It controls:
+
+- the Neopixel (colour and brightness)
+- both motors (speed and direction, -1023 to 1023; they run until you press *Stop*)
+- both servos (0 to 180°)
+- an I2C scan
+
+The LED is off after boot. On the ESP32S3, touch button 1 switches it on and touch button 2 switches it off.
+
+### Serial interface
+
+The board accepts UC2-ESP style JSON over USB at **115200 baud**, one command per line (terminated by a newline). Replies are framed like in UC2-ESP, with `++` before and `--` after the JSON:
+
+```
+++
+{"qid":5,"success":1}
+--
+```
+
+`success` is `1` for a positive `qid`, `0` for `qid` 0, and `-1` for an unknown task.
+
+#### Board info: `/state_get`
+
+`/state_get` replies with its own payload instead of the `success` message (the examples below omit the `++` / `--` lines):
+
+```json
+{"task":"/state_get","qid":1}
+```
+
+```json
+{"state":{"identifier_name":"UC2_XIAO_Microscope","identifier_id":"V2.0","identifier_date":"<build date>","identifier_author":"BD","IDENTIFIER_NAME":"uc2-esp","configIsSet":0,"pindef":"xiao_microscopy_board_s3"},"qid":1}
+```
+
+Add `"isBusy":1` to ask whether a timed or forever motor command is still running, or `"heap":1` for the free memory.
+
+#### Motors: `/motor_act`
+
+The board has H-bridges instead of stepper drivers, so the parameters mean something different than in UC2-ESP:
+
+| Key         | Meaning                                                                   |
+|-------------|---------------------------------------------------------------------------|
+| `stepperid` | `0` = motor driver 1, `1` = motor driver 2                                |
+| `speed`     | PWM duty, `0` to `1023` (larger values are limited to 1023)               |
+| `position`  | on-time in **milliseconds**; the sign sets the direction; `0` stops       |
+| `isforever` | `1` = run until stopped; a negative `position` reverses the direction     |
+| `isabs`     | `1` = `position` is a target on the on-time counter, not a duration       |
+
+The board has no encoders: the reported position is the signed on-time in milliseconds, summed since boot.
+
+When a motor finishes or is stopped, a second message with the `qid` of the command follows the acknowledgement:
+
+```json
+{"steppers":[{"stepperid":0,"position":10000,"isDone":1}],"qid":1}
+```
+
+A forever command sends this only once it is stopped. `{"task":"/motor_get","qid":2}` returns the current positions:
+
+```json
+{"motor":{"steppers":[{"stepperid":0,"position":10000,"isDone":1},{"stepperid":1,"position":0,"isDone":1}]},"qid":2}
+```
+
+Run for 10 s, then the same in the other direction:
+
+```json
+{"task":"/motor_act","motor":{"steppers":[{"stepperid":0,"speed":1023,"position":10000}]},"qid":1}
+{"task":"/motor_act","motor":{"steppers":[{"stepperid":0,"speed":1023,"position":-10000}]},"qid":2}
+```
+
+Run forever, then stop:
+
+```json
+{"task":"/motor_act","motor":{"steppers":[{"stepperid":0,"speed":1023,"isforever":1}]},"qid":3}
+{"task":"/motor_act","motor":{"steppers":[{"stepperid":0,"speed":0}]},"qid":4}
+```
+
+If a motor turns the wrong way, set `MOTOR_1_DIR` or `MOTOR_2_DIR` to `-1` in `include/pins.h`.
+
+#### Neopixel: `/ledarr_act`
+
+Colour values range from `0` to `255`. The firmware is configured for one pixel (`NEOPIXELS` in `include/pins.h`).
+
+```json
+{"task":"/ledarr_act","qid":17,"led":{"action":"off"}}
+{"task":"/ledarr_act","qid":18,"led":{"action":"fill","r":255,"g":255,"b":26}}
+{"task":"/ledarr_act","qid":19,"led":{"action":"single","ledIndex":0,"r":255,"g":2,"b":255}}
+```
+
+#### PWM outputs: `/laser_act`
+
+| `pin` | Output                                          |
+|-------|-------------------------------------------------|
+| `0`   | Neopixel, white (brightness)                    |
+| `1`   | Motor driver 1 (IN1 = PWM, IN2 = low)           |
+| `2`   | Motor driver 2 (IN1 = PWM, IN2 = low)           |
+| `3`   | Servo connector 1 signal pin                    |
+| `4`   | Servo connector 2 signal pin                    |
+
+`val` ranges from `0` to `1023`.
+
+```json
+{"task":"/laser_act","laser":{"laserval":[{"pin":1,"val":512}]},"qid":20}
+{"task":"/laser_act","laser":{"laserval":[{"pin":3,"val":1023},{"pin":4,"val":0}]},"qid":21}
+```
+
+Both servo pins share one PWM timer. Using laser `3` or `4` switches both pins to laser mode; moving a servo from the web page switches both back to servo mode.
 
 If you have any questions, please feel free to reach out to us using the Forum: openuc2.discourse.group.
