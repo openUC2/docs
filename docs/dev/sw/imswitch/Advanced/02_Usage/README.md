@@ -14,10 +14,9 @@ This section covers how to use ImSwitch effectively, from basic operations to ad
    - Stage, laser and LED-matrix managers
    - Connection checks and common problems
 
-3. **[Micromanager Integration](./Micromanager.md)** - Using ImSwitch with µManager
-   - Device adapter setup
-   - Integration with µManager workflows
-   - Advanced microscopy protocols
+3. **[Micro-Manager and ImSwitch](./Micromanager.md)** - Micro-Manager device drivers inside ImSwitch; for the openUC2 device adapter see [Micro-Manager](../../../micro-manager/README.md)
+   - Cameras, stages and lasers through pymmcore-plus
+   - Switching openUC2 OS to the Micro-Manager image
 
 ## Key Features
 
