@@ -23,6 +23,7 @@ calibration and operation.
 
 - [Autofocus](./autofocus/README.md)
 - [Homing](./homing/README.md)
+- [Work with a well plate](./well-plates/README.md)
 - [Use the game controller](./controller/README.md)
 - [Illumination: LED matrix, DPC, brightfield](./illumination-dpc-matrix/README.md)
 - [Data output and export](./data-output/README.md)

@@ -19,8 +19,9 @@ In [Your first hologram](./your-first-hologram.md) the camera *recorded* a holog
 
 - The HoloBox laser module (532 nm) or a laser pointer of laser class 2 (at most 1 mW)
 - Overhead transparency film **made for laser printers**. Film for inkjet printers melts in a laser printer and can damage it.
-- A black-and-white laser printer, ideally a real 1200 dpi printer
-- Optional, for a much sharper picture: two converging lenses in cubes, a cube with a sample holder, and a base plate
+- A black-and-white laser printer, ideally a real 1200 dpi printer. Most office printers can't print single dots cleanly, so plan for 4 printer dots per hologram pixel (see [How fine can a printer print?](../explanation/computer-generated-holograms.md#how-fine-can-a-printer-print)).
+- A strong magnifying glass or a (USB) microscope to check the print
+- For the 4-dot hologram, and for a much sharper picture: two converging lenses in cubes, a cube with a sample holder, and a base plate
 - A computer with Python 3, or skip the Python part and use the ready-made files below
 - A dark room and a white wall or sheet of paper 2–5 m away
 
@@ -36,7 +37,8 @@ Our example: [uc2.png](./IMAGES/CGH/uc2.png).
 
 :::tip No time? Use a ready-made hologram
 Skip to [Step 3](#step-3-print-it-on-foil) with one of these files:
-- [uc2_cgh.pdf](./IMAGES/CGH/uc2_cgh.pdf) for a 1200 dpi printer (21.7 mm square)
+- [uc2_4dots_cgh.pdf](./IMAGES/CGH/uc2_4dots_cgh.pdf) for most laser printers: 1200 dpi with 4 dots per pixel (43.3 mm square, tile 5.4 mm, made with `--dots 4 --size 64`). Start with this one. It needs a beam of at least 6 mm, see [Option B](#option-b-holobox-beam-expander-sharp).
+- [uc2_cgh.pdf](./IMAGES/CGH/uc2_cgh.pdf) for a 1200 dpi printer that really prints single dots (21.7 mm square)
 - [uc2_600dpi_cgh.pdf](./IMAGES/CGH/uc2_600dpi_cgh.pdf) for a 600 dpi printer (32.5 mm square, made with `--dpi 600 --size 64 --tiles 12`)
 :::
 
@@ -83,15 +85,18 @@ The script uses an **IFTA** (iterative Fourier transform algorithm). It starts f
 | Browser | Python | Default | What it does |
 |---|---|---|---|
 | Printer | `--dpi` | 1200 | Your printer's **real** resolution. Look it up in the printer's data sheet. |
-| Dots per pixel | `--dots` | 1 | Printer dots per hologram pixel. Use 2 if your printer smears fine dots. |
+| Dots per pixel | `--dots` | 1 | Printer dots per hologram pixel. Most laser printers need **4** at 1200 dpi (2 at 600 dpi). Check your print, see [Check the print](#check-the-print). |
 | Tile | `--size` | 128 | Tile size in pixels. This is the sharpness of the picture on the wall. |
 | Tiles | `--tiles` | 8 | How often the tile is repeated in each direction, which sets the print size. |
+| Laser | | 520 nm | Your laser's wavelength. Only changes the sizes printed below the preview, not the hologram. |
 | Invert | `--invert` | off | Light up the other colour, for example the background instead of the letters. |
 | | `--beam` | 2 | Your laser beam diameter in mm. Only used for the preview. |
 | | `--iters` | 100 | Number of IFTA rounds |
 
 :::tip Match the tile to your laser beam
 The laser beam should cover at least one tile, better two. The script prints the tile size: 2.71 mm by default. A bare laser pointer has a beam of about 2 mm, so keep `--size 128` at 1200 dpi, or `--size 64` at 600 dpi. With the beam expander from [Step 4](#option-b-holobox-beam-expander-sharp) you can go up to `--size 256`.
+
+Every extra dot per pixel makes the tile bigger by the same factor. With 4 dots per pixel use `--size 64`, which gives a 5.4 mm tile, and the beam expander.
 :::
 
 ## Step 3: Print it on foil
@@ -101,10 +106,21 @@ The laser beam should cover at least one tile, better two. The script prints the
    - Scale **100 %** / "Actual size", **not** "Fit to page"
    - Best quality, 1200 dpi, toner saving **off**
    - Black and white
-3. Measure the printed square with a ruler. It must be exactly as big as the script said: 21.7 mm for the default settings. If it isn't, the printer driver rescaled the pattern and has most likely ruined the fine dots. Print again at 100 %.
-4. Printers differ a lot. Print two or three copies, and the 600 dpi version as well, then compare them in Step 4.
+   - Edge smoothing or "resolution enhancement" **off**, if the driver has it
+3. Measure the printed square with a ruler. It must be exactly as big as the generator said: 21.7 mm for the default settings, 43.3 mm for the 4-dot file. If it isn't, the printer driver rescaled the pattern and has most likely ruined the fine dots. Print again at 100 %.
+4. Printers differ a lot. If you're unsure, print the 1-dot and the 4-dot version next to each other (use the placement on the A4 sheet) and compare them in the next step.
 
-Under a magnifying glass the printed square looks like a fine black-and-white maze, just like the second panel of the preview. It doesn't matter which side is black and which is clear: the inverted pattern makes exactly the same picture (that's Babinet's principle).
+### Check the print
+
+This takes two minutes and saves you an evening of staring at speckle. Look at the print under a strong magnifying glass or a microscope, and compare it with the second panel of the preview (the mask):
+
+- **Good:** the same maze of black and clear squares, with sharp edges, about half black and half clear.
+- **Bad:** grey, grainy clouds, much more black than clear, and no squares. Your printer can't print pixels this small, and the wall will show nothing but speckle. Make the hologram again with more dots per pixel.
+
+![](./IMAGES/CGH/cgh-print-check.png)
+*A bad print. Left: an office laser printer with 1 dot per pixel. The toner grains clump into blobs and cover 77 % of the foil. Next to it, what the mask should look like with 1 and with 4 dots per pixel. Right: two copies of the same tile on the foil only agree on structures larger than about 100 µm. The details are on the [explanation page](../explanation/computer-generated-holograms.md#how-fine-can-a-printer-print).*
+
+It doesn't matter which side is black and which is clear: the inverted pattern makes exactly the same picture (that's Babinet's principle).
 
 :::note 🖼️ Image placeholder: `cgh-printed-foil.jpg`
 **Show:** The printed square on the transparency film next to a ruler, with a close-up through a magnifying glass.
@@ -122,6 +138,8 @@ The most important rule: **the picture appears where the laser beam is focused.*
 4. Look at the wall. Your picture appears above the bright spot.
 
 If your laser can't be focused, the picture will be blurry. Go further away from the wall, or use option B.
+
+A bare laser pointer has a beam of about 2 mm. That only covers a tile of the 1-dot hologram. For the 4-dot hologram (tile 5.4 mm) use option B.
 
 ### Option B: HoloBox beam expander (sharp)
 
@@ -153,7 +171,7 @@ Do this **only with an LED**, never with a laser.
 - **An upside-down copy below it:** the *twin image*. A printed mask can only absorb light, and such a mask always produces the picture twice, rotated by 180° (see the [explanation](../explanation/computer-generated-holograms.md#why-the-picture-appears-twice)).
 - **Fainter copies further out**, because the pixels are arranged in a regular grid.
 
-How big is it? The pattern repeats every $\lambda d / p$, where $d$ is the distance from the foil to the wall and $p$ the pixel size. With the green laser and the 1200 dpi print that's 25 mm per metre, so at 3 m the picture is about 3 cm tall. A red laser makes it about 20 % bigger.
+How big is it? The pattern repeats every $\lambda d / p$, where $d$ is the distance from the foil to the wall and $p$ the pixel size. With the green laser and the 1200 dpi print that's 25 mm per metre, so at 3 m the picture is about 3 cm tall. With 4 dots per pixel it's only 6 mm per metre: at 4 m the picture is about 1 cm tall and sits just above the bright spot. A red laser makes it about 20 % bigger.
 
 Try these:
 
@@ -163,15 +181,40 @@ Try these:
 
 ## When it doesn't work
 
-| What you see | What to do |
-|---|---|
-| Only the bright spot and some haze, no picture | Your printer can't print the fine dots. Use the 600 dpi file or `--dots 2`, and check that toner saving is off. |
-| The picture is a blurry mess of speckles | The beam isn't focused on the wall, or it is too narrow. Focus the laser, use a larger distance, or use the beam expander (option B). |
-| The picture is very dim | That's normal, only a few percent of the light ends up in it. Darken the room completely and use a white screen. |
-| The picture is mirrored | Turn the foil over. |
-| The background lights up instead of your picture | Run the script again with `--invert`. |
-| The printed square has the wrong size | Print again at 100 % / "Actual size". |
-| A smeared or doubled picture | Keep the foil flat and perpendicular to the beam, without wrinkles or fingerprints. |
+The picture needs three things: a print that really contains the pattern, a beam that lights up whole tiles and is focused on the wall, and a picture that is big enough to see. Check them in this order. Most failures are in the print, not in the optics.
+
+1. **The print.** Under the magnifier, does it look like the mask in the preview ([Check the print](#check-the-print))? Is the square exactly as big as the generator said?
+2. **The beam.** Is the spot on the wall as small as you can get it? Is the beam on the foil wider than one tile?
+3. **The picture.** Is the wall far enough away? The picture repeats every $\lambda d / p$, and its middle is $\lambda d / (4p)$ above the bright spot: 6 mm per metre for the 1-dot print, only 1.5 mm per metre with 4 dots per pixel.
+
+### The print
+
+| What you see | Why | What to do |
+|---|---|---|
+| Only the bright spot and haze or speckle around it, no picture | The printer can't print the pixels. Toner grains and smearing replace the pattern with random blobs, and the wall shows the Fourier transform of the blobs. **This is the most common failure.** | Make the hologram with **4 dots per pixel** at 1200 dpi, or 2 at 600 dpi, and check the print again. See [How fine can a printer print?](../explanation/computer-generated-holograms.md#how-fine-can-a-printer-print) |
+| The print is much more black than clear | The toner spreads and fills up the clear pixels. A good mask is half black. | Use more dots per pixel. If the driver has a print density or darkness setting, turn it down. |
+| The printed square has the wrong size | The driver rescaled the pattern, so the pixels no longer sit on the printer's grid. | Print at 100 % / "Actual size". |
+| Regular stripes or a grey screen pattern in the print | Toner saving, edge smoothing or a grey-level screen changed the pattern. | Switch toner saving and smoothing off, and print in black and white. |
+| Wavy or wrinkled foil, or a smeared, doubled picture | The fuser heat warped the film, or the foil is tilted. Uneven foil delays the light differently in different places. | Use film made for laser printers, keep it flat and perpendicular to the beam, and hold it by the edges. |
+
+### The beam
+
+| What you see | Why | What to do |
+|---|---|---|
+| The picture is made of big, overlapping speckle dots | The beam on the foil is smaller than one tile. Each picture point becomes a big spot, and neighbouring spots interfere. | Widen the beam with the beam expander (option B), or use a smaller tile. With 4 dots per pixel the tile is 4× bigger, so you'll need the beam expander. |
+| Everything is blurry, and the bright spot is large | The beam isn't focused on the wall. The picture only forms where the beam is focused. | Focus the laser, or move lens 2, until the spot on the wall is as small as possible. |
+| Nothing at all with a flashlight or a white LED on the wall | A projection on the wall needs a laser. | Use a laser, or look through the foil at a small LED (option C). |
+
+### The picture
+
+| What you see | Why | What to do |
+|---|---|---|
+| A tiny picture hidden in the glare of the bright spot | Big pixels make a small picture. | Move the wall further away (4–5 m for 4 dots per pixel). Tape a small piece of black paper onto the wall where the bright spot hits. |
+| The picture is there, but noisy and grainy | Too much fine detail, or a photo. The tile only has room for a few thousand picture points. | Use bold, simple shapes and no grey tones. |
+| The picture is very dim | That's normal. Only 5–8 % of the light ends up in it. | Darken the room completely and use a white screen. |
+| The picture is mirrored | You're looking through the foil from the other side. | Turn the foil over. |
+| The background lights up instead of your picture | The other colour of your picture is the brighter one. | Run the generator again with **Invert** (`--invert`). |
+| An upside-down copy below the picture | That's the twin image, which every printed hologram makes. | Nothing to fix, see [What you should see](#what-you-should-see). |
 
 ## What just happened?
 
@@ -181,7 +224,7 @@ You calculated how light has to be blocked so that the waves coming from thousan
 
 ## Going further
 
-- **Measure the wavelength of your laser.** The middle of the picture is $s = \lambda d / (4p)$ above the bright spot. Measure $s$ and $d$, use $p$ = 21.2 µm for the 1200 dpi print, and solve for $\lambda$. Compare a red and a green laser.
+- **Measure the wavelength of your laser.** The middle of the picture is $s = \lambda d / (4p)$ above the bright spot. Measure $s$ and $d$, use $p$ = 21.2 µm for the 1200 dpi print (84.7 µm with 4 dots per pixel), and solve for $\lambda$. Compare a red and a green laser.
 - **Make it sharper.** Run `--size 256` with the beam expander and compare it with the default.
 - **Watch the algorithm learn.** Run the script with `--iters 1`, `10` and `100` and compare the previews:
 
