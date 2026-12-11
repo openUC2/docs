@@ -69,6 +69,25 @@ a pull request to [micro-manager/mmCoreAndDevices](https://github.com/micro-mana
 the build files (all sources listed in `Makefile.am` and the Visual Studio project, include names with the exact
 case for Linux, project GUID unchanged). Tests, example configurations and CI files stay in the adapter repository.
 
+### With the GitHub Action
+
+In the adapter repository, open **Actions → copy to mmCoreAndDevices → Run workflow**. The workflow
+
+- brings `main` of the fork [openUC2/mmCoreAndDevices](https://github.com/openUC2/mmCoreAndDevices) up to date
+  with upstream,
+- copies the adapter with the script and compiles it with gcc,
+- force-pushes one commit to the branch `openuc2-adapter-update` of the fork.
+
+The run summary links to the pull request against `micro-manager/mmCoreAndDevices`. A pull request that is already
+open from that branch is updated by the next run. The branch is rewritten on every run, so make changes in the
+adapter repository, not on that branch.
+
+The workflow needs the repository secret `MMCAD_FORK_TOKEN` in the adapter repository: a fine-grained personal
+access token for `openUC2/mmCoreAndDevices` with **Contents** and **Workflows** read and write. Workflows is
+needed because syncing the fork with upstream also brings upstream's own workflow files.
+
+### By hand
+
 1. Fork `micro-manager/mmCoreAndDevices` (or use an existing fork) and clone it. Add the original as `upstream`
    and start a branch from its `main`:
 
