@@ -199,7 +199,7 @@ Reply `{"return":…}` (local: the qid or −1; remote: 1/0), then `{"qid":6,"st
 {"task":"/galvo_act","stop":true}
 ```
 
-DAC range 0–4095, up to 256 points. *Local only:* `trig_delay_us`, `trig_width_us`, `frame_count`, `apply_x_lut`, `x_lut`, `overscan_samples`, `laser_blanking`, `hw_pixel_clock`, `save`, `auto_start`. Local reply `{"success":true}`; remote `{"return":1,"qid":1}`. `/galvo_get` returns running state and config.
+DAC range 0–4095, up to 256 points. *Local only:* `trig_delay_us`, `trig_width_us`, `frame_count`, `apply_x_lut`, `x_lut`, `overscan_samples`, `laser_blanking`, `save`, `auto_start`; also `hw_pixel_clock` up to v2026.1.0-beta.0 (newer firmware sends it over CAN). Local reply `{"success":true}`; remote `{"return":1,"qid":1}`. `/galvo_get` returns running state and config.
 
 ## TMC2209 {#tmc_act}
 

@@ -24,6 +24,13 @@ reconstruction, laser at 40 MHz, 256 × 256 pixels. What each scan parameter doe
 | Faint vertical lines at columns 32, 96, 160 and 224 | The scan loop feeds the task watchdog every 64 samples, just before a pixel pulse | `hw_pixel_clock: 1`, see [brighter columns](#brighter-columns-32-96-160-and-224) |
 | A second, smaller peak a few ns after the main one in the TCSPC histogram | An echo on the coax cable from the detector to the card | Use one continuous 50 Ω cable, see [Signal cables and a second peak](./flim-signal-cables.md) |
 
+:::note Galvo board on a CAN bus
+With the firmware v2026.0.0-beta.5 to v2026.1.0-beta.0, `hw_pixel_clock` does not reach a
+galvo board behind a CAN master: the board runs the software clock, also when the HW Pixel
+Clock field in ImSwitch shows 1. Newer firmware sends it; update the master and the galvo
+board. Erasing the board first is not needed.
+:::
+
 A quick test separates the computer from the scanner: load the computer (for example a large
 compile) while FLIM Imager runs. If the streaks multiply, the cause is on the computer's
 side, not the galvo's.

@@ -28,6 +28,7 @@ calibration and operation.
 - [Illumination: LED matrix, DPC, brightfield](./illumination-dpc-matrix/README.md)
 - [Data output and export](./data-output/README.md)
 - [Digital zoom in Live View](./digital-zoom/README.md)
+- [3D printing with the DMD (experimental)](./dmd-3d-print/README.md)
 
 :::note TODO
 Confirm this grouping and add any routine operation that's missing (e.g. daily start-up

@@ -165,7 +165,8 @@ object writes, and only part of the raster command arrives (firmware of November
 |---|---|
 | `nx`, `ny`, `x_min`, `y_min`, `sample_period_us`, `pre_samples`, `fly_samples`, `line_settle_samples`, `bidirectional`, `enable_trigger` | sent; nx and ny are 16 bit, so rasters above 512 × 512 arrive intact |
 | `x_max`, `y_max` | up to November 2026 not sent: the master sends the integer step (x_max - x_min) / nx, and the satellite rebuilds x_max = x_min + nx × step. From the next firmware release on sent exactly (step 0, x_max/y_max in object 0x2600 sub 1/2); master and satellite both need the new firmware |
-| `overscan_samples`, `trig_width_us`, `trig_delay_us`, `laser_blanking`, `apply_x_lut`, `frame_count`, `hw_pixel_clock`, `save` | not sent; the satellite uses its firmware defaults (up to November 2026: overscan 0, trigger width 1 µs, hardware pixel clock **on**; from the next release: the recommended values above) and scans until stopped |
+| `hw_pixel_clock` | sent by firmware newer than v2026.1.0-beta.0, on both the master and the satellite. Before that not sent: hardware clock always **on** up to v2026.0.0-beta.4, always **off** from v2026.0.0-beta.5 to v2026.1.0-beta.0 |
+| `overscan_samples`, `trig_width_us`, `trig_delay_us`, `laser_blanking`, `apply_x_lut`, `frame_count`, `save` | not sent; the satellite uses its firmware defaults (up to v2026.0.0-beta.4: overscan 0, trigger width 1 µs; since v2026.0.0-beta.5: the recommended values above) and scans until stopped |
 
 Up to November 2026 the integer step shrinks the scanned window, more so the more pixels
 there are. With X 500-3500:
