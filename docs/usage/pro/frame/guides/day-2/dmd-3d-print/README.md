@@ -36,9 +36,15 @@ The focus stays in place, and the glass moves. The first layer hardens on the gl
 moves down by one layer (dz), so that the focus is at the top of the first layer, and the next one
 hardens there.
 
-The light also hardens a little resin above and below the focus. This joins the layers, but too
-much light fills in small holes and gaps. That is why the [exposure time](#4-set-the-layers-and-the-exposure)
-matters.
+The light does not end at the focus, though. For every layer it passes through the whole drop of
+resin. With a 4x objective (NA 0.1) its picture stays sharp over about 60 µm, and 1 mm further up
+it is only about 0.1 mm wider. So the light of all layers adds up, and a spot hardens the higher
+the more light it got in all:
+
+- Flat parts work best: text, gears or channels, up to about 0.2 mm high.
+- Overhangs and hollow spaces fill up. A boat becomes a block with the outline of a boat.
+- Too much light makes the walls thick and grows a skin around the part. That is why the
+  [exposure time](#find-the-right-exposure) matters.
 
 ## What you need
 
@@ -118,27 +124,58 @@ You can also type the edges in DMD pixels (*Left*, *Top*, *Right*, *Bottom*).
 4. **Position**: press *Move* and drag the arrows, or click on the camera image where the part's
    centre should be. *Centre on DMD* brings the part back to the middle.
 
+### Or write a text
+
+In the step *Part*, choose *Text* instead of *STL* and type it. It can have several lines.
+
+![A text as the part](./IMAGES/text.png)
+
+- *Letters y* is the height of a capital letter, *Height z* the thickness of the text.
+- *Width x* is the width of the whole text. Leave it empty to keep the proportions of the letters.
+- *Fit to field* makes the text as large as the field allows.
+
+The text reads correctly on the camera image. If it should read correctly from the other side of the
+glass, switch on *Mirror*.
+
+### Check the part
+
 In the 3D view, orange is the field of the DMD and the dashed line is the camera image. The slider
 below shows the part layer by layer; the same layer lies in orange over the camera image. Switch
 *Layer on the camera image* off to see the sample alone.
 
-If you already have the layers as pictures, choose *Sliced elsewhere* instead of *STL*: it prints a
-sequence of the *SLM / DMD* app, one picture per layer.
+If you already have the layers as pictures, choose *Slices*: it prints a sequence of the
+*SLM / DMD* app, one picture per layer.
 
 ## 4. Set the layers and the exposure
 
 | Field | Meaning | Default |
 |---|---|---|
-| *Layer dz µm* | Thickness of a layer. With a 4x objective, 10 to 20 µm is thin enough. | 1 |
-| *Exposure ms* | Light per layer | 1000 |
-| *Base layers* | Number of first layers that get the longer *Base exposure ms*, so that the part sticks to the glass | 1 |
-| *Base exposure ms* | Light for each of these layers | 3000 |
+| *Layer dz µm* | Thickness of a layer. Under a 4x objective use 20 to 50 µm: more layers only mean more light. | 1 |
+| *Exposure ms* | Light per layer, in steps of about 17 ms | 50 |
+| *Base layers* | Number of first layers that get the longer *Base exposure ms*, so that the part sticks to the glass | 0 |
+| *Base exposure ms* | Light for each of these layers | 100 |
 | *Wait after Z ms* | Pause after each Z move, until the resin is still | 500 |
 | *LED PWM* | Brightness of the UV LED, 0 to 1023. Empty: as it is | empty |
 
-The right exposure depends on the resin, the objective and the LED. Print a small part several times
-side by side (change *Centre x*), with 100, 300, 1000 and 3000 ms. Use the shortest time at which the
-part holds together.
+Exposure times from a resin printer are far too long here: the same light falls on an area about
+1500 times smaller.
+
+### Find the right exposure
+
+The right amount of light depends on the resin, the objective and the LED. Measure it once:
+
+1. In the step *Part*, choose *Test*. These six squares are lit for 1, 2, 4, 8, 16 and 32 layers;
+   the number stands below each square.
+2. Set *Exposure ms* to 50 and print. The squares get between 50 and 1600 ms of light.
+3. Wash off the liquid resin. Look for the first square that stands firm and has sharp edges. Its
+   number times the exposure is the light that a spot needs **in all**: square 4 is 4 × 50 = 200 ms.
+4. Divide this by the number of layers of your part. The result is your *Exposure ms*: 200 ms for a
+   part of one layer, 50 ms for a part of four.
+
+![The test squares](./IMAGES/test-squares.png)
+
+If even square 1 is too thick, print again with 17 ms or with a lower *LED PWM*. If no square is
+left, try 500 ms, and clean the glass with isopropanol: the squares may be hard but not stick.
 
 ## 5. Set the zero layer
 
@@ -153,7 +190,8 @@ The zero layer is the Z of the first layer: the surface the part grows on has to
    where you want to print.
 3. Press *Use current Z*.
 4. *Next layer*: choose **Z + dz** if the part stands on the glass, as in the drawing above. Choose
-   **Z − dz** if it hangs from a surface above the resin.
+   **Z − dz** if it hangs from a surface above the resin. To see which way that is, move the stage
+   by a layer or more with the buttons *Z +* and *Z −*; *Back* returns to where it was.
 5. Switch on *Back to the zero layer after the print* if the stage should return there when the
    last layer is done.
 
@@ -174,7 +212,32 @@ stage has at that moment.
 - While it prints, ImSwitch refuses all other moves of the stage.
 - The print runs in ImSwitch itself: you can close the browser.
 
-Afterwards wash off the liquid resin and cure the part as the maker of the resin recommends.
+Afterwards wash the part in isopropanol, and only then cure it with a UV lamp. The lamp also hardens
+the resin that is still on the part.
+
+## Resin, glass and objective
+
+- **A thin film is better than a drop.** Nothing can harden higher than the film, and it has no
+  curved surface that throws the light sideways. Put two strips of adhesive tape (about 50 µm thick)
+  on the slide, a small drop of resin between them, and a coverslip or a piece of transparency film
+  on top. Treat the side that should come off with a release agent, such as silicone oil.
+- **Spin coating** is not needed. It makes a thin film too, but the film lies open, and oxygen from
+  the air keeps the surface of the resin liquid.
+- **Objective**: a higher magnification prints finer detail on a smaller field. Solid areas still
+  harden all the way through.
+
+  | Objective | One DMD pixel | Field |
+  |---|---|---|
+  | 4x / NA 0.1 | 2.1 µm | 2.7 × 1.5 mm |
+  | 10x / NA 0.3 | 0.8 µm | 1.1 × 0.6 mm |
+  | 20x / NA 0.4 | 0.4 µm | 0.5 × 0.3 mm |
+
+- **Glass**: slides of 1 mm are good up to about NA 0.3. Above that use coverslips, and check the
+  working distance.
+- **Daylight and the UV light harden the resin.** Keep it covered, and focus with white or red light.
+- **Parts with overhangs** need the arrangement of a resin printer: the light comes through a window
+  with only a thin film of resin above it, and the part hangs from the slide, which moves up by one
+  layer at a time (*Z − dz*). We have not tried this yet.
 
 ## Print a part larger than the DMD
 
@@ -204,9 +267,9 @@ with the same camera and objective: *FRAME Settings* → *Automatic Pixel Calibr
 | *no tiles: calibrate the stage to the camera* | Run the [*Automatic Pixel Calibration*](#print-a-part-larger-than-the-dmd). |
 | The DMD stays dark | It is only bright while its light is on. Check the 12 V supply, and the test page at `http://192.168.9.2:8000`. |
 | The test page does not open | Unplug the Pi's USB cable and plug it in again. |
-| The part comes off the glass | Set the zero layer again. Use a longer *Base exposure ms* or more *Base layers*. |
+| The part comes off the glass | Clean the glass with isopropanol and set the zero layer again. Use a longer *Base exposure ms* or more *Base layers*. |
 | The layers come apart | Use a longer *Exposure ms* or thinner layers. |
-| Holes and gaps are filled | Use a shorter *Exposure ms*. |
+| Holes and gaps are filled, walls are too thick, or a skin grows around the part | That is too much light. Use a shorter *Exposure ms*, fewer and thicker layers or a lower *LED PWM*: [find the right exposure](#find-the-right-exposure). |
 | There is a step between two tiles | Run the *Automatic Pixel Calibration* again, and raise *Overlap µm*. |
 
 ## For developers
