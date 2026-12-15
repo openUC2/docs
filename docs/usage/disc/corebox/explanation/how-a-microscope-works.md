@@ -104,8 +104,8 @@ not the magnification printed next to it.
 ## The eyepiece, briefly
 
 An eyepiece is a magnifier for the intermediate image. The CoreBox ships a
-**Ramsden eyepiece**: two identical plano-convex lenses a set distance apart. Versus
-a single lens it gives a flatter, wider field with fewer colour errors at the edge —
+**wide-field eyepiece** marked `WF10X/23`: it magnifies 10×, which means a focal length of
+250 mm / 10 = 25 mm. There are several lenses inside. Versus a single lens it gives a flatter, wider field with fewer colour errors at the edge —
 compare them yourself in the
 [smartphone microscope](../tutorials/your-first-microscope.md#try-this). The bright
 little disc of light floating above the eyepiece (find it with a paper screen!) is

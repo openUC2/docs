@@ -5,7 +5,7 @@ sidebar_label: Resin printer
 
 # Resin printer: print through the FRAME's objective
 
-**Status (December 2026):** revision B designed and checked in the CAD model. Not printed or tested yet.
+**Status (December 2026):** revision C designed and checked in the CAD model. Not printed or tested yet.
 
 The FRAME can already print small parts with its UV projector. ImSwitch shows one layer after the other through the
 objective into a drop of resin on a slide: see
@@ -16,7 +16,7 @@ This add-on turns the FRAME into a small resin printer that works like a real on
 a clear film, only a thin layer of resin lies above it, and the part grows upside down on a platform that lifts after
 every layer. So the part can have overhangs and hollow spaces.
 
-![The add-on on the FRAME, cut open: the vat sits on the objective mount, the platform hangs from a bar in the stage](./img/hero.webp)
+![The add-on without the FRAME's plates: the vat stands on a small Z stage beside the 4x objective, the platform hangs from a bar above it](./img/hero.webp)
 
 ## At a glance
 
@@ -25,12 +25,13 @@ every layer. So the part can have overhangs and hollow spaces.
 | Fits | FRAME revision FR120, with the UV projector (Anycubic Photon Ultra engine) in the drawer |
 | Objective | the 4x; the second objective and its holder come out |
 | Pixel in the resin | about 2 µm |
+| Focus | a manual Z stage under the vat: ±2 mm, 10 µm per division |
 | Largest part | one field of the projector, about 2 × 1 mm, and up to about 6 mm tall |
 | Resin | about 5 ml in a vat 45 mm wide |
 | Floor of the vat | FEP film, 0.127 mm, as in resin printers |
 | Build surface | a round coverslip, 15 mm |
 | Stage while the vat is in | no homing; X and Y within ±7 mm |
-| Printed parts | seven, in PETG or ASA on an FDM printer |
+| Printed parts | eight, in PETG or ASA on an FDM printer |
 
 ## How it works
 
@@ -38,16 +39,15 @@ every layer. So the part can have overhangs and hollow spaces.
 
 - **Vat and objective on one mount.** The film has to stay in focus while the part moves away from it. On the FRAME
   the objective stays where it is and the sample plate moves. So the vat belongs to the objective, and the platform to
-  the plate. A printed foot takes the second objective's place on the kinematic objective mount and carries a dish over
-  the 4x. The vat is screwed onto the dish. Vat and objective come out together and go back to the same place.
-- **Focus by turning the 4x in its thread.** The film lies about 0.5 mm above the focus of the screwed-in objective:
-  three quarters of a turn.
+  the plate. A small manual Z stage takes the second objective's place on the kinematic objective mount and carries a
+  dish over the 4x. The vat is screwed onto the dish. Vat and objective come out together and go back to the same place.
+- **Focus with a micrometer.** The Z stage moves the vat up and down by ±2 mm, until the film lies in the focus of the
+  4x. One division of the micrometer is 10 µm. A clamp screw then holds the height.
 - **A tight, clear floor.** A ring with twelve screws pulls the FEP film tight over a lip of the vat.
-- **A platform on ball magnets.** The coverslip is glued under a stamp. The stamp stands on three 5 mm ball magnets,
-  glued onto the ends of three M3 screws. Each ball sits in a groove between two steel pins: a kinematic mount that the
-  magnets hold down. Three knobs on the screws set the height and the tilt of the coverslip, half a millimetre per
-  turn, like levelling the build plate of a resin printer. If the platform presses too hard, it lifts off its balls
-  instead of breaking the film.
+- **A platform on magnets.** The coverslip is glued under a stamp. The stamp stands on three M3 screws, and three 5 mm
+  ball magnets hold it on the bar. Three knobs on the screws set the height and the tilt of the coverslip, half a
+  millimetre per turn, like levelling the build plate of a resin printer. If the platform presses too hard, it lifts off
+  its magnets instead of breaking the film.
 - **A bar in the well-plate holder's place.** The bar has the outline of the well-plate holder (170 × 130 mm) and goes
   into the same recess of the stage, with four screws. The FRAME's own Z lifts the platform: no motor is added.
 - **Resin stays out of the FRAME.** The dish under the vat is closed by a glass window and holds three times the resin
@@ -59,27 +59,29 @@ every layer. So the part can have overhangs and hollow spaces.
 
 | part | what it does |
 | --- | --- |
-| Foot | takes the second objective's place on the objective mount and carries the dish |
+| Lower adapter | holds the Z stage in the second objective's place on the objective mount |
+| Upper adapter | holds the dish on the Z stage |
 | Dish | glass window over the 4x; catches the resin if the film breaks |
 | Vat | the pool for the resin |
 | Clamp ring | pulls the film over the vat's lip |
 | Bar | sits in the well-plate holder's place and carries the platform |
-| Stamp | carries the coverslip and stands on the three ball magnets |
+| Stamp | carries the coverslip; the three ball magnets hold it on the bar |
 | Knobs (3) | set the height and the tilt of the coverslip |
 
-You also need screws and heat-set inserts, a piece of FEP film, three 5 mm ball magnets, six hardened steel pins (they
-must be magnetic, so stainless pins do not work), a glass disc of 15 mm for the window, and coverslips.
+You also need a manual Z stage of 25 × 25 × 35 mm (LZ25, also sold as YHD EJW01-25 or MISUMI ZLPG25), screws and
+heat-set inserts, a piece of FEP film, three 5 mm ball magnets, a glass disc of 15 mm for the window, and coverslips. The
+three long screws of the stamp must be zinc-plated steel: magnets do not hold stainless ones.
 
 ## How a print will go
 
 1. Home the FRAME, choose the 4x and take out the sample and the well-plate holder. From here on, until the vat is out
    again: no homing, and X and Y within ±7 mm.
-2. Lift the objective mount out. Replace the second objective by the foot, screw on the dish and the vat, and set the
-   mount back.
-3. Focus: lay a piece of paper, coloured with a yellow highlighter, on the film. Show a picture on the projector and
-   turn the 4x until it is sharp in the camera.
-4. Screw in the bar and slide in the stamp. Lower Z to 0.2 mm above its lower limit and level the coverslip on the film
-   with the knobs.
+2. Lift the objective mount out. Replace the second objective by the Z stage with its two adapters, screw on the dish
+   and the vat, and set the mount back.
+3. Focus: lay a piece of paper, coloured with a yellow highlighter, on the film. Show a picture on the projector, open
+   the clamp of the Z stage and turn the micrometer until the picture is sharp in the camera. Close the clamp.
+4. Screw in the bar and slide in the stamp. Lower Z to just above its lower limit and level the coverslip on the film
+   with the knobs. From here on, leave the micrometer alone.
 5. Pour in the resin. Print with *Next layer* set to *Z − dz*: the plate lifts, and the part grows upside down.
 6. Lift the stamp off its magnets and pull it out to the front. Wash and cure the part on the coverslip.
 
@@ -96,8 +98,8 @@ software.
 | choice | reason |
 | --- | --- |
 | Vat on the objective mount, not on the stage | the film must stay in focus: the objective does not move, the plate does |
-| Focus in the objective's thread | no extra mechanism, and the film is square to the objective by construction |
-| Ball magnets on steel pins | the platform comes back to the same place, and it gives way instead of breaking the film |
+| A Z stage under the vat | the film moves straight up and down in steps of 10 µm, and the objective stays tight in its thread |
+| Magnets under the platform | it comes off without tools, and it gives way instead of breaking the film |
 | The well-plate holder's outline | the stage's recess centres the bar; nothing new is needed on the FRAME |
 | A coverslip as build surface | flat, cheap and easy to replace; it is clear, so the lamp above still lights the part |
 
@@ -105,17 +107,18 @@ software.
 
 In the CAD model:
 
-- No part touches another where it should not: over the whole Z range, with the stage 7 mm off in X and Y in all four
-  directions, while the platform is lifted out, and with the 4x screwed out to its highest focus.
-- 82 design checks: clearances, focus range, the cone of light, the tension of the film, screw lengths and stiffness.
-  Pressed with 10 N, the vat's support gives about 20 µm.
+- No part touches another where it should not: over the whole Z range and the whole travel of the Z stage, with X and Y
+  7 mm off in all four directions, and while the platform is lifted out.
+- Clearances, focus range, the cone of light, the tension of the film, screw lengths, access for the keys, and stiffness.
+  Pressed with 10 N, the film sinks by about 18 µm.
 
 Estimated, not measured: peeling a layer of 3 × 3 mm off the film takes well under 1 N. The objective mount would
 only lift at about 9 N.
 
 ## Next steps
 
-- [ ] Measure the length and the thread of the 4x objective before printing the foot.
+- [ ] Check the Z stage: the holes in its base, the side of its clamp screw and its travel.
+- [ ] Find the height at which the 4x is sharp.
 - [ ] Print and assemble the parts, and test the vat for leaks.
 - [ ] Teach the *DMD 3D Print* app to lift the part off the film after each layer (about 1 mm up and back).
 - [ ] Measure the forces of the magnets.
@@ -126,7 +129,7 @@ only lift at about 9 N.
 ## Files
 
 The CAD files, print files and design notes are in the private repository `openuc2-frame-opm`, in the folder
-`resin_printer` (assembly `ASS - 9725 - FRMRESPRT - V04 - B`). The pictures on this page come from the same CAD model.
+`resin_printer` (assembly `ASS - 9725 - FRMRESPRT - V04 - C`). The pictures on this page come from the same CAD model.
 
 The projector runs on openUC2's
 [Photon Ultra DMD driver](https://github.com/openUC2/openUC2-Photon-Ultra-DLP-Driver). Its board and its driver for
