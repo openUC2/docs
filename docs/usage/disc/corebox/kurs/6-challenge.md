@@ -68,6 +68,8 @@ Lebende Tiere bleiben draußen. Wasch dir nach Pfützenwasser und Erde die Händ
 
 </div>
 
+*Zeichnung: Jessica Flessa*
+
 Teile dein Bild in der Klasse, auf der Schulseite oder im [openUC2-Forum](https://openuc2.discourse.group). In sozialen Medien benutz **#openUC2**, dann finden wir es.
 
 :::caution Bevor du etwas postest

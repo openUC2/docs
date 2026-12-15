@@ -14,6 +14,8 @@ Mit der CoreBox baust du ein Mikroskop. Damit fotografierst du Dinge, die für d
 
 Bis dahin sind es sechs Versuche. Du probierst immer zuerst etwas aus. Die Erklärung kommt danach.
 
+*In English: [CoreBox course](../course/index.md)*
+
 :::info Testversion
 
 Dieser Kurs ist neu. Alle Aufbauten sind am Computer geprüft, am echten Kasten noch nicht. Etwas klappt nicht? Schreib es uns im [Forum](https://openuc2.discourse.group).
@@ -23,7 +25,7 @@ Dieser Kurs ist neu. Alle Aufbauten sind am Computer geprüft, am echten Kasten 
 ## Erst schauen: Warum überhaupt?
 
 - [**Warum Mikroskope?**](./0-warum-mikroskope.md): Was man damit sieht und wer es braucht.
-- [**So funktionieren die Würfel**](./0-wuerfel.md): Stecken, stapeln, öffnen. Der Hund zeigt es dir.
+- [**So funktionieren die Würfel**](./0-wuerfel.md): Stecken, stapeln, öffnen. Der Hund von Jessica Flessa zeigt es dir.
 
 ## Dann bauen: deine sechs Versuche
 

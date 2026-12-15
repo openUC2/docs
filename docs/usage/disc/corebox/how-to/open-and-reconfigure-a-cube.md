@@ -46,6 +46,8 @@ close the cube again.
 
 ![Close the cube again](../kurs/img/k_drehen_3.webp)
 
+*Comic on this page: Jessica Flessa. More of it: [How the cubes work](../course/0-cubes.md).*
+
 ## Getting it right
 
 - **Check the optical axis:** after reassembly the lens/mirror centre must line up

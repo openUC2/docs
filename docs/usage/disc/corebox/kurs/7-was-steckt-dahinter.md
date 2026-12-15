@@ -105,6 +105,6 @@ Forschungsmikroskope haben Objektive mit 1.4. Damit schafft man 0,0002 mm.
 
 ## Noch mehr
 
-Auf Englisch, mit mehr Formeln: [Light rays and lenses](../explanation/light-rays-and-lenses.md) · [How images form](../explanation/how-images-form.md) · [How telescopes work](../explanation/how-telescopes-work.md) · [How a microscope works](../explanation/how-a-microscope-works.md)
+Mit mehr Formeln, auf Englisch: [Light rays and lenses](../explanation/light-rays-and-lenses.md) · [How images form](../explanation/how-images-form.md) · [How telescopes work](../explanation/how-telescopes-work.md) · [How a microscope works](../explanation/how-a-microscope-works.md)
 
 **Weiter:** [Vier aus Jena](./8-vier-aus-jena.md)

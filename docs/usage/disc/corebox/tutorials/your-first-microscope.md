@@ -128,7 +128,7 @@ Then turn the golden knob for final focus — and take the picture.
 On many phones the camera doesn't sit right at the edge. Leave **one cube of free space**
 between the two mirrors: the eyepiece then stands 5 cm further away from the tower, and the
 phone has room. Focus again afterwards, the image gets a little larger. The
-[German course](../kurs/5-handy-mikroskop.md) shows this version step by step in pictures.
+[CoreBox course](../course/5-phone-microscope.md) shows this version step by step in pictures.
 
 :::
 

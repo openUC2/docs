@@ -4,6 +4,8 @@ Diese Datei ist nur für das Team. Sie erscheint nicht auf der Webseite.
 
 **Die Markdown-Seiten in diesem Ordner sind die einzige Quelle.** Die Webseite und die PDF-Hefte entstehen beide daraus.
 
+**Der Kurs ist zweisprachig.** Deutsch liegt hier in `kurs/`, Englisch in `course/`, Seite für Seite gleich aufgebaut. Wer eine Seite ändert, ändert bitte auch ihr Gegenstück. Die Bilder liegen nur hier in `kurs/img`, beide Sprachen benutzen sie.
+
 ## Text ändern
 
 1. Seite öffnen, zum Beispiel `1-brennweite.md`, und den Text ändern. Das geht auch direkt auf GitHub.
@@ -11,13 +13,15 @@ Diese Datei ist nur für das Team. Sie erscheint nicht auf der Webseite.
 3. Hefte neu drucken:
 
    ```sh
-   uv run tools/kurs_hefte.py        # alle
-   uv run tools/kurs_hefte.py 1 5    # nur Heft 1 und 5, L = Lehrkräfte
+   uv run tools/kurs_hefte.py           # alle, deutsch und englisch
+   uv run tools/kurs_hefte.py de 1 5    # nur die deutschen Hefte 1 und 5 (en = Englisch, L = Lehrkräfte)
    ```
 
-   Das braucht [uv](https://docs.astral.sh/uv/), Microsoft Edge oder Chrome und einmal `npm install`. Die PDFs landen in `hefte/`.
+   Das braucht [uv](https://docs.astral.sh/uv/), Microsoft Edge oder Chrome und einmal `npm install`. Die PDFs landen in `kurs/hefte/` und `course/booklets/`.
 
-Bitte immer beides zusammen einchecken: die Seite und ihr Heft.
+Bitte immer alles zusammen einchecken: die Seite, ihr Gegenstück und die Hefte.
+
+Das Skript sucht einige Wörter in den Seiten, zum Beispiel „Weiter:“ und „Auflösung“, auf Englisch „Next:“ und „Solution“. Sie stehen oben im Skript unter `LANG`.
 
 ## So ist eine Versuchsseite aufgebaut
 
@@ -76,5 +80,5 @@ Die Aufbau-Bilder kommen aus dem CAD, nicht aus der Hand. Die Skripte liegen im 
 | `v1_…` bis `v5_…` | Versuche: `_titel`, Schritte `_1`, `_2` …, `_licht` (mit Strahlen), `_sehen` (was man sieht) |
 | `v4b_…` | Versuch 4 mit dem echten Objektiv |
 | `p_…_vor`, `p_…_nach` | Würfel umbauen: vorher und nachher |
-| `k_…` | Comic |
+| `k_…` | Comic, gezeichnet von Jessica Flessa. `k_lampe` enthält Wörter, für Englisch gibt es `k_lampe_en` |
 | `c_…`, `zellen`, `stengel`, `foto_…`, `haeckel` | Challenge, Fotos, Tafel 85 von Haeckel (gemeinfrei) |

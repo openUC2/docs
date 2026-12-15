@@ -1,11 +1,29 @@
 ---
 title: CoreBox for Schools
 sidebar_position: 0
-pagination_next: usage/disc/corebox/tutorials/from-lens-to-projector
+pagination_next: usage/disc/corebox/course/index
 description: Hands-on geometrical optics for the classroom — build magnifiers, projectors, telescopes and real microscopes with the openUC2 CoreBox.
 ---
 
 # CoreBox for Schools
+
+<div className="kurs-banner">
+
+[![The finished phone microscope built from CoreBox cubes](./kurs/img/v5_titel.webp)](./course/index.md)
+
+<div>
+
+<p className="kurs-titel">Start here: build your own microscope</p>
+
+Six experiments from the first lens to a microscope with your phone. Picture by picture, no prior knowledge needed.
+
+[Start the course](./course/index.md) [Kurs auf Deutsch](./kurs/index.md)
+
+[Booklets to print](./course/index.md#booklets-to-print) · [Hefte zum Ausdrucken](./kurs/index.md#hefte-zum-ausdrucken) · [For teachers](./course/9-teachers.md)
+
+</div>
+
+</div>
 
 *With the CoreBox you can build real optical instruments (a magnifier, a projector, a telescope, a microscope) and understand them from the ground up.*
 
@@ -16,12 +34,6 @@ The guiding idea, straight from the teaching concept:
 > **"Understand optics by building it."**
 
 These pages are written for **students and their teachers**. No university maths required; the only thing you need is curiosity.
-
-:::tip New: a step-by-step course in German
-
-Six experiments from the first lens to the phone microscope, with picture instructions and booklets to print: [**CoreBox-Kurs**](./kurs/index.md). This is a first version for testing, an English one will follow.
-
-:::
 
 ![](./IMAGES/coreBOX.jpg)
 *The CoreBox: some cubes, lenses, puzzle base plates and the torch.*
@@ -65,7 +77,9 @@ At least **eight experiments**, in two groups:
 
 ## Where do I start?
 
-This documentation follows [Diátaxis](https://diataxis.fr/) and is split into four
+**New to the CoreBox? Take the course:** [in English](./course/index.md) or [auf Deutsch](./kurs/index.md). It leads you through six experiments, one after the other.
+
+Everything else follows [Diátaxis](https://diataxis.fr/) and is split into four
 kinds of page. Pick the one that matches what you want **right now**:
 
 ### I want to build something today => **Tutorials**
@@ -109,7 +123,7 @@ Read these on the couch. No equipment needed. We'll provide you with images and 
 
 ## A suggested classroom journey
 
-If you're planning a unit, this order matches the physics build-up used in the
+The easiest way is the [course](./course/index.md) with its [page for teachers](./course/9-teachers.md). If you're planning a longer unit of your own, this order matches the physics build-up used in the
 CoreBox teaching concept ("Didaktikkonzept"):
 
 1. **Read** [Light rays and lenses](./explanation/light-rays-and-lenses.md).

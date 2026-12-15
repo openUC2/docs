@@ -2,12 +2,14 @@
 title: So funktionieren die Würfel
 sidebar_label: So funktionieren die Würfel
 sidebar_position: 0.4
-description: Platten stecken, Würfel stapeln, Würfel öffnen, Einsätze drehen. Als Comic.
+description: Platten stecken, Würfel stapeln, Würfel öffnen, Einsätze drehen. Als Comic von Jessica Flessa.
 ---
 
 # So funktionieren die Würfel
 
 Alles in der CoreBox passt zusammen wie ein Baukasten. Diese Handgriffe brauchst du immer wieder.
+
+*Comic: Jessica Flessa*
 
 ## Bauen
 

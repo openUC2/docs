@@ -1,5 +1,5 @@
 /*
- * CoreBox course pages (docs/usage/disc/corebox/kurs).
+ * CoreBox course pages (docs/usage/disc/corebox/kurs and, in English, .../course).
  * The pages are plain Markdown; these few classes turn the lists into picture steps and cards:
  *   schritte = numbered steps, teile = parts list, umbau = before/after, paar = side by side,
  *   karten = links with pictures, gross = large picture, eckdaten = time and group size.
@@ -11,31 +11,31 @@
 @font-face { font-family: 'Objectivity'; src: url('/fonts/objectivity/Objectivity-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
 @font-face { font-family: 'Objectivity'; src: url('/fonts/objectivity/Objectivity-Medium.woff2') format('woff2'); font-weight: 500 700; font-display: swap; }
 
-html[class*='corebox/kurs/'] {
+html:is([class*='corebox/kurs/'], [class*='corebox/course/']) {
   --uc2-blau: #023773;
   --uc2-gruen: #85b918;
   --uc2-grau: #faf9f9;
   --uc2-titel: #023773;
   --uc2-rand: #dde3ea;
 }
-html[class*='corebox/kurs/'][data-theme='dark'] { --uc2-titel: #a9cdf5; }
+html:is([class*='corebox/kurs/'], [class*='corebox/course/'])[data-theme='dark'] { --uc2-titel: #a9cdf5; }
 
-html[class*='corebox/kurs/'] .markdown {
+html:is([class*='corebox/kurs/'], [class*='corebox/course/']) .markdown {
   --ifm-link-color: #0a56ab;
   --ifm-link-hover-color: var(--uc2-titel);
   font-family: 'Objectivity', var(--ifm-font-family-base);
   line-height: 1.65;
 }
-html[class*='corebox/kurs/'][data-theme='dark'] .markdown { --ifm-link-color: #8ec1f7; }
-html[class*='corebox/kurs/'] .markdown :is(h1, h2, h3) {
+html:is([class*='corebox/kurs/'], [class*='corebox/course/'])[data-theme='dark'] .markdown { --ifm-link-color: #8ec1f7; }
+html:is([class*='corebox/kurs/'], [class*='corebox/course/']) .markdown :is(h1, h2, h3) {
   font-family: 'Objectivity', var(--ifm-heading-font-family);
   font-weight: 400;
   color: var(--uc2-titel);
   line-height: 1.2;
   text-wrap: balance;
 }
-html[class*='corebox/kurs/'] .markdown :is(strong, th, summary) { font-weight: 500; }
-html[class*='corebox/kurs/'] .markdown > p > img { display: block; margin: 0 auto; border-radius: 14px; }
+html:is([class*='corebox/kurs/'], [class*='corebox/course/']) .markdown :is(strong, th, summary) { font-weight: 500; }
+html:is([class*='corebox/kurs/'], [class*='corebox/course/']) .markdown > p > img { display: block; margin: 0 auto; border-radius: 14px; }
 
 /* time, group size, what has to be opened */
 .markdown .eckdaten {
@@ -124,5 +124,36 @@ html[class*='corebox/kurs/'] .markdown > p > img { display: block; margin: 0 aut
 .markdown details .paar { max-width: 46rem; }
 
 /* checklist: the second line starts below the text, not below the box */
-html[class*='corebox/kurs/'] .markdown .task-list-item { padding-left: 1.6rem; text-indent: -1.6rem; }
-html[class*='corebox/kurs/'] .markdown .task-list-item > input { width: 1rem; margin: 0 0.35rem 0 0; vertical-align: -0.1em; }
+html:is([class*='corebox/kurs/'], [class*='corebox/course/']) .markdown .task-list-item { padding-left: 1.6rem; text-indent: -1.6rem; }
+html:is([class*='corebox/kurs/'], [class*='corebox/course/']) .markdown .task-list-item > input { width: 1rem; margin: 0 0.35rem 0 0; vertical-align: -0.1em; }
+
+/* CoreBox start page: the way into the course */
+.markdown .kurs-banner {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  margin: 0 0 2rem;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #023773;
+  border: 1px solid #023773;
+  color: #fff;
+  font-family: 'Objectivity', var(--ifm-font-family-base);
+}
+.markdown .kurs-banner > p { margin: 0; background: #fff; display: grid; align-items: center; }
+.markdown .kurs-banner > p img { display: block; width: 100%; height: auto; padding: 0.5rem; }
+.markdown .kurs-banner > div { padding: 1.6rem 1.75rem 1.4rem; }
+.markdown .kurs-banner > div p { margin: 0 0 1rem; }
+.markdown .kurs-banner > div p:last-child { margin: 0; font-size: 0.92rem; }
+.markdown .kurs-banner .kurs-titel { font-size: 1.85rem; line-height: 1.2; text-wrap: balance; margin-bottom: 0.7rem; }
+.markdown .kurs-banner > div a { color: #fff; text-decoration: underline; }
+.markdown .kurs-banner > div p:nth-child(3) { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.markdown .kurs-banner > div p:nth-child(3) a {
+  padding: 0.6rem 1.15rem 0.5rem;
+  border: 2px solid #85b918;
+  border-radius: 999px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.markdown .kurs-banner > div p:nth-child(3) a:first-child { background: #85b918; color: #012450; }
+.markdown .kurs-banner > div p:nth-child(3) a:hover { border-color: #fff; }
+@media (max-width: 996px) { .markdown .kurs-banner { grid-template-columns: 1fr; } .markdown .kurs-banner > p img { max-height: 16rem; object-fit: contain; } }

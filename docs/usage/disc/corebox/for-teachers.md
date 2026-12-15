@@ -8,9 +8,11 @@ description: Lesson plans (8 lessons), KMK competency mapping, classroom organis
 
 *For teachers planning a unit. This page condenses the full German teaching concept ("Didaktikkonzept – CoreBox openUC2: **Lichtwelten entdecken**" available upon email request). Students don't need to read it.*
 
-:::tip Auf Deutsch
+:::tip New: the course with picture instructions and booklets
 
-Den neuen Kurs mit Bildanleitungen und Heften zum Ausdrucken gibt es hier: [CoreBox-Kurs](./kurs/index.md). Zeiten, Vorbereitung und Lehrplanbezug stehen unter [Für Lehrkräfte](./kurs/9-lehrkraefte.md). Testversion.
+Six experiments, ready to print: [CoreBox course](./course/index.md). Times, preparation and typical mistakes are under [For teachers](./course/9-teachers.md).
+
+Auf Deutsch: [CoreBox-Kurs](./kurs/index.md), [Für Lehrkräfte](./kurs/9-lehrkraefte.md). Test version.
 
 :::
 
