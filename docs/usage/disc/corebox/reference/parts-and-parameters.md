@@ -15,17 +15,16 @@ description: Lookup tables — every component in the CoreBox with its key numbe
 | Component | Key data | Used for |
 |---|---|---|
 | 45° mirror cube (2×) | fixed, front-surface mirror | Folding the beam 90° (periscope, view from above) |
-| 50 mm lens cube (2×) | converging, f = +50 mm (+20 dpt) | Magnifier, projector lens, infinity objective, eyepiece, condenser |
-| 100 mm lens cube | converging, f = +100 mm (+10 dpt) | Telescope objective, tube lens |
-| −50 mm lens cube | diverging, f = −50 mm (−20 dpt) | Galilean eyepiece |
-| Eyepiece cube | Ramsden type (two identical plano-convex lenses) | Comfortable viewing by eye |
-| Z-stage cube | 25 mm travel, geared fine drive, 2× RMS thread (5 mm offset) | Focusing the objective |
+| 50 mm lens cube (2×) | converging (biconvex), f = +50 mm (+20 dpt), Ø 40 mm | Magnifier, projector lens, infinity objective, eyepiece, condenser |
+| 100 mm lens cube | converging (biconvex), f = +100 mm (+10 dpt), Ø 40 mm | Telescope objective, tube lens |
+| −50 mm lens cube | diverging (biconcave), f = −50 mm (−20 dpt), Ø 43 mm | Galilean eyepiece |
+| Eyepiece cube | wide field, marked `WF10X/23`: 10×, f ≈ 25 mm | Comfortable viewing by eye |
+| Z-stage cube | 10 mm travel, fine drive with golden knob, 2× RMS thread: `0` for the upright stage, `+5` for the hanging stage (5 mm offset) | Focusing the objective |
 | Sample holder cube | magnetic clamping for standard 76 × 26 mm slides | Holding samples |
 | Smartphone holder | universal, adjustable | Phone as camera |
 
 :::note ✏️ TODO — Benedict
-Missing numbers to fill in: Ramsden eyepiece focal length / magnification, mirror
-substrate/coating, Z-stage gear ratio (mm per revolution), lens diameters.
+Missing numbers to fill in: mirror coating, Z-stage feed (mm per revolution).
 :::
 
 ### Optics & accessories
@@ -33,17 +32,17 @@ substrate/coating, Z-stage gear ratio (mm per revolution), lens diameters.
 | Component | Key data | Used for |
 |---|---|---|
 | Objective lens | 4× / NA 0.10, finite (160 mm), RMS thread | The "real" microscope objective |
-| Torch + holder | focusable head, multiple modes (use constant max!) | Transmitted-light illumination |
-| Puzzle base plates (10×) | click connection, top & bottom mounting | Stable setups |
-| Prepared samples (2×) + blank slide | in sample box | Ready-to-view specimens + DIY |
+| Torch + holder | focusable head, multiple modes (use constant max!), 3× AAA batteries | Transmitted-light illumination |
+| Puzzle base plates (11×) | click connection, top & bottom mounting | Stable setups |
+| Prepared samples (2×) + blank slide | in sample box; the blank slide has a shallow well for a drop of water | Ready-to-view specimens + DIY |
 | Tweezers, pipette | sample-prep kit | [Make your own slides](../how-to/prepare-your-own-sample.md) |
 | Calibration ruler / scale | 0.1 mm divisions | [Magnification calibration](../how-to/calibrate-magnification.md) |
-| M3 screwdriver, lens cloth | | Assembly, lens care |
+| 2.5 mm hex key, lens cloth | | Assembly, lens care |
 | QR-code card | | Links to this documentation |
 
 :::note ✏️ TODO — Benedict
-Confirm against the production box: exact prepared-sample types, ruler divisions,
-torch battery type (3× AAA?), cover slips included or not.
+Confirm against the production box: exact prepared-sample types; is the calibration
+ruler still in the box? (The parts list of kit COR-25-02 has neither a ruler nor cover slips.)
 :::
 
 ## Focal-length quick facts
@@ -90,14 +89,14 @@ torch battery type (3× AAA?), cover slips included or not.
 | Galilean telescope | 100 mm + (−50 mm), spacing 50 mm | 2×, upright |
 | Kepler telescope | 100 mm + 50 mm, spacing 150 mm | 2×, inverted |
 | Infinity microscope | 50 mm objective + 100 mm tube lens + 50 mm eyepiece | 2 × 5 = 10× |
-| Finite microscope | 4× objective + Ramsden eyepiece | 4 × *(TODO eyepiece)* |
+| Finite microscope | 4× objective + 10× eyepiece | 4 × 10 = 40× |
 
 ## Care
 
 - Clean lenses only with the **supplied lens cloth** (or lens tissue); never dry-rub
   grit over glass.
 - Store dry; dry any part that got wet before packing.
-- Torch: remove/charge batteries before long storage; check before class
+- Torch: take the batteries out before long storage; check before class
   ([teacher checklist](../for-teachers.md)).
 
 ## Related

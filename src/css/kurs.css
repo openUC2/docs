@@ -1,0 +1,128 @@
+/*
+ * CoreBox course pages (docs/usage/disc/corebox/kurs).
+ * The pages are plain Markdown; these few classes turn the lists into picture steps and cards:
+ *   schritte = numbered steps, teile = parts list, umbau = before/after, paar = side by side,
+ *   karten = links with pictures, gross = large picture, eckdaten = time and group size.
+ * Colours and type from docs/dev/design/brand-guidelines (Objectivity is the free alternative to Stolzl).
+ * The printed booklets have their own layout in tools/kurs_hefte.py.
+ */
+
+@font-face { font-family: 'Objectivity'; src: url('/fonts/objectivity/Objectivity-Light.woff2') format('woff2'); font-weight: 300; font-display: swap; }
+@font-face { font-family: 'Objectivity'; src: url('/fonts/objectivity/Objectivity-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Objectivity'; src: url('/fonts/objectivity/Objectivity-Medium.woff2') format('woff2'); font-weight: 500 700; font-display: swap; }
+
+html[class*='corebox/kurs/'] {
+  --uc2-blau: #023773;
+  --uc2-gruen: #85b918;
+  --uc2-grau: #faf9f9;
+  --uc2-titel: #023773;
+  --uc2-rand: #dde3ea;
+}
+html[class*='corebox/kurs/'][data-theme='dark'] { --uc2-titel: #a9cdf5; }
+
+html[class*='corebox/kurs/'] .markdown {
+  --ifm-link-color: #0a56ab;
+  --ifm-link-hover-color: var(--uc2-titel);
+  font-family: 'Objectivity', var(--ifm-font-family-base);
+  line-height: 1.65;
+}
+html[class*='corebox/kurs/'][data-theme='dark'] .markdown { --ifm-link-color: #8ec1f7; }
+html[class*='corebox/kurs/'] .markdown :is(h1, h2, h3) {
+  font-family: 'Objectivity', var(--ifm-heading-font-family);
+  font-weight: 400;
+  color: var(--uc2-titel);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+html[class*='corebox/kurs/'] .markdown :is(strong, th, summary) { font-weight: 500; }
+html[class*='corebox/kurs/'] .markdown > p > img { display: block; margin: 0 auto; border-radius: 14px; }
+
+/* time, group size, what has to be opened */
+.markdown .eckdaten {
+  border-left: 5px solid var(--uc2-gruen);
+  padding: 0.15rem 0 0.15rem 0.8rem;
+  font-weight: 500;
+  color: var(--uc2-titel);
+}
+
+/* white cards: the pictures have a white background, also in dark mode */
+.markdown :is(.schritte, .teile, .umbau, .karten) > :is(ol, ul) {
+  list-style: none;
+  margin: 0 0 1.75rem;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+.markdown :is(.schritte, .teile, .umbau, .karten) li {
+  position: relative;
+  margin: 0;
+  background: #fff;
+  color: #1c2733;
+  border: 1px solid var(--uc2-rand);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.markdown :is(.schritte, .umbau, .karten) li > p { margin: 0; padding: 0 1rem 0.9rem; }
+.markdown :is(.schritte, .umbau, .karten) li > p:first-child { padding: 0; }
+.markdown :is(.schritte, .teile, .umbau, .karten) li img { display: block; width: 100%; height: auto; border-radius: 0; }
+.markdown :is(.schritte, .teile, .umbau, .karten) li a { color: #0a56ab; }
+
+/* numbered steps */
+.markdown .schritte > ol { grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
+.markdown .schritte li::before {
+  content: counter(list-item);
+  position: absolute;
+  z-index: 1;
+  top: 0.7rem;
+  left: 0.7rem;
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 50%;
+  background: var(--uc2-blau);
+  color: #fff;
+  font-size: 1.15rem;
+  font-weight: 500;
+  line-height: 2.4rem;
+  text-align: center;
+}
+.markdown .schritte li img[src*='/k_'] { padding: 0.9rem 0.8rem 0.4rem 3.1rem; }   /* comic: not under the number */
+
+/* parts list */
+.markdown .teile > ul { grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 0.7rem; }
+.markdown .teile li { padding: 0.35rem 0.5rem 0.65rem; text-align: center; text-wrap: balance; font-size: 0.92rem; line-height: 1.35; }
+.markdown .teile li img { max-width: 8rem; margin: 0 auto 0.2rem; }
+.markdown .teile li strong { color: var(--uc2-blau); }
+
+/* before -> after */
+.markdown .umbau > ul { grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); }
+.markdown .umbau li > p:first-child { display: grid; grid-template-columns: 1fr 2.4rem 1fr; align-items: center; }
+.markdown .umbau li > p:first-child::before {
+  content: '';
+  order: 1;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: auto;
+  background: var(--uc2-blau);
+  clip-path: polygon(0 38%, 55% 38%, 55% 8%, 100% 50%, 55% 92%, 55% 62%, 0 62%);
+}
+.markdown .umbau li > p:first-child img:last-child { order: 2; }
+
+/* links with pictures */
+.markdown .karten > ul { grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); }
+.markdown .karten li > p:first-child a { display: block; }
+.markdown .karten li > p:first-child img { aspect-ratio: 16 / 10; object-fit: contain; padding: 0.5rem; }
+.markdown .karten li > p:nth-child(2) { padding-bottom: 0.2rem; font-size: 1.08rem; line-height: 1.35; }
+
+/* two things side by side, one large picture */
+.markdown .paar { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); align-items: center; margin-bottom: 1.5rem; }
+.markdown .paar > :is(p, ul) { margin: 0; }
+.markdown :is(.paar, .gross) img { display: block; width: 100%; height: auto; border-radius: 14px; background: #fff; }
+.markdown .paar img[src*='/k_hund'] { max-width: 14rem; margin: 0 auto; }
+.markdown .gross { margin-bottom: 0.75rem; }
+
+/* Auflösung = small picture of the solution does not need the full width */
+.markdown details .paar { max-width: 46rem; }
+
+/* checklist: the second line starts below the text, not below the box */
+html[class*='corebox/kurs/'] .markdown .task-list-item { padding-left: 1.6rem; text-indent: -1.6rem; }
+html[class*='corebox/kurs/'] .markdown .task-list-item > input { width: 1rem; margin: 0 0.35rem 0 0; vertical-align: -0.1em; }

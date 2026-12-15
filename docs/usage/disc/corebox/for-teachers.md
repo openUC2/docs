@@ -8,6 +8,12 @@ description: Lesson plans (8 lessons), KMK competency mapping, classroom organis
 
 *For teachers planning a unit. This page condenses the full German teaching concept ("Didaktikkonzept – CoreBox openUC2: **Lichtwelten entdecken**" available upon email request). Students don't need to read it.*
 
+:::tip Auf Deutsch
+
+Den neuen Kurs mit Bildanleitungen und Heften zum Ausdrucken gibt es hier: [CoreBox-Kurs](./kurs/index.md). Zeiten, Vorbereitung und Lehrplanbezug stehen unter [Für Lehrkräfte](./kurs/9-lehrkraefte.md). Testversion.
+
+:::
+
 
 ## At a glance
 
@@ -18,7 +24,7 @@ description: Lesson plans (8 lessons), KMK competency mapping, classroom organis
 | Subjects | Physics; optional Biology (microscopy) and CS (digital imaging) |
 | Group size | 2–3 students per box |
 | Room | normal classroom; dimmable helps for the projector lesson |
-| Safety | **no laser, no heat source** in the box; only rule: never look at the sun through optics |
+| Safety | **no laser, no heat source** in the box. Never look at the sun through optics, never leave lenses lying in the sun (fire hazard) |
 
 The guiding idea: **"Optik begreifen, indem man sie baut"**: students understand optics because they construct every instrument themselves, see every change of distance or lens produce a visible effect, and treat errors (blurry, upside-down, misaligned) as findable causes rather than failures.
 
@@ -87,7 +93,7 @@ what they have in common. None would exist without optics research.
 ### Preparation checklist (per box)
 
 - [ ] Box complete? (check against [Parts and parameters](./reference/parts-and-parameters.md))
-- [ ] Torch: batteries in and charged? Constant-light mode working?
+- [ ] Torch: 3 AAA batteries in and fresh? Constant-light mode working?
 - [ ] Samples: 2 prepared slides + blank slide present? Own samples prepared?
 - [ ] Tablets/phones charged, cameras working?
 

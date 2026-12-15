@@ -110,6 +110,7 @@ module.exports = async function createConfigAsync() {
             customCss: [
               require.resolve('katex/dist/katex.min.css'),
               require.resolve('./src/css/custom.css'),
+              require.resolve('./src/css/kurs.css'),
             ],
           },
         } satisfies Options),

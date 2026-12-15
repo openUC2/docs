@@ -11,7 +11,7 @@ and want the microscope that works like the ones in modern research labs.*
 
 Turn the Kepler telescope around and you have a microscope: this build uses the
 **50 mm lens as objective**, the **100 mm lens as tube lens**, and a rotated 50 mm
-lens (or the Ramsden eyepiece) to look in from above via a 45° mirror.
+lens (or the eyepiece cube) to look in from above via a 45° mirror.
 
 **Magnification:** objective $\times$ eyepiece $= \frac{f_\text{tube}}{f_\text{objective}} \cdot \frac{250\,\text{mm}}{f_\text{eyepiece}} = \frac{100}{50} \cdot \frac{250}{50} = 2 \times 5 = 10\times$
 
@@ -23,7 +23,7 @@ lens (or the Ramsden eyepiece) to look in from above via a 45° mirror.
 - 1× **50 mm lens cube, insert rotated 90°** (eyepiece, looking up) — see
   [Open and reconfigure a cube](./open-and-reconfigure-a-cube.md)
 - 1× **45° mirror cube**, mirror facing up
-- 2× empty cubes
+- 2× empty cubes (no spare ones in the box: take the insert out of cubes you don't need here)
 - 10× puzzle base plates
 - Torch
 

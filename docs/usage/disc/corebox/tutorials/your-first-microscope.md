@@ -10,7 +10,7 @@ description: Build the smartphone microscope with the 4× objective and Z-stage,
 micrograph taken with your own phone. About 45 minutes.*
 
 In this tutorial you'll build the **smartphone microscope**: a real microscope with
-a genuine 4× objective, fine focus via the geared Z-stage, and your phone as the
+a genuine 4× objective, fine focus with the Z-stage, and your phone as the
 camera. This is the setup where most people say "wow" out loud.
 
 ![](../IMAGES/MINIBOXTUTORIAL/image28.gif)
@@ -20,12 +20,14 @@ camera. This is the setup where most people say "wow" out loud.
 
 From the CoreBox:
 
-- **4× microscope objective** and the **Z-stage cube** (geared mount)
-- **Eyepiece cube** (Ramsden eyepiece)
+- **4× microscope objective** and the **Z-stage cube** (the one with the golden knob)
+- **Eyepiece cube** (marked `WF10X/23`)
 - **2× 45° mirror cubes**
 - **Sample holder cube** with a prepared sample
 - One **50 mm lens cube** (as condenser above the sample)
-- 3 **empty cubes**
+- 3 **empty cubes** (there are no spare ones in the box:
+  [take the inserts out](../how-to/open-and-reconfigure-a-cube.md) of the second 50 mm, the
+  100 mm and the −50 mm lens cube)
 - 11 **puzzle base plates** + the **smartphone holder plate**
 - **Torch** with holder
 - Your **smartphone**
@@ -41,20 +43,21 @@ beam → eyepiece → smartphone camera.*
 
 ## Step 1 — Prepare the Z-stage
 
-The Z-stage insert may need to be **rotated by 90° inside its cube** so the
-objective points upward. Then screw the **4× objective** into the RMS thread.
+As delivered, the Z-stage already fits: the golden knob and the objective thread point
+**upward**. (If somebody has turned it, rotate the insert back by 90° inside its cube.)
+Screw the **4× objective** into the RMS thread.
 
 ![](../IMAGES/MINIBOXTUTORIAL/image68.jpg)
 
 ![](../IMAGES/MINIBOXTUTORIAL/image100.jpg)
 
 ![](../IMAGES/MINIBOXTUTORIAL/image34.jpg)
-*Objective screwed into the Z-stage; the small gear moves it up and down.*
+*Objective screwed into the Z-stage. The knob (a small gear on older boxes, as in this photo) moves it up and down.*
 
 :::tip Two RMS threads?
-The Z-stage has **two threaded holes, offset by 5 mm**. Use the one that puts the
-objective at the correct height for your build — if there is a puzzle plate between
-the Z-stage cube and the next cube, use the hole **closer to the edge**.
+The Z-stage has **two threaded holes, offset by 5 mm**. Use `0` when the stage stands
+upright, as here. Use `+5` when the stage is turned so that its arm hangs down through a
+puzzle plate into the cube below: it makes up for the 5 mm of the plate.
 :::
 
 ## Step 2 — Build the horizontal beam path
@@ -79,16 +82,14 @@ eyepiece. If a mirror faces the wrong way, open the cube and re-seat the insert:
 ## Step 3 — Add the eyepiece
 
 Place the **eyepiece cube** above the second mirror (with an empty cube as spacer if
-your geometry needs it). **Mind the orientation of the eyepiece** — the wider lens
-faces down, towards the mirror.
+your geometry needs it). **Mind the orientation of the eyepiece**: the wide end marked
+`WF10X/23` faces up to your eye, the narrow barrel points down to the mirror. As delivered, the
+eyepiece lies on its side, so
+[turn the insert](../how-to/open-and-reconfigure-a-cube.md) by 90°.
+
+![Eyepiece cube with the insert turned: the wide opening faces up](../kurs/img/p_okular_nach.webp)
 
 ![](../IMAGES/MINIBOXTUTORIAL/image90.png)
-
-:::note ✏️ TODO — Benedict
-Add a close-up photo of the eyepiece insert showing clearly which side is "down".
-This was a specific point of user feedback: with the current photos you cannot tell
-the orientation of the parts.
-:::
 
 ## Step 4 — Sample, condenser, light
 
@@ -107,7 +108,7 @@ Switch the torch to its **constant bright mode** (click through the blink modes)
 
 ## Step 5 — Look with your eye first
 
-Before the phone: look into the eyepiece and slowly turn the **Z-stage gear** until
+Before the phone: look into the eyepiece and slowly turn the **golden knob** until
 the sample comes into focus. If you see nothing, nudge the slide so the sample
 really is over the objective, and check that both mirrors send the light your way.
 
@@ -120,7 +121,16 @@ on screen.
 ![](../IMAGES/MINIBOXTUTORIAL/image95.png)
 *The camera must sit exactly on the eyepiece axis.*
 
-Then turn the Z-stage gear for final focus — and take the picture.
+Then turn the golden knob for final focus — and take the picture.
+
+:::tip The phone bumps into the torch tower?
+
+On many phones the camera doesn't sit right at the edge. Leave **one cube of free space**
+between the two mirrors: the eyepiece then stands 5 cm further away from the tower, and the
+phone has room. Focus again afterwards, the image gets a little larger. The
+[German course](../kurs/5-handy-mikroskop.md) shows this version step by step in pictures.
+
+:::
 
 ![](../IMAGES/MINIBOXTUTORIAL/image83.gif)
 *Fine-focusing while watching the phone screen.*
@@ -141,8 +151,8 @@ two-minute fixes: → [Troubleshoot the smartphone microscope](../how-to/trouble
 - **Zoom digitally** on the phone — how far can you go before it gets mushy?
 - **Move the torch sideways** and watch shadows appear: you've discovered oblique
   (darkfield-ish) illumination.
-- **Replace the Ramsden eyepiece with a bare 50 mm lens.** Which is better for the
-  eye, which for the phone? (The Ramsden's two-lens design gives a flatter, cleaner
+- **Replace the eyepiece with a bare 50 mm lens.** Which is better for the
+  eye, which for the phone? (The eyepiece has several lenses and gives a flatter, cleaner
   field — [How a microscope works](../explanation/how-a-microscope-works.md) explains why.)
 - **Measure your magnification** with the calibration ruler →
   [Calibrate the magnification](../how-to/calibrate-magnification.md).

@@ -69,7 +69,8 @@ They're grouped so you can see the contrast directly.
 | Exit pupil | Austrittspupille | The small bright disc above the eyepiece where all rays pass — put your eye (or phone camera) exactly there. |
 | Field of view | Sichtfeld / Sehfeld | The area you can see at once; shrinks as magnification grows. |
 | RMS thread | RMS-Gewinde | The standard microscope-objective screw thread (also on the Z-stage). |
-| Ramsden eyepiece | Ramsden-Okular | Eyepiece from two identical plano-convex lenses; flatter field than a single lens. |
+| Wide-field eyepiece (WF) | Weitfeld-Okular | Eyepiece with several lenses and a large, flat field. `WF10X/23` on the CoreBox eyepiece means: magnifies 10×, so f ≈ 25 mm; 23 is the field number, the width of the visible intermediate image in mm. |
+| Ramsden eyepiece | Ramsden-Okular | Simple classical eyepiece from two identical plano-convex lenses; flatter field than a single lens. |
 | Accommodation / autofocus | Akkommodation / Autofokus | The eye's (the phone's) ability to refocus at different distances. |
 
 ## Errors you will actually see

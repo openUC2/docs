@@ -1,6 +1,7 @@
 ---
 title: From lens to projector
 sidebar_position: 1
+pagination_prev: usage/disc/corebox/index
 description: Hold a lens, feel what focal length means, then throw a real, enlarged image of a sample onto the wall — your first optics success.
 ---
 
@@ -72,22 +73,20 @@ Now we make the image **real** — one you can catch on a wall.
 
 1. Click **two puzzle base plates** together.
 2. Put the **sample holder cube** (with a prepared sample, sample centred) on one plate.
+   The **clip with the slide faces the torch**, not the lens.
 3. Put a **50 mm lens cube** on the other plate.
 4. Click two more plates **on top** of the cubes for stability.
-5. Point the lens side at a light-coloured wall about **30 cm away**.
+5. Point the lens side at a light-coloured wall, **30 to 50 cm away**.
 
-:::note 🖼️ Image placeholder — `projector-assembled.jpg`
-**TODO (Benedict):** photo of the two-cube projector, taken slightly from above,
-with the torch in position and the sample visible.
-:::
+![The finished projector on top of the closed box: torch, sample holder, 50 mm lens, wall](../kurs/img/v2_titel.webp)
+*Torch, sample holder, lens, wall. Here the slide carries a hand-drawn face.*
 
-:::tip Which way round does the lens go?
-For the sharpest image, the **curved (bulging) side of the lens should face the
-wall** — the side where the light travels the longer distance. If your image looks
-smeared towards the edges, open the cube and flip the lens insert.
+:::tip Which way round does it go?
 
-**TODO (Benedict):** confirm the mounting convention of the CoreBox lens inserts and
-add a close-up photo showing the correct orientation.
+The **lens** fits either way: both sides have the same shape. The **sample holder** does not.
+With the clip towards the torch the slide is about 55 mm from the lens. Turned round it is only
+about 45 mm, closer than the focal length, and no image can form on the wall.
+
 :::
 
 ## Step 4 — Switch on and focus
@@ -97,7 +96,8 @@ Place the torch in its holder directly behind the sample and switch it to its
 Dim the room light if you can.
 
 Now slide the **lens gently back and forth inside its cube** until the image on the
-wall snaps into focus.
+wall snaps into focus. Or leave the lens where it is and move the whole projector: with the
+two plates clicked together the image should be sharp at about **50 cm** from the wall, 9× enlarged.
 
 You should see the sample **enlarged, sharp — and upside-down.**
 

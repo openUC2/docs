@@ -6,7 +6,7 @@ description: Take a UC2 cube apart, rotate or swap the optical insert, and put i
 
 # How to open and reconfigure a cube
 
-*Task-oriented. You need an empty cube, a rotated mirror, or a flipped lens.*
+*Task-oriented. You need an empty cube or a rotated mirror, eyepiece or stage.*
 
 Every UC2 cube consists of **two halves** holding a **sliding insert** that carries
 the optics (lens, mirror, sample holder…). Because the halves come apart, one cube
@@ -14,27 +14,37 @@ can play any role.
 
 You'll typically do this when:
 
-- a build needs an **empty cube** as a spacer (e.g. the Kepler telescope),
+- a build needs an **empty cube** as a spacer (the CoreBox has no spare empty cube, so you
+  take the insert out of one you don't need),
 - a **mirror or lens must be rotated 90°** (e.g. the eyepiece looking upward),
-- a **lens must be flipped** so its curved side faces the right way,
 - you want to see how the system works inside — which is the whole point of UC2.
 
 ## Steps
 
 1. **Hold the lower half** of the cube and pull the **upper half straight up.** No
    tools needed for the standard cubes.
+
+   ![The two halves of a cube are pulled apart](../kurs/img/k_auf.webp)
+
 2. **Slide the insert out** sideways along its rails. Don't force it; if it sticks,
    wiggle gently.
-3. Do what you came for: rotate the insert 90°, flip it, swap it for another one, or
+3. Do what you came for: rotate the insert 90°, swap it for another one, or
    leave the cube empty.
 4. **Slide the insert back in** until it seats fully, and press the upper half back
    on until the corners click flush.
 
-:::note 🖼️ Image placeholder — `cube-open-sequence.jpg`
-**TODO (Benedict):** a 4-step photo sequence (well-lit, on neutral background):
-closed cube → halves separated → insert half-way out → insert rotated and re-seated.
-The old schematic exists in the Didaktikkonzept; real photos beat it.
-:::
+   ![The insert slides into the teeth of the cube half](../kurs/img/k_einsatz.webp)
+
+### Example: turn the Z-stage
+
+For the hanging stage (arm down, knob to the side), take the insert out, turn it by 90° and
+close the cube again.
+
+![Open the cube with the Z-stage](../kurs/img/k_drehen_1.webp)
+
+![Turn the insert by a quarter turn](../kurs/img/k_drehen_2.webp)
+
+![Close the cube again](../kurs/img/k_drehen_3.webp)
 
 ## Getting it right
 
@@ -42,15 +52,10 @@ The old schematic exists in the Didaktikkonzept; real photos beat it.
   with the cube's face openings. A tilted insert shows up immediately as a shifted or
   smeared image — which is a great error-hunting exercise, but not what you want
   mid-experiment.
-- **Lens orientation matters:** for the plano-convex CoreBox lenses the image is
-  sharper when the **curved side faces the parallel (collimated) light** — towards
-  the distant side. If edge sharpness looks bad, flip the insert.
-
-  :::note ✏️ TODO — Benedict
-  Confirm and document the intended orientation of each lens insert (50/100/−50 mm)
-  once, with one labelled macro photo per lens. This directly addresses the feedback
-  that "you can't tell which way round a lens is mounted".
-  :::
+- **Which way round does a lens go?** It doesn't matter: the lenses of the current CoreBox
+  have the same shape on both sides (biconvex or biconcave). Only if your box is an older
+  one with plano-convex lenses, let the **curved side face the parallel light**, towards the
+  distant side.
 - **Don't over-squeeze.** The halves are designed to hold by friction; forcing them
   can tilt the insert.
 

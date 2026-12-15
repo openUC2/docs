@@ -1,12 +1,13 @@
 ---
 title: CoreBox for Schools
 sidebar_position: 0
+pagination_next: usage/disc/corebox/tutorials/from-lens-to-projector
 description: Hands-on geometrical optics for the classroom — build magnifiers, projectors, telescopes and real microscopes with the openUC2 CoreBox.
 ---
 
 # CoreBox for Schools
 
-*With the coreBOX youc an build real optical instruments like magnifier, projector, telescope, microscope and understand them from ground up in a Do-It-Yourself-Fashion*
+*With the CoreBox you can build real optical instruments (a magnifier, a projector, a telescope, a microscope) and understand them from the ground up.*
 
 The **CoreBox** is a box of openUC2 cubes with lenses, mirrors, a real microscope objective and a smartphone holder. It covers **geometrical optics** from the first "why does a lens magnify?" all the way to a working **smartphone microscope**. It is also the foundation for every other openUC2 Discovery box (Electronics, Infinity, Fluorescence, LightSheet, HoloBox). Curious? Continue reading! :)
 
@@ -15,6 +16,12 @@ The guiding idea, straight from the teaching concept:
 > **"Understand optics by building it."**
 
 These pages are written for **students and their teachers**. No university maths required; the only thing you need is curiosity.
+
+:::tip New: a step-by-step course in German
+
+Six experiments from the first lens to the phone microscope, with picture instructions and booklets to print: [**CoreBox-Kurs**](./kurs/index.md). This is a first version for testing, an English one will follow.
+
+:::
 
 ![](./IMAGES/coreBOX.jpg)
 *The CoreBox: some cubes, lenses, puzzle base plates and the torch.*
@@ -27,17 +34,17 @@ These pages are written for **students and their teachers**. No university maths
 | 2 | 2× 50 mm lens (converging) | Magnifier, eyepiece, objective, condenser |
 | 3 | 1× 100 mm lens (converging) | Tube lens, telescope objective |
 | 4 | 1× −50 mm lens (diverging) | Galilean telescope eyepiece |
-| 5 | 1× eyepiece (Ramsden type) | Comfortable viewing with the eye |
+| 5 | 1× eyepiece (wide field, 10×) | Comfortable viewing with the eye |
 | 6 | 1× objective lens 4×, NA 0.1 (finite, RMS thread) | The "real" microscope objective |
-| 7 | 1× Z-stage (25 mm travel, geared) | Fine focusing |
+| 7 | 1× Z-stage (10 mm travel, golden knob) | Fine focusing |
 | 8 | 1× sample holder | Holds microscope slides with magnets |
 | 9 | 1× universal smartphone holder | Turn your phone into the camera |
 | 10 | 1× torch (flashlight) with holder | Transmitted-light illumination |
-| 11 | 10× puzzle base plates | Click cubes into stable setups |
+| 11 | 11× puzzle base plates | Click cubes into stable setups |
 | 12 | 2× prepared microscopic samples + 1 blank slide for DIY sample prep | Something to look at |
 | 13 | Tweezers, pipette | Prepare your own samples |
 | 14 | Ruler / calibration target | Measure distances and calibrate magnification |
-| 15 | M3 screwdriver, lens cloth | Assembly and lens care |
+| 15 | 2.5 mm hex key, lens cloth | Assembly and lens care |
 | 16 | QR code card | Links straight back to these pages |
 
 (Always up-to-date list: on our [shop page](https://shop.openuc2.com/shop/discovery-corebox-1556))
@@ -121,11 +128,12 @@ CoreBox teaching concept ("Didaktikkonzept"):
 
 ## Safety
 
-The CoreBox contains **no laser and no heat source** it is designed for unsupervised student group work (age 14+). Two common-sense rules:
+The CoreBox contains **no laser and no heat source**. It is designed for unsupervised student group work (age 14+). Four common-sense rules:
 
 - **Never look at the sun** through any lens or telescope. Ever.
+- **Never leave a lens lying in the sun.** It can focus the light and start a fire.
 - The torch is bright: don't shine it directly into anyone's eyes.
-- And also: If glass ever breaks, don't cut yourself.
+- If glass ever breaks, don't pick up the pieces with bare hands.
 
 ## Open source
 

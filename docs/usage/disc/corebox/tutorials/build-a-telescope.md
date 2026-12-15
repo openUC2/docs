@@ -21,8 +21,8 @@ From the CoreBox:
 - The **100 mm lens cube** (the *objective* — it faces the object)
 - The **−50 mm lens cube** (Galilean eyepiece)
 - One **50 mm lens cube** (Kepler eyepiece)
-- Two **empty cubes** (spacers for the Kepler build — see
-  [Open and reconfigure a cube](../how-to/open-and-reconfigure-a-cube.md) to empty one)
+- Two **empty cubes** (spacers for the Kepler build). There are no spare ones in the box:
+  [take the insert out](../how-to/open-and-reconfigure-a-cube.md) of two cubes you don't need here
 - 8 **puzzle base plates**
 - A window with something interesting far away
 

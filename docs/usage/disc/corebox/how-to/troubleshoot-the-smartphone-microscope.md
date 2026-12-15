@@ -84,11 +84,13 @@ Push it to the extreme (no direct light reaches the objective) and you get
 Work down this list in order:
 
 1. **Sample centred** over the objective? (Most common issue by far.)
-2. **Focus range:** turn the Z-stage gear through its whole travel slowly; the focal
+2. **Focus range:** turn the knob of the Z-stage through its whole travel slowly; the focal
    plane of the 4× objective is thin.
-3. **Everything on one axis?** Objective, mirrors, eyepiece, camera — one tilted
+3. **Phone bumps into the torch tower?** Leave one cube of free space between the two mirrors:
+   [see the tutorial](../tutorials/your-first-microscope.md#step-6--add-the-smartphone).
+4. **Everything on one axis?** Objective, mirrors, eyepiece, camera — one tilted
    insert breaks the chain: [Open and reconfigure a cube](./open-and-reconfigure-a-cube.md).
-4. **Phone HDR/auto-enhance off** for scientific images — it invents detail.
+5. **Phone HDR/auto-enhance off** for scientific images — it invents detail.
 
 ## Related
 

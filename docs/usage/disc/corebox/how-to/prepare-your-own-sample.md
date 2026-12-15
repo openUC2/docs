@@ -35,9 +35,12 @@ The CoreBox includes a small sample-prep kit: a **blank slide**, **tweezers**, a
 3. Lower a cover slip onto the drop **edge-first**, like closing a book — this pushes
    the air out and avoids bubbles.
 
-:::note ✏️ TODO — Benedict
-Does the kit ship cover slips? If not, either add them or document the
-no-cover-slip variant (works, but the water lens blurs at high magnification).
+:::tip No cover slip?
+
+There are none in the box. Use the blank slide from the box instead: it has a **shallow well**
+in the middle. Put the specimen and a small drop of water into the well, that works without a
+cover slip.
+
 :::
 
 4. Blot excess water with a paper tissue. The slide should be dry outside — the
