@@ -91,17 +91,16 @@ Tritium is radioactive. Buy only a sealed vial, never open it, and check the rul
 | what | count | where |
 | --- | --- | --- |
 | M3 × 55 cylinder head screw | 4 | tube to camera |
-| M3 × 20 cylinder head screw | 4 | head to tube |
+| M3 × 25 cylinder head screw | 4 | slide carrier and head to tube |
+| M3 × 20 cylinder head screw | 4 | hold the head until step 12 |
 | M3 × 10 cylinder head screw | 6 | motor housing (4), belt tension, stop of the slider |
 | M3 nut | 1 | stop of the slider |
 | M3 × 30 cylinder head screw | 4 | Pi pod, see [step 14](#14-mount-the-raspberry-pi) |
 | M2.5 × 12 cylinder head screw | 4 | adapter to camera |
-| M2.5 × 8 countersunk screw | 2 | slide carrier |
 | M2 × 5 cylinder head screw | 2 | sensor cover |
 | M2 × 4 cylinder head screw | 1 | light valve |
 | M2 × 3 grub screw | 5 | belt ring (3), lock ring (2) |
 | M3 thread insert, 5.7 mm long | 9 | tube (8), motor sled (1) |
-| M2.5 thread insert, up to 4 mm long | 2 | head |
 | Magnet, 8 × 3 mm | 4 | lid (2), slide carrier (2) |
 | Magnet, 5 × 2 mm | 4 | slider (3), head (1) |
 | Rubber foot, 10 × 2.5 mm | 4 | tube |
@@ -119,8 +118,8 @@ In the pictures, grey parts are already in place. You add the **green** parts (p
 
 ### 1. Put in the thread inserts
 
-Melt eight M3 inserts into the tube: four at the top, four at the side for the motor housing. Glue one M3 insert into the sled
-and two M2.5 inserts into the head, because resin does not melt.
+Melt eight M3 inserts into the tube: four at the top, four at the side for the motor housing. Glue one M3 insert into the sled,
+because resin does not melt.
 
 <img src={require('./img/step01.webp').default} width="640" alt="Where the thread inserts go" />
 
@@ -161,7 +160,7 @@ and tighten the three grub screws. Then turn the lens into the head until it sto
 ### 7. Put the head on the tube
 
 Lay the belt around the belt ring, teeth inwards. Lower the head: both sides of the belt slide into the two open channels. Fix
-the head with four M3 × 20.
+the head for now with four M3 × 20. They come out again in step 12.
 
 <img src={require('./img/step07.webp').default} width="640" alt="The head with lens 1 and the belt goes onto the tube" />
 
@@ -197,7 +196,8 @@ cannot come out again.
 
 ### 12. Screw on the slide carrier
 
-Stick two felt strips under its edges, where the slider passes. Fix it with two M2.5 × 8 and glue in two magnets.
+Stick two felt strips under its edges, where the slider passes. Take the four M3 × 20 out of the head. Put
+the carrier on and fix carrier and head together with four M3 × 25. Then glue in two magnets.
 
 <img src={require('./img/step12.webp').default} width="640" alt="The slide carrier on the head" />
 
@@ -236,6 +236,6 @@ Both must look the same. If the first one is brighter, cover one joint after the
 
 ## Take the head off again
 
-1. Take off the lid and the slide carrier.
+1. Take off the lid.
 2. Loosen the pull screw, take off the motor housing and lift the belt off the pulley.
-3. Remove the four M3 × 20 and lift the head with lens 1.
+3. Remove the four M3 × 25, take off the slide carrier and lift the head with lens 1.

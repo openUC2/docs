@@ -3,6 +3,8 @@ sidebar_position: 10
 sidebar_label: Relay scope
 ---
 
+import ThemedImage from '@theme/ThemedImage';
+
 # Relay scope: pictures of very weak light
 
 **Status (December 2026):** revisions B and C have been printed and put together. Revision D is designed: it focuses with a
@@ -15,6 +17,26 @@ through them, and a printed box keeps all other light out.
 ![The relay scope lying on its feet: the sample end in front, the Raspberry Pi on top, the camera at the back](./img/hero.webp)
 
 Want to build one? Go to [Build the relay scope](./build.md).
+
+## Together with the Open Science Foundation
+
+We develop the relay scope together with the [Open Science Foundation](https://opening.science) (Open Science Stiftung). It is
+the instrument for our joint measurements of the very weak light that leaves give off. The notebooks for these measurements
+are public: [OpenScienceFoundation-Biophoton-Measurements-FRAME](https://github.com/beniroquai/OpenScienceFoundation-Biophoton-Measurements-FRAME).
+
+<div style={{margin: '2rem 0'}}>
+<ThemedImage
+  alt="Logo of the Open Science Foundation"
+  width="320"
+  sources={{
+    light: require('./img/Open-Science-Foundation_logo_positive.png').default,
+    dark: require('./img/Open-Science-Foundation_logo_negative.png').default,
+  }}
+/>
+</div>
+
+The logo belongs to the Open Science Foundation and is shown here with its permission for brand assets. The scope carries it
+too, engraved on the lid, on the tube under the motor housing and on the slide carrier.
 
 ## At a glance
 
@@ -50,6 +72,9 @@ microscope objective catches 4 %. The price is the small depth that looks sharp,
 
 The leaf lies on top of the slide, and the camera looks at it from below, through the glass. The lid holds itself with
 magnets. Its foam pad presses the leaf flat.
+
+Four M3 × 25 hold the slide carrier and the head together on the tube. The logo on the carrier is engraved, not raised, so the
+lid still lies flat on it.
 
 ![Section through the lid, the sample and the slider](./img/lid-section.webp)
 
@@ -153,7 +178,7 @@ The revisions so far:
 | A (November 2026) | two printed halves around the lenses |
 | B (November 2026) | tube in one piece, magnetic lid, focus by gears |
 | C (November 2026) | slider with three positions, shorter screws, climate sensor |
-| D (December 2026) | focus by belt, motor in a light-tight housing |
+| D (December 2026) | focus by belt, motor in a light-tight housing; slide carrier screwed through the head with four M3 × 25, Open Science Foundation logo on the lid, the tube and the carrier |
 
 ## Next steps
 
