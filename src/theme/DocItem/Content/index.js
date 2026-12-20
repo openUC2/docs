@@ -2,6 +2,7 @@ import React from 'react';
 import Content from '@theme-original/DocItem/Content';
 import Link from '@docusaurus/Link';
 import {useDoc} from '@docusaurus/plugin-content-docs/client';
+import NewerPage from '@site/src/components/NewerPage';
 
 // UTC so the server-rendered and hydrated text match.
 const fmt = new Intl.DateTimeFormat('en-GB', {
@@ -11,7 +12,7 @@ const fmt = new Intl.DateTimeFormat('en-GB', {
 });
 
 export default function ContentWrapper(props) {
-  const {lastUpdatedAt, lastUpdatedBy} = useDoc().metadata;
+  const {lastUpdatedAt, lastUpdatedBy, source} = useDoc().metadata;
   return (
     <>
       {lastUpdatedAt && (
@@ -25,6 +26,7 @@ export default function ContentWrapper(props) {
           <Link to="/change-history">change history</Link>
         </div>
       )}
+      <NewerPage source={source} />
       <Content {...props} />
     </>
   );

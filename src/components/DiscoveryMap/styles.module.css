@@ -1,0 +1,78 @@
+.wrap { margin: 1.5rem 0 2rem; }
+.map {
+  position: relative;
+  aspect-ratio: 352 / 224;
+  container-type: inline-size;
+  border: 4px solid #22303f;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #a9d15c;
+}
+.land { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; image-rendering: pixelated; }
+
+.station { position: absolute; border-radius: 10px; color: #023773; text-decoration: none; }
+.station:hover, .station:focus-visible { z-index: 2; color: #023773; text-decoration: none; background: rgb(255 255 255 / 0.22); box-shadow: 0 0 0 0.35cqw rgb(255 255 255 / 0.9); outline: none; }
+
+/* the sign below a station */
+.sign {
+  position: absolute;
+  top: 100%;
+  margin-top: 0.5cqw;
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  column-gap: 0.4em;
+  align-items: center;
+  padding: 0.28em 0.6em 0.24em;
+  border: 2px solid #22303f;
+  border-radius: 0.5em;
+  background: #fff;
+  font-size: clamp(9.5px, 1.75cqw, 17px);
+  font-weight: 700;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.station:hover .sign, .station:focus-visible .sign { background: #85b918; color: #01224a; }
+.stop .sign { grid-template-columns: auto auto; justify-items: start; border-color: #023773; }
+.number {
+  grid-row: span 2;
+  width: 1.65em;
+  height: 1.65em;
+  border-radius: 50%;
+  background: #023773;
+  color: #fff;
+  line-height: 1.7em;
+  text-align: center;
+}
+.sub { font-size: 0.78em; font-weight: 400; color: #3b4a5c; }
+.station:hover .sub, .station:focus-visible .sub { color: #01224a; }
+.short { display: none; }
+
+/* the small cube walks to the station you point at */
+.cube { position: absolute; width: 3.98%; image-rendering: pixelated; pointer-events: none; transition: left 0.55s ease-in-out, top 0.55s ease-in-out; animation: hop 1.1s steps(2) infinite; }
+@keyframes hop { 50% { transform: translateY(-8%); } }
+@media (prefers-reduced-motion: reduce) { .cube { transition: none; animation: none; } }
+
+/* text box as in an old video game */
+.talk {
+  margin: 0.6rem 0 0;
+  min-height: 4.4em;
+  display: flow-root;
+  padding: 0.75rem 1.1rem;
+  border: 4px double #22303f;
+  border-radius: 12px;
+  background: #fff;
+  color: #1c2733;
+}
+
+@container (max-width: 680px) {
+  .sub, .long { display: none; }
+  .short { display: inline; }
+  .sign { padding: 0.15em 0.4em 0.1em; border-width: 1.5px; column-gap: 0.3em; }
+  .number { grid-row: auto; width: 1.4em; height: 1.4em; line-height: 1.45em; }
+}
+
+[data-theme='dark'] .land { filter: brightness(0.72) saturate(0.85); }
+[data-theme='dark'] .map { border-color: #55657a; }
+[data-theme='dark'] .talk { background: var(--ifm-background-surface-color); color: var(--ifm-font-color-base); border-color: #7b8ca3; }
