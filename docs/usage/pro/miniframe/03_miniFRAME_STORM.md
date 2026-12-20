@@ -21,9 +21,9 @@ The STORM app is new. If your ImSwitch does not show the controls described here
 
 | Part | Why |
 |---|---|
-| miniFRAME with XYZ stage | the stage holds the sample, Z keeps the focus |
+| [miniFRAME](./README.md) with XYZ stage and laser engine | the stage holds the sample, Z keeps the focus; the [light path](./README.md#the-light-path) lights a wide field |
 | Laser at 638–640 nm (for Alexa Fluor 647, JF635 and similar), optionally 405 nm | the red laser makes the dyes blink, the 405 nm laser brings dark dyes back |
-| Fast monochrome camera, e.g. an sCMOS such as the Tucsen Libra 16 | blinks are dim and short: low noise and high frame rates count |
+| Fast monochrome camera, e.g. an sCMOS such as the Tucsen Libra 16 | blinks are dim and short: low noise and high frame rates count; how to [mount a large camera](./README.md#the-camera) |
 | **A USB 3 drive: an SSD, or a fast stick in a blue USB 3 port** | every frame is saved; the SD card is too slow (see [Where the data goes](#where-the-data-goes)) |
 | Sample in a blinking buffer, e.g. dSTORM buffer for Alexa Fluor 647 | without the buffer the dyes do not blink |
 | Laser safety goggles for the wavelengths you use | see below |
@@ -46,6 +46,8 @@ dSTORM needs high laser power in the sample. Wear goggles for the laser's wavele
 Open the **STORM** app from the app menu (switch it on in the App Manager if it is not listed). On the left are the lights, the camera region, the stage with a focus slider and the analysis settings. On the right are the live picture, the numbers of the run and the load of the computer.
 
 The live view is the same as in the main Live View: **Auto** stretches the levels to the picture, the histogram shows the counts and the detail window shows part of the frame at full resolution. Single blinks are dim; use Auto or the detail window to see them.
+
+![](./miniFRAME/1797663021276.gif)
 
 ## 2. Camera region
 

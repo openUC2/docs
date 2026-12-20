@@ -1,5 +1,11 @@
-# miniFRAME - DPC Module 
+---
+title: miniFRAME - DPC module
+sidebar_label: DPC module
+---
 
+# miniFRAME - DPC module
+
+This page describes a miniFRAME for differential phase contrast (DPC): one layer of optics, one layer of electronics, and an LED ring above the sample. It also covers wiring and the first start, which are the same for every miniFRAME. What a miniFRAME is and how it relates to the FRAME is explained in the [overview](./README.md).
 
 ## 1. Concept and System Overview
 
@@ -9,11 +15,11 @@ openUC2 is widely known for its modular optical building blocks. Modern microsco
 * LEDs and lasers
 * Cameras and sensors
 * Controllers and synchronization electronics
-* ...or anything that fits ina cube essentially :-)
+* ...or anything else that fits into a cube :-)
 
 The challenge is not only connecting these components, but **coordinating them in time** by means of synchronized motion, scanning routines, long-term experiments, and automated workflows (in best case in a visually appealing UI).
 
-We decided to put the  **Raspberry Pi** as the central hub to coordinate cameras, electronics, and software workflows to make software orchestration as reproducible as possible and to offload any installation issues to something that should always work. Together with an ESP32-based UC2 controller, it enables time-synchronized microscopy experiments via ImSwitch. 
+We chose the **Raspberry Pi** as the central hub to coordinate cameras, electronics, and software workflows to make software orchestration as reproducible as possible and to offload any installation issues to something that should always work. Together with an ESP32-based UC2 controller, it enables time-synchronized microscopy experiments via ImSwitch. 
 
 
 
@@ -37,7 +43,7 @@ We decided to put the  **Raspberry Pi** as the central hub to coordinate cameras
   * Lasers (optional, safety-dependent, PWM driven)
 
 
-The below diagram illustrates the overall architecture of the Raspberry Pi + ESP32 UC2 system. The Raspberry Pi connects to the ESP32 board and the camera via USB, while the ESP32 controls the stepper motors and LED illumination via direct connections and CAN-bus, respectively. The ESP32 UC2 board is powered by a 12 V power and powers the Raspberry Pi via a DC-DC converter (5V, 3A output).
+The diagram below illustrates the overall architecture of the Raspberry Pi + ESP32 UC2 system. The Raspberry Pi connects to the ESP32 board and the camera via USB, while the ESP32 controls the stepper motors and LED illumination via direct connections and CAN-bus, respectively. The ESP32 UC2 board is powered by a 12 V supply and powers the Raspberry Pi via a DC-DC converter (5V, 3A output).
 
 
 ![](./miniFRAME/raspiesp.png)
@@ -45,14 +51,14 @@ The below diagram illustrates the overall architecture of the Raspberry Pi + ESP
 
 
 
-## 3. Mini-FRAME / Inner Cube Hardware
+## 3. miniFRAME / Inner Cube Hardware
 
-The **Mini-FRAME (Inner Cube)** is the removable optical engine of the FRAME microscope. It can operate:
+The **miniFRAME (Inner Cube)** is the removable optical engine of the FRAME microscope. It can operate:
 
 * **Standalone**, outside the large FRAME
 * **Integrated**, sliding into the FRAME rail system
 
-The following video explains the transition between both modes:
+Step by step: [Move the optical engine into the FRAME](./04_miniFRAME_into_FRAME.md). The following video explains the transition between both modes:
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/41OIpK6xs8s?si=BA6UXgL7kI0CMD54" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
@@ -68,16 +74,16 @@ The following video explains the transition between both modes:
 
 ## 4. Mechanical and Optical Layout
 
-This is an examplary layout of the inner cube stack of the miniFRAME system. Depending on your application you can modify the cubes and optics as you like. This only has a brightfield layer and a second layer for all the electronics. 
+This is an example layout of the inner cube stack of the miniFRAME system. Depending on your application you can modify the cubes and optics as you like. This only has a brightfield layer and a second layer for all the electronics. 
 
 ![](./miniFRAME/miniframe_2_4.jpg)
 *The brightfield layer contains a folding mirror and a CCTV Lens as a tube lens, set to infinity. It produces an image on the camera sensor which is mounted in a UC2 camera cube. The rest is filled with cubes and puzzle pieces to arrive at a 3x3 layout. The camera here is a daheng industrial camera with a USB3 interface.*
 
 ![](./miniFRAME/miniframe_2_8.jpg)
-*The upper layer contains the electronics mentioned ealier and is also filled with cubes and puzzle pieces to arrive at a 3x3 layout.*
+*The upper layer contains the electronics mentioned earlier and is also filled with cubes and puzzle pieces to arrive at a 3x3 layout.*
 
 ![](./miniFRAME/miniframe_2_9.jpg)
-*The entire inner cube is "sealed" with a top and bottom plate to provide stability and a good connection to the miniFRAME structure. The top plate also mountes puzzle pieces to for example add illumination arms. The xyz stage is mounted to the top plate as well permanently for stability.*
+*The entire inner cube is "sealed" with a top and bottom plate to provide stability and a good connection to the miniFRAME structure. The top plate also carries puzzle pieces, for example for the illumination arm. The xyz stage is mounted to the top plate as well permanently for stability.*
 
 ![](./miniFRAME/miniframe_2_10.jpg)
 *The device in action*
@@ -96,7 +102,7 @@ This is an examplary layout of the inner cube stack of the miniFRAME system. Dep
 Access to electronics is possible by removing the **four outer cross-head screws** holding the top plate.
 
 ![alt text](./miniFRAME/IMG_20251208_113544.jpg) 
-*The bottom part has inserts that act like conter nuts to keep the screws in place. You can untighten them by loosening the screws from the top.*
+*The bottom part has inserts that act like counter nuts to keep the screws in place. You can release them by loosening the screws from the top.*
 
 ![alt text](./miniFRAME/IMG_20251208_113419.jpg)
 *You can use a screwdriver to carefully lift the top plate off the cube stack once all screws are removed.*
@@ -143,13 +149,13 @@ Stepper motors are connected directly to the standalone board, typically using *
 ![](./miniFRAME/miniframe_2_2.gif)
 *The DPC illumination sequence cycles through left, right, top, and bottom LED rings to enable differential phase contrast imaging.*
 
-### 5.4 DPC Imaging
+### 5.3 DPC Imaging
 
 We have created a walk-through video how you can acquire DPC images with the miniFRAME system using ImSwitch and then reconstruct it using a Jupyter notebook that runs our open-source DPC reconstruction code inspired from Laura Waller et al.
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/G51u3CgQ8Ng?si=9V3zftmnia1tUjQM" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
-The result does not look as expected since the sample wasn't really thin (wellplate) and we see quiet a lot of shadows. However, the idea of the gradient becomes visible. You can tune the thykonov regularization parameter to get smoother results. 
+The result does not look as expected since the sample wasn't really thin (wellplate) and we see quite a lot of shadows. However, the idea of the gradient becomes visible. You can tune the Tikhonov regularization parameter to get smoother results. 
 
 ![](./miniFRAME/output.png)
 
@@ -159,15 +165,15 @@ It runs on ImSwitch with
 ```json
 "availableWidgets": [
     "DPC", 
-    "LedMatrix
+    "LEDMatrix"
   ]
 ```
 
 We use the new CAN-Bus controlled LED Matrix. But it will work with the small UC2-LED equally (8x8) well. 
 
-### FPM Imaging  
+### 5.4 FPM Imaging
 
-This is an image series acquired with multiple LEDs turned sequentially. This can be used to perfrom Fourier Ptychographic Microscopy (FPM) as well.
+This is an image series acquired with multiple LEDs turned sequentially. This can be used to perform Fourier ptychographic Microscopy (FPM) as well.
 
 ![](./miniFRAME/fpmImaging.gif)
 
@@ -177,9 +183,11 @@ This is an image series acquired with multiple LEDs turned sequentially. This ca
 * Optical coupling via **100mm CCTV optics** or Tube lens into an infinity-corrected path - we aim for Nyquist sampling at the sensor
 * Enables widefield and computational imaging modes
 
-You can revisite the setup in the [OpenUC2 Configurator](https://youseetoo.github.io/configurator?data=eyJtIjpbeyJpIjoibWlycm9yLTF4MSIsInAiOls1LDcsMF0sInIiOjE4MH0seyJpIjoiY3ViZS0xeDEiLCJwIjpbNCwyLDBdLCJyIjowfSx7ImkiOiJjdWJlLTF4MSIsInAiOls1LDYsMF0sInIiOjB9LHsiaSI6Im9iamVjdGl2ZS0yMHgtMXgxIiwicCI6WzUsNSwwXSwiciI6MH0seyJpIjoiY3ViZS0xeDEiLCJwIjpbNSw1LDBdLCJyIjowfSx7ImkiOiJ4eXotc3RhZ2UtY29tcGFjdC0xeDEiLCJwIjpbMyw0LDBdLCJyIjowfSx7ImkiOiJyYXNwYmVycnlwaS1jb250cm9sbGVyLTF4MSIsInAiOlszLDYsMF0sInIiOjB9LHsiaSI6ImNhbWVyYS11c2IiLCJwIjpbMyw3LDBdLCJyIjoyNzB9LHsiaSI6ImN1YmUtbGVkbWF0cml4LTF4MSIsInAiOls1LDIsMF0sInIiOjB9LHsiaSI6ImN1YmUtMXgxIiwicCI6WzMsMywwXSwiciI6MH0seyJpIjoiY3ViZS0xeDEiLCJwIjpbMywyLDBdLCJyIjowfSx7ImkiOiJjdWJlLTF4MSIsInAiOlszLDQsMF0sInIiOjB9XSwiYSI6W10sIm1ldGEiOnsibmFtZSI6Im1pbmlGUkFNRSAtIERQQyIsImF1dGhvciI6IkJlbmVkaWN0IiwiZ2l0aHViQWNjb3VudCI6ImJlbmlyb3F1YWkiLCJkZXNjcmlwdGlvbiI6IldpdGggdGhpcyB5b3Ugc2hvdWxkIGJlIGFibGUgdG8gZG8gc2luZ2xlIG1vbGVjdWxlIGxvY2FsaXphdGlvbiBtaWNyb3Njb3B5ICIsImNhdGVnb3J5IjoiTWljcm9zY29weSIsInNjcmVlbnNob3QiOiIiLCJ1YzJfdmVyaWZpZWQiOmZhbHNlLCJ2ZXJzaW9uIjoiMS4wLjAiLCJjcmVhdGVkQXQiOiIyMDI1LTA5LTI0VDExOjQxOjQwLjI3MloiLCJjb2xsZWN0aW9uIjpbIkdlbmVyYWwiXSwibm90aWZpY2F0aW9uIjoiIn19)
+You can look at the setup in the [older openUC2 configurator](https://youseetoo.github.io/configurator?data=eyJtIjpbeyJpIjoibWlycm9yLTF4MSIsInAiOls1LDcsMF0sInIiOjE4MH0seyJpIjoiY3ViZS0xeDEiLCJwIjpbNCwyLDBdLCJyIjowfSx7ImkiOiJjdWJlLTF4MSIsInAiOls1LDYsMF0sInIiOjB9LHsiaSI6Im9iamVjdGl2ZS0yMHgtMXgxIiwicCI6WzUsNSwwXSwiciI6MH0seyJpIjoiY3ViZS0xeDEiLCJwIjpbNSw1LDBdLCJyIjowfSx7ImkiOiJ4eXotc3RhZ2UtY29tcGFjdC0xeDEiLCJwIjpbMyw0LDBdLCJyIjowfSx7ImkiOiJyYXNwYmVycnlwaS1jb250cm9sbGVyLTF4MSIsInAiOlszLDYsMF0sInIiOjB9LHsiaSI6ImNhbWVyYS11c2IiLCJwIjpbMyw3LDBdLCJyIjoyNzB9LHsiaSI6ImN1YmUtbGVkbWF0cml4LTF4MSIsInAiOls1LDIsMF0sInIiOjB9LHsiaSI6ImN1YmUtMXgxIiwicCI6WzMsMywwXSwiciI6MH0seyJpIjoiY3ViZS0xeDEiLCJwIjpbMywyLDBdLCJyIjowfSx7ImkiOiJjdWJlLTF4MSIsInAiOlszLDQsMF0sInIiOjB9XSwiYSI6W10sIm1ldGEiOnsibmFtZSI6Im1pbmlGUkFNRSAtIERQQyIsImF1dGhvciI6IkJlbmVkaWN0IiwiZ2l0aHViQWNjb3VudCI6ImJlbmlyb3F1YWkiLCJkZXNjcmlwdGlvbiI6IldpdGggdGhpcyB5b3Ugc2hvdWxkIGJlIGFibGUgdG8gZG8gc2luZ2xlIG1vbGVjdWxlIGxvY2FsaXphdGlvbiBtaWNyb3Njb3B5ICIsImNhdGVnb3J5IjoiTWljcm9zY29weSIsInNjcmVlbnNob3QiOiIiLCJ1YzJfdmVyaWZpZWQiOmZhbHNlLCJ2ZXJzaW9uIjoiMS4wLjAiLCJjcmVhdGVkQXQiOiIyMDI1LTA5LTI0VDExOjQxOjQwLjI3MloiLCJjb2xsZWN0aW9uIjpbIkdlbmVyYWwiXSwibm90aWZpY2F0aW9uIjoiIn19)
 
 ![](./miniFRAME/configurator.png)
+
+New setups are configured in OptiKit: [Configure a miniFRAME in OptiKit](./05_miniFRAME_OptiKit.md).
 
 ## 7. Setting Up the miniFRAME System
 
@@ -211,7 +219,7 @@ After power-up, the system automatically starts and exposes a WiFi network.
 *Add the CAN-bus wire to the LED ring (JST connector)*
 
 ![](./miniFRAME/miniframe_3.jpg)
-*Add he USB Cable to the USB3 camera*
+*Add the USB cable to the USB3 camera*
 
 ![](./miniFRAME/miniframe_4.jpg)
 *Connect the other end of the camera cable to the blue USB3 port of the Raspberry Pi*
@@ -223,7 +231,7 @@ After power-up, the system automatically starts and exposes a WiFi network.
 *Add the USB cable to the non-blue USB port of the Raspberry Pi (for network and power)*
 
 ![](./miniFRAME/miniframe_7.jpg)
-*Add the Illumination Arm to the Mini-FRAME structure by placing it on the puzzle pieces*
+*Add the Illumination Arm to the miniFRAME structure by placing it on the puzzle pieces*
 
 ![](./miniFRAME/miniframe_8.jpg)
 *Add the 12V power supply to the power input*
@@ -238,7 +246,7 @@ After power-up, the system automatically starts and exposes a WiFi network.
 *You can now access the ImSwitch web interface by opening a browser and navigating to http://openuc2.local or http://192.168.4.1 to access the admin panel and the ImSwitch instance*
 
 
-## 9. Wireless Access
+## 8. Wireless Access
 
 * SSID: `openUC2-XXXX-XXXX`
 * Password: `youseetoo`
@@ -246,7 +254,7 @@ After power-up, the system automatically starts and exposes a WiFi network.
 The name is derived lexicographically from the Raspberry Pi MAC address and is globally unique.
 
 
-## 10. Recommended First Tests
+## 9. Recommended First Tests
 
 * Connect via WiFi
 * Open the web interface (see software guide, `http://openuc2.local` or `http://192.168.4.1`)
@@ -258,15 +266,15 @@ The name is derived lexicographically from the Raspberry Pi MAC address and is g
   * Joystick or web-based stage control
 
 
-# Troubleshooting
+## Troubleshooting
 
-## Raspberry PI + ESP32 UC2 Electronics
+### Raspberry Pi + ESP32 UC2 Electronics
 
 ![](./miniFRAME/miniframe_2_5.jpg)
-*Wiring of the Raspberry Pi and ESP32 UC2 electronics for the miniFRAME system: The power button is soldered to the power pins of the Raspberry Pi 5. The 5V for the Pi is coming from the DC-DC converter on the ESP32 UC2 board. The USB cable connects the ESP32 UC2 board to the Raspberry Pi for communication. It has to deliver enough power to drive the pi. For this short wires and larger diameter are working best.*
+*Wiring of the Raspberry Pi and ESP32 UC2 electronics for the miniFRAME system: The power button is soldered to the power pins of the Raspberry Pi 5. The 5V for the Pi is coming from the DC-DC converter on the ESP32 UC2 board. The USB cable connects the ESP32 UC2 board to the Raspberry Pi for communication. It has to carry enough power for the Pi: short, thick wires work best.*
 
 ![](./miniFRAME/miniframe_2_6.jpg)
-*Everything is mounted int he case to to follow the UC2 standard. The ESP32 UC2 board is mounted upside down to have access to the stepper motor connectors and the power input.*
+*Everything is mounted in the case to follow the UC2 standard. The ESP32 UC2 board is mounted upside down to have access to the stepper motor connectors and the power input.*
 
 ![](./miniFRAME/miniframe_2_7.jpg)
 *Puzzle Pieces are mounted on the bottom part of the electronics component to connect it to the miniFRAME structure.*

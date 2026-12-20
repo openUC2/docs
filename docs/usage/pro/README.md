@@ -20,4 +20,4 @@ The miniFRAME consists of:
 - A miniaturized **sample stage** which provides limited XYZ motion.
 - A **control module** which controls the sample stage and the optical engine for image acquisition.
 
-Because the miniFRAME's optical engine has the same mechanical architecture as the FRAME, a miniFRAME can easily be upgraded into a full FRAME by adding a FRAME chassis and then replacing the miniFRAME's control module with a FRAME control module.
+Because the miniFRAME's optical engine has the same mechanical architecture as the FRAME, a miniFRAME can easily be upgraded into a full FRAME by adding a FRAME chassis and then replacing the miniFRAME's control module with a FRAME control module. Step by step: [Move the optical engine into the FRAME](./miniframe/04_miniFRAME_into_FRAME.md).

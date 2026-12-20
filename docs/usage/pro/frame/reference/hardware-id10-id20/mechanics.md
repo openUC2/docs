@@ -148,7 +148,7 @@ The force sensor is intended as a crash detector: it reports when the objective 
 | Side guides and end stop | printed, 8 mm high |
 | Slot above the drawer | 33 mm high, for slide-in modules; entry from the side |
 
-Unplug the camera's USB cable before you pull the drawer. Push the drawer against its end stop before you clamp it; pressing it in while clamped can move it off the axis.
+Unplug the camera's USB cable before you pull the drawer. Push the drawer against its end stop before you clamp it; pressing it in while clamped can move it off the axis. The optical engine of a miniFRAME goes in the same way: [Move the optical engine into the FRAME](../../../miniframe/04_miniFRAME_into_FRAME.md).
 
 ## Lamp arm
 

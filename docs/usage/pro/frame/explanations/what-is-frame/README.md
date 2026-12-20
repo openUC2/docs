@@ -19,7 +19,7 @@ That matters for anything aligned to that plane: structured illumination, a conf
 
 ## Modular by design
 
-- Below the stage sits an optics drawer of 3 x 3 openUC2 cubes in one or two layers: fold mirror, tube lens, filter and dichroic cubes, camera. Cubes can be exchanged or rearranged.
+- Below the stage sits an optics drawer of 3 x 3 openUC2 cubes in one or two layers: fold mirror, tube lens, filter and dichroic cubes, camera. Cubes can be exchanged or rearranged. The optical engine of a [miniFRAME](../../../miniframe/README.md) fits in its place, see [Move the optical engine into the FRAME](../../../miniframe/04_miniFRAME_into_FRAME.md).
 - Between the drawer and the stage, a 33 mm slot takes flat slide-in modules such as the focus lock.
 - One 12 V supply and one CAN bus feed every motor, lamp and laser board. New modules plug into the same bus.
 

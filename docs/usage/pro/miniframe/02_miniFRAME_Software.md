@@ -1,3 +1,12 @@
+---
+title: miniFRAME - Software
+sidebar_label: Software
+---
+
+# miniFRAME - Software
+
+The miniFRAME runs the same software as the [FRAME](../frame/README.md): openUC2 OS on a Raspberry Pi, and ImSwitch in the browser.
+
 ## 1. Software Philosophy
 
 Modern microscopy requires orchestration. openUC2 relies on **ImSwitch**, an open-source microscopy control framework designed for:
@@ -25,19 +34,11 @@ The openUC2 Raspberry Pi image is built using **Forklift**, a GitHub-like system
 * CI-built via GitHub Actions
 * Tested before release
 
-**Suggested image placeholder:**
-`[Screenshot: openUC2 OS desktop / landing page]`
-
 ---
 
 ## 3. Downloading the Image
 
-Currently, images are hosted externally due to size constraints.
-
-**Download location (placeholder):**
-`[URL: Google Drive / Zenodo release link]`
-
-> Future releases will be published directly via GitHub releases once size constraints are resolved.
+Your miniFRAME comes with the operating system installed. You need the image only for a new SD card or after a damaged one. Ask [info@openuc2.com](mailto:info@openuc2.com) for the current version, or see [openUC2 OS](../../components/os/README.md).
 
 ---
 
@@ -63,7 +64,7 @@ Currently, images are hosted externally due to size constraints.
 
 After boot, connect to the WiFi network:
 
-* SSID: `openUC2-XXXX`
+* SSID: `openuc2-<machine name>`
 * Password: `youseetoo`
 
 Open a browser and navigate to:
@@ -83,8 +84,9 @@ The landing page provides:
 * Remote access options
 * Developer tools
 
-**Suggested screenshot placeholder:**
-`[Screenshot: openUC2 landing dashboard]`
+![The landing page of an openUC2 machine](../frame/tutorials/day-1/first-connection/Landing-page-260709.png)
+
+*The landing page. On the miniFRAME it looks the same as on the FRAME shown here.*
 
 ---
 
@@ -141,8 +143,7 @@ The system supports **Tailscale** for secure remote access.
 * Enable via landing page → Remote
 * Allows maintenance, debugging, and remote experiments
 
-**Suggested image placeholder:**
-`[Screenshot: Remote access configuration section]`
+Step by step: [How to set up remote access](../../components/os/guides/day-1/connectivity.md#how-to-set-up-remote-access).
 
 ---
 
@@ -199,7 +200,7 @@ Includes:
 
 ## 14. DPC and Advanced Imaging
 
-For Mini-FRAME systems, the **DPC Controller** can be enabled via the ImSwitch App Manager.
+For miniFRAME systems, the **DPC Controller** can be enabled via the ImSwitch App Manager.
 
 It enables time-synchronized acquisitions using:
 
@@ -210,8 +211,9 @@ It enables time-synchronized acquisitions using:
 
 From these, DPC images are computationally reconstructed.
 
-**Suggested image placeholder:**
-`[Diagram: DPC illumination sequence]`
+![The illumination sequence for DPC](./miniFRAME/miniframe_2_2.gif)
+
+More about this: [DPC module](./01_miniFRAME_DPC.md).
 
 ---
 
@@ -221,7 +223,3 @@ From these, DPC images are computationally reconstructed.
 * Explore ImSwitch workflows
 * Enable remote access
 * Integrate additional UC2 modules
-
-
-
-
