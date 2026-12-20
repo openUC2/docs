@@ -1,0 +1,106 @@
+<!-- New content for https://openuc2.com/coreboxdocs/ (the QR code on the CoreBox leads there). How to put it in: README.md -->
+<style>
+#corebox { max-width: 1140px; margin: 0 auto; padding: 24px 20px 64px; color: #20262e; font-family: stolzl, sans-serif; font-size: 18px; line-height: 1.6; font-weight: 300; }
+#corebox * { box-sizing: border-box; }
+#corebox h1, #corebox h2, #corebox h3 { font-family: inherit; color: #023773; font-weight: 400; line-height: 1.2; margin: 0 0 16px; }
+#corebox h1 { font-size: clamp(34px, 4.6vw, 52px); }
+#corebox h2 { font-size: 30px; margin-top: 56px; }
+#corebox h3 { font-size: 21px; margin-bottom: 8px; }
+#corebox p { margin: 0 0 18px; }
+#corebox img { display: block; width: 100%; height: auto; border-radius: 0; }
+#corebox a { color: #023773; text-decoration: underline; text-decoration-color: #85b918; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+#corebox a:hover { text-decoration-color: #023773; }
+#corebox a.go { display: inline-block; background: #85b918; color: #01224a; padding: 14px 28px; border-radius: 2px; font-weight: 500; text-decoration: none; }
+#corebox a.go:hover { background: #023773; color: #fff; }
+#corebox > input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+#corebox > label { display: inline-block; margin: 0 24px 32px 0; padding: 6px 0; border-bottom: 3px solid transparent; cursor: pointer; font-weight: 400; color: #023773; }
+#corebox > #cb-en:checked ~ [for=cb-en], #corebox > #cb-de:checked ~ [for=cb-de] { border-color: #85b918; }
+#corebox > #cb-en:focus-visible ~ [for=cb-en], #corebox > #cb-de:focus-visible ~ [for=cb-de] { outline: 2px solid #023773; outline-offset: 4px; }
+#corebox > #cb-en:checked ~ .de, #corebox > #cb-de:checked ~ .en { display: none; }
+#corebox .top { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+#corebox ol { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 36px; }
+#corebox li { margin: 0; }
+#corebox li a { display: block; text-decoration: none; }
+#corebox li b { display: block; margin-top: 12px; font-weight: 400; font-size: 20px; line-height: 1.3; }
+#corebox li i { font-style: normal; margin-right: 10px; color: #85b918; }
+#corebox li span { display: block; margin-top: 4px; color: #20262e; font-size: 17px; }
+#corebox li a:hover b { text-decoration: underline; text-decoration-color: #85b918; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+#corebox .more { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin-top: 56px; padding-top: 28px; border-top: 1px solid #d5dae0; }
+#corebox .more p { font-size: 17px; }
+#corebox .end { margin: 20px 0 0; padding-top: 20px; border-top: 1px solid #d5dae0; font-size: 17px; }
+@media (max-width: 767px) {
+  #corebox .top, #corebox .more { grid-template-columns: 1fr; gap: 24px; }
+  #corebox > label { margin-bottom: 20px; }
+  #corebox ol { grid-template-columns: 1fr; gap: 0; }
+  #corebox li { border-top: 1px solid #d5dae0; }
+  #corebox li a { display: grid; grid-template-columns: 116px 1fr; column-gap: 16px; padding: 14px 0; align-content: center; }
+  #corebox li img { grid-row: 1 / 3; align-self: center; }
+  #corebox li b { margin: 0; align-self: end; font-size: 18px; }
+  #corebox li span { font-size: 16px; }
+}
+</style>
+<div id="corebox">
+  <input type="radio" name="cb-lang" id="cb-en" checked><input type="radio" name="cb-lang" id="cb-de">
+  <label for="cb-en" lang="en">English</label><label for="cb-de" lang="de">Deutsch</label>
+
+  <div class="lang en" lang="en">
+    <div class="top">
+      <div>
+        <h1>Build your own microscope</h1>
+        <p>With the CoreBox you build a microscope and use it to photograph things that are too small for your eyes. It takes six experiments to get there, with a picture for every step.</p>
+        <p>You don't need to know anything about optics. You try something out first, and the explanation comes afterwards.</p>
+        <p><a class="go" href="https://docs.openuc2.com/usage/disc/corebox/course/">Start the course</a></p>
+        <p>New to the cubes? <a href="https://docs.openuc2.com/usage/disc/corebox/course/cubes/">This is how they click together.</a></p>
+      </div>
+      <a href="https://docs.openuc2.com/usage/disc/corebox/course/"><img src="https://openuc2.com/wp-content/uploads/2026/12/corebox-microscope.jpg" width="1100" height="1021" alt="The finished microscope: the sample under the torch on the left, the phone on the right"></a>
+    </div>
+
+    <h2>The six experiments</h2>
+    <ol>
+      <li><a href="https://docs.openuc2.com/usage/disc/corebox/course/focal-length/"><img src="https://openuc2.com/wp-content/uploads/2026/12/corebox-1-window.jpg" width="720" height="480" alt="" loading="lazy"><b><i>1</i>The window on the paper</b><span>Where does the image of a lens become sharp?</span></a></li>
+      <li><a href="https://docs.openuc2.com/usage/disc/corebox/course/projector/"><img src="https://openuc2.com/wp-content/uploads/2026/12/corebox-2-projector.jpg" width="720" height="480" alt="" loading="lazy"><b><i>2</i>Your face on the wall</b><span>How does a picture get from the glass to the wall?</span></a></li>
+      <li><a href="https://docs.openuc2.com/usage/disc/corebox/course/telescope/"><img src="https://openuc2.com/wp-content/uploads/2026/12/corebox-3-telescope.jpg" width="720" height="480" alt="" loading="lazy"><b><i>3</i>Two lenses, two telescopes</b><span>Which one turns the world upside down?</span></a></li>
+      <li><a href="https://docs.openuc2.com/usage/disc/corebox/course/microscope/"><img src="https://openuc2.com/wp-content/uploads/2026/12/corebox-4-microscope.jpg" width="720" height="480" alt="" loading="lazy"><b><i>4</i>Turn your telescope around</b><span>What happens if you build it the wrong way round?</span></a></li>
+      <li><a href="https://docs.openuc2.com/usage/disc/corebox/course/phone-microscope/"><img src="https://openuc2.com/wp-content/uploads/2026/12/corebox-5-phone.jpg" width="720" height="480" alt="" loading="lazy"><b><i>5</i>The phone microscope</b><span>How do you show everyone what you see?</span></a></li>
+      <li><a href="https://docs.openuc2.com/usage/disc/corebox/course/challenge/"><img src="https://openuc2.com/wp-content/uploads/2026/12/corebox-6-challenge.jpg" width="720" height="480" alt="" loading="lazy"><b><i>6</i>The challenge</b><span>Go outside. What will you find?</span></a></li>
+    </ol>
+
+    <div class="more">
+      <div><h3>On paper</h3><p>Every experiment is also a small booklet in A4. <a href="https://docs.openuc2.com/usage/disc/corebox/course/#booklets-to-print">Download and print the booklets</a> if you would rather not have a screen on the table.</p></div>
+      <div><h3>For teachers</h3><p>Times, preparation and typical mistakes are on the <a href="https://docs.openuc2.com/usage/disc/corebox/course/teachers/">page for teachers</a>. We also have a teaching concept for the CoreBox (in German). Write to <a href="mailto:hello@openuc2.com">hello@openuc2.com</a> and we will send it to you.</p></div>
+      <div><h3>Older instructions</h3><p>The <a href="https://openuc2.com/wp-content/uploads/2026/07/OpenUC2-CoreBox-Experiments-1-1.pdf">short tutorial</a> is still here as a PDF. The first version of the documentation is in the <a href="https://openuc2.github.io/docs/Toolboxes/DiscoveryCore/ENGLISH/uc2miniboxEN">archive</a>.</p></div>
+    </div>
+    <p class="end">Something doesn't work? Ask in our <a href="https://openuc2.discourse.group">forum</a>. You have a different box? <a href="https://docs.openuc2.com/usage/disc/">Here are all the Discovery boxes.</a></p>
+  </div>
+
+  <div class="lang de" lang="de">
+    <div class="top">
+      <div>
+        <h1>Bau dir dein eigenes Mikroskop</h1>
+        <p>Mit der CoreBox baust du ein Mikroskop und fotografierst damit Dinge, die für deine Augen zu klein sind. Bis dahin sind es sechs Versuche, mit einem Bild für jeden Schritt.</p>
+        <p>Du musst nichts über Optik wissen. Du probierst zuerst etwas aus, die Erklärung kommt danach.</p>
+        <p><a class="go" href="https://docs.openuc2.com/usage/disc/corebox/kurs/">Kurs starten</a></p>
+        <p>Du kennst die Würfel noch nicht? <a href="https://docs.openuc2.com/usage/disc/corebox/kurs/wuerfel/">So steckst du sie zusammen.</a></p>
+      </div>
+      <a href="https://docs.openuc2.com/usage/disc/corebox/kurs/"><img src="https://openuc2.com/wp-content/uploads/2026/12/corebox-microscope.jpg" width="1100" height="1021" alt="Das fertige Mikroskop: links die Probe unter der Lampe, rechts das Handy"></a>
+    </div>
+
+    <h2>Die sechs Versuche</h2>
+    <ol>
+      <li><a href="https://docs.openuc2.com/usage/disc/corebox/kurs/brennweite/"><img src="https://openuc2.com/wp-content/uploads/2026/12/corebox-1-window.jpg" width="720" height="480" alt="" loading="lazy"><b><i>1</i>Das Fenster auf dem Papier</b><span>Wo wird das Bild einer Linse scharf?</span></a></li>
+      <li><a href="https://docs.openuc2.com/usage/disc/corebox/kurs/projektor/"><img src="https://openuc2.com/wp-content/uploads/2026/12/corebox-2-projector.jpg" width="720" height="480" alt="" loading="lazy"><b><i>2</i>Dein Gesicht an der Wand</b><span>Wie kommt ein Bild vom Glas an die Wand?</span></a></li>
+      <li><a href="https://docs.openuc2.com/usage/disc/corebox/kurs/teleskop/"><img src="https://openuc2.com/wp-content/uploads/2026/12/corebox-3-telescope.jpg" width="720" height="480" alt="" loading="lazy"><b><i>3</i>Zwei Linsen, zwei Teleskope</b><span>Welches stellt die Welt auf den Kopf?</span></a></li>
+      <li><a href="https://docs.openuc2.com/usage/disc/corebox/kurs/mikroskop/"><img src="https://openuc2.com/wp-content/uploads/2026/12/corebox-4-microscope.jpg" width="720" height="480" alt="" loading="lazy"><b><i>4</i>Dreh dein Teleskop um</b><span>Was passiert, wenn du falsch herum baust?</span></a></li>
+      <li><a href="https://docs.openuc2.com/usage/disc/corebox/kurs/handy-mikroskop/"><img src="https://openuc2.com/wp-content/uploads/2026/12/corebox-5-phone.jpg" width="720" height="480" alt="" loading="lazy"><b><i>5</i>Das Handy-Mikroskop</b><span>Wie zeigst du allen, was du siehst?</span></a></li>
+      <li><a href="https://docs.openuc2.com/usage/disc/corebox/kurs/challenge/"><img src="https://openuc2.com/wp-content/uploads/2026/12/corebox-6-challenge.jpg" width="720" height="480" alt="" loading="lazy"><b><i>6</i>Die Challenge</b><span>Geh raus. Was findest du?</span></a></li>
+    </ol>
+
+    <div class="more">
+      <div><h3>Auf Papier</h3><p>Jeden Versuch gibt es auch als kleines Heft in A4. <a href="https://docs.openuc2.com/usage/disc/corebox/kurs/#hefte-zum-ausdrucken">Hefte herunterladen und ausdrucken</a>, wenn du lieber ohne Bildschirm baust.</p></div>
+      <div><h3>Für Lehrkräfte</h3><p>Zeiten, Vorbereitung und typische Fehler stehen auf der <a href="https://docs.openuc2.com/usage/disc/corebox/kurs/lehrkraefte/">Seite für Lehrkräfte</a>. Für die CoreBox gibt es auch ein Didaktikkonzept. Schreib an <a href="mailto:hello@openuc2.com">hello@openuc2.com</a>, wir schicken es dir zu.</p></div>
+      <div><h3>Ältere Anleitungen</h3><p>Die <a href="https://openuc2.com/wp-content/uploads/2026/07/CoreBox-Anleitung-Lang.pdf">ausführliche Anleitung</a> gibt es weiterhin als PDF. Die erste Version der Dokumentation liegt im <a href="https://openuc2.github.io/docs/Toolboxes/DiscoveryCore/GERMAN/uc2miniboxDE">Archiv</a>.</p></div>
+    </div>
+    <p class="end">Etwas klappt nicht? Frag in unserem <a href="https://openuc2.discourse.group">Forum</a>. Du hast eine andere Box? <a href="https://docs.openuc2.com/usage/disc/">Hier sind alle Discovery-Boxen</a> (auf Englisch).</p>
+  </div>
+</div>
+<script>if (/^de/i.test(navigator.language || '')) document.getElementById('cb-de').checked = true;</script>
