@@ -14,7 +14,7 @@ With the CoreBox you build a microscope. You use it to photograph things that ar
 
 It takes six experiments to get there. You always try something out first. The explanation comes afterwards.
 
-*Auf Deutsch: [CoreBox-Kurs](../kurs/index.md)*
+*Auf Deutsch: [CoreBox-Kurs](../kurs/index.md) · Looking for the older instructions? They are on the [CoreBox page](../index.md).*
 
 :::info Test version
 

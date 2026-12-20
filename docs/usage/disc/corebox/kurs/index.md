@@ -14,7 +14,7 @@ Mit der CoreBox baust du ein Mikroskop. Damit fotografierst du Dinge, die für d
 
 Bis dahin sind es sechs Versuche. Du probierst immer zuerst etwas aus. Die Erklärung kommt danach.
 
-*In English: [CoreBox course](../course/index.md)*
+*In English: [CoreBox course](../course/index.md) · Du suchst die ältere Anleitung? Sie steht auf der [CoreBox-Seite](../index.md) (Englisch).*
 
 :::info Testversion
 
