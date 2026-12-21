@@ -33,7 +33,7 @@ $$
 I = I_0 \cdot \cos^2 \alpha
 $$
 
-At 0° everything passes, at 90° nothing. At 45° half of the light passes. With the filter in the middle, as in [experiment 2](./2-polarisation.md), this happens twice: ½ · ½ = ¼. Without it, cos² 90° is 0, and it stays dark.
+At 0° everything passes, at 90° nothing. At 45° half of the light passes. With the filter in the middle, as in [experiment 2](./2-polarisation.md), this happens twice: ½ - ½ = ¼. Without it, cos² 90° is 0, and it stays dark.
 
 ## Rings
 

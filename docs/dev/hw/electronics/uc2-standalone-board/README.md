@@ -21,7 +21,7 @@ The controller for the Discovery boxes and for any small setup that does not nee
 | Light | 3 × ZXLD1360 constant-current drivers up to 800 mA, laser header with 4 PWM lines, NeoPixel header |
 | Supply | 12 V DC barrel jack |
 | Firmware | `UC2_canopen_standalone_v4` or `UC2_4`, see [Firmware](#firmware) |
-| Sources | [KiCad project](https://github.com/openUC2/FRAME-electronics-hardware/tree/main/kicad/mainboard) · [schematic PDF](https://github.com/openUC2/FRAME-electronics-hardware/blob/main/kicad/mainboard/OUTPUTS/for-humans/mainboard.pdf) {/* · <a href={require("./ibom-mainboard.html")} target="_blank">iBOM</a> */} |
+| Sources | [KiCad project](https://github.com/openUC2/FRAME-electronics-hardware/tree/main/kicad/mainboard) - [schematic PDF](https://github.com/openUC2/FRAME-electronics-hardware/blob/main/kicad/mainboard/OUTPUTS/for-humans/mainboard.pdf) {/* - <a href={require("./ibom-mainboard.html")} target="_blank">iBOM</a> */} |
 
 The quickest reference is the board itself: every jack is labelled on the silkscreen. The most complete one is the schematic, which is full of the designer's notes.
 

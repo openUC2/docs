@@ -101,7 +101,7 @@ ax.plot([11.5] * 6, np.linspace(0.25, 0.65, 6), "s", color="#2bff3a", ms=4)
 ax.text(11.65, 0.45, "image", va="center")
 ax.text(11.65, 0, "zero order", va="center")
 ax.annotate("", (5.04, -0.85), (11.5, -0.85), arrowprops=dict(arrowstyle="<->"))
-ax.text(8.3, -1.0, "d  (image period = λ·d / pixel pitch)", ha="center", va="top")
+ax.text(8.3, -1.0, "d  (image period = λ-d / pixel pitch)", ha="center", va="top")
 ax.text(3.3, 1.25, "beam expander: lens 2 slightly farther than f1 + f2\n→ the beam focuses on the wall",
         ha="center", va="center")
 ax.set_xlim(-0.2, 13.2)

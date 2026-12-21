@@ -1,11 +1,11 @@
 ---
 title: "Experiment 4: Turn your telescope around"
-sidebar_label: 4 · Turn your telescope around
+sidebar_label: 4 - Turn your telescope around
 sidebar_position: 4
 description: A telescope used the other way round is a microscope. First with lenses only, then with a real objective.
 ---
 
-# 4 · Turn your telescope around
+# 4 - Turn your telescope around
 
 ![The telescope turned around: torch and sample on the left, the eyepiece on the right](../kurs/img/v4_titel.webp)
 

@@ -1,11 +1,11 @@
 ---
 title: "Versuch 4: Dreh dein Teleskop um"
-sidebar_label: 4 · Dreh dein Teleskop um
+sidebar_label: 4 - Dreh dein Teleskop um
 sidebar_position: 4
 description: Ein Teleskop, andersherum benutzt, ist ein Mikroskop. Erst nur mit Linsen, dann mit einem echten Objektiv.
 ---
 
-# 4 · Dreh dein Teleskop um
+# 4 - Dreh dein Teleskop um
 
 ![Das umgedrehte Teleskop: links Lampe und Probe, rechts das Okular](./img/v4_titel.webp)
 

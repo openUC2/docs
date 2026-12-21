@@ -70,7 +70,7 @@ to wherever you store images.
 - **GIFs are palette-optimised** (~0.5–4.4 MB each). If you need them even smaller for the
   web, lower the `colors=` / `scale=` values in the optimisation step, or cut frame count.
 - **Physics conventions:** the hologram figures use the same Fresnel propagator as the
-  ImSwitch `InLineHoloController` (`E₀ = √I`, kernel `exp(iπλ·dz·(fx²+fy²))`), red laser
+  ImSwitch `InLineHoloController` (`E₀ = √I`, kernel `exp(iπλ-dz-(fx²+fy²))`), red laser
   λ = 650 nm, pixel size 4 µm, focus at z = 3 mm. Edit `_HOLO_*` in the script to match
   your real numbers.
 - **Style** is set once at the top of the script (`NAVY/TEAL/CORAL/AMBER`, `FIELD_CMAP`).
@@ -114,10 +114,10 @@ direct spectrum→visibility (Wiener–Khinchin) calculation for the coherence v
 ### The physics these answer (for the master student / teacher notes)
 
 - **Talbot carpet** (grating panel): a periodic object self-images at the Talbot distance
-  `z_T = 2·d²/λ`, with fractional copies in between — that repeating diamond pattern.
+  `z_T = 2-d²/λ`, with fractional copies in between — that repeating diamond pattern.
 - **Why contrast beats with side-modes:** two wavelengths `λ₀ ± Δλ/2` produce two fringe
   systems that drift in and out of step. Their combined visibility is
-  `|cos(π·Δλ·OPD/λ₀²)|`, which collapses to zero and revives every
+  `|cos(π-Δλ-OPD/λ₀²)|`, which collapses to zero and revives every
   `OPD = λ₀²/Δλ`. For λ₀ = 650 nm and Δλ = 0.3 nm that revival period is ≈ **1.4 mm** of
   path difference — exactly the periodic fading you can see on a multi-mode diode laser.
 - **Broadband → short coherence length:** the visibility is the Fourier transform of the

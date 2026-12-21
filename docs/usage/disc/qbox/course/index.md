@@ -36,43 +36,43 @@ Touch mirrors, lenses and filters only at the edge.
 
 - [![](./img/q1_titel.webp)](./1-slits.md)
 
-  **1 · [Light makes stripes](./1-slits.md)**
+  **1 - [Light makes stripes](./1-slits.md)**
 
   Two slits. Why are there more than two lines?
 
 - [![](./img/q2_titel.webp)](./2-polarisation.md)
 
-  **2 · [The filter that makes it brighter](./2-polarisation.md)**
+  **2 - [The filter that makes it brighter](./2-polarisation.md)**
 
   Two filters make it dark. And three?
 
 - [![](./img/q3_titel.webp)](./3-michelson.md)
 
-  **3 · [A ruler made of light](./3-michelson.md)**
+  **3 - [A ruler made of light](./3-michelson.md)**
 
   Can you bend a thick plate with one finger?
 
 - [![](./img/q4_titel.webp)](./4-mach-zehnder.md)
 
-  **4 · [Two ways, two screens](./4-mach-zehnder.md)**
+  **4 - [Two ways, two screens](./4-mach-zehnder.md)**
 
   Where does the light go when it is dark?
 
 - [![](./img/q5_titel.webp)](./5-quantum-eraser.md)
 
-  **5 · [The quantum eraser](./5-quantum-eraser.md)**
+  **5 - [The quantum eraser](./5-quantum-eraser.md)**
 
   Can you bring back stripes that are gone?
 
 - [![](./img/q6_titel.webp)](./6-secret-key.md)
 
-  **6 · [The secret key](./6-secret-key.md)**
+  **6 - [The secret key](./6-secret-key.md)**
 
   How do you notice that someone is listening?
 
 - [![](./img/q7_titel.webp)](./7-diamond.md)
 
-  **7 · [The diamond that feels magnets](./7-diamond.md)**
+  **7 - [The diamond that feels magnets](./7-diamond.md)**
 
   What does a diamond know about magnets?
 

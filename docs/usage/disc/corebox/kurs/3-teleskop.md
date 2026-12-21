@@ -1,11 +1,11 @@
 ---
 title: "Versuch 3: Zwei Linsen, zwei Teleskope"
-sidebar_label: 3 · Zwei Linsen, zwei Teleskope
+sidebar_label: 3 - Zwei Linsen, zwei Teleskope
 sidebar_position: 3
 description: Du baust zwei Teleskope aus je zwei Linsen und findest heraus, welches die Welt auf den Kopf stellt.
 ---
 
-# 3 · Zwei Linsen, zwei Teleskope
+# 3 - Zwei Linsen, zwei Teleskope
 
 ![Das lange Teleskop: vorne eine Linse, hinten eine Linse, dazwischen nur Luft](./img/v3_titel.webp)
 

@@ -599,7 +599,7 @@ If you want this to live nicely in a wiki, split into pages:
 
 ---
 
-[1]: https://github.com/platformio/platform-espressif32/issues/214?utm_source=chatgpt.com "Wrong default port for ESP32 OTA · Issue #214"
+[1]: https://github.com/platformio/platform-espressif32/issues/214?utm_source=chatgpt.com "Wrong default port for ESP32 OTA - Issue #214"
 [2]: https://docs.platformio.org/en/latest/platforms/espressif32.html "Espressif 32 — PlatformIO latest documentation"
 [3]: https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/ota.html "Over The Air Updates (OTA) - ESP32 -  — ESP-IDF Programming Guide v5.5.2 documentation"
 [4]: https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/esp_https_ota.html?utm_source=chatgpt.com "ESP HTTPS OTA - ESP32"

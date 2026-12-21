@@ -39,31 +39,31 @@
   <rect x="970" y="101" width="26" height="15" rx="3" class="same"/>
   <text x="1004" y="113" class="small">unchanged</text>
   <line x1="1095" y1="108" x2="1121" y2="108" class="link"/>
-  <text x="1129" y="113" class="small">existing link · no new wires</text>
+  <text x="1129" y="113" class="small">existing link - no new wires</text>
 
   <!-- ============================ PANEL A ============================ -->
-  <text x="40" y="118" class="panel">A · Signal path</text>
+  <text x="40" y="118" class="panel">A - Signal path</text>
 
   <!-- Raspberry Pi / ImSwitch -->
   <rect x="40" y="150" width="330" height="180" rx="6" class="changed"/>
-  <text x="56" y="176" class="btitle">Raspberry Pi · ImSwitch</text>
+  <text x="56" y="176" class="btitle">Raspberry Pi - ImSwitch</text>
   <text x="56" y="204" class="tx">StageMapController: strobe sweep mode</text>
   <text x="56" y="226" class="tx">HikCamManager: trigger index, window W</text>
   <text x="56" y="248" class="tx">ESP32 managers: sweep and strobe calls</text>
   <circle cx="66" cy="280" r="10" fill="#0e7490"/><text x="66" y="284" class="stepn">5</text>
   <text x="84" y="284" class="tx">pair frames by trigger index,</text>
-  <text x="84" y="304" class="tx">place each frame at x + v·D</text>
+  <text x="84" y="304" class="tx">place each frame at x + v-D</text>
 
   <!-- HIK camera -->
   <rect x="40" y="390" width="330" height="120" rx="6" class="changed"/>
-  <text x="56" y="416" class="btitle">HIK camera · rolling shutter</text>
+  <text x="56" y="416" class="btitle">HIK camera - rolling shutter</text>
   <text x="56" y="442" class="tx">Line0 external trigger, rising edge</text>
   <text x="56" y="464" class="tx">exposure = window W, not the flash</text>
   <text x="56" y="486" class="tx">global reset release, if available</text>
 
   <!-- CAN HAT master -->
   <rect x="470" y="150" width="380" height="200" rx="6" class="changed"/>
-  <text x="486" y="176" class="btitle">CAN HAT master · ESP32</text>
+  <text x="486" y="176" class="btitle">CAN HAT master - ESP32</text>
   <text x="486" y="194" class="bsub">UC2_canopen_master</text>
   <circle cx="496" cy="222" r="10" fill="#0e7490"/><text x="496" y="226" class="stepn">1</text>
   <text x="514" y="226" class="tx">Sweep task: frame tick, queue SYNC 0x080</text>
@@ -76,24 +76,24 @@
 
   <!-- Motor X node -->
   <rect x="930" y="150" width="250" height="200" rx="6" class="changed"/>
-  <text x="946" y="176" class="btitle">Motor X · node 11</text>
+  <text x="946" y="176" class="btitle">Motor X - node 11</text>
   <text x="946" y="194" class="bsub">UC2_canopen_slave_motor</text>
   <circle cx="956" cy="222" r="10" fill="#0e7490"/><text x="956" y="226" class="stepn">4</text>
   <text x="974" y="226" class="tx">SYNC seen in CAN task:</text>
   <text x="974" y="244" class="tx">latch the step count</text>
-  <text x="946" y="276" class="mono">TPDO3 · COB-ID 0x380+node</text>
+  <text x="946" y="276" class="mono">TPDO3 - COB-ID 0x380+node</text>
   <text x="946" y="298" class="tx">position + SYNC count</text>
   <text x="946" y="320" class="tx">no inhibit time</text>
 
   <!-- Illumination node -->
   <rect x="1210" y="150" width="250" height="200" rx="6" class="changed"/>
-  <text x="1226" y="176" class="btitle">Illumination · node 30</text>
+  <text x="1226" y="176" class="btitle">Illumination - node 30</text>
   <text x="1226" y="194" class="bsub">UC2_canopen_slave_led</text>
   <circle cx="1236" cy="222" r="10" fill="#0e7490"/><text x="1236" y="226" class="stepn">3</text>
   <text x="1254" y="226" class="tx">SYNC seen in CAN task:</text>
   <text x="1254" y="244" class="tx">arm a hardware timer</text>
   <text x="1226" y="276" class="tx">LED on after D, off after w</text>
-  <text x="1226" y="298" class="tx">GPIO4 · LED driver · power LED</text>
+  <text x="1226" y="298" class="tx">GPIO4 - LED driver - power LED</text>
   <text x="1226" y="320" class="tx">PWM detached while strobing</text>
 
   <!-- links -->
@@ -102,7 +102,7 @@
   <text x="420" y="231" class="small" text-anchor="middle">JSON</text>
 
   <line x1="205" y1="330" x2="205" y2="390" class="link"/>
-  <text x="215" y="364" class="small">USB3 · frames + trigger index</text>
+  <text x="215" y="364" class="small">USB3 - frames + trigger index</text>
 
   <path d="M540,350 V450 H370" class="link"/>
   <text x="455" y="468" class="small" text-anchor="middle">trigger wire</text>
@@ -113,16 +113,16 @@
   <line x1="660" y1="350" x2="660" y2="440" class="link"/>
   <line x1="1055" y1="350" x2="1055" y2="440" class="link"/>
   <line x1="1335" y1="350" x2="1335" y2="440" class="link"/>
-  <text x="680" y="464" class="small">CAN bus · 500 kbit/s · SYNC = COB-ID 0x080, no data</text>
+  <text x="680" y="464" class="small">CAN bus - 500 kbit/s - SYNC = COB-ID 0x080, no data</text>
 
   <line x1="1195" y1="440" x2="1195" y2="482" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/>
   <rect x="930" y="482" width="530" height="40" rx="6" class="same"/>
-  <text x="1195" y="507" class="small" text-anchor="middle">Motor Y, Z · laser node · galvo: receive SYNC, nothing changes</text>
+  <text x="1195" y="507" class="small" text-anchor="middle">Motor Y, Z - laser node - galvo: receive SYNC, nothing changes</text>
 
   <line x1="40" y1="550" x2="1460" y2="550" stroke="#e2e8f0" stroke-width="1.5"/>
 
   <!-- ============================ PANEL B ============================ -->
-  <text x="40" y="584" class="panel">B · One frame on the time axis · not to scale</text>
+  <text x="40" y="584" class="panel">B - One frame on the time axis - not to scale</text>
 
   <!-- t0 -->
   <line x1="440" y1="596" x2="440" y2="1000" stroke="#0f172a" stroke-width="1" stroke-dasharray="5 4"/>
@@ -130,11 +130,11 @@
 
   <!-- lane labels -->
   <text x="250" y="634" class="lane">CAN bus</text>
-  <text x="250" y="700" class="lane">Camera trigger · HAT</text>
+  <text x="250" y="700" class="lane">Camera trigger - HAT</text>
   <text x="250" y="796" class="lane">Sensor rows</text>
   <text x="250" y="814" class="lane">rolling shutter</text>
-  <text x="250" y="918" class="lane">Power LED · node 30</text>
-  <text x="250" y="968" class="lane">Motor X latch · node 11</text>
+  <text x="250" y="918" class="lane">Power LED - node 30</text>
+  <text x="250" y="968" class="lane">Motor X latch - node 11</text>
 
   <!-- L1: SYNC frame -->
   <line x1="270" y1="630" x2="1440" y2="630" class="idle"/>
@@ -175,7 +175,7 @@
   <!-- L5: position latch -->
   <line x1="270" y1="975" x2="1440" y2="975" class="idle"/>
   <circle cx="450" cy="975" r="5" fill="#0e7490"/>
-  <text x="466" y="966" class="small">latch x at t₀ + ε<tspan font-size="9" dy="3">s</tspan><tspan dy="-3">, frame placed at x + v·D</tspan></text>
+  <text x="466" y="966" class="small">latch x at t₀ + ε<tspan font-size="9" dy="3">s</tspan><tspan dy="-3">, frame placed at x + v-D</tspan></text>
 
   <!-- time axis -->
   <line x1="270" y1="1002" x2="1432" y2="1002" stroke="#475569" stroke-width="1.2" marker-end="url(#arrow)"/>

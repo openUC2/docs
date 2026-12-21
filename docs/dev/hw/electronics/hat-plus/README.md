@@ -22,7 +22,7 @@ The mainboard of the FRAME. It plugs onto the 40-pin header of a Raspberry Pi 5 
 | Firmware | `UC2_canopen_master`, in the [web flasher](../flashing.md) as "HAT+ ESP32 (CAN master)" |
 | CAN node | 1 |
 | Serial | 921600 baud, on USB-C and in parallel on the Pi's UART (pins 8 / 10) |
-| Sources | [KiCad project](https://github.com/openUC2/FRAME-electronics-hardware/tree/main/kicad/hatplus-for-raspberrypi-5) · [schematic PDF](https://github.com/openUC2/FRAME-electronics-hardware/blob/main/kicad/hatplus-for-raspberrypi-5/OUTPUTS/for-humans/hatplus-for-raspberrypi-5.pdf) {/* · <a href={require("./ibom-hatplus-for-raspberrypi-5.html")} target="_blank">iBOM (Rev. F)</a> */} |
+| Sources | [KiCad project](https://github.com/openUC2/FRAME-electronics-hardware/tree/main/kicad/hatplus-for-raspberrypi-5) - [schematic PDF](https://github.com/openUC2/FRAME-electronics-hardware/blob/main/kicad/hatplus-for-raspberrypi-5/OUTPUTS/for-humans/hatplus-for-raspberrypi-5.pdf) {/* - <a href={require("./ibom-hatplus-for-raspberrypi-5.html")} target="_blank">iBOM (Rev. F)</a> */} |
 
 The detailed description, section by section (power path, emergency stop, sensors, buzzer, Linux setup, solder jumpers), is on the [v2 page](./v2/README.md). The first series is documented under [v1](./v1/README.md).
 

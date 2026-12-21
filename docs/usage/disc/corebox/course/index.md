@@ -32,37 +32,37 @@ Three rules apply to every experiment. Never look at the sun, not through a lens
 
 - [![](../kurs/img/v1_titel.webp)](./1-focal-length.md)
 
-  **1 · [The window on the paper](./1-focal-length.md)**
+  **1 - [The window on the paper](./1-focal-length.md)**
 
   Where does the image of a lens become sharp?
 
 - [![](../kurs/img/v2_titel.webp)](./2-projector.md)
 
-  **2 · [Your face on the wall](./2-projector.md)**
+  **2 - [Your face on the wall](./2-projector.md)**
 
   How does a picture get from the glass to the wall?
 
 - [![](../kurs/img/v3_titel.webp)](./3-telescope.md)
 
-  **3 · [Two lenses, two telescopes](./3-telescope.md)**
+  **3 - [Two lenses, two telescopes](./3-telescope.md)**
 
   Which one turns the world upside down?
 
 - [![](../kurs/img/v4_titel.webp)](./4-microscope.md)
 
-  **4 · [Turn your telescope around](./4-microscope.md)**
+  **4 - [Turn your telescope around](./4-microscope.md)**
 
   What happens if you build it the wrong way round?
 
 - [![](../kurs/img/v5_titel.webp)](./5-phone-microscope.md)
 
-  **5 · [The phone microscope](./5-phone-microscope.md)**
+  **5 - [The phone microscope](./5-phone-microscope.md)**
 
   How do you show everyone what you see?
 
 - [![](../kurs/img/c_proben.webp)](./6-challenge.md)
 
-  **6 · [The challenge](./6-challenge.md)**
+  **6 - [The challenge](./6-challenge.md)**
 
   Go outside. What will you find?
 

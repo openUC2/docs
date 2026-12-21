@@ -32,37 +32,37 @@ Drei Regeln gelten bei jedem Versuch. Schau nie in die Sonne, auch nicht durch e
 
 - [![](./img/v1_titel.webp)](./1-brennweite.md)
 
-  **1 · [Das Fenster auf dem Papier](./1-brennweite.md)**
+  **1 - [Das Fenster auf dem Papier](./1-brennweite.md)**
 
   Wo wird das Bild einer Linse scharf?
 
 - [![](./img/v2_titel.webp)](./2-projektor.md)
 
-  **2 · [Dein Gesicht an der Wand](./2-projektor.md)**
+  **2 - [Dein Gesicht an der Wand](./2-projektor.md)**
 
   Wie kommt ein Bild vom Glas an die Wand?
 
 - [![](./img/v3_titel.webp)](./3-teleskop.md)
 
-  **3 · [Zwei Linsen, zwei Teleskope](./3-teleskop.md)**
+  **3 - [Zwei Linsen, zwei Teleskope](./3-teleskop.md)**
 
   Welches stellt die Welt auf den Kopf?
 
 - [![](./img/v4_titel.webp)](./4-mikroskop.md)
 
-  **4 · [Dreh dein Teleskop um](./4-mikroskop.md)**
+  **4 - [Dreh dein Teleskop um](./4-mikroskop.md)**
 
   Was passiert, wenn du falsch herum baust?
 
 - [![](./img/v5_titel.webp)](./5-handy-mikroskop.md)
 
-  **5 · [Das Handy-Mikroskop](./5-handy-mikroskop.md)**
+  **5 - [Das Handy-Mikroskop](./5-handy-mikroskop.md)**
 
   Wie zeigst du allen, was du siehst?
 
 - [![](./img/c_proben.webp)](./6-challenge.md)
 
-  **6 · [Die Challenge](./6-challenge.md)**
+  **6 - [Die Challenge](./6-challenge.md)**
 
   Geh raus. Was findest du?
 

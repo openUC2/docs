@@ -19,7 +19,7 @@ Six experiments from the first lens to a microscope with your phone. Picture by 
 
 [Start the course](./course/index.md) [Kurs auf Deutsch](./kurs/index.md)
 
-[Booklets to print](./course/index.md#booklets-to-print) · [Hefte zum Ausdrucken](./kurs/index.md#hefte-zum-ausdrucken) · [For teachers](./course/9-teachers.md)
+[Booklets to print](./course/index.md#booklets-to-print) - [Hefte zum Ausdrucken](./kurs/index.md#hefte-zum-ausdrucken) - [For teachers](./course/9-teachers.md)
 
 </div>
 

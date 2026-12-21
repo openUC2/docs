@@ -1,11 +1,11 @@
 ---
 title: "Experiment 6: The challenge"
-sidebar_label: 6 · The challenge
+sidebar_label: 6 - The challenge
 sidebar_position: 6
 description: Go outside, collect samples, make them big and show your pictures.
 ---
 
-# 6 · The challenge
+# 6 - The challenge
 
 <div className="paar">
 

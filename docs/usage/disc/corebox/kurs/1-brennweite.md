@@ -1,11 +1,11 @@
 ---
 title: "Versuch 1: Das Fenster auf dem Papier"
-sidebar_label: 1 · Das Fenster auf dem Papier
+sidebar_label: 1 - Das Fenster auf dem Papier
 sidebar_position: 1
 description: Du findest die Brennweite einer Linse, ganz ohne Formel. Mit einem Fenster, einem Blatt Papier und drei Würfeln.
 ---
 
-# 1 · Das Fenster auf dem Papier
+# 1 - Das Fenster auf dem Papier
 
 ![Das Fenster erscheint hinter der Linse auf einem Blatt Papier](./img/v1_titel.webp)
 

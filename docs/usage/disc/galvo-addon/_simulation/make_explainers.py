@@ -133,9 +133,9 @@ def principle():
         s.line(xa + 2, 300, xb - 2, 300, col=INK, w=1, arrow="arr")
         s.line(xb - 2, 300, xa + 2, 300, col=INK, w=1, arrow="arr")
         s.text((xa + xb) / 2, 316, lab, 12, anchor="middle")
-    s.text(20, 346, "Angle at the pupil: θ_BFP = θ_galvo · f_SL / f_TL", 12)
-    s.text(350, 346, "Field at the sample: FOV ≈ 2 f_obj · θ_BFP", 12)
-    s.text(650, 346, "Beam in the pupil: D_BFP = D_galvo · f_TL / f_SL", 12)
+    s.text(20, 346, "Angle at the pupil: θ_BFP = θ_galvo - f_SL / f_TL", 12)
+    s.text(350, 346, "Field at the sample: FOV ≈ 2 f_obj - θ_BFP", 12)
+    s.text(650, 346, "Beam in the pupil: D_BFP = D_galvo - f_TL / f_SL", 12)
     s.text(20, 368, "Galvo and BFP are conjugate: the beam pivots there and does not walk. Intermediate image and sample "
                     "are conjugate: the spot moves there.", 11, col="#444")
     s.text(20, 384, "θ_galvo is the optical angle, twice the mirror's mechanical angle.", 11, col="#444")

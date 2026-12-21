@@ -1,11 +1,11 @@
 ---
 title: "Experiment 5: The quantum eraser"
-sidebar_label: 5 · The quantum eraser
+sidebar_label: 5 - The quantum eraser
 sidebar_position: 5
 description: You mark the two ways of the light and the stripes disappear. Then you erase the mark and they come back.
 ---
 
-# 5 · The quantum eraser
+# 5 - The quantum eraser
 
 ![The Mach-Zehnder interferometer with three filter cubes](./img/q5_titel.webp)
 

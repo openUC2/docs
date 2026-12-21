@@ -44,9 +44,9 @@
 <line x1='622.0' y1='300.0' x2='898.0' y2='300.0' stroke='#1f2328' stroke-width='1' stroke-opacity='1.0' marker-end='url(#arr)' stroke-linecap='round'/>
 <line x1='898.0' y1='300.0' x2='622.0' y2='300.0' stroke='#1f2328' stroke-width='1' stroke-opacity='1.0' marker-end='url(#arr)' stroke-linecap='round'/>
 <text x='760.0' y='316.0' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#1f2328' text-anchor='middle' font-weight='normal'>f_TL</text>
-<text x='20.0' y='346.0' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#1f2328' text-anchor='start' font-weight='normal'>Angle at the pupil: θ_BFP = θ_galvo · f_SL / f_TL</text>
-<text x='350.0' y='346.0' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#1f2328' text-anchor='start' font-weight='normal'>Field at the sample: FOV ≈ 2 f_obj · θ_BFP</text>
-<text x='650.0' y='346.0' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#1f2328' text-anchor='start' font-weight='normal'>Beam in the pupil: D_BFP = D_galvo · f_TL / f_SL</text>
+<text x='20.0' y='346.0' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#1f2328' text-anchor='start' font-weight='normal'>Angle at the pupil: θ_BFP = θ_galvo - f_SL / f_TL</text>
+<text x='350.0' y='346.0' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#1f2328' text-anchor='start' font-weight='normal'>Field at the sample: FOV ≈ 2 f_obj - θ_BFP</text>
+<text x='650.0' y='346.0' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#1f2328' text-anchor='start' font-weight='normal'>Beam in the pupil: D_BFP = D_galvo - f_TL / f_SL</text>
 <text x='20.0' y='368.0' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#444' text-anchor='start' font-weight='normal'>Galvo and BFP are conjugate: the beam pivots there and does not walk. Intermediate image and sample are conjugate: the spot moves there.</text>
 <text x='20.0' y='384.0' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#444' text-anchor='start' font-weight='normal'>θ_galvo is the optical angle, twice the mirror's mechanical angle.</text>
 </svg>

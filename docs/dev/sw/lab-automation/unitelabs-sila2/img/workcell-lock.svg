@@ -22,12 +22,12 @@
   <line x1="300" y1="80" x2="696" y2="80" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
   <text x="498" y="70" font-size="13" text-anchor="middle" fill="#222">LockServer(id, timeout)</text>
   <line x1="700" y1="124" x2="304" y2="124" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
-  <text x="498" y="114" font-size="13" text-anchor="middle" fill="#222">UnlockServer(id) · timeout · releaseWorkcellLock</text>
+  <text x="498" y="114" font-size="13" text-anchor="middle" fill="#222">UnlockServer(id) - timeout - releaseWorkcellLock</text>
 
   <!-- what the UI may do while locked -->
   <text x="40" y="214" font-size="15" fill="#222" font-weight="bold">While locked, the ImSwitch HTTP API (UI, scripts) gets</text>
   <rect x="40" y="232" width="440" height="160" rx="6" fill="#eef7ee" stroke="#3a8a3a"/>
-  <text x="60" y="260" font-size="15" fill="#225522" font-weight="bold">200 · open</text>
+  <text x="60" y="260" font-size="15" fill="#225522" font-weight="bold">200 - open</text>
   <text x="60" y="288" font-size="13" fill="#333">get… is… list… read…   (positions, images, status)</text>
   <text x="60" y="312" font-size="13" fill="#333">stop… cancel… abort… force…   (an operator can always stop)</text>
   <text x="60" y="336" font-size="13" fill="#333">live stream (mjpeg), downloads, the UI itself</text>

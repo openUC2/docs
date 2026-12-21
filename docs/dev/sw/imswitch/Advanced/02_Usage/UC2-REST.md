@@ -1,6 +1,6 @@
 # Connect ImSwitch to UC2 electronics
 
-*How-to. ImSwitch reaches the UC2 boards through one entry in `rs232devices` of the setup JSON. The stage, laser and LED-matrix managers point to that entry by name with `rs232device`. Background: [Serial & CANopen interface](../../../interface/index.md) · [Architecture](../../../interface/explanation/architecture.md).*
+*How-to. ImSwitch reaches the UC2 boards through one entry in `rs232devices` of the setup JSON. The stage, laser and LED-matrix managers point to that entry by name with `rs232device`. Background: [Serial & CANopen interface](../../../interface/index.md) - [Architecture](../../../interface/explanation/architecture.md).*
 
 | Path | Connection manager | Device managers | Python package |
 |---|---|---|---|

@@ -15,7 +15,7 @@ export default function ChangeHistory({commits}) {
           <section key={c.hash} className="margin-bottom--lg">
             <h3 style={{marginBottom: '0.25rem'}}>{c.subject}</h3>
             <small>
-              {c.date.slice(0, 16).replace('T', ' ')} · {c.author} ·{' '}
+              {c.date.slice(0, 16).replace('T', ' ')} - {c.author} -{' '}
               <a href={REPO + c.hash}>{c.hash.slice(0, 7)}</a>
             </small>
             <ul>

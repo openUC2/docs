@@ -16,7 +16,7 @@ A light source for the Discovery boxes that needs nothing but a USB-C charger or
 | Input | USB-C, 5 V. Only power is taken, there is no data connection. |
 | Driver | PAM2804, synchronous step-down, constant current |
 | Output | one LED die (forward voltage up to 4.4 V), 53 to 800 mA, max. about 3.5 W |
-| Sources | [KiCad project](https://github.com/openUC2/FRAME-electronics-hardware/tree/main/kicad/standalone-usb-starled-driver) · [schematic PDF](https://github.com/openUC2/FRAME-electronics-hardware/blob/main/kicad/standalone-usb-starled-driver/OUTPUTS/for-humans/standalone-usb-starled-driver.pdf) {/* · <a href={require("./ibom-standalone-usb-starled-driver.html")} target="_blank">iBOM</a> */} |
+| Sources | [KiCad project](https://github.com/openUC2/FRAME-electronics-hardware/tree/main/kicad/standalone-usb-starled-driver) - [schematic PDF](https://github.com/openUC2/FRAME-electronics-hardware/blob/main/kicad/standalone-usb-starled-driver/OUTPUTS/for-humans/standalone-usb-starled-driver.pdf) {/* - <a href={require("./ibom-standalone-usb-starled-driver.html")} target="_blank">iBOM</a> */} |
 
 ## Connectors
 

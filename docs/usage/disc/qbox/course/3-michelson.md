@@ -1,11 +1,11 @@
 ---
 title: "Experiment 3: A ruler made of light"
-sidebar_label: 3 · A ruler made of light
+sidebar_label: 3 - A ruler made of light
 sidebar_position: 3
 description: You build a Michelson interferometer and see a solid plate bend under your finger.
 ---
 
-# 3 · A ruler made of light
+# 3 - A ruler made of light
 
 ![Michelson interferometer: laser, lens, beam splitter, two mirrors, green rings on the screen](./img/q3_titel.webp)
 

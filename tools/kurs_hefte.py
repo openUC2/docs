@@ -322,7 +322,7 @@ def booklet(nr, tmp):
     for k, name in enumerate(h["md"]):
         doc = page_html(name); doc.heft = {nr}
         if not title:                                               # cover from the top of the page
-            h1 = doc.find("h1"); title = re.sub(r"^\d · ", "", h1.get_text()); hook = ""
+            h1 = doc.find("h1"); title = re.sub(r"^\d - ", "", h1.get_text()); hook = ""
             for el in list(h1.find_next_siblings()):
                 if el.name == "h2":
                     break
@@ -339,11 +339,11 @@ def booklet(nr, tmp):
             doc.find("h1")["class"] = "neu"
         for_print(doc, tmp)
         body += str(doc)
-    label = title if nr == "L" else f"{W['booklet']} {nr} · {title}"
+    label = title if nr == "L" else f"{W['booklet']} {nr} - {title}"
     css = CSS.replace("FONTS", FONTS.as_uri()).replace("FOOTER", label.replace('"', "'"))
     katex = (ROOT / "node_modules/katex/dist/katex.min.css").as_uri()
     top = cover(nr, title, hook if hook.startswith("<") else f"<p>{html.escape(hook)}</p>", picture(image, tmp), h.get("full"))
-    page = lambda extra: (f'<!doctype html><html lang="{W["lang"]}"><head><meta charset="utf-8"><title>{W["series"]} · {html.escape(label)}</title>'
+    page = lambda extra: (f'<!doctype html><html lang="{W["lang"]}"><head><meta charset="utf-8"><title>{W["series"]} - {html.escape(label)}</title>'
                           f'<link rel="stylesheet" href="{katex}"><style>{css}</style></head><body>{top}<main>{body}</main>{extra}</body></html>')
     out = W["kurs"] / W["out"] / (h["pdf"] + ".pdf"); out.parent.mkdir(exist_ok=True)
     pages = to_pdf(page(""), out, tmp, nr)

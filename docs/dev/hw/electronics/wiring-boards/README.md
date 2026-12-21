@@ -27,7 +27,7 @@ The "CAN extension board". A CAN bus should be a line with short stubs, and the 
 | Outputs | 8 × JST XH 4. Six on the front, two facing the inside of the machine. |
 | Protection | TVS diodes on 12 V and on both CAN lines |
 | LEDs | green: 12 V present and above threshold. Red: 12 V present. |
-| Sources | [KiCad project](https://github.com/openUC2/FRAME-electronics-hardware/tree/main/kicad/XH-connector-hub) · [schematic PDF](https://github.com/openUC2/FRAME-electronics-hardware/blob/main/kicad/XH-connector-hub/OUTPUTS/for-humans/XH-connector-hub.pdf) {/* · <a href={require("./ibom-XH-connector-hub.html")} target="_blank">iBOM</a> */} |
+| Sources | [KiCad project](https://github.com/openUC2/FRAME-electronics-hardware/tree/main/kicad/XH-connector-hub) - [schematic PDF](https://github.com/openUC2/FRAME-electronics-hardware/blob/main/kicad/XH-connector-hub/OUTPUTS/for-humans/XH-connector-hub.pdf) {/* - <a href={require("./ibom-XH-connector-hub.html")} target="_blank">iBOM</a> */} |
 
 | Jumper | When closed |
 |---|---|
@@ -44,7 +44,7 @@ Up to Rev. D there was a seventh front port. It was removed to make the back por
 
 Six XH 4 jacks, all in parallel, on a board small enough to sit inside a module. For places where a few satellites share one cable run. Rev. G, 2026-01-27. Termination: JP501 on the front or JP502 on the back, either one closes the same 120 Ω.
 
-[KiCad project](https://github.com/openUC2/FRAME-electronics-hardware/tree/main/kicad/XH-connector-hub-miniaturized) · [schematic PDF](https://github.com/openUC2/FRAME-electronics-hardware/blob/main/kicad/XH-connector-hub-miniaturized/OUTPUTS/for-humans/XH-connector-hub-miniaturized.pdf)
+[KiCad project](https://github.com/openUC2/FRAME-electronics-hardware/tree/main/kicad/XH-connector-hub-miniaturized) - [schematic PDF](https://github.com/openUC2/FRAME-electronics-hardware/blob/main/kicad/XH-connector-hub-miniaturized/OUTPUTS/for-humans/XH-connector-hub-miniaturized.pdf)
 
 ## Drag-cable terminal
 
@@ -61,7 +61,7 @@ Moving parts are connected through flexible drag cables. This board terminates s
 
 The hood switch pair is meant for the safety-hood contact that feeds the interlock of the [laser interface](../laser-interface/README.md#sources).
 
-[KiCad project](https://github.com/openUC2/FRAME-electronics-hardware/tree/main/kicad/drag-cable-terminal) · [schematic PDF](https://github.com/openUC2/FRAME-electronics-hardware/blob/main/kicad/drag-cable-terminal/OUTPUTS/for-humans/drag-cable-terminal.pdf)
+[KiCad project](https://github.com/openUC2/FRAME-electronics-hardware/tree/main/kicad/drag-cable-terminal) - [schematic PDF](https://github.com/openUC2/FRAME-electronics-hardware/blob/main/kicad/drag-cable-terminal/OUTPUTS/for-humans/drag-cable-terminal.pdf)
 
 ## Motor jack multiplier
 
@@ -75,7 +75,7 @@ Three JST PH 4 jacks in parallel. One goes to a [stepper backpack](../stepper-ba
 
 Two motors in parallel share the driver current. Set the current on the backpack accordingly. There is no ground on this board, the screw holes are only connected to each other.
 
-[KiCad project](https://github.com/openUC2/FRAME-electronics-hardware/tree/main/kicad/motor-jack-multiplier) · [schematic PDF](https://github.com/openUC2/FRAME-electronics-hardware/blob/main/kicad/motor-jack-multiplier/OUTPUTS/for-humans/motor-jack-multiplier.pdf)
+[KiCad project](https://github.com/openUC2/FRAME-electronics-hardware/tree/main/kicad/motor-jack-multiplier) - [schematic PDF](https://github.com/openUC2/FRAME-electronics-hardware/blob/main/kicad/motor-jack-multiplier/OUTPUTS/for-humans/motor-jack-multiplier.pdf)
 
 ## Endstop jack multiplier
 
@@ -89,7 +89,7 @@ Joins two endstops onto one input of a stepper backpack: two JST ZH 3 inputs and
 | openUC2 cable | yellow | black | red |
 | Panasonic PNP sensor | white | blue | brown |
 
-[KiCad project](https://github.com/openUC2/FRAME-electronics-hardware/tree/main/kicad/endstop-jack-multiplier) · [schematic PDF](https://github.com/openUC2/FRAME-electronics-hardware/blob/main/kicad/endstop-jack-multiplier/OUTPUTS/for-humans/endstop-jack-multiplier.pdf)
+[KiCad project](https://github.com/openUC2/FRAME-electronics-hardware/tree/main/kicad/endstop-jack-multiplier) - [schematic PDF](https://github.com/openUC2/FRAME-electronics-hardware/blob/main/kicad/endstop-jack-multiplier/OUTPUTS/for-humans/endstop-jack-multiplier.pdf)
 
 {/* iBOM switched off for now
 ## iBOM of the connector hub

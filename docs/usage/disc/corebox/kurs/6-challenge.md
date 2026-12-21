@@ -1,11 +1,11 @@
 ---
 title: "Versuch 6: Die Challenge"
-sidebar_label: 6 · Die Challenge
+sidebar_label: 6 - Die Challenge
 sidebar_position: 6
 description: Geh raus, sammle Proben, mach sie groß und zeig deine Bilder.
 ---
 
-# 6 · Die Challenge
+# 6 - Die Challenge
 
 <div className="paar">
 

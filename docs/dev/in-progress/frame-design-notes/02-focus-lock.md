@@ -181,7 +181,7 @@ smaller than the 4x imaging beam. More in [FRAME reference](./01-frame-reference
 - The module enters **from the -x side** over the insertion plate. The corner columns start at |y| ≥ 118 mm, so a module up
   to about 100 mm wide can be as long as needed. The guide mount FRAME-0222 occupies the slot at y below -28, |x| below 15.
 - **Aperture.** The 4x pupil is D20 at the shoulder. The imaging beam at the module, 40-55 mm lower, is D22-23 with the
-  IMX178 field (D24 with a 13 mm sensor). A 45° plate of clear length L takes L·cos 45° of height, so in a 30 mm slab
+  IMX178 field (D24 with a 13 mm sensor). A 45° plate of clear length L takes L-cos 45° of height, so in a 30 mm slab
   the largest clear aperture is about 26 mm. The 25.2 × 35.6 × 1.05 mm shortpass dichroic (a DMSP805-size plate:
   transmits below 750 nm, reflects 850 nm) gives 25.2 × 25.2 mm and stands 25.2 mm tall. Anything bigger would need a
   shallower angle and a second fold.
@@ -324,7 +324,7 @@ The folded model (paraxial objective and lenses, real mirror geometry) confirms 
 
 It also shows one small detail worth fixing:
 - **The dichroic's coated face is not on the axis.** The plate is centred on the axis, so its coated face sits half a
-  thickness to the side: 0.525 mm · √2 = **0.74 mm** along x.
+  thickness to the side: 0.525 mm - √2 = **0.74 mm** along x.
 - The laser therefore reaches the pupil at (x, y) = (-0.74, +4.25) instead of (0, +4.25).
 - The return line leaves the dichroic at z +1.5, while the lens axis is at -0.15.
 - The spot then moves partly along z on the sensor, 0.38 mm per mm against 2.15 along y: a slope of 0.18.

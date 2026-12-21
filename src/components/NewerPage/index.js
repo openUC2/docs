@@ -10,23 +10,23 @@ const QBOX = '/usage/disc/qbox/course/';
 const CORE_TOPICS = {
   start: ['course/', 'Build your own microscope', 'kurs/', 'Bau dir dein eigenes Mikroskop'],
   cubes: ['course/cubes', 'How the cubes work', 'kurs/wuerfel', 'So funktionieren die Würfel'],
-  focal: ['course/focal-length', 'Experiment 1 · The window on the paper', 'kurs/brennweite', 'Versuch 1 · Das Fenster auf dem Papier'],
-  projector: ['course/projector', 'Experiment 2 · Your face on the wall', 'kurs/projektor', 'Versuch 2 · Dein Gesicht an der Wand'],
-  telescope: ['course/telescope', 'Experiment 3 · Two lenses, two telescopes', 'kurs/teleskop', 'Versuch 3 · Zwei Linsen, zwei Teleskope'],
-  microscope: ['course/microscope', 'Experiment 4 · Turn your telescope around', 'kurs/mikroskop', 'Versuch 4 · Dreh dein Teleskop um'],
-  objective: ['course/microscope#even-stronger-with-a-real-objective', 'Experiment 4 · With a real objective', 'kurs/mikroskop#noch-stärker-mit-einem-echten-objektiv', 'Versuch 4 · Mit einem echten Objektiv'],
-  phone: ['course/phone-microscope', 'Experiment 5 · The phone microscope', 'kurs/handy-mikroskop', 'Versuch 5 · Das Handy-Mikroskop'],
-  help: ['course/phone-microscope#if-it-doesnt-work', 'Experiment 5 · If it doesn’t work', 'kurs/handy-mikroskop#wenn-es-nicht-klappt', 'Versuch 5 · Wenn es nicht klappt'],
-  challenge: ['course/challenge', 'Experiment 6 · The challenge', 'kurs/challenge', 'Versuch 6 · Die Challenge'],
+  focal: ['course/focal-length', 'Experiment 1 - The window on the paper', 'kurs/brennweite', 'Versuch 1 - Das Fenster auf dem Papier'],
+  projector: ['course/projector', 'Experiment 2 - Your face on the wall', 'kurs/projektor', 'Versuch 2 - Dein Gesicht an der Wand'],
+  telescope: ['course/telescope', 'Experiment 3 - Two lenses, two telescopes', 'kurs/teleskop', 'Versuch 3 - Zwei Linsen, zwei Teleskope'],
+  microscope: ['course/microscope', 'Experiment 4 - Turn your telescope around', 'kurs/mikroskop', 'Versuch 4 - Dreh dein Teleskop um'],
+  objective: ['course/microscope#even-stronger-with-a-real-objective', 'Experiment 4 - With a real objective', 'kurs/mikroskop#noch-stärker-mit-einem-echten-objektiv', 'Versuch 4 - Mit einem echten Objektiv'],
+  phone: ['course/phone-microscope', 'Experiment 5 - The phone microscope', 'kurs/handy-mikroskop', 'Versuch 5 - Das Handy-Mikroskop'],
+  help: ['course/phone-microscope#if-it-doesnt-work', 'Experiment 5 - If it doesn’t work', 'kurs/handy-mikroskop#wenn-es-nicht-klappt', 'Versuch 5 - Wenn es nicht klappt'],
+  challenge: ['course/challenge', 'Experiment 6 - The challenge', 'kurs/challenge', 'Versuch 6 - Die Challenge'],
   theory: ['course/what-is-behind-it', 'What is behind it?', 'kurs/was-steckt-dahinter', 'Was steckt dahinter?'],
 };
 const QBOX_TOPICS = {
   qstart: ['', 'From green stripes to a diamond that feels magnets'],
-  michelson: ['michelson', 'Experiment 3 · A ruler made of light'],
-  mzi: ['mach-zehnder', 'Experiment 4 · Two ways, two screens'],
-  polarisation: ['polarisation', 'Experiment 2 · The filter that makes it brighter'],
-  eraser: ['quantum-eraser', 'Experiment 5 · The quantum eraser'],
-  odmr: ['diamond', 'Experiment 7 · The diamond that feels magnets'],
+  michelson: ['michelson', 'Experiment 3 - A ruler made of light'],
+  mzi: ['mach-zehnder', 'Experiment 4 - Two ways, two screens'],
+  polarisation: ['polarisation', 'Experiment 2 - The filter that makes it brighter'],
+  eraser: ['quantum-eraser', 'Experiment 5 - The quantum eraser'],
+  odmr: ['diamond', 'Experiment 7 - The diamond that feels magnets'],
 };
 
 const RULES = [

@@ -18,7 +18,7 @@ Four PWM channels for lasers or LED drivers, controlled over CAN. Between the XI
 | Supply | 12 V from the bus |
 | Firmware | `UC2_canopen_slave_laser`, in the [web flasher](../flashing.md) as "Laser satellite" |
 | CAN node | 20. Channels 0 to 3 are laser ids 0 to 3 on the HAT+ master. |
-| Sources | [KiCad project](https://github.com/openUC2/FRAME-electronics-hardware/tree/main/kicad/laser-interface) · [schematic PDF](https://github.com/openUC2/FRAME-electronics-hardware/blob/main/kicad/laser-interface/OUTPUTS/for-humans/laser-interface.pdf) {/* · <a href={require("./ibom-laser-interface.html")} target="_blank">iBOM</a> */} |
+| Sources | [KiCad project](https://github.com/openUC2/FRAME-electronics-hardware/tree/main/kicad/laser-interface) - [schematic PDF](https://github.com/openUC2/FRAME-electronics-hardware/blob/main/kicad/laser-interface/OUTPUTS/for-humans/laser-interface.pdf) {/* - <a href={require("./ibom-laser-interface.html")} target="_blank">iBOM</a> */} |
 
 ## Connectors
 

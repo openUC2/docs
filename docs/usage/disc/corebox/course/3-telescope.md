@@ -1,11 +1,11 @@
 ---
 title: "Experiment 3: Two lenses, two telescopes"
-sidebar_label: 3 · Two lenses, two telescopes
+sidebar_label: 3 - Two lenses, two telescopes
 sidebar_position: 3
 description: You build two telescopes from two lenses each and find out which one turns the world upside down.
 ---
 
-# 3 · Two lenses, two telescopes
+# 3 - Two lenses, two telescopes
 
 ![The long telescope: a lens at the front, a lens at the back, only air in between](../kurs/img/v3_titel.webp)
 

@@ -18,7 +18,7 @@ One board per motor. It screws to the back of a NEMA 11 stepper, takes 12 V and 
 | Supply | 12 V from the bus. An on-board buck (TPS54302) makes 5 V, the XIAO makes 3.3 V |
 | Firmware | `UC2_canopen_slave_motor`, in the [web flasher](../flashing.md) as "Motor satellite" |
 | CAN node | 11 after flashing. Convention: 10 = A, 11 = X, 12 = Y, 13 = Z |
-| Sources | [KiCad project](https://github.com/openUC2/FRAME-electronics-hardware/tree/main/kicad/stepper-backpack) · [schematic PDF](https://github.com/openUC2/FRAME-electronics-hardware/blob/main/kicad/stepper-backpack/OUTPUTS/for-humans/stepper-backpack.pdf) {/* · <a href={require("./ibom-stepper-backpack.html")} target="_blank">iBOM</a> */} |
+| Sources | [KiCad project](https://github.com/openUC2/FRAME-electronics-hardware/tree/main/kicad/stepper-backpack) - [schematic PDF](https://github.com/openUC2/FRAME-electronics-hardware/blob/main/kicad/stepper-backpack/OUTPUTS/for-humans/stepper-backpack.pdf) {/* - <a href={require("./ibom-stepper-backpack.html")} target="_blank">iBOM</a> */} |
 
 ## Mounting
 

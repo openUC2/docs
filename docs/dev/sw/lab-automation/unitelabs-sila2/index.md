@@ -36,9 +36,9 @@ and its saved jobs.
 | See it work without hardware | [A plate through the virtual microscope](./tutorials/virtual-workcell.md) |
 | Click through it in UniteLabs GroundControl | [Try the FRAME in GroundControl](./how-to/try-in-groundcontrol.md) |
 | Put a FRAME into a workcell | [Connect a FRAME to a workcell](./how-to/connect-frame-to-workcell.md) |
-| Place plates so that wells can be named | [Work with a well plate](../../../../usage/pro/frame/guides/day-2/well-plates/README.md) · [Stage coordinates, plates and the home corner](../../../../usage/pro/frame/explanations/stage-coordinates/README.md) |
+| Place plates so that wells can be named | [Work with a well plate](../../../../usage/pro/frame/guides/day-2/well-plates/README.md) - [Stage coordinates, plates and the home corner](../../../../usage/pro/frame/explanations/stage-coordinates/README.md) |
 | Look up a command, error or setting | [SiLA features of ImSwitch](./reference/sila-features.md) |
-| Understand the design and the plan | [Architecture](./explanation/architecture.md) · [Vision](./explanation/vision.md) |
+| Understand the design and the plan | [Architecture](./explanation/architecture.md) - [Vision](./explanation/vision.md) |
 
 ## What the microscope offers
 

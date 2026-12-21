@@ -1,11 +1,11 @@
 ---
 title: "Versuch 5: Das Handy-Mikroskop"
-sidebar_label: 5 · Das Handy-Mikroskop
+sidebar_label: 5 - Das Handy-Mikroskop
 sidebar_position: 5
 description: Das große Mikroskop mit Objektiv, Spiegeln und Okular. Dein Handy ist die Kamera.
 ---
 
-# 5 · Das Handy-Mikroskop
+# 5 - Das Handy-Mikroskop
 
 ![Das fertige Handy-Mikroskop](./img/v5_titel.webp)
 

@@ -1,11 +1,11 @@
 ---
 title: "Experiment 2: Your face on the wall"
-sidebar_label: 2 · Your face on the wall
+sidebar_label: 2 - Your face on the wall
 sidebar_position: 2
 description: You build a projector and see how a lens brings a picture from the glass to the wall.
 ---
 
-# 2 · Your face on the wall
+# 2 - Your face on the wall
 
 ![The projector stands on the box and throws a drawn face onto the wall](../kurs/img/v2_titel.webp)
 

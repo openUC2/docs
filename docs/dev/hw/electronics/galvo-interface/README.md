@@ -21,7 +21,7 @@ How to use it in a setup is covered in the [galvo add-on](../../../../usage/disc
 | Supply | 12 V from the bus. On board: 3.3 V, 5 V for the DAC and an inverting converter for −12 V. ±12 V are passed on, switched, to the galvo drivers. |
 | Firmware | `UC2_canopen_slave_galvo`, in the [web flasher](../flashing.md) as "Galvo satellite" |
 | CAN node | 40 |
-| Sources | [KiCad project](https://github.com/openUC2/FRAME-electronics-hardware/tree/main/kicad/galvo-interface) · [schematic PDF](https://github.com/openUC2/FRAME-electronics-hardware/blob/main/kicad/galvo-interface/OUTPUTS/for-humans/galvo-interface.pdf) {/* · <a href={require("./ibom-galvo-interface.html")} target="_blank">iBOM</a> */} |
+| Sources | [KiCad project](https://github.com/openUC2/FRAME-electronics-hardware/tree/main/kicad/galvo-interface) - [schematic PDF](https://github.com/openUC2/FRAME-electronics-hardware/blob/main/kicad/galvo-interface/OUTPUTS/for-humans/galvo-interface.pdf) {/* - <a href={require("./ibom-galvo-interface.html")} target="_blank">iBOM</a> */} |
 
 ![The board wired to a galvo pair](../../../../usage/disc/galvo-addon/IMAGES/galvo_1.jpg)
 

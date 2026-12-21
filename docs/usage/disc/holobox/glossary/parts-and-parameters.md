@@ -79,7 +79,7 @@ The widget reconstructs by **Fresnel free-space propagation**. In plain steps:
    (`E₀ = √intensity`) — i.e. assume flat phase at the sensor.
 3. Fourier-transform it into spatial frequencies (FFT).
 4. Multiply by the Fresnel phase factor for distance `dz`:
-   each frequency is multiplied by `exp(iπ·λ·dz·(fx² + fy²))`.
+   each frequency is multiplied by `exp(iπ-λ-dz-(fx² + fy²))`.
 5. Inverse-transform back to an image and display its intensity.
 
 Dragging `dz` changes that phase factor, which is what brings different planes into focus.
@@ -88,7 +88,7 @@ The conceptual version of this is in
 
 :::note For advanced readers
 A more general method is **angular-spectrum** propagation, which uses the factor
-`exp(−i·2π·dz·√(λ⁻² − fx² − fy²))`. Fresnel propagation is its small-angle (paraxial)
+`exp(−i-2π-dz-√(λ⁻² − fx² − fy²))`. Fresnel propagation is its small-angle (paraxial)
 approximation. The Münster thesis derives both. For school use the difference is invisible;
 both bring the sample into focus.
 :::

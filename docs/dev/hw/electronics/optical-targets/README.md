@@ -63,7 +63,7 @@ Since Rev. E the plate has no electrical connection. It is lit by the microscope
 | | |
 |---|---|
 | Revision | Rev. E, 2026-04-05 |
-| Sources | [KiCad project](https://github.com/openUC2/FRAME-electronics-hardware/tree/main/kicad/calibration-plate) · [drawing PDF](https://github.com/openUC2/FRAME-electronics-hardware/blob/main/kicad/calibration-plate/OUTPUTS/for-humans/calibration-plate.pdf) |
+| Sources | [KiCad project](https://github.com/openUC2/FRAME-electronics-hardware/tree/main/kicad/calibration-plate) - [drawing PDF](https://github.com/openUC2/FRAME-electronics-hardware/blob/main/kicad/calibration-plate/OUTPUTS/for-humans/calibration-plate.pdf) |
 
 ## Holography target
 
@@ -81,7 +81,7 @@ The light source of the inline holographic microscope in the [HoloBox](../../../
 | | |
 |---|---|
 | Revision | Rev. C, 2026-02-20 (switch pinout corrected) |
-| Sources | [KiCad project](https://github.com/openUC2/FRAME-electronics-hardware/tree/main/kicad/holography-target) · [schematic PDF](https://github.com/openUC2/FRAME-electronics-hardware/blob/main/kicad/holography-target/OUTPUTS/for-humans/holography-target.pdf) |
+| Sources | [KiCad project](https://github.com/openUC2/FRAME-electronics-hardware/tree/main/kicad/holography-target) - [schematic PDF](https://github.com/openUC2/FRAME-electronics-hardware/blob/main/kicad/holography-target/OUTPUTS/for-humans/holography-target.pdf) |
 
 ---
 

@@ -28,7 +28,7 @@
 
   <!-- SiLA bus -->
   <line x1="140" y1="176" x2="976" y2="176" stroke="#444" stroke-width="2"/>
-  <text x="558" y="166" font-size="13" text-anchor="middle" fill="#333">SiLA 2 over gRPC · found by GroundControl (mDNS) · Lock Controller · plate hand-over</text>
+  <text x="558" y="166" font-size="13" text-anchor="middle" fill="#333">SiLA 2 over gRPC - found by GroundControl (mDNS) - Lock Controller - plate hand-over</text>
   <line x1="955" y1="120" x2="955" y2="174" stroke="#444" stroke-width="2" marker-end="url(#arr)"/>
   <line x1="230" y1="178" x2="230" y2="226" stroke="#444" stroke-width="1.5" marker-end="url(#arr)"/>
   <line x1="438" y1="178" x2="438" y2="226" stroke="#444" stroke-width="1.5" marker-end="url(#arr)"/>
@@ -55,8 +55,8 @@
 
   <rect x="160" y="392" width="250" height="96" rx="4" fill="#fff" stroke="#1f6fb2"/>
   <text x="285" y="416" font-size="15" text-anchor="middle" fill="#123d63" font-weight="bold">SiLA 2 server</text>
-  <text x="285" y="438" font-size="12" text-anchor="middle" fill="#333">Stage · Imaging · Experiment</text>
-  <text x="285" y="456" font-size="12" text-anchor="middle" fill="#333">Jobs · Labware transfer site</text>
+  <text x="285" y="438" font-size="12" text-anchor="middle" fill="#333">Stage - Imaging - Experiment</text>
+  <text x="285" y="456" font-size="12" text-anchor="middle" fill="#333">Jobs - Labware transfer site</text>
   <text x="285" y="474" font-size="12" text-anchor="middle" fill="#333">Lock</text>
 
   <rect x="160" y="508" width="250" height="92" rx="4" fill="#fff" stroke="#666"/>

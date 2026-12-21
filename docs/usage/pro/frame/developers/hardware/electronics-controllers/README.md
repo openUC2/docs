@@ -22,4 +22,4 @@ FRAME electronics: a Raspberry Pi 5 with the HAT+, plus satellite boards on one 
 - **Two ways in:** serial through the master (default; ImSwitch `ESP32Manager`), or CANopen directly from the Pi's `can0` (`uc2canopen`, ImSwitch `UC2CANOpenManager`). Use one path per node ([why](../../../../../../dev/sw/interface/explanation/architecture.md#two-paths)).
 - Every satellite also accepts serial JSON on its own USB port, so it can be tested off the bus.
 
-Details: [Serial & CANopen interface](../../../../../../dev/sw/interface/index.md) · [Boards, roles & node IDs](../../../../../../dev/sw/interface/reference/boards-and-node-ids.md) · [Add a CAN satellite](../../../../../../dev/sw/interface/how-to/add-can-satellite.md) · [Firmware](../../software/firmware/README.md).
+Details: [Serial & CANopen interface](../../../../../../dev/sw/interface/index.md) - [Boards, roles & node IDs](../../../../../../dev/sw/interface/reference/boards-and-node-ids.md) - [Add a CAN satellite](../../../../../../dev/sw/interface/how-to/add-can-satellite.md) - [Firmware](../../software/firmware/README.md).

@@ -9,7 +9,7 @@
 
   <!-- FRAME -->
   <rect x="20" y="20" width="600" height="520" rx="12" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
-  <text x="40" y="46" font-size="15" font-weight="bold">FRAME · Raspberry Pi 5 · openUC2 OS</text>
+  <text x="40" y="46" font-size="15" font-weight="bold">FRAME - Raspberry Pi 5 - openUC2 OS</text>
   <text x="40" y="64" fill="#475569">all containers deployed by the Forklift pallet (os-rpi)</text>
 
   <!-- ImSwitch -->
@@ -51,7 +51,7 @@
 
   <!-- NVMe -->
   <rect x="40" y="420" width="560" height="100" rx="8" fill="#fff7ed" stroke="#c2410c"/>
-  <text x="56" y="444" font-weight="bold">NVMe · /mnt/nvme</text>
+  <text x="56" y="444" font-weight="bold">NVMe - /mnt/nvme</text>
   <text x="190" y="444" fill="#475569">ext4, label frame-nvme, systemd mount units</text>
   <text x="56" y="466">/var/lib/containerd, /var/lib/docker: container images</text>
   <text x="56" y="486">/home/pi/arkitekt: hub database and objects, ImSwitch's Arkitekt login</text>
@@ -73,7 +73,7 @@
 
   <!-- Mac -->
   <rect x="680" y="380" width="260" height="120" rx="10" fill="#f1f5f9" stroke="#334155"/>
-  <text x="696" y="406" font-weight="bold">MacBook · Orkestrator 7.x</text>
+  <text x="696" y="406" font-weight="bold">MacBook - Orkestrator 7.x</text>
   <text x="696" y="428">1 log in, pick this FRAME's hub</text>
   <text x="696" y="446">2 images and actions straight</text>
   <text x="696" y="464">from the hub (LAN or tailnet)</text>
@@ -82,5 +82,5 @@
   <line x1="810" y1="378" x2="810" y2="162" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
   <text x="818" y="270" font-size="11">1 login</text>
   <polyline points="680,420 645,420 645,150 586,150" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <text x="652" y="300" font-size="11" transform="rotate(-90 652 300)">2 · port 2755</text>
+  <text x="652" y="300" font-size="11" transform="rotate(-90 652 300)">2 - port 2755</text>
 </svg>

@@ -188,7 +188,7 @@ def gif_two_source_interference():
         ax.plot(s[0], s[1], "o", color=AMBER, ms=8, zorder=5)
     ax.set_xticks([]); ax.set_yticks([])
     ax.set_title("Two coherent sources → interference")
-    ax.text(0, -6.6, "dark spokes = waves cancel · bright spokes = waves add",
+    ax.text(0, -6.6, "dark spokes = waves cancel - bright spokes = waves add",
             ha="center", color=NAVY, fontsize=8.5)
     def upd(i):
         t = i/NFR

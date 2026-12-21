@@ -1,6 +1,6 @@
 ---
 title: Let's go
-sidebar_label: 0 · Let's go
+sidebar_label: 0 - Let's go
 sidebar_position: 0.4
 description: What is in the qBox, how the cubes sit on the plate, how a mirror is turned and adjusted, and the rules for the laser.
 ---

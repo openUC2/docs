@@ -1,11 +1,11 @@
 ---
 title: "Experiment 1: The window on the paper"
-sidebar_label: 1 · The window on the paper
+sidebar_label: 1 - The window on the paper
 sidebar_position: 1
 description: You find the focal length of a lens, without any formula. With a window, a sheet of paper and three cubes.
 ---
 
-# 1 · The window on the paper
+# 1 - The window on the paper
 
 ![The window appears on a sheet of paper behind the lens](../kurs/img/v1_titel.webp)
 

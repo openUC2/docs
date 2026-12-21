@@ -15,7 +15,7 @@ The [HAT+](../hat-plus/README.md) sits on the Raspberry Pi inside the base. The 
 | Current revision | Rev. B, 2026-04-06 |
 | Supply | 12 V from the HAT+. Own bucks for 5 V / 3 A (LEDs) and the fan, LDO for 3.3 V |
 | Firmware | none of its own. Uses the HAT+ firmware `UC2_canopen_master`. |
-| Sources | [KiCad project](https://github.com/openUC2/FRAME-electronics-hardware/tree/main/kicad/hat-panelboard) · [schematic PDF](https://github.com/openUC2/FRAME-electronics-hardware/blob/main/kicad/hat-panelboard/OUTPUTS/for-humans/hat-panelboard.pdf) {/* · <a href={require("./ibom-hat-panelboard.html")} target="_blank">iBOM</a> */} |
+| Sources | [KiCad project](https://github.com/openUC2/FRAME-electronics-hardware/tree/main/kicad/hat-panelboard) - [schematic PDF](https://github.com/openUC2/FRAME-electronics-hardware/blob/main/kicad/hat-panelboard/OUTPUTS/for-humans/hat-panelboard.pdf) {/* - <a href={require("./ibom-hat-panelboard.html")} target="_blank">iBOM</a> */} |
 
 ## Connectors
 

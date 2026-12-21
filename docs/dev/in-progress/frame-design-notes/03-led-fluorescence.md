@@ -491,7 +491,7 @@ the field.
 | step | 4x SNR (100 ms) | 20x SNR | what changes |
 |---|---|---|---|
 | baseline: the built module with a kit-like 3 W star, HIK camera, FRAME as is | 7 | 25 (2 × 2 binned) | 57 e⁻ per pixel at 4x; 0.7 s for SNR 20 |
-| LED: Luminus SST-10-SB class, 470-480 nm, 1 mm², 1 A | 13 | 45 | radiance 0.12 → 0.32 W/(mm²·sr) |
+| LED: Luminus SST-10-SB class, 470-480 nm, 1 mm², 1 A | 13 | 45 | radiance 0.12 → 0.32 W/(mm²-sr) |
 | FRAME openings 14 / 15.5 / 20 → 22 / 22 / 24 mm | 28 | 45 | 4x NA 0.14 → 0.20, both directions; 20x unaffected |
 | compact uncooled BSI mono camera (IMX585 class) in a cube | 34 | 55 | QE 0.85, read noise 1.5 e⁻, 2.9 µm pixels |
 | or cooled ToupTek IMX533M + f160 D40 tube lens + 4 mm² LED | 50 | 41 | 3.76 µm pixels: coarser sampling at 4x (1.17 µm vs 0.69 µm Nyquist) |
@@ -506,7 +506,7 @@ shot-noise limited and they differ only by QE (×1.1-1.3 at the same sample pixe
 for dim samples and short exposures; cooling only for exposures of seconds. Below about 1 s the dark
 current is under 0.5 e⁻ per frame even uncooled.
 
-LEDs (HIK, as built, 4x): the kit-like star (0.12 W/(mm²·sr)) gives SNR 7; the SST-10-SB class (0.32)
+LEDs (HIK, as built, 4x): the kit-like star (0.12 W/(mm²-sr)) gives SNR 7; the SST-10-SB class (0.32)
 13. A Cree XP-E2 royal blue at 450 nm has more power (0.38) but GFP/FITC absorbs only about 40 % there:
 6.8. A 4 mm² die (SST-40 / CBT-40 class): 10.4, needed only for larger sensor fields. A phosphor-converted
 lime LED at 565 nm for TRITC/mCherry: 7.5, the weaker channel. Strobing the LEDs with the camera exposure
@@ -571,7 +571,7 @@ $$
 L_\mathrm{guide} = \frac{P}{A_\mathrm{core}\,\pi\,\mathrm{NA}_\mathrm{guide}^2}
 $$
 
-| source | radiance, W/(mm²·sr) |
+| source | radiance, W/(mm²-sr) |
 |---|---|
 | 4 mm guide, NA 0.59, 0.4 W per band | 0.029 (flat far field) to about 0.06 (centre-peaked) |
 | 4 mm guide, 0.7 W per band (best bands) | 0.051 to about 0.10 |

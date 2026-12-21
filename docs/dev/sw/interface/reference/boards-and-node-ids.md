@@ -80,7 +80,7 @@ Pinouts and jumpers of each board (reference designators differ between revision
 | Item | Value |
 |---|---|
 | Bitrate | 500 kbit/s |
-| Connector | JST-XH 4: **1 GND · 2 +12 V · 3 CAN_H · 4 CAN_L** (HAT+ J102, galvo J1001; daisy-chain) |
+| Connector | JST-XH 4: **1 GND - 2 +12 V - 3 CAN_H - 4 CAN_L** (HAT+ J102, galvo J1001; daisy-chain) |
 | Termination | 120 Ω at both physical ends only. Solder jumpers (open by default): HAT+ v2 JP801, HAT+ v1 JP1001, stepper backpack JP502, laser interface JP301, galvo JP2001 |
 | Transceivers | SN65HVD230 (3.3 V), not isolated |
 | Bus power | HAT+: switched 12 V on pin 2; off via ESP32 GPIO4, Pi GPIO23, E-stop, or `{"task":"/state_act","power":0}` |

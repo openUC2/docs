@@ -19,7 +19,7 @@ The light source above the sample. Four concentric rings of addressable RGB LEDs
 | Supply | 12 V from the bus. On-board buck (TPS54560) makes 4.7 V / 5 A for the LEDs |
 | Firmware | `UC2_canopen_slave_led`, in the [web flasher](../flashing.md) as "LED / illumination satellite" |
 | CAN node | 30. One node for both: the rings are the LED array, the white LED is laser id 4 on the masters. |
-| Sources | [KiCad project](https://github.com/openUC2/FRAME-electronics-hardware/tree/main/kicad/illumination) · [schematic PDF](https://github.com/openUC2/FRAME-electronics-hardware/blob/main/kicad/illumination/OUTPUTS/for-humans/illumination.pdf) {/* · <a href={require("./ibom-illumination.html")} target="_blank">iBOM</a> */} |
+| Sources | [KiCad project](https://github.com/openUC2/FRAME-electronics-hardware/tree/main/kicad/illumination) - [schematic PDF](https://github.com/openUC2/FRAME-electronics-hardware/blob/main/kicad/illumination/OUTPUTS/for-humans/illumination.pdf) {/* - <a href={require("./ibom-illumination.html")} target="_blank">iBOM</a> */} |
 
 ## LED rings
 

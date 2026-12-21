@@ -1,11 +1,11 @@
 ---
 title: "Experiment 6: The secret key"
-sidebar_label: 6 · The secret key
+sidebar_label: 6 - The secret key
 sidebar_position: 6
 description: Alice and Bob make a secret key out of light and notice when someone is listening. A model of the BB84 protocol.
 ---
 
-# 6 · The secret key
+# 6 - The secret key
 
 ![Alice on the left with phone and filter, Bob on the right with splitter, two filters and two screens](./img/q6_titel.webp)
 

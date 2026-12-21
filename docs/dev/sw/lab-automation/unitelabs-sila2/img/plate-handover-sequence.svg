@@ -32,7 +32,7 @@
     <text x="917" y="156" font-size="12" text-anchor="middle">stage → loading pos.</text>
 
     <line x1="170" y1="190" x2="496" y2="190" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
-    <text x="180" y="183">PrepareForOutput · PutLabware</text>
+    <text x="180" y="183">PrepareForOutput - PutLabware</text>
     <line x1="500" y1="214" x2="826" y2="214" stroke="#333" stroke-width="1.2" stroke-dasharray="6 4" marker-end="url(#a)"/>
     <text x="512" y="208" font-size="12" fill="#555">plate placed on the stage</text>
 
@@ -55,7 +55,7 @@
     <text x="917" y="476" font-size="12" text-anchor="middle">stage → loading pos.</text>
 
     <line x1="170" y1="512" x2="496" y2="512" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
-    <text x="180" y="505">PrepareForInput · GetLabware</text>
+    <text x="180" y="505">PrepareForInput - GetLabware</text>
     <line x1="826" y1="536" x2="504" y2="536" stroke="#333" stroke-width="1.2" stroke-dasharray="6 4" marker-end="url(#a)"/>
     <text x="560" y="530" font-size="12" fill="#555">plate taken from the stage</text>
 

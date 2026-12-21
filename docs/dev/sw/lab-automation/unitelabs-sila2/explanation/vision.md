@@ -16,21 +16,21 @@ drive from software it has never met.
 
 ![Steps towards the automated microscope](../img/vision-steps.svg)
 
-## 1 · Device
+## 1 - Device
 
 Every function of the FRAME - stage, focus, illumination, camera, objectives - is a SiLA 2
 command with units, documented parameters and named refusals. A scheduler written by someone
 else can discover it, read what it does and branch on what went wrong. This is the foundation;
 it exists in ImSwitch today.
 
-## 2 · Workcell
+## 2 - Workcell
 
 A robot can hand plates over using the SiLA standard sequence. The microscope switches its
 light off and clears the way before a gripper comes near, refuses calls out of order, and keeps
 its taught positions across restarts. A lock stops the ImSwitch UI from interfering with a
 running workflow while still letting an operator stop the instrument. Also in ImSwitch today.
 
-## 3 · Workflow
+## 3 - Workflow
 
 Acquisitions that go beyond a snap - loops over wells, channels, autofocus, analysis - are built
 once in ImSwitch's job editor (Aufgaben) and saved. The scheduler then runs them by name as a
@@ -38,7 +38,7 @@ workflow step, with parameters. The microscope contributes its expertise as reus
 lab's workflow tool decides when to run them. Available today; the next work is making jobs
 easier to parametrise from the workflow side.
 
-## 4 · Intent
+## 4 - Intent
 
 A scientist writes "image every well that has cells after 24 h, at 20x, in two channels". An
 AI agent on the workflow layer turns that into steps across the whole workcell: fetch the plate,
@@ -47,7 +47,7 @@ describes itself precisely and refuses what is unsafe - the work of steps 1 to 3
 on the workflow layer, not on the microscope: it needs the context of samples, inventory and the
 other stations, which no single device has.
 
-## 5 · Closed loop
+## 5 - Closed loop
 
 ImSwitch already analyses images during a job: counting objects, measuring focus, finding
 regions. Reported back to the workflow, these results let the lab decide the next step on its

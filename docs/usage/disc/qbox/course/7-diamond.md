@@ -1,11 +1,11 @@
 ---
 title: "Experiment 7: The diamond that feels magnets"
-sidebar_label: 7 · The diamond that feels magnets
+sidebar_label: 7 - The diamond that feels magnets
 sidebar_position: 7
 description: A tiny diamond glows red and gets darker at exactly one microwave frequency. A magnet splits it in two. This is ODMR.
 ---
 
-# 7 · The diamond that feels magnets
+# 7 - The diamond that feels magnets
 
 ![The finished build: laser and mirror at the back, colour splitter, lens and diamond in the middle, control cube at the front right](./img/q7_titel.webp)
 

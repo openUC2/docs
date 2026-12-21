@@ -40,7 +40,7 @@ If several boards share an ID, address by MAC (printed by `/can_act {"scan":true
 
 ## 3. Wire and terminate
 
-- JST-XH 4 daisy chain: 1 GND · 2 +12 V · 3 CAN_H · 4 CAN_L.
+- JST-XH 4 daisy chain: 1 GND - 2 +12 V - 3 CAN_H - 4 CAN_L.
 - Close the 120 Ω jumper only on the two boards at the physical ends of the chain; open it everywhere else ([jumper names](../reference/boards-and-node-ids.md#bus-wiring)).
 - Switch bus power on: `{"task":"/state_act","power":1}` (HAT+).
 

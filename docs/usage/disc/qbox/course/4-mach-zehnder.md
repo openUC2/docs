@@ -1,11 +1,11 @@
 ---
 title: "Experiment 4: Two ways, two screens"
-sidebar_label: 4 · Two ways, two screens
+sidebar_label: 4 - Two ways, two screens
 sidebar_position: 4
 description: You build a Mach-Zehnder interferometer and find out where the light goes when it is dark.
 ---
 
-# 4 · Two ways, two screens
+# 4 - Two ways, two screens
 
 ![Mach-Zehnder interferometer: laser, lens, two splitters, two mirrors and two screens with green stripes](./img/q4_titel.webp)
 

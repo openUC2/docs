@@ -1,11 +1,11 @@
 ---
 title: "Experiment 1: Light makes stripes"
-sidebar_label: 1 · Light makes stripes
+sidebar_label: 1 - Light makes stripes
 sidebar_position: 1
 description: You send laser light through one slit, two slits and a grating and measure how small they are.
 ---
 
-# 1 · Light makes stripes
+# 1 - Light makes stripes
 
 ![Laser with a double slit in front of it, a row of green stripes on the wall](./img/q1_titel.webp)
 

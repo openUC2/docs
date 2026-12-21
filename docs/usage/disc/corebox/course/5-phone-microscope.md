@@ -1,11 +1,11 @@
 ---
 title: "Experiment 5: The phone microscope"
-sidebar_label: 5 · The phone microscope
+sidebar_label: 5 - The phone microscope
 sidebar_position: 5
 description: The big microscope with objective, mirrors and eyepiece. Your phone is the camera.
 ---
 
-# 5 · The phone microscope
+# 5 - The phone microscope
 
 ![The finished phone microscope](../kurs/img/v5_titel.webp)
 

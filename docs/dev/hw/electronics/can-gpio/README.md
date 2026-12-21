@@ -17,7 +17,7 @@ The smallest way to get your own hardware onto the FRAME bus. The board is a car
 | Supply | 12 V from the bus, on-board buck to 5 V (TPS54302), 3.3 V from the XIAO (max. 700 mA) |
 | Firmware | `UC2_canopen_slave_gpio`, in the [web flasher](../flashing.md) as "GPIO / E-stop satellite" |
 | CAN node | 60 |
-| Sources | [KiCad project](https://github.com/openUC2/FRAME-electronics-hardware/tree/main/kicad/can-gpio-esp) · [schematic PDF](https://github.com/openUC2/FRAME-electronics-hardware/blob/main/kicad/can-gpio-esp/OUTPUTS/for-humans/can-gpio-esp.pdf) {/* · <a href={require("./ibom-can-gpio-esp.html")} target="_blank">iBOM</a> */} |
+| Sources | [KiCad project](https://github.com/openUC2/FRAME-electronics-hardware/tree/main/kicad/can-gpio-esp) - [schematic PDF](https://github.com/openUC2/FRAME-electronics-hardware/blob/main/kicad/can-gpio-esp/OUTPUTS/for-humans/can-gpio-esp.pdf) {/* - <a href={require("./ibom-can-gpio-esp.html")} target="_blank">iBOM</a> */} |
 
 ## Connectors
 

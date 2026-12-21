@@ -113,4 +113,4 @@ In ImSwitch the card is on **System → Board & firmware → Status Display**. I
 | Status line stays on an old text | A text sent with `status` stays until it is replaced or `""` is sent. ImSwitch clears it at the end of an experiment. |
 | `display_get` from your own code returns nothing | The reply must carry the request's `qid`; firmware from before 2026-11-18 did not. `uc2rest` still finds the reply, but only after its 1 s timeout. Update the firmware. |
 
-Reference: [`/display_act` and `/display_get`](../reference/serial-commands.md#display) · [`uc2rest` `display`](../reference/python-uc2rest.md).
+Reference: [`/display_act` and `/display_get`](../reference/serial-commands.md#display) - [`uc2rest` `display`](../reference/python-uc2rest.md).

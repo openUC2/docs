@@ -1,11 +1,11 @@
 ---
 title: "Versuch 2: Dein Gesicht an der Wand"
-sidebar_label: 2 · Dein Gesicht an der Wand
+sidebar_label: 2 - Dein Gesicht an der Wand
 sidebar_position: 2
 description: Du baust einen Projektor und siehst, wie eine Linse ein Bild vom Glas an die Wand bringt.
 ---
 
-# 2 · Dein Gesicht an der Wand
+# 2 - Dein Gesicht an der Wand
 
 ![Der Projektor steht auf der Box und wirft ein gemaltes Gesicht an die Wand](./img/v2_titel.webp)
 

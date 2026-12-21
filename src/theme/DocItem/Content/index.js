@@ -22,7 +22,7 @@ export default function ContentWrapper(props) {
             {fmt.format(lastUpdatedAt)} UTC
           </time>
           {lastUpdatedBy && <> by {lastUpdatedBy}</>}
-          {' · '}
+          {' - '}
           <Link to="/change-history">change history</Link>
         </div>
       )}

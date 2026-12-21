@@ -1,11 +1,11 @@
 ---
 title: "Experiment 2: The filter that makes it brighter"
-sidebar_label: 2 · The filter that makes it brighter
+sidebar_label: 2 - The filter that makes it brighter
 sidebar_position: 2
 description: Two polarisation filters make it dark. You put a third one in between and it becomes bright again.
 ---
 
-# 2 · The filter that makes it brighter
+# 2 - The filter that makes it brighter
 
 ![A filter cube in front of a laptop screen: the screen looks black through the filter](./img/q2_titel.webp)
 
