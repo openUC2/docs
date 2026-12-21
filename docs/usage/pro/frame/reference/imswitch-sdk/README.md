@@ -69,7 +69,7 @@ GET /imswitch/api/getAvailableControllers → {"availableControllers": [...]}
 ```
 
 
-## 4. Option 1 — the REST API
+## 4. Option 1: the REST API
 
 ### 4.1 URL convention
 
@@ -137,7 +137,7 @@ openapi-generator-cli generate \
 This is the recommended route for non-Python environments — we do not maintain hand-written clients for other languages.
 
 
-## 5. Option 2 — the Python SDK (`imswitchclient`)
+## 5. Option 2: the Python SDK (`imswitchclient`)
 
 A thin, dependency-light wrapper around the REST API, published on PyPI.
 
@@ -176,7 +176,7 @@ Two caveats worth stating:
 * Runnable examples, including Google Colab notebooks, live in the `examples/` folder of   that repository (autofocus, DPC, stitching, stage calibration, MDA).
 
 
-## 6. Option 3 — real-time data and events
+## 6. Option 3: real-time data and events
 
 REST is request/response. For anything continuous, use the Socket.IO channel on the same port and host, path `/imswitch/socket.io`.
 
@@ -202,7 +202,7 @@ Relevant endpoints: `getStreamStatus`, `getCurrentStreamProtocol`, and the sette
 For single quantitative images, prefer the REST snapshot endpoint over the live stream —  it returns the full-bit-depth frame without stream-side subsampling.
 
 
-## 7. Option 4 — extending the software
+## 7. Option 4: extending the software
 
 If your requirement is *"we need a function that does not exist yet"*, do not fork the core. There are two supported extension mechanisms.
 
@@ -228,10 +228,9 @@ class MyController(ImConWidgetController):
 
 Decorator options: `requestType` (`"GET"`/`"POST"`), `asyncExecution`, `runOnUIThread`.
 
-### 7.2 Plugin system v2 — the forward-looking path
+### 7.2 Plugin system v2: the forward-looking path
 
-:::danger
-⚠️ WARNING
+:::danger Warning
 
 The plugin system is still under development.
 :::

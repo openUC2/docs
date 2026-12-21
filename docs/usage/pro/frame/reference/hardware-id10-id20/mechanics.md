@@ -29,7 +29,6 @@ A complete unit without optics modules has about 1,050 parts in CAD, of which ab
 ## XY stage
 
 ![Stage with the covers and the sample plate removed](./IMAGES/frame-stage-open.png)
-
 *Stage with the cover plate, claddings and lamp arm hidden. Axis directions: [Coordinates and axes](../coordinates-and-axes/README.md).*
 
 | Property | X | Y |
@@ -66,7 +65,7 @@ Focus lifts the sample plate; the objective is fixed. See [Design decisions](./R
 | Home sensor | fork light barrier |
 | Feedback | none as shipped; one rotary encoder planned |
 
-:::caution Check the Z step size of your unit
+:::warning Check the Z step size of your unit
 The example configuration lists 0.3125 µm per step for Z, the same as X and Y. With a 0.5 mm lead and a 1:1 wedge that value is right only if the Z drivers run at 1/8 microstepping. Verify on your unit by focusing on both faces of a cover glass of known thickness.
 :::
 
@@ -116,7 +115,6 @@ A piezo stack without a position sensor shows 10 to 15 % hysteresis and creep. C
 ## Objective slider
 
 ![Objective slider](./IMAGES/frame-objective-slider.png)
-
 *Stage base plate with the X and Y plates hidden. The objectives themselves are hidden; their supports sit on the slider.*
 
 | Property | Value |
@@ -136,7 +134,6 @@ The force sensor is intended as a crash detector: it reports when the objective 
 ## Optics drawer
 
 ![Optics drawer](./IMAGES/frame-drawer.png)
-
 *The drawer with the stage, the intermediate plate and the columns hidden.*
 
 | Property | Value |

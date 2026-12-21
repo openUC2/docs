@@ -1,103 +1,47 @@
 ---
-title: QBox
+title: qBox
 ---
 
-# Quantum Box - Quantum Optics and Interferometry
+# qBox: quantum optics and interferometry
 
-The Quantum Box (QBox) is a collaboration between openUC2 and TH Münster/OQ3 that brings advanced quantum optics and interferometry experiments to an accessible, modular platform. Explore the wave nature of light, interference phenomena, and even quantum mechanical concepts.
+<div className="kurs-banner">
 
-## Overview
+[![Mach-Zehnder interferometer built from qBox cubes](./course/img/q4_titel.webp)](./course/index.md)
 
-A map of the different experiments:
+<div>
+
+<p className="kurs-titel">New: play with light, end up in the quantum world</p>
+
+Seven experiments, from green stripes to a diamond that feels magnets. Picture by picture. This is a first draft in English.
+
+[Start the course](./course/index.md) [For teachers](./course/9-teachers.md)
+
+The pages below stay online. They go into more detail.
+
+</div>
+
+</div>
+
+The qBox is a collaboration between openUC2 and FH Münster (O3Q). It brings wave optics and quantum optics to a set of cubes: you see light interfere, measure distances smaller than its wavelength and finally read out the spin of electrons in a diamond.
 
 import ExperimentMapSVG from './quantummap.drawio.svg';
 
 <ExperimentMapSVG />
 
-## What You'll Learn
+## The experiments
 
-- Principles of optical interferometry
-- Coherence and interference of light waves
-- Quantum mechanical concepts in optics
-- Polarization phenomena
-- Precision optical alignment techniques
-- ODMR (Optically Detected Magnetic Resonance)
+The [Michelson interferometer](./02_MichelsonInterferometer/README.md) splits a laser beam into two arms and brings them back together. The stripes you see depend on the difference between the two paths, so the smallest movement of a mirror shifts them. This is the best place to learn how to align a beam.
 
-## Experiments in this Section
+In the [Mach-Zehnder interferometer](./03_MachZehnderInterferometer/03_mach-zehnder_interferometer.md) the two beams take completely separate paths before they meet again. You can put a sample into one of them, which makes the setup suitable for phase imaging and [off-axis holography](./03_MachZehnderInterferometer/04_off_axis_holography.md).
 
-### 1. Michelson Interferometer
-Build the classic interferometer that has been fundamental in advancing our understanding of light and space-time. The Michelson interferometer splits a coherent beam into two paths and recombines them to create interference patterns that reveal optical path differences and wave properties.
+The [polarisation experiments](./05_DiscoveryPolarization/Readme.md) show how polarisation filters work and what happens between them: crossed polarisers, stress birefringence in plastic, Malus's law and the paradox of the three polarisers.
 
-**Learn:** Wave optics, coherence, optical path differences, precision alignment
+The quantum eraser marks which path the light has taken, and the stripes disappear. Erase the mark and they come back. [Experiment 5 of the course](./course/5-quantum-eraser.md) shows the setup; a detailed page is still to come.
 
-### 2. Mach-Zehnder Interferometer
-Construct a split-beam interferometer where reference and sample beams travel through completely separate paths before recombination. This configuration is particularly powerful for quantitative phase imaging and microscopy applications.
+[ODMR](./09_ODMR/README.md) stands for optically detected magnetic resonance. Green laser light and microwaves read out the electron spin of nitrogen-vacancy centres in a diamond, and with it you measure a magnetic field. The tutorials are in English and German. The firmware comes from the [openUC2 web flasher](https://youseetoo.github.io/) (category qBOX). You then measure over USB with the [ODMR web app](https://youseetoo.github.io/odmr) in Chrome or Edge, or with the ODMR tab of the [UC2 Control app for Android](https://github.com/youseetoo/UC2Control/releases/latest).
 
-**Learn:** Split-beam interferometry, phase imaging, holography, off-axis techniques
+## What you need
 
-### 3. Polarization Experiments
-Explore how light's polarization can be manipulated and analyzed through various experiments including:
-- Crossed polarizers
-- Stress birefringence in materials
-- Three polarizer paradox
-- Malus's Law
+For the interferometers you need a coherent laser (532 nm, coherence length over 10 cm), adjustable mirrors, 50:50 beam splitter cubes, lenses, a pinhole and neutral density filters, all in cubes on base plates. You can watch the stripes on a screen. To measure them, use a HIKrobot camera and a computer. The mirrors are adjusted with a 1.5 mm hex key.
 
-**Learn:** Polarization states, birefringence, optical activity, polarimetry
-
-### 4. Quantum Eraser Experiment
-*(Coming soon)* A fascinating demonstration of quantum mechanical principles where which-path information can be "erased" to restore interference patterns.
-
-**Learn:** Quantum mechanics, complementarity principle, wave-particle duality
-
-### 5. ODMR (Optically Detected Magnetic Resonance)
-Explore the interaction between light, magnetic fields, and electron spins using nitrogen-vacancy centers in diamond. This experiment demonstrates quantum sensing and is available in both English and German tutorials.
-
-**Learn:** Quantum sensing, electron spin resonance, NV centers, magnetic field detection
-
-**Software:** flash the firmware from the [openUC2 web flasher](https://youseetoo.github.io/) (category qBOX), then measure over USB with the [ODMR web app](https://youseetoo.github.io/odmr) (Chrome/Edge) or the **ODMR** tab of the [UC2 Control Android app](https://github.com/youseetoo/UC2Control/releases/latest).
-
-## Key Capabilities
-
-- Precision interferometric measurements
-- Quantitative phase imaging
-- Polarization analysis
-- Quantum optics demonstrations
-- Magnetic resonance detection
-- Vibration-sensitive experiments requiring stable platforms
-
-## Required Components
-
-### Core Components:
-- Coherent laser source (532nm, minimum coherence length >10cm)
-- Precision kinematic mirrors with adjustment screws
-- 50:50 beam splitter cubes
-- Converging lenses for beam conditioning
-- Pinhole apertures for spatial filtering
-- Neutral density filters
-
-### Detection:
-- HIKrobot Camera for quantitative measurements (optional)
-- Screen for visual observation
-- Computer for data acquisition
-
-### Mechanical:
-- UC2 modular cubes with threaded inserts
-- Base plates for rigid mounting
-- Precision screwdriver set (1.5mm hex key)
-- Vibration isolation or stable optical table recommended
-
-### Additional for ODMR:
-- NV diamond sample
-- Microwave generator
-- Magnetic field coils
-
-## Applications
-
-- Quantum mechanics education
-- Precision optical measurements
-- Quantum sensing experiments
-- Polarimetry and birefringence studies
-- Phase imaging and holography
-- Physics laboratory courses
-
-Perfect for physics students, quantum optics researchers, educators, and anyone fascinated by the quantum nature of light!
+Interferometers react to every step on the floor, so put the setup on a stable, heavy table. ODMR also needs the NV diamond, a microwave generator and coils for the magnetic field.

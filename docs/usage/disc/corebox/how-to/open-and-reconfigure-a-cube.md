@@ -6,7 +6,7 @@ description: Take a UC2 cube apart, rotate or swap the optical insert, and put i
 
 # How to open and reconfigure a cube
 
-*Task-oriented. You need an empty cube or a rotated mirror, eyepiece or stage.*
+You need an empty cube or a rotated mirror, eyepiece or stage.
 
 Every UC2 cube consists of **two halves** holding a **sliding insert** that carries
 the optics (lens, mirror, sample holder…). Because the halves come apart, one cube
@@ -45,7 +45,6 @@ close the cube again.
 ![Turn the insert by a quarter turn](../kurs/img/k_drehen_2.webp)
 
 ![Close the cube again](../kurs/img/k_drehen_3.webp)
-
 *Comic on this page: Jessica Flessa. More of it: [How the cubes work](../course/0-cubes.md).*
 
 ## Getting it right

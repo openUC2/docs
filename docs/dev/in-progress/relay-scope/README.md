@@ -128,7 +128,7 @@ the focus moves by 6.85 mm, with the sample about in the middle.
 We test this in the CAD model by sending straight rays from the inside to the outside. In revision D as designed, none of
 448,080 rays got out.
 
-:::caution The newest tube lets light in
+:::warning The newest tube lets light in
 In the Inventor file of 9 December, two small slots under the motor housing are open.
 [What to do before you print it](./build.md#before-you-print)
 :::

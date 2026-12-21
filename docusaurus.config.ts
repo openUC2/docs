@@ -3,7 +3,7 @@ import type {Options, ThemeConfig} from '@docusaurus/preset-classic';
 
 import {themes} from 'prism-react-renderer';
 const lightCodeTheme = themes.github;
-const darkCodeTheme = themes.dracula;
+const darkCodeTheme = themes.nightOwl;
 
 import {
   siteURL,
@@ -109,8 +109,7 @@ module.exports = async function createConfigAsync() {
             // loaded from a CDN, so the site also renders offline without hanging.
             customCss: [
               require.resolve('katex/dist/katex.min.css'),
-              require.resolve('./src/css/custom.css'),
-              require.resolve('./src/css/kurs.css'),
+              require.resolve('./src/css/openuc2.css'),
             ],
           },
         } satisfies Options),

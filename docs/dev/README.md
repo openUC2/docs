@@ -5,25 +5,12 @@ sidebar_label: Overview
 
 # Development
 
-Welcome to the openUC2 development documentation! Here you'll find:
+These pages are for people who want to change our products or build something new with them. They describe the hardware, the electronics and the software from the inside.
 
-- **Hands-on tutorials** to help you learn how to develop things for/with our products & projects
-- **How-to guides** to help you accomplish practical goals in developing things for/with our products & projects
-- **Reference** guides which you can consult for technical descriptions about our products & projects and how to develop with them
-- **In-depth explanations** to help you understand why our products & projects are designed the way they're designed, from the perspective of a developer
+If you want to control UC2 electronics from your own code, start with the [Serial & CANopen interface](./sw/interface/index.md). If a FRAME is to work as a station in an automated lab, [Lab automation](./sw/lab-automation/index.md) shows how to run it in a UniteLabs workcell over SiLA 2. What we are working on at the moment, with renderings and first results, is collected under [Work in progress](./in-progress/README.md).
 
-**Start here** to control UC2 electronics from your own code: [Serial & CANopen interface](./sw/interface/index.md).
+## Help and source files
 
-**Lab automation:** run a FRAME as a station in a UniteLabs workcell over SiLA 2: [Lab automation](./sw/lab-automation/index.md).
+We are still working through a long list of pages to write and design files to publish. If you are waiting for one of them, perhaps for a product you bought from us, write to [support@openuc2.com](mailto:support@openuc2.com) and we will do it first.
 
-You can find source files (including editable design files) for our products [on GitHub](http://github.com/openUC2).
-
-:::info
-
-We are currently working through a large backlog of tasks to create, update, and publish documentation for our products; this backlog includes making various hardware design files available.
-
-Our highest priority is to help our customers succeed, so please contact customer support if you need us to prioritize publishing a particular piece of documentation (or sharing a particular design file for a physical product you purchased from us) to help you succeed with our products.
-
-:::
-
-You can request customer support by emailing [support@openuc2.com](mailto:support@openuc2.com).
+The source files of our products, including the CAD files, are [on GitHub](https://github.com/openUC2).

@@ -6,8 +6,8 @@ description: The modern microscope architecture built from two simple lenses —
 
 # How to build the infinity-corrected microscope
 
-*Task-oriented. You've done the [telescope tutorial](../tutorials/build-a-telescope.md)
-and want the microscope that works like the ones in modern research labs.*
+You've done the [telescope tutorial](../tutorials/build-a-telescope.md)
+and want the microscope that works like the ones in modern research labs.
 
 Turn the Kepler telescope around and you have a microscope: this build uses the
 **50 mm lens as objective**, the **100 mm lens as tube lens**, and a rotated 50 mm

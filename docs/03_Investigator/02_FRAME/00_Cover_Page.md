@@ -41,8 +41,7 @@ This manual makes no statement about conformity with EU legislation or with stan
 
 ## Important Safety Notice
 
-:::danger
-⚠️ WARNING
+:::danger Warning
 
 Knowledge of this manual is required for safe operation of the instrument.
 Please read all safety information before operating the system.

@@ -9,9 +9,9 @@ description: A telescope used the other way round is a microscope. First with le
 
 ![The telescope turned around: torch and sample on the left, the eyepiece on the right](../kurs/img/v4_titel.webp)
 
-The best trick of the day: a telescope brings closer what is far away. Turn it around, and it makes big what is tiny.
+A telescope brings closer what is far away. Turn it around, and it makes big what is tiny.
 
-<p className="eckdaten">about 30 minutes · in pairs · no cube is opened · dark room</p>
+This takes about 30 minutes and works best in pairs, in a dark room. No cube has to be opened.
 
 ## What you need
 
@@ -58,42 +58,28 @@ The best trick of the day: a telescope brings closer what is far away. Turn it a
 
 </div>
 
-## What do you see?
-
-- Draw what you see. What could it be?
-- Move the sample by a tiny bit. What does the image do?
+Draw what you see. What could it be? Then move the sample by a tiny bit and watch what the image does.
 
 <details>
 <summary>Solution</summary>
 
-- The image on the paper is twice as large as the sample. The eyepiece magnifies it another 10 times. Together that makes **20 times**.
-- The image moves in the other direction, and much further than the sample.
+The image on the paper is twice as large as the sample. The eyepiece magnifies it another 10 times. Together that makes 20 times. When you move the sample, the image moves in the other direction, and much further than the sample itself.
 
 </details>
 
 ## What it's called
 
-The image on the paper is called the **intermediate image**. It is still there when you take the paper away. It then simply floats in the air.
+The image on the paper is called the **intermediate image**. It is still there when you take the paper away. It then simply floats in the air. The **eyepiece** is a magnifying glass that you use to look at this intermediate image. Two lenses in a row, and each one magnifies: that is a **microscope**.
 
-The **eyepiece** is a magnifying glass that you use to look at this intermediate image. Two lenses in a row, and each one magnifies: that is a **microscope**.
+## If it doesn't work
 
-## It doesn't work?
-
-| Problem | What helps |
-|---|---|
-| No image on the paper | Does the clip face the torch? Make the room darker and take the folded paper away for a moment. |
-| Everything is grey in the eyepiece | Find the image on the paper first. The eyepiece belongs about 4 cm behind the cube f = 100 mm. |
-| The image is there, but blurred | Move the eyepiece very slowly, only one millimetre at a time. |
-
----
+Always find the image on the paper first, then add the eyepiece. If there is no image on the paper, check whether the clip faces the torch. Make the room darker and take the folded paper away for a moment. If everything is grey in the eyepiece, it is in the wrong place: it belongs about 4 cm behind the cube f = 100 mm. And if the image is there but blurred, move the eyepiece very slowly, only one millimetre at a time.
 
 ## Even stronger: with a real objective
 
 ![The microscope with the objective: the stage stands on top, its arm hangs down](../kurs/img/v4b_titel.webp)
 
-There is a real microscope objective in the box. With it you see things about **50 times** larger. You focus by turning the golden knob.
-
-<p className="eckdaten">about 40 minutes · in pairs · two cubes are rebuilt</p>
+There is a real microscope objective in the box. With it you see things about 50 times larger, and you focus by turning the golden knob. This takes another 40 minutes or so, and you have to rebuild two cubes.
 
 <div className="teile">
 
@@ -128,6 +114,12 @@ You can read how to open a cube in [How the cubes work](./0-cubes.md#open-a-cube
 The arm of the stage has two threads. **0** is for the standing stage. **+5** is for the hanging one: it makes up for the 5 mm of the plate that the arm reaches through.
 
 ### Build
+
+:::warning Turn the knob slowly
+
+Watch from the side when you move the objective towards the sample. It must not touch the glass.
+
+:::
 
 <div className="schritte">
 
@@ -165,13 +157,7 @@ The arm of the stage has two threads. **0** is for the standing stage. **+5** is
 
 </div>
 
-:::caution Turn slowly
-
-Watch from the side when you move the objective towards the sample. It must not touch the glass.
-
-:::
-
-**The knob has reached its end and it still isn't sharp?** Open the sample holder and put the insert a little further away from the objective or closer to it.
+If the knob has reached its end and it still isn't sharp, open the sample holder and put the insert a little further away from the objective or closer to it.
 
 <details>
 <summary>What has changed?</summary>
@@ -180,4 +166,4 @@ Inside the objective there are several lenses behind each other. It makes an int
 
 </details>
 
-**Next:** [Experiment 5 · The phone microscope](./5-phone-microscope.md) · [What is behind it?](./7-what-is-behind-it.md#microscope)
+Next comes [experiment 5, the phone microscope](./5-phone-microscope.md). How the two magnifications work together is explained in [What is behind it?](./7-what-is-behind-it.md#microscope)

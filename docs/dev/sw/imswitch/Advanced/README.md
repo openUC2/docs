@@ -1,111 +1,21 @@
 # ImSwitch Advanced Documentation
 
-This section provides comprehensive guides for ImSwitch beyond the basic Quickstart Guide.
+These pages go beyond the [Quickstart](../01_Quickstart.mdx). Do the Quickstart first, so that you know that your installation works before you change it.
 
-## 🎯 Quick Navigation
+## Set up and configure
 
-### Essential for All Users
-- **[Usage Tutorials](./02_Usage/README.md)** - Basic operations and integrations
-- **[Configuration](./03_Configuration/README.md)** - System and hardware configuration
+[Installation](./01_Installation/README.md) describes the openUC2 OS image, which already contains ImSwitch. [Usage](./02_Usage/README.md) covers the connection to the UC2 electronics over serial or CANopen, the link to Micro-Manager and updates. Read [Configuration](./03_Configuration/README.md) before you connect hardware: it explains the JSON files that tell ImSwitch which cameras, stages and lasers exist.
 
-### Advanced Users & Developers
-- **[Tutorials](./04_Tutorials/README.md)** - In-depth workflows and integration examples
-- **[Device-Specific](./05_Device-Specific/README.md)** - Hardware drivers and API clients
-- **[Experimental](./06_Experimental/README.md)** - Bleeding-edge features and development tools
-- **Applications** - Specialized use cases and deployments
+Some devices need drivers of their own. They are listed under [Device-Specific](./05_Device-Specific/README.md), for example the [Daheng cameras](./05_Device-Specific/Daheng-Camera.md).
 
-## 📋 What Do I Need?
+## Automate and analyse
 
-### **Just Starting with ImSwitch?**
-→ Begin with [Installation](./01_Installation/README.md) then [Usage](./02_Usage/README.md)
+The [tutorials](./04_Tutorials/README.md) show how to control the microscope from [Jupyter notebooks](./04_Tutorials/Jupyter-Workflows.md) and how to [process images](./04_Tutorials/Image-Processing.md) with Napari. If you want to control ImSwitch from another computer, use the [ImSwitch client](./05_Device-Specific/ImSwitch-Client.md), a Python wrapper for the REST API.
 
-### **Setting up Hardware?**
-→ Check [Configuration](./03_Configuration/README.md) and [Device-Specific](./05_Device-Specific/README.md)
+To talk to the UC2 electronics without ImSwitch, start with the [first serial command](../../interface/tutorials/first-serial-command.md) or the [first steps in Python](../../interface/tutorials/python-first-steps.md).
 
-### **Need Specific Camera Drivers?**
-→ Go to [Device-Specific](./05_Device-Specific/README.md) → [Daheng Camera](./05_Device-Specific/Daheng-Camera.md)
+## Experimental features
 
-### **Want Remote Control?**
-→ See [Device-Specific](./05_Device-Specific/README.md) → [ImSwitch Client](./05_Device-Specific/ImSwitch-Client.md)
+The [experimental pages](./06_Experimental/README.md) describe features under development, such as running without a graphical interface on small computers. They are for developers and testing only.
 
-### **Building Custom Workflows?**
-→ Explore [Tutorials](./04_Tutorials/README.md) for Jupyter notebooks and advanced integrations
-
-### **Contributing to Development?**
-→ See [Experimental](./06_Experimental/README.md) for development tools and bleeding-edge features
-
-## 📚 Section Overview
-
-### 1. [Installation](./01_Installation/README.md)
-- **openUC2 OS** - Pre-configured OS image for immediate use
-
-### 2. [Usage](./02_Usage/README.md)
-Essential usage tutorials:
-- **Connect to UC2 electronics** - serial (UC2-REST) or CANopen setup
-- **Micromanager** - µManager integration and workflows
-- **Updates** - Keeping your system current
-
-### 3. [Configuration](./03_Configuration/README.md)
-System configuration documentation:
-- JSON configuration files
-- Hardware setup examples
-- Device manager configuration
-- Integration settings
-
-### 4. [Tutorials](./04_Tutorials/README.md)
-Advanced integration tutorials:
-- **Image Processing** - Napari integration and analysis pipelines
-- **Jupyter Workflows** - Interactive microscopy notebooks
-- **Hardware integration** - links to the serial and Python tutorials of the [Serial & CANopen interface](../../interface/index.md)
-
-### 5. [Device-Specific](./05_Device-Specific/README.md)
-Hardware-specific guides:
-- **Daheng Camera** - Driver installation and setup
-- **ImSwitch Client** - REST API Python wrapper
-- Additional device drivers and interfaces
-
-### 6. [Experimental](./06_Experimental/README.md)
-⚠️ **Development & Testing Only**:
-- **Headless Mode** - GUI-less operation for resource-constrained devices
-- **Auto-Generated Tutorials** - Developer documentation
-- Bleeding-edge features under development
-
-### 7. Applications
-Specialized deployments:
-- **WiFi Access Point** - Raspberry Pi network setup
-- Field deployment configurations
-- Mobile microscopy setups
-
-## 🚀 Recommended Learning Path
-
-### Beginners
-1. [Installation](./01_Installation/README.md)
-2. [Basic Usage](./02_Usage/README.md)
-3. [Configuration](./03_Configuration/README.md)
-
-### Intermediate Users
-2. [Connect ImSwitch to UC2 electronics](./02_Usage/UC2-REST.md)
-3. [Device Configuration](./05_Device-Specific/README.md)
-
-### Advanced Users
-1. [Custom Workflows](./04_Tutorials/Jupyter-Workflows.md)
-2. [Image Processing](./04_Tutorials/Image-Processing.md)
-3. Specialized Applications
-
-### Developers
-1. [Experimental Features](./06_Experimental/README.md)
-2. [First serial command](../../interface/tutorials/first-serial-command.md) and [Python first steps](../../interface/tutorials/python-first-steps.md) (UC2 electronics)
-3. [Custom Device Integration](./05_Device-Specific/README.md)
-
-## 💡 Tips for Success
-
-- **Read the configuration guides** before connecting hardware
-- **Use the Quickstart first** to verify basic functionality
-- **Check device-specific guides** for your camera/hardware
-- **Try Jupyter workflows** for interactive analysis
-
-## 🔗 Related Documentation
-
-- **[Electronics](../../../hw/electronics/README.mdx)** - Hardware control and interfaces
-- **[Community Forum](https://openuc2.discourse.group/)** - Get help and share experiences
-
+Questions are welcome in the [forum](https://openuc2.discourse.group/). The boards themselves are described under [Electronics](../../../hw/electronics/README.mdx).

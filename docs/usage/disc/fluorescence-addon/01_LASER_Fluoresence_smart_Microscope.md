@@ -3,13 +3,13 @@ id: LASER_Fluoresence_microscope
 title: openUC2 LASER Fluoresence microscope
 ---
 
-#Tutorial: Building a Smart laser-Powered Fluorescence Microscope
+# Tutorial: Building a Smart Laser-Powered Fluorescence Microscope
 
 In this workshop, we will guide you through assembling a laser-powered fluorescence microscope, allowing you to explore fascinating experiments with microscopic details.
 
 
 
-### Materials Needed
+## Materials Needed
 
 1. laser diode
 2. Beamsplitter
@@ -26,28 +26,18 @@ In this workshop, we will guide you through assembling a laser-powered fluoresce
 
 
 
-### Diagram
+## Diagram
 
 ![](./IMAGES/diagramlaserFluo.png)
 
-### Theory of Operation
+## Theory of Operation
 
 Fluorescence is a photophysical process that describes the spontaneous emission of light shortly after an electron is excited to a higher-energy state.
 First, an electron is excited from the ground state to the higher-energy state  through absorption. After a short time (approximately 10⁻⁹ s), the excited electron returns to the ground state, releasing energy in the form of radiation. Due to the Stokes-shift within the S₁ state, the emitted light has a longer wavelength (λ₂) than the radiation used for excitation (λ₁).
 
 ![](./IMAGES/fluoresence_microscope.png)
 
-
-### Theoretical Background: Fluorescence
-
-Fluorescence is a photophysical process that describes the spontaneous emission of light shortly after an electron is excited to a higher-energy state.
-First, an electron is excited from the ground state to the higher-energy state  through absorption. After a short time (approximately 10⁻⁹ s), the excited electron returns to the ground state, releasing energy in the form of radiation. Due to the Stokes-shift within the S₁ state, the emitted light has a longer wavelength (λ₂) than the radiation used for excitation (λ₁).
-
-
 ![](./IMAGES/fluoreszenzshema.png)
-
-
-
 
 ## Tutorial: LASER-Powered Fluorescence Microscope
 
@@ -62,13 +52,16 @@ This guide will walk you through building the microscope step by step. You can f
 1. **Build the Baseplate**: This will connect the LED-matrix, probe insert, movable infinity objective, beamsplitter and the camera (which is already connected to the tube lens).Attach wo extra baseplates for the Z-stage.
 
 ![](./IMAGES/baseplates1.jpeg)
+
 2. **Attach the LED-matrix**: Place the LED-matrix and than the probe insert behind it, securing both with two baseplates on top.
 
 ![](./IMAGES/ledmatrix.png)
 
 ![](./IMAGES/probeinsert.png)
+
 3. **Install the movable Infinity-Objective**: Drill the objective into the objective mount of the electronic Z-stage. As you can see, there are two RMS-inserts for the Objective, how to choose the right one? In this assembly, because the Z-stage lays flat on the ground choose the insert thats closest to the Z-stage (50mm distance). As shown below the lettering "stage" is placed upward. The second option on the other side (55mm distance) you need when you built the microscope not flat laying, but standing on the ground. Why? Because then there will be an extra puzzle piece between the electronic z-stage and the objektive-mount, so to make shure the obejctive is still in fokus you need 5mm more distance to accomodate für the puzzle piece.
 Lastly insert the technical pins on the long sides to attach the baseplates.
+
 ![](./IMAGES/zstage.png)
 
 4. **Position the beamsplitter cube**: Insert the beamsplitter cube (you can leave it empty for now, it will be needed when assembling the fluorescence microscope).
@@ -119,16 +112,22 @@ But of course if you got this box you want more, so now let's start buidling the
 After completing these steps, you're done with the assembly, nice job!
 
 
-# Step 2: Turn Your Microscope Into a Smart One - aka the Electronics  
+## Step 2: Turn your microscope into a smart one
 
 ### 2.1: Plug in the Electronics as Shown Below
 
-**⚠️ Caution!**
-If you need to change any of the cables or their position, always unplug the 12V power cable before doing so. Otherwise, the electronic components might get damaged!
+:::warning Unplug the 12 V power first
 
-**⚠️**
-These instructions based on the Pinlay-Out of the **ESO32-DEV-based UC2 standalone board V3 (beta)**)
-find the Pin-layout for the **ESO32-DEV-based UC2 standalone board V4** [here](https://docs.openuc2.com/docs/Electronics/UC2StandaloneBoard/uc2e2v4)
+Unplug the 12V power cable before you change any of the cables or their position. Otherwise the electronic components might get damaged.
+
+:::
+
+
+:::note Board version
+
+These instructions are for the ESP32-DEV-based UC2 standalone board V3 (beta). The pin layout of the V4 board is [here](https://docs.openuc2.com/docs/Electronics/UC2StandaloneBoard/uc2e2v4).
+
+:::
 - connect the LED-Matrix panel by plugging in the micro-USB and connect it to your PC.
 
 ![](./IMAGES/ledmatrixplugcrop.png)
@@ -179,7 +178,7 @@ find the Pin-layout for the **ESO32-DEV-based UC2 standalone board V4** [here](h
 
 4. Wait until the firmware has been successfully flashed.
 
-5. &#x1F4A1; **flash your LED-matrix**. Repeat the same steps, but this time for the LED-matrix
+5. **flash your LED-matrix**. Repeat the same steps, but this time for the LED-matrix
    ![](./IMAGES/LED_install.png)
 
 
@@ -204,7 +203,7 @@ This command will move the Z-axis motor by -1000 steps (1 full rotation) at a sp
 
 **Note:** Ensure that the command string has no line breaks.
 
-4. &#x1F4A1;**Connect your LED-matrix as well**. Duplicate the current tab and connect the LED-matrix again via the button. Choose the correct COM Port.  
+4. **Connect your LED-matrix as well**. Duplicate the current tab and connect the LED-matrix again via the button. Choose the correct COM Port.  
 Now you can test all components through these two tabs.
 
 
@@ -215,10 +214,10 @@ Now you can test all components through these two tabs.
 1. After completing the test, go back to the first tab to control the other components via buttons:
    - `PMW1(on)` and `PMW1(off)` control the Laser.
    - `Motor Z(+)` and `Motor Z(-)` control the Z-stage.
-   - `LED (on)` and `LED (off)` control the LED-matrix panel (&#x1F4A1;you must change tabs to control it).
+   - `LED (on)` and `LED (off)` control the LED-matrix panel (you must change tabs to control it).
 
 
-### 2.5: Pairing the PS4 Controller &#x1F3AE;
+### 2.5: Pairing the PS4 Controller
 
 The UC2-ESP firmware supports various input devices, including the PS4 controller, to make interacting with the microscope easier. While you've already worked with USB serial commands, using the PS4 controller offers a more flexible, hands-on approach. For more detailed instructions on pairing, refer to the [UC2 PS4 Controller Pairing Guide](https://docs.openuc2.com/docs/Electronics/PS4-Controller/PS4-Controller). Here’s a brief summary:
 
@@ -258,6 +257,7 @@ Instructions for the HIKROBOT - Camera - MV-CE060-10UM-PRO:
 6. Now you can move the probe around and inspect it properly.
 
 ![](./IMAGES/hellfeldpollen.png)
+
 Hellfeld-Bildaufnahme von Pollen
 
 ## Experiment 2: Fluorescence Microscopy
@@ -268,6 +268,7 @@ Hellfeld-Bildaufnahme von Pollen
 Optional you can go to `Analog Control`, and increase the `Gain`.
 
 ![](./IMAGES/fluoreszenzfaser.png)
+
 Fluoreszenz-Bildaufnahme von Lens-tissue-Fasern (mit fluoreszentem Marker präperiert)
 
 

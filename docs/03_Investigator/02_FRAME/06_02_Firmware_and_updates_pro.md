@@ -492,9 +492,9 @@ Recommended “safe” flow in the GUI:
 
 ---
 
-# 4) ASCII sequence diagrams (copy/paste friendly)
+## 4) ASCII sequence diagrams (copy/paste friendly)
 
-## 4.1 Full OTA sequence (single satellite)
+### 4.1 Full OTA sequence (single satellite)
 
 ```text
 User/UI        ImSwitch backend      CAN Master        Satellite          Firmware server
@@ -523,7 +523,7 @@ User/UI        ImSwitch backend      CAN Master        Satellite          Firmwa
   | UI shows success|                   |                 |                   |
 ```
 
-## 4.2 Failure branch (Wi-Fi join fails)
+### 4.2 Failure branch (Wi-Fi join fails)
 
 ```text
 Satellite tries Wi-Fi -> returns status=1
@@ -533,9 +533,9 @@ Operator fixes Wi-Fi / moves closer / retries
 
 ---
 
-# 5) Security & operational safety
+## 5) Security & operational safety
 
-## 5.1 Wi-Fi credentials handling
+### 5.1 Wi-Fi credentials handling
 
 * Treat Wi-Fi credentials as secrets.
 * Do not hardcode them in configs committed to git.
@@ -547,33 +547,33 @@ Operator fixes Wi-Fi / moves closer / retries
 
 **Important:** credentials were included in the material you shared. Assume they are compromised and rotate them.
 
-## 5.2 OTA authentication & encryption
+### 5.2 OTA authentication & encryption
 
 ArduinoOTA supports authentication password flags (PlatformIO `--auth=...`). ([docs.platformio.org][2])
 For production environments, consider moving toward HTTPS-based OTA mechanisms (ESP-IDF supports HTTPS OTA). ([Espressif Systems][4])
 
-## 5.3 Network segmentation
+### 5.3 Network segmentation
 
 * Keep OTA on a trusted LAN.
 * Avoid OTA over routed networks unless you fully understand mDNS, firewalling, and security implications.
 
 ---
 
-# 6) Appendix: operator “cheat sheet”
+## 6) Appendix: operator “cheat sheet”
 
-## 6.1 Minimal JSON you send to start OTA (sanitized)
+### 6.1 Minimal JSON you send to start OTA (sanitized)
 
 ```json
 {"task":"/can_act","ota":{"canid":11,"ssid":"<SSID>","password":"<PASSWORD>","timeout":300000}}
 ```
 
-## 6.2 Minimal PlatformIO upload command
+### 6.2 Minimal PlatformIO upload command
 
 ```bash
 pio run -t upload --environment <ENV_NAME> --upload-port <IP_OR_HOSTNAME.local>
 ```
 
-## 6.3 If uploads fail, force port 3232
+### 6.3 If uploads fail, force port 3232
 
 ```ini
 upload_protocol = espota
@@ -585,7 +585,7 @@ upload_flags =
 
 ---
 
-# 7) Suggested documentation structure for your repo/wiki
+## 7) Suggested documentation structure for your repo/wiki
 
 If you want this to live nicely in a wiki, split into pages:
 

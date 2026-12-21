@@ -9,12 +9,13 @@ description: Zeiss builds, Abbe calculates, Schott makes the glass, Haeckel look
 
 150 years ago, a good microscope was a matter of luck. In Jena, a town in Germany, three people changed that, and a fourth showed the world what you can see with it. None of them could have done it alone.
 
-| | Who | What he contributed |
-|---|---|---|
-| **Carl Zeiss** (1816–1888) | Mechanic | **He builds.** In 1846 he opens a workshop in Jena. He wants to build microscopes that are equally good every time. |
-| **Ernst Abbe** (1840–1905) | Physicist | **He calculates.** Until then, people tried out lenses until it worked. Abbe finds the formulas behind it. In 1873 he shows the smallest things you can see with light. |
-| **Otto Schott** (1851–1935) | Chemist | **He makes the glass.** Abbe's formulas need glass that doesn't exist yet. In 1884 he founds a laboratory for it in Jena, together with Abbe and Zeiss. |
-| **Ernst Haeckel** (1834–1919) | Zoologist | **He looks through it.** He studies sea creatures and draws what he sees. This way, people without a microscope can also see what is hidden there. |
+**Carl Zeiss** (1816–1888) was a mechanic. In 1846 he opened a workshop in Jena. He wanted to build microscopes that were equally good every time, but nobody knew how. Until then, people tried out lenses until it worked.
+
+**Ernst Abbe** (1840–1905) was a physicist and found the formulas behind it. From then on you could calculate a microscope before building it. In 1873 he showed how small the smallest things are that you can see with light.
+
+Abbe's formulas needed glass that didn't exist yet. This is where **Otto Schott** (1851–1935) came in, a chemist. In 1884 he founded a laboratory for new kinds of glass in Jena, together with Abbe and Zeiss.
+
+**Ernst Haeckel** (1834–1919) was a zoologist. He studied sea creatures under the microscope and drew what he saw. This way, people without a microscope could also see what was hidden there.
 
 <div className="gross">
 
@@ -26,14 +27,7 @@ description: Zeiss builds, Abbe calculates, Schott makes the glass, Haeckel look
 
 ## And you?
 
-Share out the four roles in your team when you build the phone microscope:
-
-- **Zeiss** builds.
-- **Abbe** reads the instructions and makes sure that the distances are right.
-- **Schott** takes care of lenses, mirrors and light. Is everything clean? Is everything the right way round?
-- **Haeckel** looks through it, takes pictures and shows them to the others.
-
-Swap after every experiment.
+Share out the four roles in your team when you build the phone microscope. Zeiss builds. Abbe reads the instructions and makes sure that the distances are right. Schott takes care of lenses, mirrors and light: is everything clean, and is everything the right way round? Haeckel looks through it, takes pictures and shows them to the others. Swap after every experiment.
 
 ## What you should also know
 

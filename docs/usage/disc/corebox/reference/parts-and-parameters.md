@@ -6,7 +6,7 @@ description: Lookup tables — every component in the CoreBox with its key numbe
 
 # Parts and parameters
 
-*Information-oriented. Look things up here; don't read it cover to cover.*
+Look things up here; don't read it cover to cover.
 
 ## What's in the CoreBox
 
@@ -23,7 +23,7 @@ description: Lookup tables — every component in the CoreBox with its key numbe
 | Sample holder cube | magnetic clamping for standard 76 × 26 mm slides | Holding samples |
 | Smartphone holder | universal, adjustable | Phone as camera |
 
-:::note ✏️ TODO — Benedict
+:::note To do (Benedict)
 Missing numbers to fill in: mirror coating, Z-stage feed (mm per revolution).
 :::
 
@@ -40,7 +40,7 @@ Missing numbers to fill in: mirror coating, Z-stage feed (mm per revolution).
 | 2.5 mm hex key, lens cloth | | Assembly, lens care |
 | QR-code card | | Links to this documentation |
 
-:::note ✏️ TODO — Benedict
+:::note To do (Benedict)
 Confirm against the production box: exact prepared-sample types; is the calibration
 ruler still in the box? (The parts list of kit COR-25-02 has neither a ruler nor cover slips.)
 :::

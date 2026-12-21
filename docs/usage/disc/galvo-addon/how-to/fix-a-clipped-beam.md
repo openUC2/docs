@@ -6,9 +6,9 @@ description: The beam at the objective is D-shaped, crescent-shaped, off-centre 
 
 # How to fix a clipped or off-centre beam
 
-*Task-oriented. Use this when the spot on a card at the objective position is not round and
+Use this when the spot on a card at the objective position is not round and
 centred, when the scanned image is dark at one side, or when no light comes out of the
-objective.*
+objective.
 
 ## Look at the beam
 
@@ -16,6 +16,7 @@ Remove the objective, park the galvo at its centre, put a card on the objective 
 look at the spot (goggles on, laser at minimum power).
 
 ![](../IMAGES/simulation/sim_beam_on_card.png)
+
 *Simulated spot on a card at the objective changer (Optiland model of the module). The
 dashed circle is the Ø14 opening. "Power" is the fraction that reaches the card.*
 

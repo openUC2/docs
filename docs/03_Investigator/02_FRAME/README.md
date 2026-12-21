@@ -73,12 +73,12 @@ Images are organized by manual section:
 ### Recent Improvements
 
 The manual has been recently enhanced with:
-- ✅ Separated large configuration files for better readability
-- ✅ Organized German/English mixed content into standardized English
-- ✅ Structured detailed procedures into separate reference documents
-- ✅ Improved laser safety documentation
-- ✅ Enhanced installation procedures with better organization
-- ✅ Consolidated coordinate system information
+- Separated large configuration files for better readability
+- Organized German/English mixed content into standardized English
+- Structured detailed procedures into separate reference documents
+- Improved laser safety documentation
+- Enhanced installation procedures with better organization
+- Consolidated coordinate system information
 
 **Document Information:**
 - Version: 1.0

@@ -222,6 +222,7 @@ Slide the lens back and forth in the cube and see when the image is in focus. Fi
 ### Where is the picture?
 When an object is imaged through a converging lens, the position and size of the image depend on the distance (g) of the object to the lens and its focal length (f).
 The lens equation describes the relationship between image distance (b) and object distance (g):
+
 ![](../../IMAGES/MINIBOX/UC2_minibox_10.png)
 
 ### How big is the picture?

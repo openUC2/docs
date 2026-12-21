@@ -5,7 +5,7 @@ ImSwitch can be used to connect image processing and hardware control. There are
 For this we take an exemplary Controller, the Autofocus Controller, that takes frames and processes them to compute the sharpest plane :
 
 
-# Image Processing with ImSwitch
+## Image Processing with ImSwitch
 
 ImSwitch provides powerful integration between image processing and hardware control. This tutorial shows you how to create custom controllers that process live camera feeds and control hardware in real-time.
 

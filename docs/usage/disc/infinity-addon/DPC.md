@@ -68,12 +68,14 @@ Mount the LED array into the LED array base plate and insert it in a cube as sho
 **Substep 1**
 
 Build the camera module as shown. It comprises of a tube lens and a Hikrobot Camera. Adjust the screw which binds the camera to the camera base plate to get the right distance between the camera and the tube lens.
+
 ![](./IMAGES/Camera_module.jpg)
 
 
 **Substep 2**
 
 Insert the non-kinematic mirror, the microscope objective in the fixed mount and the XYZ stage accordingly.
+
 ![](./IMAGES/DPC_setup_step_1.jpg)
 
 
@@ -244,7 +246,7 @@ Jupyer notebook: main_dpc.ipynb
 
 With this Jupyter notebook you can test the DPC reconstruction algorithm using your own images!
 
-# Import Modules
+## Import Modules
 ```python
 %load_ext autoreload
 %autoreload 2
@@ -257,7 +259,7 @@ from mpl_toolkits.axes_grid1 import make_axes_locatable
 from dpc_algorithm import DPCSolver
 ```
 
-# Load DPC Measurements
+## Load DPC Measurements
 
 ```python
 data_path = "../sample_data/"  # INSERT YOUR DATA PATH HERE
@@ -292,7 +294,7 @@ Output (example):
 
 ![](./IMAGES/DPC_measurements.png)
 
-# Set System Parameters
+## Set System Parameters
 
 ```python
 wavelength = 0.514  # micron
@@ -304,7 +306,7 @@ dpc_num = 4  # number of DPC images captured for each absorption and phase frame
 pixel_size = pixel_size_cam / mag
 rotation = [0, 180, 90, 270]  # degree
 ```
-# DPC Absorption and Phase Retrieval
+## DPC Absorption and Phase Retrieval
 
 ## Initialize DPC Solver
 

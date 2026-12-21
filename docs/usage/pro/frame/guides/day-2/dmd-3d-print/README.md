@@ -19,7 +19,7 @@ With a 4x objective, one DMD pixel is about 2 µm wide in the sample and the who
 
 The screenshots on this page come from ImSwitch's simulated microscope.
 
-:::caution UV light and a moving stage
+:::danger UV light and a moving stage
 - Never look into the projector, the objective or the beam.
 - A print moves Z by itself. On a FRAME the glass moves **towards the objective**, by the height of
   the part. The part has to be clearly lower than the working distance of the objective. ImSwitch

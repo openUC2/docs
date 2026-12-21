@@ -1,3 +1,7 @@
+---
+title: "Shop text: Electronics Add-On"
+---
+
 openUC2 GmbH
 Search...
 All Products

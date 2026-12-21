@@ -6,8 +6,8 @@ description: Real vs. virtual images, the lens equation, and why the same 50 mm 
 
 # How images form
 
-*Understanding-oriented. The single most useful page in this documentation: one lens,
-one formula, every regime.*
+The single most useful page in this documentation: one lens,
+one formula, every regime.
 
 The same 50 mm lens projects a cinema-style image onto the wall **or** works as a
 magnifying glass — depending only on **how far away the object is**. This page
@@ -28,7 +28,7 @@ Two things to notice:
 - As the object approaches **F**, the image races away and grows. *At* F it
   disappears to infinity.
 
-## Real vs. virtual — the most important distinction in optics
+## Real vs. virtual: the most important distinction in optics
 
 A **real image** exists where light rays actually meet. You can put a screen there
 and see it — the [projector](../tutorials/from-lens-to-projector.md) does exactly
@@ -94,7 +94,7 @@ So the 50 mm lens gives 5×, the 100 mm lens 2.5× — and the 4× microscope ob
 (f = 32 mm) used as a loupe about 8×. Shorter focal length, more magnification;
 that's the entire arms race of microscopy in one sentence.
 
-:::note ✏️ TODO — Benedict
+:::note To do (Benedict)
 Confirm f = 32 mm for the shipped 4× objective (stated in the old docs; a 160 mm
 DIN 4× objective would nominally be nearer 40 mm).
 :::
@@ -110,4 +110,4 @@ DIN 4× objective would nominally be nearer 40 mm).
 
 ---
 
-**Next:** [How telescopes work →](./how-telescopes-work.md)
+**Next:** [How telescopes work](./how-telescopes-work.md)

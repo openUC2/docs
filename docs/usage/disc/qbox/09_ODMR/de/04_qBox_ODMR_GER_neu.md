@@ -49,7 +49,6 @@ Die Kernidee besteht darin, dass wir bei Anwendung von Mikrowellen den Zeeman-Ef
 
 ![](../IMAGES/image5.png)
 ![](../IMAGES/odmr_components.jpg)
-
 *Alle Komponenten im Kit*
 
 ## Funktionsprinzip
@@ -124,33 +123,29 @@ Diamanten bestehen aus einem Kohlenstoffgitter. In einem NV‑Diamanten fehlt ei
 
 
 
-# Anleitung: ODMR‑Aufbau
+## Anleitung: ODMR‑Aufbau
 
-### SICHERHEITSHINWEISE
+### Sicherheitshinweise
 
-**⚠️ Achtung!**
+:::danger Laser
 
-**Lasersicherheit:**
+Nie in den Laser blicken, er schädigt das Auge sofort. Den Laser nie unbeabsichtigt einschalten und nur, wenn er fest montiert ist. Vor jedem Umbau ausschalten.
 
-* Laser nur einschalten, wenn er fest montiert ist.
-* Vor jedem Umbau ausschalten.
-* Strahlrichtung prüfen – immer parallel zur Tischoberfläche.
-* Reflektierende Schmuckstücke entfernen.
-* Reflektierende Objekte vom Tisch entfernen.
-* NICHT IN DEN LASER BLICKEN! AUGENSCHÄDEN!
-* NIEMALS LASER UNBEABSICHTIGT EINSCHALTEN.
-* STRAHL MUSS VON SICH WEG FÜHREN – IMMER!
+Vor dem Einschalten die Strahlrichtung prüfen: Der Strahl läuft immer parallel zur Tischoberfläche und immer von euch weg. Reflektierende Schmuckstücke ablegen und reflektierende Objekte vom Tisch entfernen.
 
-**Magnetsicherheit:**
+:::
 
-* Personen mit Implantaten informieren.
-* Elektronische Geräte (Handys, Karten) fernhalten.
-* Lose Magnete nicht verschlucken – sofort Lehrperson informieren.
+:::danger Magnete
 
+Personen mit Implantaten müssen vorher Bescheid wissen und die Lehrperson informieren. Lose Magnete nicht verschlucken und sofort der Lehrperson melden.
+
+Elektronische Geräte und Karten (Handys, Bankkarten) fernhalten.
+
+:::
 
 ## Schritt 1: Zusammenbau der optischen Komponenten
 
-## 1.1 Einrichtung des ODMR-Aufbaus mit Bildern
+### 1.1 Einrichtung des ODMR-Aufbaus mit Bildern
 Bauen Sie den Aufbau wie auf den Fotos gezeigt auf. Dadurch entsteht eine für ODMR-Messungen optimierte konfokale Mikroskopiekonfiguration. Dies ist die Grundkonfiguration, bei der der Laser auf den Diamanten fokussiert wird und das Fluoreszenzsignal dann zum Detektor zurückkehrt.
 
 Dies ist eine empfohlene Schritt-für-Schritt-Anleitung zum Aufbau des ODMR-Setups. Sie können es nach Belieben gestalten. Elemente wie der XY-Tisch und die Grundplatte können in Ihrer Version verbessert werden. Dies hat keinen Einfluss auf die Funktion oder das Ergebnis.
@@ -275,12 +270,13 @@ Board per USB anschließen und auf **Gerät verbinden** klicken (Chrome oder Edg
   src="https://youseetoo.github.io/odmr/"
   title="openUC2 ODMR control app"
   allow="serial"
-  style={{width: '100%', height: '850px', border: '1px solid #ddd', borderRadius: '8px'}}
+  style={{width: '100%', height: '850px', border: '1px solid var(--uc2-line)'}}
 />
 
 
 ### 2.4: Test im Web‑Interface
 1. Steuern Sie die verschiedenen Komponenten über die Webschnittstelle:
+
 ![](../IMAGES/odmr_web.png)
 
    - Überwachen Sie die Signalpegel der Fotodioden.

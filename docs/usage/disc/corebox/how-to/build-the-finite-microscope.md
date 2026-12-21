@@ -6,8 +6,8 @@ description: The classical microscope — real 4× objective, Z-stage focusing, 
 
 # How to build the finite microscope
 
-*Task-oriented. You want the classical ("160 mm tube") microscope with the real 4×
-objective and proper fine focusing.*
+You want the classical ("160 mm tube") microscope with the real 4×
+objective and proper fine focusing.
 
 The 4× objective is a **finite-corrected** objective: it forms a real intermediate
 image at a fixed distance (160 mm mechanical tube length, printed on the barrel)
@@ -39,6 +39,7 @@ The eyepiece in the CoreBox is marked `WF10X/23`: it magnifies 10× (f ≈ 25 mm
 ### The plan (side view)
 
 ![](../IMAGES/MINIBOXTUTORIAL/image2.png)
+
 *Sample → 4× objective (on Z-stage) → empty cubes create the 160 mm tube → mirror →
 eyepiece.*
 

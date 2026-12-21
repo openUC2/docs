@@ -6,7 +6,7 @@ description: Fix the common problems that stop an inline hologram from reconstru
 
 # How to troubleshoot a hologram
 
-*Task-oriented. Find your symptom, apply the fix.*
+Find your symptom, apply the fix.
 
 Inline holography is simple to build but fussy to get right. Almost every failure comes
 down to one of four things: **coherence, stray light, geometry, or reconstruction

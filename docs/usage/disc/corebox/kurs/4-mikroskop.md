@@ -9,9 +9,9 @@ description: Ein Teleskop, andersherum benutzt, ist ein Mikroskop. Erst nur mit 
 
 ![Das umgedrehte Teleskop: links Lampe und Probe, rechts das Okular](./img/v4_titel.webp)
 
-Der beste Trick des Tages: Ein Teleskop holt heran, was weit weg ist. Dreh es um, und es macht groß, was winzig ist.
+Ein Teleskop holt heran, was weit weg ist. Dreh es um, und es macht groß, was winzig ist.
 
-<p className="eckdaten">etwa 30 Minuten · zu zweit · kein Würfel wird geöffnet · dunkler Raum</p>
+Der Versuch dauert etwa 30 Minuten und geht am besten zu zweit in einem dunklen Raum. Du musst keinen Würfel öffnen.
 
 ## Das brauchst du
 
@@ -58,42 +58,28 @@ Der beste Trick des Tages: Ein Teleskop holt heran, was weit weg ist. Dreh es um
 
 </div>
 
-## Was siehst du?
-
-- Zeichne, was du siehst. Was könnte das sein?
-- Schieb die Probe ein winziges Stück. Was macht das Bild?
+Zeichne, was du siehst. Was könnte das sein? Schieb dann die Probe ein winziges Stück und beobachte, was das Bild macht.
 
 <details>
 <summary>Auflösung</summary>
 
-- Das Bild auf dem Papier ist doppelt so groß wie die Probe. Das Okular vergrößert es noch einmal 10-mal. Zusammen ist das **20-mal**.
-- Das Bild wandert in die andere Richtung und viel weiter als die Probe.
+Das Bild auf dem Papier ist doppelt so groß wie die Probe. Das Okular vergrößert es noch einmal 10-mal. Zusammen ist das 20-mal. Wenn du die Probe schiebst, wandert das Bild in die andere Richtung, und zwar viel weiter als die Probe selbst.
 
 </details>
 
 ## So heißt das
 
-Das Bild auf dem Papier heißt **Zwischenbild**. Es ist auch da, wenn du das Papier wegnimmst. Es schwebt dann einfach in der Luft.
+Das Bild auf dem Papier heißt **Zwischenbild**. Es ist auch da, wenn du das Papier wegnimmst. Es schwebt dann einfach in der Luft. Das **Okular** ist eine Lupe, mit der du dieses Zwischenbild anschaust. Zwei Linsen nacheinander, und jede vergrößert: Das ist ein **Mikroskop**.
 
-Das **Okular** ist eine Lupe, mit der du dieses Zwischenbild anschaust. Zwei Linsen nacheinander, jede vergrößert: Das ist ein **Mikroskop**.
+## Wenn es nicht klappt
 
-## Es klappt nicht?
-
-| Problem | Das hilft |
-|---|---|
-| Kein Bild auf dem Papier | Zeigt die Klammer zur Lampe? Mach den Raum dunkler und nimm das gefaltete Papier kurz weg. |
-| Im Okular ist alles grau | Such zuerst das Bild auf dem Papier. Das Okular gehört etwa 4 cm hinter den Würfel f = 100 mm. |
-| Das Bild ist da, aber unscharf | Schieb das Okular ganz langsam, immer nur einen Millimeter. |
-
----
+Such immer zuerst das Bild auf dem Papier und stell dann erst das Okular hin. Ist auf dem Papier kein Bild, schau nach, ob die Klammer zur Lampe zeigt. Mach den Raum dunkler und nimm das gefaltete Papier kurz weg. Ist im Okular alles grau, steht es an der falschen Stelle: Es gehört etwa 4 cm hinter den Würfel f = 100 mm. Und wenn das Bild da ist, aber unscharf, schieb das Okular ganz langsam, immer nur einen Millimeter.
 
 ## Noch stärker: mit einem echten Objektiv
 
 ![Das Mikroskop mit Objektiv: Die Stage steht oben, ihr Arm hängt nach unten](./img/v4b_titel.webp)
 
-In der Box steckt ein echtes Mikroskop-Objektiv. Damit siehst du etwa **50-mal** größer. Du stellst scharf, indem du am goldenen Knopf drehst.
-
-<p className="eckdaten">etwa 40 Minuten · zu zweit · zwei Würfel werden umgebaut</p>
+In der Box steckt ein echtes Mikroskop-Objektiv. Damit siehst du alles etwa 50-mal größer, und scharf stellst du mit dem goldenen Knopf. Das dauert noch einmal etwa 40 Minuten, und du musst dafür zwei Würfel umbauen.
 
 <div className="teile">
 
@@ -125,9 +111,15 @@ Wie du einen Würfel öffnest, steht bei [So funktionieren die Würfel](./0-wuer
 
 </div>
 
-Der Arm der Stage hat zwei Gewinde. **0** ist für die stehende Stage. **+5** ist für die hängende: Sie gleicht die 5 mm der Platte aus, durch die der Arm hindurchgreift.
+Der Arm der Stage hat zwei Gewinde. **0** ist für die stehende Stage. **+5** ist für die hängende: Es gleicht die 5 mm der Platte aus, durch die der Arm hindurchgreift.
 
 ### Bauen
+
+:::warning Dreh den Knopf langsam
+
+Schau von der Seite zu, wenn du das Objektiv auf die Probe zubewegst. Es darf das Glas nicht berühren.
+
+:::
 
 <div className="schritte">
 
@@ -165,13 +157,7 @@ Der Arm der Stage hat zwei Gewinde. **0** ist für die stehende Stage. **+5** is
 
 </div>
 
-:::caution Langsam drehen
-
-Schau von der Seite zu, wenn du das Objektiv auf die Probe zubewegst. Es darf das Glas nicht berühren.
-
-:::
-
-**Der Knopf ist am Ende, und es ist noch nicht scharf?** Öffne den Probenhalter und setz den Einsatz etwas weiter weg vom Objektiv oder näher heran.
+Ist der Knopf am Ende, und es ist noch nicht scharf? Dann öffne den Probenhalter und setz den Einsatz etwas weiter weg vom Objektiv oder näher heran.
 
 <details>
 <summary>Was hat sich geändert?</summary>
@@ -180,4 +166,4 @@ Im Objektiv stecken mehrere Linsen hintereinander. Es macht ein Zwischenbild, da
 
 </details>
 
-**Weiter:** [Versuch 5 · Das Handy-Mikroskop](./5-handy-mikroskop.md) · [Was steckt dahinter?](./7-was-steckt-dahinter.md#mikroskop)
+Weiter geht es mit [Versuch 5, dem Handy-Mikroskop](./5-handy-mikroskop.md). Wie die beiden Vergrößerungen zusammenspielen, steht unter [Was steckt dahinter?](./7-was-steckt-dahinter.md#mikroskop)

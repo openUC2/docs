@@ -14,19 +14,19 @@ This manual makes no statement about conformity with EU legislation or with stan
 
 The following warning and information symbols are used throughout this manual:
 
-#### ⚠️ **WARNING**
+#### WARNING
 This symbol indicates critical safety information that must be observed under all circumstances to prevent injury to personnel.
 
-#### ⚠️ **CAUTION**
+#### CAUTION
 This symbol indicates potential hazards to the instrument or instrument system that could result in equipment damage.
 
-#### 🔥 **HOT SURFACE**
+#### HOT SURFACE
 This symbol warns of hot surfaces that may cause burns. Allow components to cool before handling.
 
-#### ☀️ **UV RADIATION**
+#### UV RADIATION
 This symbol warns of ultraviolet radiation emission. Use appropriate eye protection and avoid direct exposure.
 
-#### ⚡ **ELECTRICAL HAZARD**
+#### ELECTRICAL HAZARD
 This symbol warns of electrical hazards. Ensure proper grounding and follow electrical safety procedures.
 
 ## General Safety Precautions

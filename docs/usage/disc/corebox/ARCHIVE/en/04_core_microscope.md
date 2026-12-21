@@ -68,6 +68,7 @@ As long as the object is in the focal plane of the lens and the screen is in the
 ![](../../IMAGES/MINIBOXTUTORIAL/image120.png)
 
 ### Diagram (side view):
+
 ![](../../IMAGES/MINIBOXTUTORIAL/image20.png)
 
 ### Instructions for assembling the Light Microscope with Infinity Optics:
@@ -261,12 +262,15 @@ Place the sample on the leftmost plate.
 Build a cube with the microscope objective inside and place both microscope objective and gear cubes in the next two base plates. Include all additional images as shown.
 
 **Sub Step 1:**
+
 ![](../../IMAGES/MINIBOXTUTORIAL/image58.jpg)
 
 **Sub Step 2:**
+
 ![](../../IMAGES/MINIBOXTUTORIAL/image63.jpg)
 
 **Sub Step 3:**
+
 ![](../../IMAGES/MINIBOXTUTORIAL/image86.jpg)
 
 **Step 4: Reflect the light**
@@ -318,13 +322,16 @@ And what is the magnification after the eyepiece?
 
 **Objective magnification**
 
-![](../../IMAGES/MINIBOX/UC2_minibox_44.png)  
+![](../../IMAGES/MINIBOX/UC2_minibox_44.png)
+
 As printed
 
 **Eyepiece magnification**  
+
 ![](../../IMAGES/MINIBOX/UC2_minibox_45.png)
 
 **Total magnification**  
+
 ![](../../IMAGES/MINIBOX/UC2_minibox_46.png)
 
 <div class="alert-success">

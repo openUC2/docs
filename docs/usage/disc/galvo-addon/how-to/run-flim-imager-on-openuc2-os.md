@@ -6,8 +6,8 @@ description: Turn on the FLIM LABS FLIM Imager server on the microscope's Raspbe
 
 # How to run FLIM Imager on openUC2 OS
 
-*Task-oriented. Use this when the FLIM LABS card (ZestSC3) is plugged into the microscope's
-Raspberry Pi and you want to acquire FLIM images there, without a separate computer.*
+Use this when the FLIM LABS card (ZestSC3) is plugged into the microscope's
+Raspberry Pi and you want to acquire FLIM images there, without a separate computer.
 
 openUC2 OS includes the FLIM LABS **FLIM Imager 2.0** server as the `flim-imager` deployment.
 It is turned off by default. The server owns the FLIM LABS card and serves its web interface and

@@ -6,8 +6,8 @@ description: A focused recipe for getting clean interference fringes when alignm
 
 # How to align an interferometer
 
-*Task-oriented. Assumes the interferometer is already built — see
-[Your first interference pattern](../tutorials/first-michelson-fringes.md) if not.*
+Assumes the interferometer is already built. See
+[Your first interference pattern](../tutorials/first-michelson-fringes.md) if not.
 
 Alignment is the step that defeats most first-timers. The fringes are real and waiting;
 they only appear once the two beams overlap **almost perfectly**. This guide is a tight
@@ -27,7 +27,7 @@ recipe for getting there, plus fixes for the usual ways it goes wrong.
 6. **Tune the fringes.** Tiny screw adjustments turn straight fringes into centred
    concentric rings. Aim to bring the centre of the rings to the middle of the screen.
 
-:::note 🖼️ Image placeholder — `align-dots-to-rings.jpg`
+:::note Picture to come: `align-dots-to-rings.jpg`
 **Show:** A 3-panel progression: two separate dots → dots overlapping → ring pattern
 centred. The visual "before/after" of alignment.
 :::
@@ -79,7 +79,7 @@ To record fringes (e.g. for fringe-counting measurements):
    than blown-out white.
 4. Re-centre with tiny mirror-screw tweaks if the pattern drifted when you swapped.
 
-:::note 🖼️ Image placeholder — `align-camera-fringes.png`
+:::note Picture to come: `align-camera-fringes.png`
 **Show:** The interference pattern as seen in the camera software, well-exposed and
 centred.
 :::

@@ -7,7 +7,7 @@ If you have any question, please refer to our forum: openuc2.discourse.group
 :::
 
 
-:::info **First Step: Flash The Firmware**
+:::note Flash the firmware first
 
 To get the lastest firmware for the Xiao Microscope, please follow this link: https://matchboxscope.github.io/firmware/FLASH.html
 
@@ -33,7 +33,7 @@ The openUC2 XIAO Microscope is a revolutionary step towards making high-quality,
 - **Customized Firmware**: Utilizes TinyML for on-the-fly image processing directly on the MCU, integrating sensors and other hardware for automated experiments.
 
 ![](./IMAGES/OpenUC2xSeeed/IMG_20240708_125607.jpg)
-*It's so easy to operate that even a 3-year old can do it 😃*
+*It's so easy to operate that even a 3-year old can do it *
 
 
 ## Product Description
@@ -161,7 +161,6 @@ In this experiment, we will take the Seeed Studio openUC2 XIAO Microscope on a f
     - Look for interesting microscopic structures such as single-celled organisms, fibers, or particles.
 
 ![](./IMAGES/OpenUC2xSeeed/SVID_20240721_113753_1.gif)
-
 *This is our Android APP that enables you to save video files as well*
 
 ##### 4. Sharing Your Findings
@@ -183,7 +182,6 @@ During our field trip to the Bavarian Alps, we collected various water samples a
 - **Debris**: Various small particles, including tiny stones, were also present.
 
 ![](./IMAGES/OpenUC2xSeeed/MeinFilm21.gif)
-
 *Is this a fiber or a worm?*
 
 #### Conclusion
@@ -191,11 +189,10 @@ During our field trip to the Bavarian Alps, we collected various water samples a
 Field microscopy with the openUC2 XIAO Microscope allows for real-time exploration of microscopic worlds directly in nature. This portable setup is perfect for educational purposes, environmental research, and hobbyist exploration. Enjoy your microscopy adventures and share your findings with the openUC2 community!
 
 ![](./IMAGES/OpenUC2xSeeed/MeinFilm22.gif)
-
 *It's alive and hunting for prey*
 
 
-# Experiment 2: Autofocus and Miniaturized Stage for Large Samples with the UC2 Electronic
+## Experiment 2: Autofocus and Miniaturized Stage for Large Samples with the UC2 Electronic
 
 ## Introduction
 
@@ -257,7 +254,6 @@ Stage scanning allows the automatic movement of the sample to enlarge the visibl
 
 
 ![](./IMAGES/OpenUC2xSeeed/UC2LinSlide.gif)
-
 *Simple rendering of an even simpler device*
 
 
@@ -293,15 +289,12 @@ For more information and community support, visit our [GitHub Repository](https:
 ##### Results
 
 ![](./IMAGES/OpenUC2xSeeed/Bildschirmaufnahme2024-07-29um10.11.30.gif)
-
 *Scanning of red blood cells contaminated with malaria in the field*
 
 ![](./IMAGES/OpenUC2xSeeed/VID_20240731_170805.gif)
-
 *Stage in Action in continous mode*
 
 ![](./IMAGES/OpenUC2xSeeed/VID_20240731_170950.gif)
-
 *Stage in Action in continous mode*
 
 
@@ -377,7 +370,6 @@ In this experiment, you will capture a timelapse of growing yeast cells (or any 
 By following these steps, you should be able to successfully capture and analyze a timelapse of cellular or other biological processes with ease.
 
 ![](./IMAGES/OpenUC2xSeeed/HeLaXiao.gif)
-
 *HeLa Cells in a cell incubator*
 
 

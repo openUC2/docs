@@ -85,7 +85,7 @@ three long screws of the stamp must be zinc-plated steel: magnets do not hold st
 5. Pour in the resin. Print with *Next layer* set to *Z − dz*: the plate lifts, and the part grows upside down.
 6. Lift the stamp off its magnets and pull it out to the front. Wash and cure the part on the coverslip.
 
-:::caution UV light and resin
+:::warning UV light and resin
 Never look into the projector, the objective or the beam. Wear gloves and UV glasses, and keep the resin away from the
 light of the room.
 :::

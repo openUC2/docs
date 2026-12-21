@@ -6,7 +6,7 @@ description: Every FRAME runs its own Arkitekt hub, so scans go into a database 
 
 # Arkitekt hub on a FRAME
 
-:::caution In progress
+:::warning In progress
 This is a working state from November 2026, not a released feature. It runs on one test FRAME
 and needs manual steps. Branches and open points are listed at the end.
 :::

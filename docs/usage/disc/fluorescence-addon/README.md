@@ -1,44 +1,13 @@
 # Fluorescence Add-On
 
-The Discovery Fluorescence Box enables you to explore the fascinating world of fluorescence microscopy. Using laser excitation, you can visualize fluorescent molecules and structures that are invisible under conventional illumination.
+With the Fluorescence Add-On you make samples glow. Blue light goes in, green light comes out, and what you see is only the light of the stained molecules on a dark background.
 
-## What is Fluorescence?
+This works because the molecules absorb light of one colour and shortly afterwards emit light of a longer wavelength. The difference is called the Stokes shift. A filter set and a beam splitter use it to keep the strong excitation light away from the camera.
 
-Fluorescence is a photophysical process where electrons are excited to a higher energy state by absorbing light at one wavelength (excitation) and then emit light at a longer wavelength (emission) as they return to the ground state. The difference in wavelengths, known as the Stokes shift, allows selective detection of fluorescent signals.
+## Two ways to build it
 
-## What You'll Learn
+You can excite the sample with a laser or with an LED. The [laser microscope](./01_LASER_Fluoresence_smart_Microscope.md) is bright and has a motorised focus. The [LED microscope](./01_Fluoresence_smart_microscope.md) works without laser light, which makes it easier to use in a classroom; a separate page describes [how to align the LED](./Alligment%20of%20the%20LED-Mikroscope.md). In both versions an LED matrix gives you a bright-field image of the same sample. With the [smartphone version](./03_Fluorescence_Smartphone_Microscope.md) you take the pictures with your phone.
 
-- Principles of fluorescence and photophysics
-- Laser-based excitation systems
-- Fluorescence filter sets and beam splitters
-- Stokes shift and emission spectra
-- Smart microscope automation with motorized Z-stage
-- Bright-field and fluorescence imaging combination
+## What you need
 
-## Experiments in this Section
-
-- **LASER Fluorescence Smart Microscope** - Build an automated laser-powered fluorescence microscope
-- **Fluorescence Smart Microscope** - LED-based fluorescence imaging setup
-- **LED Microscope Alignment** - Detailed alignment procedures
-
-## Key Capabilities
-
-- Laser-induced fluorescence imaging
-- Automated Z-stage focusing
-- PS4 controller operation
-- Combined bright-field and fluorescence imaging
-- Infinity-corrected optics
-
-## Required Components
-
-- Laser diode (typically 488nm or 532nm)
-- Beam splitter with fluorescence filter
-- LED matrix for bright-field microscopy
-- Electronic Z-stage with motorized control
-- Mainboard with USB connection
-- PS4 controller
-- Infinity objective lens
-- Camera with tube lens
-- UC2 cubes and baseplates
-
-Perfect for biology students, researchers, and anyone interested in exploring fluorescent samples at the microscopic level!
+The add-on contains the light source (typically a laser with 488 nm or 532 nm, or a strong LED), the beam splitter with the fluorescence filter, an LED matrix for bright field, the motorised Z stage, the main board with USB connection, a PS4 controller, an infinity objective and a camera with tube lens. The cubes and base plates come from the [CoreBox](../corebox/index.md).

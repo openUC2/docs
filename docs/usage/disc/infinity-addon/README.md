@@ -1,40 +1,11 @@
 # Infinity Add-On
 
-The Infinity Box explores advanced computational microscopy techniques using the UC2 modular system. This toolbox focuses on sophisticated imaging methods that reveal information invisible to conventional microscopy.
+The Infinity Add-On turns the CoreBox microscope into an infinity-corrected one, the way modern research microscopes are built. The light between the objective and the tube lens runs parallel, so you can put other elements in between without losing focus.
 
-## Featured Technique: Differential Phase Contrast (DPC)
+On this basis you try out computational microscopy. Transparent samples such as cells hardly absorb light and are almost invisible in bright field. In [differential phase contrast (DPC)](./DPC.md) an LED array lights the sample from different sides, one after the other. The computer combines these images and shows how strongly each part of the sample has delayed the light. That gives contrast without any staining, and even numbers for the phase.
 
-DPC microscopy is a computational imaging technique that uses partial coherent light sources to illuminate samples at various angles. By combining multiple images taken under different illumination conditions, you can extract quantitative phase information and enhance contrast in transparent specimens.
+The [Abbe experiment](./ABBE.md) shows why the angle of the light decides which details a microscope can resolve.
 
-## What You'll Learn
+## What you need
 
-- Principles of computational microscopy
-- Oblique illumination and its effects on resolution
-- Phase contrast imaging techniques
-- Image reconstruction algorithms
-- Infinity-corrected optical systems
-
-## Experiments in this Section
-
-- **Differential Phase Contrast Microscopy** - Build a DPC setup with LED array illumination and implement reconstruction algorithms
-
-## Key Capabilities
-
-- Quantitative phase imaging
-- Enhanced contrast for transparent samples
-- Label-free imaging of biological specimens
-- Computational image reconstruction
-- Variable illumination NA
-
-## Required Components
-
-- LED array (4x4)
-- HIKrobot Camera with USB cable
-- ESP32 Module
-- XYZ sample mount stage
-- Microscope Objective (0.25 NA x10)
-- Motorized linear stage
-- Tube lens with camera adapter
-- UC2 cubes and baseplates
-
-Ideal for researchers and students interested in advanced microscopy techniques and computational imaging!
+For DPC you need the LED array, an ESP32 module, a HIKrobot camera with USB cable, the tube lens with camera adapter, a 10× objective (NA 0.25), the XYZ stage for the sample and a motorised linear stage. The cubes and base plates come from the [CoreBox](../corebox/index.md).

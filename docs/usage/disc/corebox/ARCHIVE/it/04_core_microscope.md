@@ -68,6 +68,7 @@ Finché l'oggetto è nel piano focale della lente e lo schermo è nel piano foca
 ![](../../IMAGES/MINIBOXTUTORIAL/image120.png)
 
 ### Diagramma (vista laterale):
+
 ![](../../IMAGES/MINIBOXTUTORIAL/image20.png)
 
 ### Istruzioni per assemblare il Microscopio Ottico con Ottica all'Infinito:
@@ -261,12 +262,15 @@ Posiziona il campione sulla piastra più a sinistra.
 Costruisci un cubo con l'obiettivo del microscopio dentro e posiziona sia l'obiettivo del microscopio che i cubi ad ingranaggio nelle prossime due piastre di base. Includi tutte le immagini aggiuntive come mostrato.
 
 **Sotto Passo 1:**
+
 ![](../../IMAGES/MINIBOXTUTORIAL/image58.jpg)
 
 **Sotto Passo 2:**
+
 ![](../../IMAGES/MINIBOXTUTORIAL/image63.jpg)
 
 **Sotto Passo 3:**
+
 ![](../../IMAGES/MINIBOXTUTORIAL/image86.jpg)
 
 **Passo 4: Rifletti la luce**
@@ -318,13 +322,16 @@ E qual è l'ingrandimento dopo l'oculare?
 
 **Ingrandimento dell'obiettivo**
 
-![](../../IMAGES/MINIBOX/UC2_minibox_44.png)  
+![](../../IMAGES/MINIBOX/UC2_minibox_44.png)
+
 Come stampato
 
 **Ingrandimento dell'oculare**  
+
 ![](../../IMAGES/MINIBOX/UC2_minibox_45.png)
 
 **Ingrandimento totale**  
+
 ![](../../IMAGES/MINIBOX/UC2_minibox_46.png)
 
 <div class="alert-success">

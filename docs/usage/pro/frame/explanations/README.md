@@ -9,8 +9,7 @@ sidebar_position: 4
 Scaffold. Replace the bullet prompts with your own text and delete this banner when done.
 :::
 
-Understanding-oriented pages — read these to understand *why* the FRAME works the way
-it does. No machine needed.
+These pages explain *why* the FRAME works the way it does. You don't need a machine to read them.
 
 - [What is the FRAME?](./what-is-frame/README.md) — design philosophy, for people deciding.
 - [How scanning works](./how-scanning-works/README.md) — tiles, stitching, calibration.

@@ -110,7 +110,6 @@ Raster scans and point lists are described in the [serial command reference](../
 5. Tune the trim pots on the galvo drivers for minimal overshoot.
 
 ![A 512 × 512 scan](../../../../usage/disc/galvo-addon/IMAGES/scan.gif)
-
 *A 512 × 512 scan, recorded with a FLIM LABS detector and pulsed laser.*
 
 {/* iBOM switched off for now

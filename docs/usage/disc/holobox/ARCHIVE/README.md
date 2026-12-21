@@ -18,7 +18,7 @@ The entire project is open-source: hardware, firmware, software, and teaching ma
 
 The HoloBox enables a wide spectrum of optical experiments
 
-### **Classical Optics & Interference**
+### Classical Optics & Interference
 
 * Build and align a **Michelson interferometer**
 * Explore the **Mach–Zehnder interferometer**
@@ -28,20 +28,20 @@ The HoloBox enables a wide spectrum of optical experiments
 * Reconstruct **Inline Holography Microscopy/Digital Holography Microscopy (DHM)** using a Raspberry Pi 
 * Visualize thermal expansion by heating one arm of an interferometer
 
-### **Digital Holography**
+### Digital Holography
 
 * Capture **inline holograms** using a point source and the Raspberry Pi Camera
 * Reconstruct the hologram numerically using a Python-based UI or Jupyter notebooks
 * Perform **digital refocusing**, **Fourier analysis**, and **phase retrieval** (comming soon)
 * Understand the connection between physical waves and numerical propagation
 
-### **Lensless Microscopy**
+### Lensless Microscopy
 
 * Image microscopic samples with/without an objective lens
 * Detect **microplastics**, **plankton**, or other transparent objects
 * Explore Fresnel propagation and digital reconstruction of real samples
 
-### **Interdisciplinary Learning**
+### Interdisciplinary Learning
 
 * Combine physics with **biology**, **environmental science**, or **computer vision**
 * Use programmable electronics (LED modulation, heaters, piezo elements)
@@ -52,7 +52,7 @@ The HoloBox enables a wide spectrum of optical experiments
 
 The HoloBox comes in two modular versions. Schools, labs, and hackers can start with the **Base Set** and expand later with the **Digital Extension**.
 
-### **1. Base Set – Interferometry & Wave Optics**
+### 1. Base Set – Interferometry & Wave Optics
 
 Includes everything needed for classical optical experiments:
 
@@ -73,7 +73,7 @@ This set enables:
 * Diffraction experiments
 * Basic holography (scratch holograms)
 
-#### Inline Holography 
+#### Inline Holography
 
 ![](./04_Inline_holography/IMAGES/Inline.jpg)
 
@@ -90,7 +90,7 @@ This set enables:
 ![](./04_Inline_holography/IMAGES/MachZ.jpg)
 
 
-### **2. Digital Extension – Holography & Computation (deprecated)**
+### 2. Digital Extension – Holography & Computation (deprecated)
 
 **The new computational part of the HoloBox is now integrated into the ImSwitch system. We decided to integrate a Raspberry Pi 5 overa a Raspberry Pi Nano to have better performance and capabilities.**
 

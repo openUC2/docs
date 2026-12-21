@@ -6,8 +6,8 @@ description: The galvo raster command and all of its fields - pixels, DAC window
 
 # Scan parameters
 
-*Information-oriented. What each parameter of a raster scan means and what it does to the
-image.*
+What each parameter of a raster scan means and what it does to the
+image.
 
 ## The raster command
 

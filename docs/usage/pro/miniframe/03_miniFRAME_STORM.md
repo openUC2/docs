@@ -6,7 +6,6 @@ sidebar_label: STORM / SMLM
 # miniFRAME - Single-molecule localization (STORM)
 
 ![dSTORM of microtubules in COS-7 cells, Alexa Fluor 647, recorded and reconstructed on a miniFRAME](./miniFRAME/storm_cos7_alexa647.webp)
-
 *Microtubules in COS-7 cells labelled with Alexa Fluor 647, recorded with a miniFRAME (638 nm laser, sCMOS camera, Raspberry Pi) and localized with webSMLM. Scale bar 10 µm.*
 
 Single-molecule localization microscopy (SMLM: dSTORM, PALM, DNA-PAINT) does not take one picture. It records many thousands of frames in which only a few dye molecules light up at a time, finds each of them, and fits its position to a few tens of nanometres. The image is then drawn from these positions.

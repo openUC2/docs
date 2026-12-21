@@ -11,7 +11,7 @@ description: The big microscope with objective, mirrors and eyepiece. Your phone
 
 Until now only one person at a time could look in. Now your phone becomes the camera, and everyone can watch.
 
-<p className="eckdaten">about 60 minutes · in threes · five cubes are rebuilt</p>
+This takes about 60 minutes and works best in threes. Five cubes are rebuilt.
 
 ## What you need
 
@@ -36,7 +36,7 @@ Until now only one person at a time could look in. Now your phone becomes the ca
 
 ## Before you start: rebuild five cubes
 
-On the left you see how the insert lies in the box. On the right, how you need it. You can read how to open a cube in [How the cubes work](./0-cubes.md#open-a-cube).
+On the left you see how the insert lies in the box, on the right how you need it. You can read how to open a cube in [How the cubes work](./0-cubes.md#open-a-cube).
 
 <div className="umbau">
 
@@ -118,16 +118,9 @@ The stage stays as it is: the knob and the objective point up.
 
 </div>
 
-:::tip Why the gap?
+You left a gap in step 7 because on many phones the camera isn't right at the edge. Thanks to the gap the phone doesn't bump into the tower with the torch.
 
-On many phones the camera isn't right at the edge. Thanks to the gap the phone doesn't bump into the tower with the torch.
-
-:::
-
-## What do you see?
-
-- What is in your photo? Let the others guess.
-- Follow the light with your finger: from the torch to the phone. Which cubes does it pass through?
+Show your photo to the others and let them guess what it is. Then follow the light with your finger, from the torch to the phone. Which cubes does it pass through?
 
 <details>
 <summary>Solution</summary>
@@ -140,22 +133,16 @@ On many phones the camera isn't right at the edge. Thanks to the gap the phone d
 
 </div>
 
-The light travels down from the torch through the sample and the objective. The first mirror sends it to the right, the second one up into the eyepiece.
-
-No light passes through f = 100 mm, f = −50 mm and f = 50 mm. Here they are only supports.
+The light travels down from the torch through the sample and the objective. The first mirror sends it to the right, the second one up into the eyepiece. No light passes through f = 100 mm, f = −50 mm and f = 50 mm. Here they are only supports.
 
 The photo on the right shows the leg of an insect. In reality the whole circle is just under 4 mm wide.
 
 </details>
 
-## It doesn't work?
+## If it doesn't work
 
-| Problem | What helps |
-|---|---|
-| It doesn't get quite sharp, the knob has reached its end | Open the sample holder and put the insert a little lower or higher. |
-| It is dark in the eyepiece | Look into each mirror from above. Do you see the light? If not, a mirror is the wrong way round. |
-| The phone only shows a small circle | Zoom in. Move the eyepiece a little higher in its cube. |
-| The image is too bright | Use two strips of paper or mode 2 of the torch. |
-| The phone uses the wrong camera | Switch to 1× or 2×, not to 0.5×. |
+Look in with your eye first, and add the phone only when the image is sharp. If the knob has reached its end and it isn't quite sharp yet, open the sample holder and put the insert a little lower or higher. If it is dark in the eyepiece, look into each mirror from above. You should see the light in both. If you don't, one mirror is the wrong way round.
 
-**Next:** [Experiment 6 · The challenge](./6-challenge.md) · [What is behind it?](./7-what-is-behind-it.md#microscope)
+If the phone only shows a small circle, zoom in or move the eyepiece a little higher in its cube. Some phones choose the wrong camera by themselves; then switch to 1× or 2×, but not to 0.5×. And if the image is too bright, use two strips of paper or mode 2 of the torch.
+
+Next comes [experiment 6, the challenge](./6-challenge.md). Why your microscope magnifies about 60 times is explained in [What is behind it?](./7-what-is-behind-it.md#microscope)

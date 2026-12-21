@@ -15,14 +15,9 @@ description: What you can see with microscopes, who needs them and how small a c
 
 *Cells under FRAME, the research microscope by openUC2. The fine lines are fibres inside the cells. They are marked with a glowing dye, the colours come from the computer.*
 
-**You are made of cells like these.** There are about 30 trillion of them. Without microscopes we wouldn't even know they exist.
+You are made of cells like these, about 30 trillion of them. Without microscopes we wouldn't even know they exist.
 
-## Who needs this?
-
-- **Doctors** use microscopes to find cancer cells, bacteria and parasites.
-- **Researchers** watch what a new medicine does to a cell.
-- **Environmental labs** search water for tiny algae and microplastics.
-- **Chip factories** use them to check the circuits inside your phone.
+Doctors use microscopes to find cancer cells, bacteria and parasites. Researchers watch what a new medicine does to a cell. Environmental labs search water for tiny algae and microplastics. And the circuits inside your phone were checked under a microscope too, before they left the factory.
 
 ## How small is small?
 
@@ -33,7 +28,7 @@ description: What you can see with microscopes, who needs them and how small a c
 | A bacterium | 0.001 mm | a good lab microscope |
 | A virus | 0.0001 mm | only special instruments |
 
-In 1873 Ernst Abbe showed in Jena: with light, the limit is about 0.0002 mm. That held for more than a hundred years. In 2014 the Nobel Prize went to microscopes that outwit this limit. One of the three winners does his research in Göttingen: Stefan Hell.
+In 1873 Ernst Abbe showed in Jena that light has a limit: you can't see anything smaller than about 0.0002 mm with it. That held for more than a hundred years. In 2014 the Nobel Prize went to microscopes that outwit this limit. One of the three winners, Stefan Hell, does his research in Göttingen.
 
 ## And what does this have to do with you?
 
@@ -49,7 +44,7 @@ In 1873 Ernst Abbe showed in Jena: with light, the limit is about 0.0002 mm. Tha
 
 Both microscopes use the same trick: one lens makes an enlarged image, and a second one makes it even larger. Now you build this trick yourself.
 
-**Next:** [How the cubes work](./0-cubes.md)
+But first, have a look at [how the cubes work](./0-cubes.md).
 
 <details>
 <summary>Sources</summary>

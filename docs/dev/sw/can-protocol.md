@@ -29,7 +29,7 @@ When the ESP32 firmware boots, it immediately sends a stop command to each conne
 
 ## Detailed information
 
-### **1. File Structure and Responsibilities**
+### 1. File Structure and Responsibilities
 
 - `can_config.h`
   - Contains configuration constants and parameters for the CAN/TWAI interface (e.g., baud rates, pins, RX/TX queue sizes).
@@ -48,13 +48,13 @@ When the ESP32 firmware boots, it immediately sends a stop command to each conne
   - Defines commands and data structures for laser control.
   - Uses the same CAN/ISO-TP interface to transmit commands (e.g., turn laser on/off, adjust power) and handle responses.
 
-### **2. Driver Initialization (can_bus.cpp)**
+### 2. Driver Initialization (can_bus.cpp)
 
 - A function (e.g., `canBusInit()`) initializes the ESP32 TWAI driver with parameters (baud rate, pins, mode).
 - A TX queue and RX queue are created so that incoming CAN frames are posted to an internal task for processing.
 - The driver is started, placing the interface in active mode to send and receive frames.
 
-### **3. ISO-TP Layer (can_communication.cpp)**
+### 3. ISO-TP Layer (can_communication.cpp)
 
 - Implements a standard ISO-TP segmentation and reassembly approach:
   - **Single Frame (SF)** for messages ≤ 7 bytes.
@@ -69,7 +69,7 @@ When the ESP32 firmware boots, it immediately sends a stop command to each conne
   - Collects and reassembles data in a buffer if needed.
   - Once a complete message is reassembled, dispatches it to a higher-level handler via a function such as `processIsotpMessage(can_id, data, length)`.
 
-### **4. Message Routing and Handling**
+### 4. Message Routing and Handling
 
 - **Master → Motor**:
   - Commands (e.g., set motor speed, move, stop, home) are packaged in a data buffer.
@@ -81,7 +81,7 @@ When the ESP32 firmware boots, it immediately sends a stop command to each conne
   - `laser_control.cpp` calls the ISO-TP send function with the laser’s assigned CAN ID.
   - Replies from the laser node are received and passed back to `laser_control.cpp` for handling (e.g., reading actual power, temperature, error codes).
 
-### **5. Typical Flow**
+### 5. Typical Flow
 
 1. **Initialization**
    - `canBusInit()` starts the low-level driver.
@@ -96,30 +96,30 @@ When the ESP32 firmware boots, it immediately sends a stop command to each conne
    - Once reassembly completes, `processIsotpMessage()` routes the final data to the correct higher-level function: `handleMotorMessage()` or `handleLaserMessage()`.
    - The motor/laser modules parse the data and update internal state or trigger further actions.
 
-### **6. Configuration Parameters (can_config.h)**
+### 6. Configuration Parameters (can_config.h)
 
 - Definitions for baud rate (e.g., 250 kbit/s or 500 kbit/s).
 - Pins for TX and RX (commonly GPIO4 for RX and GPIO5 for TX on ESP32, but can vary).
 - ISO-TP protocol constants like timeouts, flow control behavior, and max buffer size.
 
-### **7. Master/Slave CAN IDs**
+### 7. Master/Slave CAN IDs
 
 - The firmware typically assigns unique CAN IDs to each slave (motor, laser, etc.).
 - The master uses another ID or set of IDs for transmission and expects responses from the matching IDs.
 - The exact numeric IDs can be found in `can_config.h` or within the motor/laser modules.
 
-### **8. Extending Commands**
+### 8. Extending Commands
 
 - New commands can be defined by expanding the enumerations or definitions in `motor_control.h` or `laser_control.h`.
 - Corresponding parsing logic (in the receive callback for each device) must handle the new command codes.
 
-### **9. Error Handling**
+### 9. Error Handling
 
 - The ISO-TP layer checks for missing frames and timeouts.
 - If frames are not received in a defined timeout window, the reassembly is aborted.
 - Callbacks or error codes can be sent back to the motor or laser modules to indicate incomplete transfers or bus errors.
 
-### **10. Summary of Key Points**
+### 10. Summary of Key Points
 
 - `can_bus.*` sets up and runs the low-level CAN/TWAI driver.
 - `can_communication.*` manages ISO-TP (splitting/joining multi-frame data).

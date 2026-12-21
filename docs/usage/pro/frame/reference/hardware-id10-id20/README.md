@@ -10,7 +10,6 @@ This section describes the hardware of the FRAME units with serial numbers 10 to
 All dimensions come from the CAD of unit 10 and from the FR120 part revision. Measured performance comes from two internal test series in 2026. Where a number is from CAD or a data sheet and not from a measurement, the page says so.
 
 ![FRAME ID10–ID20, main assemblies](./IMAGES/frame-overview-labelled.png)
-
 *Main assemblies, rendered from the CAD of unit 10. The lamp arm stands at the back; the camera points to the front.*
 
 | Page | What it covers |

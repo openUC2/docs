@@ -11,7 +11,7 @@ description: Du baust zwei Teleskope aus je zwei Linsen und findest heraus, welc
 
 Zwei Linsen hintereinander, und das Haus gegenüber rückt ein Stück näher. Du baust gleich zwei Teleskope. Eines davon stellt die Welt auf den Kopf.
 
-<p className="eckdaten">etwa 25 Minuten · zu zweit · kein Würfel wird geöffnet</p>
+Der Versuch dauert etwa 25 Minuten und geht am besten zu zweit. Du musst keinen Würfel öffnen.
 
 ## Das brauchst du
 
@@ -32,7 +32,7 @@ Schau mit einem Teleskop niemals in die Sonne. Das Auge kann dabei sofort und f�
 
 :::
 
-## Teleskop Nummer 1: das kurze
+## Das kurze Teleskop
 
 <div className="schritte">
 
@@ -46,7 +46,7 @@ Schau mit einem Teleskop niemals in die Sonne. Das Auge kann dabei sofort und f�
 
 </div>
 
-## Teleskop Nummer 2: das lange
+## Das lange Teleskop
 
 <div className="schritte">
 
@@ -64,47 +64,28 @@ Schau mit einem Teleskop niemals in die Sonne. Das Auge kann dabei sofort und f�
 
 </div>
 
-## Was siehst du?
-
-| | Nummer 1, das kurze | Nummer 2, das lange |
-|---|---|---|
-| Größer als ohne Teleskop? | &nbsp; | &nbsp; |
-| Aufrecht oder auf dem Kopf? | &nbsp; | &nbsp; |
-| Wie viel von draußen passt ins Bild? | &nbsp; | &nbsp; |
-
-- Welches würdest du auf ein Schiff mitnehmen? Welches zu den Sternen?
+Vergleich jetzt die beiden. Siehst du alles größer als ohne Teleskop? Steht die Welt aufrecht oder auf dem Kopf? Und bei welchem passt mehr von draußen ins Bild? Entscheide dann: Welches würdest du auf ein Schiff mitnehmen, und welches, um die Sterne anzuschauen?
 
 <details>
 <summary>Auflösung</summary>
 
-![Drei runde Bilder eines Kirchturms: ohne Teleskop klein, mit Nummer 1 doppelt so groß und aufrecht, mit Nummer 2 doppelt so groß und auf dem Kopf](./img/v3_sehen.webp)
+![Drei runde Bilder eines Kirchturms: ohne Teleskop klein, mit dem kurzen doppelt so groß und aufrecht, mit dem langen doppelt so groß und auf dem Kopf](./img/v3_sehen.webp)
+*Von links: ohne Teleskop, mit dem kurzen, mit dem langen.*
 
-*Von links: ohne Teleskop, mit Nummer 1, mit Nummer 2.*
-
-- Beide zeigen alles etwa doppelt so groß.
-- Nummer 1 zeigt die Welt aufrecht. Dafür ist der Ausschnitt klein.
-- Nummer 2 stellt alles auf den Kopf, zeigt aber mehr auf einmal. Bei Sternen stört es nicht, dass oben unten ist.
+Beide zeigen alles etwa doppelt so groß. Das kurze zeigt die Welt aufrecht, dafür ist der Ausschnitt klein. Es passt gut auf ein Schiff. Das lange stellt alles auf den Kopf, zeigt aber mehr auf einmal. Bei Sternen stört es nicht, dass oben unten ist.
 
 </details>
 
 ## So heißt das
 
-Nummer 1 ist ein **Galilei-Teleskop**. Mit so einem hat Galileo Galilei 1610 vier Monde des Jupiter entdeckt. Nummer 2 ist ein **Kepler-Teleskop**, nach Johannes Kepler.
+Das kurze ist ein **Galilei-Teleskop**. Mit so einem hat Galileo Galilei 1610 vier Monde des Jupiter entdeckt. Das lange ist ein **Kepler-Teleskop**, benannt nach Johannes Kepler. Die Linse vorne heißt **Objektiv**, die Linse am Auge heißt **Okular**.
 
-Die Linse vorne heißt **Objektiv**. Die Linse am Auge heißt **Okular**.
+Du kannst das kurze Teleskop auch umdrehen und von der anderen Seite hineinschauen. Was passiert? Und vergleich einmal den Abstand der beiden Linsen mit den Zahlen auf den Würfeln. Fällt dir etwas auf?
 
-## Probier weiter
+Lass das lange Teleskop stehen, denn du brauchst es gleich noch einmal.
 
-- Dreh Teleskop Nummer 1 um und schau von der anderen Seite hinein. Was passiert?
-- Wie weit müssen die beiden Linsen auseinander sein? Vergleiche mit den Zahlen auf den Würfeln.
-- Lass Nummer 2 stehen. Du brauchst es gleich noch einmal.
+## Wenn es nicht klappt
 
-## Es klappt nicht?
+Ist alles unscharf, zieh den Würfel am Auge ein paar Millimeter heraus oder schieb ihn hinein. Beim langen Teleskop siehst du manchmal nur einen kleinen hellen Kreis. Geh dann mit dem Auge ein Stück zurück, auf etwa 7 cm. Und wenn du gar nichts siehst, schau nach, ob f = 100 mm nach draußen zeigt.
 
-| Problem | Das hilft |
-|---|---|
-| Alles ist unscharf | Zieh den Würfel am Auge ein paar Millimeter heraus oder schieb ihn hinein. |
-| Das Bild ist nur ein kleiner heller Kreis | Bei Nummer 2 musst du mit dem Auge ein Stück zurück, etwa 7 cm. |
-| Du siehst nichts | Zeigt f = 100 mm nach draußen? |
-
-**Weiter:** [Versuch 4 · Dreh dein Teleskop um](./4-mikroskop.md) · [Was steckt dahinter?](./7-was-steckt-dahinter.md#teleskope)
+Weiter geht es mit [Versuch 4, dreh dein Teleskop um](./4-mikroskop.md). Wie das Licht durch ein Teleskop läuft, steht unter [Was steckt dahinter?](./7-was-steckt-dahinter.md#teleskope)

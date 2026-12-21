@@ -6,7 +6,7 @@ description: The Optiland model of the FLIM scan path - what it contains, how to
 
 # Optical simulation of the scan path
 
-*Information-oriented. The model behind the numbers and figures in these pages.*
+The model behind the numbers and figures in these pages.
 
 The scripts live next to these pages in
 [`docs/usage/disc/galvo-addon/_simulation`](https://github.com/openUC2/docs/tree/master/docs/usage/disc/galvo-addon/_simulation).

@@ -2,9 +2,9 @@
 title: CoreBox (Archive)
 ---
 
-# CoreBox — archived documentation
+# CoreBox: archived documentation
 
-:::caution This is the old CoreBox documentation
+:::warning This is the old CoreBox documentation
 It has been superseded by the new [CoreBox for Schools](../index.md) pages
 (Diátaxis structure: tutorials, how-to guides, explanations, reference). The pages
 below are kept for reference and for existing links; they are no longer maintained.

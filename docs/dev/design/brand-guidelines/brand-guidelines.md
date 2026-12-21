@@ -9,9 +9,11 @@ This page explains how to use the openUC2 logo, colours and typography. Whether 
 ## 1. The logo
 
 ![openUC2 logo, full colour](images/logo-primary.png)
+
 [PNG FILE](images/logo-primary.png)
 
 ![openUC2 logo, full colour](images/opemUC2_Logo.svg)
+
 [SVG FILE](images/opemUC2_Logo.svg)
 
 
@@ -46,15 +48,19 @@ More space is always better. The "C" is a minimum, not a target.
 ### Don't do this
 
 ![Logo with a drop shadow](images/incorrect-1-shadow.png)
+
 **Don't add effects.** No drop shadows, glows, bevels or gradients.
 
 ![Rotated logo](images/incorrect-2-rotated.png)
+
 **Don't rotate or tilt the logo.** It is always placed horizontally.
 
 ![Logo with a tagline added](images/incorrect-3-tagline.png)
+
 **Don't attach a tagline or extra text.** Anything you want to say goes outside the clear-space zone, never inside or under the logo.
 
 ![Outlined logo in a single colour](images/incorrect-4-outline.png)
+
 **Don't turn the logo into an outline or recolour it.** Only use the approved versions listed above.
 
 Common-sense additions (ours, not from the original guide): don't stretch, squash or crop the logo, don't change the proportions between the mark and the wordmark, and don't place it on busy backgrounds that reduce legibility.

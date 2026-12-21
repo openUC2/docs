@@ -15,27 +15,17 @@ description: Geh raus, sammle Proben, mach sie groß und zeig deine Bilder.
 
 </div>
 
-**Geh raus. Nimm etwas mit. Mach es groß. Zeig es allen.**
+Geh raus und nimm etwas mit. Mach es groß und zeig es allen. Du hast ein Mikroskop gebaut, und jetzt findest du damit Bilder, die vorher noch niemand gemacht hat.
 
-Du hast ein Mikroskop gebaut. Jetzt findest du damit Bilder, die vorher noch niemand gemacht hat.
+Dafür brauchst du das Mikroskop aus [Versuch 5](./5-handy-mikroskop.md). Du kannst allein oder im Team arbeiten, so lange du willst.
 
-<p className="eckdaten">so lange du willst · allein oder im Team · mit dem Mikroskop aus Versuch 5</p>
+## Sammeln
 
-## 1. Sammeln
-
-Such dir drei Dinge von deiner Liste. Nimm kleine Stücke, mehr brauchst du nicht.
-
-| Draußen | In der Küche | An dir |
-|---|---|---|
-| Blütenstaub | Zwiebelhaut | ein Haar |
-| ein dünnes Blatt | Salz und Zucker | ein Faden aus dem Pulli |
-| Moos | Mehl | ein Krümel aus der Hosentasche |
-| Wasser aus einer Pfütze | Paprika oder Pfeffer | |
-| ein totes Insekt | Küchenpapier | |
+Such dir drei Dinge. Draußen findest du Blütenstaub, Moos, dünne Blätter, ein totes Insekt oder Wasser aus einer Pfütze. In der Küche gibt es Zwiebelhaut, Salz, Zucker, Mehl, Pfeffer und Küchenpapier. Und etwas hast du immer dabei: ein Haar, einen Faden aus dem Pulli oder einen Krümel aus der Hosentasche. Kleine Stücke genügen.
 
 Lebende Tiere bleiben draußen. Wasch dir nach Pfützenwasser und Erde die Hände.
 
-## 2. Vorbereiten
+## Vorbereiten
 
 <div className="teile">
 
@@ -45,26 +35,21 @@ Lebende Tiere bleiben draußen. Wasch dir nach Pfützenwasser und Erde die Händ
 
 </div>
 
-- **Trocken:** Leg ein winziges Stück mit der Pinzette in die Mitte des Glases. Fertig.
-- **Nass:** Hat das Glas in der Mitte eine kleine Mulde? Leg dein Stück dort hinein und gib mit der Pipette einen Tropfen Wasser dazu. Außen muss das Glas trocken bleiben.
-- **Dünn ist besser.** Du musst hindurchschauen können. Bei der Zwiebel nimmst du nur die feine Haut zwischen den Schichten.
+Ist deine Probe trocken, leg ein winziges Stück mit der Pinzette in die Mitte des Glases, und fertig. Für eine nasse Probe nimmst du ein Glas mit einer kleinen Mulde in der Mitte. Leg dein Stück dort hinein und gib mit der Pipette einen Tropfen Wasser dazu. Außen muss das Glas trocken bleiben.
 
-## 3. Fotografieren
+Je dünner die Probe ist, desto besser, denn du musst hindurchschauen können. Bei der Zwiebel nimmst du nur die feine Haut zwischen den Schichten.
 
-- Schieb die Probe langsam, bis du eine spannende Stelle findest.
-- Stell mit dem goldenen Knopf scharf. Tipp dann auf das Bild, damit das Handy scharf stellt.
-- Mach mehrere Bilder. Das erste ist selten das beste.
-- Bei Wasser lohnt sich ein **Video**. Vielleicht bewegt sich etwas.
+## Fotografieren
 
-## 4. Zeigen
+Schieb die Probe langsam, bis du eine spannende Stelle findest. Stell mit dem goldenen Knopf scharf und tipp dann auf das Bild, damit auch das Handy scharf stellt. Mach mehrere Bilder, denn das erste ist selten das beste. Bei Wasser lohnt sich ein Video. Vielleicht bewegt sich etwas.
+
+## Zeigen
 
 <div className="paar">
 
 ![Der Hund mit Sonnenbrille zeigt auf dich](./img/k_hund.webp)
 
-- **Das Rätsel:** Zeig nur das Bild und frag: *Was ist das?* Die Auflösung kommt erst am nächsten Tag.
-- **Vorher, nachher:** Erst das Ding in deiner Hand, dann dasselbe unter dem Mikroskop.
-- **Das kleinste Ding:** Wer findet etwas, das man ohne Mikroskop gar nicht sieht?
+Mach aus deinem Bild ein Rätsel: Zeig nur das Bild, frag „Was ist das?“ und verrate es erst am nächsten Tag. Oder zeig erst das Ding in deiner Hand und dann dasselbe unter dem Mikroskop. Und wer findet etwas, das man ohne Mikroskop gar nicht sieht?
 
 </div>
 
@@ -72,11 +57,9 @@ Lebende Tiere bleiben draußen. Wasch dir nach Pfützenwasser und Erde die Händ
 
 Teile dein Bild in der Klasse, auf der Schulseite oder im [openUC2-Forum](https://openuc2.discourse.group). In sozialen Medien benutz **#openUC2**, dann finden wir es.
 
-:::caution Bevor du etwas postest
+:::note Bevor du etwas postest
 
-- Frag deine Eltern oder deine Lehrkraft.
-- Zeig keine Gesichter und schreib keine Namen dazu, auch nicht deinen Nachnamen oder deine Schule.
-- Poste nur Bilder, die du selbst gemacht hast.
+Frag deine Eltern oder deine Lehrkraft. Zeig keine Gesichter und schreib keine Namen dazu, auch nicht deinen Nachnamen oder deine Schule. Poste nur Bilder, die du selbst gemacht hast.
 
 :::
 
@@ -89,4 +72,4 @@ Teile dein Bild in der Klasse, auf der Schulseite oder im [openUC2-Forum](https:
 | Trocken oder nass? | &nbsp; | &nbsp; | &nbsp; |
 | Was hat dich überrascht? | &nbsp; | &nbsp; | &nbsp; |
 
-**Weiter:** [Was steckt dahinter?](./7-was-steckt-dahinter.md) · [Vier aus Jena](./8-vier-aus-jena.md)
+Wenn du wissen willst, warum dein Mikroskop das alles kann, lies weiter unter [Was steckt dahinter?](./7-was-steckt-dahinter.md) Und in [Vier aus Jena](./8-vier-aus-jena.md) triffst du die Leute, die aus Mikroskopen Wissenschaft gemacht haben.

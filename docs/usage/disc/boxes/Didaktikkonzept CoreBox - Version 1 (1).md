@@ -1,10 +1,15 @@
+---
+sidebar_label: Didaktikkonzept CoreBox
+sidebar_position: 1
+---
+
 # Didaktikkonzept – CoreBox openUC2 {#didaktikkonzept-–-corebox-openuc2}
 
-# 
 
-# *Lichtwelten entdecken –* 
 
-# *Optische Systeme verstehen, bauen und anwenden*
+*Lichtwelten entdecken –*
+
+*Optische Systeme verstehen, bauen und anwenden*
 
 **Material:**  
 openUC2 CoreBox \- modularer Optikbaukasten
@@ -28,7 +33,7 @@ Physik, Biologie, Technik, Sachunterricht, Informatik
 **Version:**  
 Lehrwerksstandard
 
-# **Inhaltsverzeichnis** {#inhaltsverzeichnis}
+## Inhaltsverzeichnis {#inhaltsverzeichnis}
 
 [**Didaktikkonzept – CoreBox openUC2	1**](#didaktikkonzept-–-corebox-openuc2)
 
@@ -116,9 +121,9 @@ Lehrwerksstandard
 
 [Stunde 8 \- Smartphone-Mikroskopie	58](#stunde-8---smartphone-mikroskopie)
 
-## 
 
-# 1\. Einleitung {#1.-einleitung}
+
+## 1\. Einleitung {#1.-einleitung}
 
 Optische Phänomene gehören zu den faszinierendsten Bereichen der Naturwissenschaften – gleichzeitig aber zu denen, die Schüler\*innen oft nur abstrakt kennenlernen. Begriffe wie *Brennweite*, *Linsenfunktion* oder *Bildentstehung* werden im Unterricht behandelt, ohne dass Lernende erleben, **wie** optische Abbildungen tatsächlich entstehen. Meist wird mit fertigen Geräten gearbeitet, deren innerer Aufbau für Lernende verborgen bleibt. Genau das möchten wir ändern.
 
@@ -134,7 +139,7 @@ Die Leitidee des Moduls lautet daher:
 
 Damit unterstützt die CoreBox einen Unterricht, indem Schüler\*innen zu aktiven Forschenden werden, die sehen, was sie bauen, und verstehen, was sie sehen.
 
-## 1.1 Ziel dieses Konzepts {#1.1-ziel-dieses-konzepts}
+### 1.1 Ziel dieses Konzepts {#1.1-ziel-dieses-konzepts}
 
 Diese Handreichung bietet ein **vollständiges, kompetenzorientiertes Unterrichtskonzept** für den Einsatz der CoreBox ab Sekundarstufe I.
 
@@ -149,11 +154,11 @@ Sie enthält:
 
 Die Materialien ermöglichen Lehrkräften, Optik als Hands-on Wissenschaft zu vermitteln – nachvollziehbar, sicher und praxisnah.
 
-## 1.2 Zielgruppe & Einsatzszenarien {#1.2-zielgruppe-&-einsatzszenarien}
+### 1.2 Zielgruppe & Einsatzszenarien {#1.2-zielgruppe-&-einsatzszenarien}
 
 Diese Handreichung und die zugehörigen Experimente sind ausgelegt für:
 
-### Sekundarstufe I (Klasse 5-10)
+#### Sekundarstufe I (Klasse 5-10)
 
 * Einführung in geometrische Optik  
 * Linsen, Brennweite, Bildentstehung  
@@ -161,14 +166,14 @@ Diese Handreichung und die zugehörigen Experimente sind ausgelegt für:
 * qualitative und quantitative Experimente  
 * digitale Auswertung (Smartphone)
 
-### Sekundarstufe II (optional erweiterbar)
+#### Sekundarstufe II (optional erweiterbar)
 
 * präzise Strahlenoptik  
 * Linsengleichung  
 * Abbildungsmaßstab  
 * reale optische Systeme
 
-### Typische Einsatzformen
+#### Typische Einsatzformen
 
 * Regulärer Physikunterricht  
 * Naturwissenschaftliche Vertiefungskurse  
@@ -178,11 +183,11 @@ Diese Handreichung und die zugehörigen Experimente sind ausgelegt für:
 * Optional: Regulärer Biologie Unterricht  
 * Optional: Regulärer Informatik Unterricht
 
-## 1.3 Warum Optik mit der CoreBox statt mit einem “klassischen Mikroskop"? {#1.3-warum-optik-mit-der-corebox-statt-mit-einem-“klassischen-mikroskop"?}
+### 1.3 Warum Optik mit der CoreBox statt mit einem “klassischen Mikroskop"? {#1.3-warum-optik-mit-der-corebox-statt-mit-einem-“klassischen-mikroskop"?}
 
 Die CoreBox bietet für den Unterricht mehrere entscheidende Vorteile:
 
-### 1\. Lernende bauen reale optische Geräte selbst
+#### 1\. Lernende bauen reale optische Geräte selbst
 
 Sie konstruieren:
 
@@ -194,11 +199,11 @@ Sie konstruieren:
 
 Das schafft ein tieferes Verständnis, als die Arbeit mit fertigen Aufbauten.
 
-### 2\. Modularität ermöglicht Experimentieren
+#### 2\. Modularität ermöglicht Experimentieren
 
 Lernende können in den Aufbauten sämtliche Faktoren selbst verändern und damit experimentieren, welche Veränderungen im Aufbau welche Veränderungen im Ergebnis nach sich ziehen. Beispiele sind die Veränderung von Abständen, Linsen oder Beleuchtungen.
 
-### 3\. Ideal auf Kompetenzorientierung (KMK) abgestimmt
+#### 3\. Ideal auf Kompetenzorientierung (KMK) abgestimmt
 
 Die CoreBox unterstützt alle prozessbezogenen Kompetenzen:
 
@@ -206,15 +211,15 @@ Die CoreBox unterstützt alle prozessbezogenen Kompetenzen:
 * Kommunikation (Beschreibungen, Diagramme, Kommunikation miteinander)  
 * Bewertung
 
-### 4\. Digitale Integration
+#### 4\. Digitale Integration
 
 Die CoreBox ermöglicht es, die Zusammenarbeit von Optik & digitaler Arbeit zu erleben. Durch die Einbindung von Tablets wird Mikroskopie so digital durchgeführt, wie dies heute selbstverständlich auch in der Praxis durchgeführt wird. Darüber hinaus können weiterführende Kompetenzen in Programmierung über Addons, wie das Interferometer, vermittelt werden.
 
-### 5\. Fehler werden sichtbar \- und lehrreich
+#### 5\. Fehler werden sichtbar \- und lehrreich
 
 Falsch gesetzte Linsen, unpassende Abstände oder schlechte Beleuchtung erzeugen sofort erkennbare Effekte im Ergebnis. Lernende lernen dadurch Ursachenanalyse, Anpassung wissenschaftlicher Aufbauten und iterative Problemlösung. Fehler werden zu Lerngelegenheiten, die die Lernenden (zusammen) lösen, nicht zu Frustrationspunkten.
 
-## 1.4. Aufbau des Konzepts {#1.4.-aufbau-des-konzepts}
+### 1.4. Aufbau des Konzepts {#1.4.-aufbau-des-konzepts}
 
 Die Struktur folgt etablierten Standards von Lehrerhandreichungen und ist modular aufgebaut:
 
@@ -228,7 +233,7 @@ Die Struktur folgt etablierten Standards von Lehrerhandreichungen und ist modula
 
 Lehrkräfte können einzelne Experimente auswählen oder eine komplette Optik-Reihe durchführen. Darüber hinaus kann die CoreBox in fächerübergreifenden Kontexten zwischen Physik, Biologie und Informatik eingesetzt werden.
 
-## 1.5 Hinweise zur praktischen Umsetzung {#1.5-hinweise-zur-praktischen-umsetzung}
+### 1.5 Hinweise zur praktischen Umsetzung {#1.5-hinweise-zur-praktischen-umsetzung}
 
 Hier abschließende Hinweise zur praktischen Arbeit mit der CoreBox:
 
@@ -238,7 +243,7 @@ Hier abschließende Hinweise zur praktischen Arbeit mit der CoreBox:
 * Gruppenarbeit (2–3 pro Box) ist optimal.  
 * Der Raum sollte gut beleuchtet oder kontrolliert abdunkelbar sein, je nach Experiment.
 
-# 2\. Didaktische Einordnung {#2.-didaktische-einordnung}
+## 2\. Didaktische Einordnung {#2.-didaktische-einordnung}
 
 Optik ist ein Kerngebiet des Physikunterrichts in der Sekundarstufe I. Das Thema bietet eine ausgezeichnete Möglichkeit, fachliche Inhalte mit experimentellen Kompetenzen zu verbinden. Besonders in der Optik gilt:
 
@@ -247,11 +252,11 @@ Optik ist ein Kerngebiet des Physikunterrichts in der Sekundarstufe I. Das Thema
 
 Die CoreBox knüpft genau hier an: Sie macht optische Systeme sichtbar, veränderbar und begreifbar. Dieses Konzept übersetzt den technischen Baukasten in ein didaktisches Gesamtkonzept, das an den KMK-Bildungsstandards und den Lehrplänen der Bundesländer ausgerichtet ist.
 
-## 2.1 Bildungs- und Kompetenzen {#2.1-bildungs--und-kompetenzen}
+### 2.1 Bildungs- und Kompetenzen {#2.1-bildungs--und-kompetenzen}
 
 Die CoreBox fördert alle drei prozessbezogenen Kompetenzbereiche der KMK-Standards Physik:
 
-### A. Erkenntnisgewinnung
+#### A. Erkenntnisgewinnung
 
 Lernende sollen:
 
@@ -264,7 +269,7 @@ Lernende sollen:
 
 Damit ist das modulare und offene Prinzip der CoreBox ideal geeignet, da es ermöglicht, selbst zu experimentieren und jede Änderung im Aufbau ein klar wahrnehmbar anderes Ergebnis erzeugt.
 
-### B. Fachwissen
+#### B. Fachwissen
 
 Lernende sollen:
 
@@ -277,7 +282,7 @@ Lernende sollen:
 
 Die CoreBox liefert hier einen passenden Werkzeugkasten, um sowohl einen qualitativen wie auch einen quantitativen Zugang zu Optik zu geben. Insbesondere dadurch, dass der Aufbau sich bereits durch Form und Offenheit in der Anmutung deutlich von klassischen Mikroskopen unterscheidet, kann ein vertieftes Interesse für die optischen Prozesse, die im Mikroskop vor sich gehen geweckt und ein tieferes Verständnis vermittelt werden.
 
-### C. Kommunikation
+#### C. Kommunikation
 
 Lernende sollen:
 
@@ -289,7 +294,7 @@ Lernende sollen:
 
 Die CoreBox sollte grundsätzlich in Kleingruppen genutzt werden, womit die Kommunikation im Team bereits beim Aufbau unerlässlich ist. Dies wird im Laufe der Experimente weiter verstärkt. Dazu ermöglicht das offene System ein klareres Verständnis der zu zeichnenden Aufbauten und Strahlenverläufe.
 
-### D. Bewertung
+#### D. Bewertung
 
 Lernende sollen: 
 
@@ -300,24 +305,24 @@ Lernende sollen:
 
 Auch hier hilft der selbstständige Aufbau, insbesondere die Prinzipien und damit auch ihre Grenzen zu verstehen, sowie die Entscheidungen zu experimentellen Vorgehen zu begründen.
 
-## 2.2 Lernvoraussetzungen der Schüler\*innen {#2.2-lernvoraussetzungen-der-schüler*innen}
+### 2.2 Lernvoraussetzungen der Schüler\*innen {#2.2-lernvoraussetzungen-der-schüler*innen}
 
 Die CoreBox knüpft an folgende Vorkenntnisse an:
 
-### Zwingend nötig (Basics aus Klasse 5-6)
+#### Zwingend nötig (Basics aus Klasse 5-6)
 
 * Licht breitet sich geradlinig aus  
 * Helle vs. dunkle Flächen, Schattenbildung  
 * Beobachtungen beschreiben können  
 * Grundlegende Arbeitstechniken im Experimentieren
 
-### Hilfreich, aber nicht zwingend:
+#### Hilfreich, aber nicht zwingend:
 
 * Erste Erfahrungen mit Lupen, Teleskopen oder Mikroskopen  
 * Kenntnis einfacher Fachbegriffe (Strahl, Objekt, Bild,...)  
 * Basisverständnis von Maßzahlen (mm, cm)
 
-### Nicht nötig:
+#### Nicht nötig:
 
 * Linsengleichungen  
 * mathematische Modellierung  
@@ -325,21 +330,21 @@ Die CoreBox knüpft an folgende Vorkenntnisse an:
 
 Ziel ist es, die CoreBox auch in heterogenen Gruppen problemlos einsetzbar zu machen.
 
-## 2.3 Didaktische Leitprinzipien {#2.3-didaktische-leitprinzipien}
+### 2.3 Didaktische Leitprinzipien {#2.3-didaktische-leitprinzipien}
 
 Das wichtigste Leitprinzip unserer CoreBox ist, dass Lernende die Optik verstehen, in dem sie selbst damit experimentieren können und all die Dinge sehen, anfassen und ausprobieren können, die in einem normalen Mikroskop nicht sichtbar sind. Unser Weg, dies umzusetzen, ist, **Optik modular zu machen**. Diese Modularität ist die Grundlage dafür, dass Variationen direkt sichtbar sind und Hypothesen- und Problemlösungskompetenz sowie Neugier gefördert werden.
 
 Im Detail basiert das Konzept auf 5 zentralen Prinzipien:
 
-### 1\. Lernen durch Konstruktion
+#### 1\. Lernen durch Konstruktion
 
 Optische Geräte werden nicht nur benutzt, sondern gebaut. So konstruieren die Lernenden Strahlenwege und Funktionsweisen selbst.
 
-### 2\. Variation als Lernmotor
+#### 2\. Variation als Lernmotor
 
 Durch die Modularität der CoreBox können verschiedenste Setups und Variationen gebaut werden. Bereits kleine Änderungen wie Abstände oder Nutzung unterschiedlicher Linsen führen zu direkt sichtbaren Effekten. Diese Variation ist ein zentrales didaktisches Element. Sie erzeugt Neugier, macht Zusammenhänge tatsächlich erfahrbar und fördert Hypothesenbildung und Fehleranalyse.
 
-### 3\. Fehlersensitives Lernen
+#### 3\. Fehlersensitives Lernen
 
 Auch wenn der Aufbau so gestaltet ist, dass verschiedene Setups schnell und einfach gebaut werden können, kann trotzdem etwas “schiefgehen” \- und das ist gut so. Es bereitet Lernende darauf vor, mit Problemen und Fehlern umzugehen, wie sie auch in ihrem späteren Leben an der Tagesordnung stehen werden. Beispiele für solche Fehler im Setup sind:
 
@@ -348,7 +353,7 @@ Auch wenn der Aufbau so gestaltet ist, dass verschiedene Setups schnell und einf
 
 Fehler werden produktiv genutzt, für fortgeschrittene Lernende können auch bewusst Schwierigkeiten oder unerwartete Ergebnisse (wie bspw. ein auf dem Kopf stehendes Bild) erzeugt werden, um ihre Problemlösungs- und Hypothesenbildungskompetenz zu fördern.
 
-### 4\. Kompetenzorientierung
+#### 4\. Kompetenzorientierung
 
 Alle Lernmodule fördern mehrere Kompetenzen parallel:
 
@@ -357,7 +362,7 @@ Alle Lernmodule fördern mehrere Kompetenzen parallel:
 * Digitalkompetenz durch Einbeziehung von Tablets und (optional) Software/Programmierung  
 * Sozialkompetenz durch Gruppenarbeit
 
-### 5\. Alltags- und Technikorientierung
+#### 5\. Alltags- und Technikorientierung
 
 Die CoreBox ist grundsätzlich so gestaltet, dass sie Lernende auf das vorbereitet, was sie später im Berufsleben oder Alltag erwartet \- in der Optik, aber auch außerhalb. Beispiele sind:
 
@@ -365,7 +370,7 @@ Die CoreBox ist grundsätzlich so gestaltet, dass sie Lernende auf das vorbereit
 * Sie arbeiten mit einem digitalen Mikroskop \- wie sie es auch in der Wissenschaft oder Praxis tun würden.  
 * Sie lernen, Technik zu hinterfragen und zu verstehen, was “hinter dem Vorhang” passiert.
 
-## 2.4 Differenzierte Einstiege in die Optik {#2.4-differenzierte-einstiege-in-die-optik}
+### 2.4 Differenzierte Einstiege in die Optik {#2.4-differenzierte-einstiege-in-die-optik}
 
 Unsere CoreBox ermöglicht verschiedene spielerische Einstiege in die Welt der Optik. Möglichkeiten sind bspw.:
 
@@ -376,7 +381,7 @@ Unsere CoreBox ermöglicht verschiedene spielerische Einstiege in die Welt der O
 
 Darüber hinaus empfehlen wir immer, in einer Unterrichtseinheit darauf einzugehen, wo überall Optik im Alltag relevant ist. Wir selbst setzen dies bspw. häufig direkt zu Beginn um, indem wir bspw. ein Smartphone, einen Corona-Test und einen Computerchip herumreichen und fragen, was diese Dinge gemeinsam haben: Sie alle wären ohne optische Forschung nie erfunden worden. Damit kann meistens direkt zu Beginn Aufmerksamkeit gesichert werden und dann das “basteln” beginnen.
 
-## 2.5 Begründung des Methodenmixes {#2.5-begründung-des-methodenmixes}
+### 2.5 Begründung des Methodenmixes {#2.5-begründung-des-methodenmixes}
 
 ***Erleben statt nur beobachten.***
 
@@ -392,9 +397,9 @@ Physik und Optik im Besonderen leben von direkten Erfahrungen. Daher wird in den
 
 Dieser Methodenmix ist kompatibel mit modernen Unterrichtsmodellen wie bspw. dem 5E-Modell (Engage, Explore, Explain, Elaborate, Evaluate).
 
-## 
 
-## 2.6 Lernumgebung & Organisation {#2.6-lernumgebung-&-organisation}
+
+### 2.6 Lernumgebung & Organisation {#2.6-lernumgebung-&-organisation}
 
 Der Großteil der benötigten Materialien befindet sich in der CoreBox bzw. dieser Anleitung.
 
@@ -408,7 +413,7 @@ Im Anhang dieser Anleitung finden sich außerdem Beispiel-Arbeitsblätter & weit
 
 Für die Umsetzung empfehlen sich Kleingruppen von 2-4 Schüler\*innen pro Box. Zur Vorbereitung müssen lediglich die Boxen und eventuell die weiteren Materialien an die Lernenden verteilt werden. Für einige Experimente (Projektor) ist es hilfreich, wenn der Raum sich abdunkeln lässt.
 
-## 2.7 Fazit didaktische Einordnung {#2.7-fazit-didaktische-einordnung}
+### 2.7 Fazit didaktische Einordnung {#2.7-fazit-didaktische-einordnung}
 
 Die CoreBox ermöglicht bei der Nutzung im Unterricht:
 
@@ -422,13 +427,13 @@ Zu guter Letzt: Die CoreBox ist so konstruiert, dass das Risiko, dass Lernende e
 
 Damit bietet die CoreBox einen Optikbaukasten inklusive eines vollwertigen, modernen und digitalen Mikroskops, das fächerübergreifend nutzbar ist und weit über klassische Versuche hinausgeht.
 
-# 3\. Sachinformationen & Arbeiten mit der CoreBox {#3.-sachinformationen-&-arbeiten-mit-der-corebox}
+## 3\. Sachinformationen & Arbeiten mit der CoreBox {#3.-sachinformationen-&-arbeiten-mit-der-corebox}
 
 Die CoreBox basiert auf einem modularen optischen System, das so gestaltet ist, dass Lehrkräfte und Schüler\*innen ohne Vorerfahrung optische Geräte **bauen, verändern, analysieren und verstehen** können.
 
 Im Unterschied zu klassischen Experimentierkästen ist die CoreBox darauf ausgelegt, dass die Bauteile nicht nur präzise, sondern auch stabil, schnell (und auch extern) kombinierbar sowie fehlertolerant sind.
 
-## 3.1 Grundprinzip der CoreBox {#3.1-grundprinzip-der-corebox}
+### 3.1 Grundprinzip der CoreBox {#3.1-grundprinzip-der-corebox}
 
 Das optische System besteht aus **Würfeln**, **Linsenmodulen**, **Verbindungselementen** und **Justageflächen**, die sich wie Bausteine kombinieren lassen. Jeder Würfel kann:
 
@@ -439,11 +444,11 @@ Das optische System besteht aus **Würfeln**, **Linsenmodulen**, **Verbindungsel
 
 Das macht die CoreBox vergleichbar mit einem **optischen LEGO-System**: Bauteile können in beliebiger Reihenfolge kombiniert werden, ohne zusätzliche Werkzeuge.
 
-## 3.2 Komponenten der CoreBox {#3.2-komponenten-der-corebox}
+### 3.2 Komponenten der CoreBox {#3.2-komponenten-der-corebox}
 
 Die CoreBox enthält grundlegende optische Komponenten, mit denen Schüler optische Systeme selbst zusammenbauen können. Diese sind:
 
-### Würfelmodule
+#### Würfelmodule
 
 * 2x 45°-Spiegel (feststehend, Frontfläche)  
 * 2x 50-mm-Linse   
@@ -454,7 +459,7 @@ Die CoreBox enthält grundlegende optische Komponenten, mit denen Schüler optis
 * 1x Probenhalterung  
 * 1x Z-Stage (25 mm Verfahrweg)
 
-###  Zusätzliches Zubehör
+#### Zusätzliches Zubehör
 
 * 10x Puzzle-Grundplatten  
 * 2x Biologische Probe in 1x Probenbox  
@@ -467,22 +472,22 @@ Die CoreBox enthält grundlegende optische Komponenten, mit denen Schüler optis
 
 *Inhalt der CoreBox*
 
-## 3.3 So arbeitet man mit der CoreBox {#3.3-so-arbeitet-man-mit-der-corebox}
+### 3.3 So arbeitet man mit der CoreBox {#3.3-so-arbeitet-man-mit-der-corebox}
 
-### 1\. Der Würfel
+#### 1\. Der Würfel
 
 Das Kernelement des UC2-Projekts ist ein einfacher Würfel. Der Würfel besteht aus zwei Hälften und beherbergt einen schiebbaren Einsatz. Der Einsatz kann verschiedene optische Komponenten aufnehmen (z.B. Linsen, Spiegel), was bedeutet, dass mit jedem Würfel unterschiedliche Funktionen implementiert werden können.
 
 ![][image2]
 
-### 2\. Umbau der Würfel
+#### 2\. Umbau der Würfel
 
 Die Würfelhälften können auseinandergenommen werden, so kann zum einen die ganze Funktion des Würfels geändert werden, indem die optischen Komponenten vollständig ausgetauscht werden können. Zum anderen kann aber auch nur die Orientierung der optischen Komponente geändert werden. Dies gilt für alle Würfel der Corebox.
 
 ![][image3]  
 *Würfel auseinander- und zusammenbauen*
 
-### 3\. Verbinden der Würfel
+#### 3\. Verbinden der Würfel
 
 Die einzelnen Würfel werden mittels der Grundplatte / Puzzleteile verbunden, sodass stabile optische Aufbauten (optical Setups \= OST) entstehen. Die Puzzleteile können als vertikale Verbindung genutzt werden, jedoch ist eine horizontale Verbindung vorteilhafter, da die einzelnen Würfel hierbei sowohl an der Unter- als auch der Oberseite der Würfel befestigt werden, was zu einer besseren Justage führt.
 
@@ -492,7 +497,7 @@ Die einzelnen Würfel werden mittels der Grundplatte / Puzzleteile verbunden, so
 
 *Horizontale Verbindung					Vertikale Verbindung*
 
-## 3.4 Grundprinzipien optischer Systeme in der CoreBox {#3.4-grundprinzipien-optischer-systeme-in-der-corebox}
+### 3.4 Grundprinzipien optischer Systeme in der CoreBox {#3.4-grundprinzipien-optischer-systeme-in-der-corebox}
 
 Die Optik in der CoreBox basiert auf einigen Grundprinzipien:
 
@@ -511,11 +516,11 @@ Die Optik in der CoreBox basiert auf einigen Grundprinzipien:
 5. **Ein optisches Gerät \= mehrere Module gekoppelt**  
    Eine Lupe besteht aus einer Linse, ein Projektor ist eine Lichtquelle kombiniert mit einer Linse, usw.
 
-## 3.5 Arbeiten im Unterricht mit der CoreBox {#3.5-arbeiten-im-unterricht-mit-der-corebox}
+### 3.5 Arbeiten im Unterricht mit der CoreBox {#3.5-arbeiten-im-unterricht-mit-der-corebox}
 
 Was Lehrkräfte und Schüler\*innen zur Arbeit mit der CoreBox wissen sollten.
 
-### 1\. Lehrkräfte: Vorbereitung & Nachbereitung der Box
+#### 1\. Lehrkräfte: Vorbereitung & Nachbereitung der Box
 
 Zur Vorbereitung sollte die Vollständigkeit der Box geprüft werden. Eine vollständige Box sollte die oben genannten Teile beinhalten und aussehen wie folgt:  
 ![][image7]  
@@ -528,13 +533,13 @@ Darüber hinaus sollte gecheckt werden:
 
 Zum Abschluss der Unterrichtseinheit sollte geprüft werden, ob jede Box wie oben bebildert vollständig wieder gepackt wurde.
 
-### 2\. Typische Arbeit von Lernenden in Gruppen mit der CoreBox
+#### 2\. Typische Arbeit von Lernenden in Gruppen mit der CoreBox
 
 Sinnvoll ist bspw. eine Aufteilung von 3 Schüler\*innen auf eine Box. So kann bspw. ein Lernender den Aufbau anleiten, einer diesen durchführen und ein dritter Lernender dokumentiert die Beobachtungen. Diese Rollen können im Laufe der Unterrichtseinheit rotiert werden.
 
-## 
 
-## 3.6 Sicherheit, Robustheit, Nachhaltigkeit {#3.6-sicherheit,-robustheit,-nachhaltigkeit}
+
+### 3.6 Sicherheit, Robustheit, Nachhaltigkeit {#3.6-sicherheit,-robustheit,-nachhaltigkeit}
 
 Die CoreBox ist grundsätzlich für die Arbeit mit Schüler\*innen konstruiert worden. Aus Sicherheits-Gesichtspunkten bedeutet dies:
 
@@ -543,39 +548,39 @@ Die CoreBox ist grundsätzlich für die Arbeit mit Schüler\*innen konstruiert w
 
 Darüber hinaus sind sie so konstruiert, dass sie relativ viel “Fehlbedienung” oder Gewalt aushalten, bevor etwas kaputt geht. Sollte doch etwas kaputt gehen, können die entsprechenden Einzelteile durch die modulare Bauweise einfach und kostengünstig ausgetauscht oder repariert werden. So sichern wir auch Nachhaltigkeitsaspekte ab, indem Systeme repariert werden können, anstatt ein komplettes System bei Defekt ersetzen zu müssen.
 
-## 
 
-## 3.7 Pflege & Aufbewahrung {#3.7-pflege-&-aufbewahrung}
+
+### 3.7 Pflege & Aufbewahrung {#3.7-pflege-&-aufbewahrung}
 
 Die CoreBox ist grundsätzlich pflegeleicht konzipiert, einige Hinweise helfen aber, die Langlebigkeit zu erhöhen:
 
 * Linsen bei Beschmutzung mit beigelegten Mikrofasertuch reinigen  
 * Bauteile nur trocken lagern (falls etwas nass geworden ist)
 
-# 4\. Experimente mit der CoreBox {#4.-experimente-mit-der-corebox}
+## 4\. Experimente mit der CoreBox {#4.-experimente-mit-der-corebox}
 
 Mit der CoreBox sind 8 verschiedene Experimente möglich. Diese unterteilen sich in die Bereiche **Optik & Mikroskopie**. 
 
 **Anmerkung:**   
 Ob es didaktisch sinnvoller ist, mit den Brennweiten verschiedener Linsen oder mit der Lupe zu beginnen, muss die Lehrperson selbst festlegen. 
 
-## 
 
-## Experiment 1: Optik \- Lupe {#experiment-1:-optik---lupe}
+
+### Experiment 1: Optik \- Lupe {#experiment-1:-optik---lupe}
 
 Das erste Experiment ist eine einfache Lupe.
 
-### Lernziel:
+#### Lernziel:
 
 Das Lernziel ist es, Interesse dafür zu wecken, wie Linsen und Brennweiten funktionieren. Dazu wird ein grundsätzliches Verständnis für Sammellinsen vermittelt. Die Details zu Brennweiten folgen im zweiten Experiment.
 
-### Notwendige Bauteile:
+#### Notwendige Bauteile:
 
 - [ ] Würfel mit 50mm Linse  
 - [ ] Kleiner gedruckter Text (hier angehängt)  
 - [ ] Die Brennweite der Linse findet sich als aufgedruckte Zahl am Linsenhalter.
 
-### Aufbau:
+#### Aufbau:
 
 ![][image8]  
 *Aufbau der Lupe*
@@ -584,20 +589,20 @@ Hier muss noch gar nichts gebaut werden. Es wird einfach die 50mm Linse genommen
 ![][image9]  
 *Beispieltext zur Lupe*
 
-### Durchführung:
+#### Durchführung:
 
 * Der Abstand zwischen Linse und Objekt wird zunächst relativ groß gewählt.  
 * Der Abstand wird schrittweise verringert.  
 * Die Bildwirkung wird bei unterschiedlichen Abständen betrachtet.
 
-### Beobachtung:
+#### Beobachtung:
 
 * Das Objekt erscheint aufrecht und vergrößert, solange es sich innerhalb der Brennweite der Linse befindet.  
 * Mit abnehmendem Abstand zwischen Linse und Objekt nimmt die Vergrößerung zu.  
 * Bei falscher Zentrierung wird das Bild unscharf oder verzerrt.  
 * Überschreitet der Objektabstand die Brennweite, verschwindet der Lupeneffekt.
 
-### Erklärung:
+#### Erklärung:
 
 Bei Sammellinsen hängen Bild und Vergrößerung von der Position des Objekts ab.  
 ![][image10]  
@@ -635,13 +640,13 @@ Warum vergrößert die Linse mit f’= 50 𝑚𝑚 den kleinen Text? Wenn das Ob
 ![][image12]  
 250 𝑚𝑚 ist der Abstand der klaren Sehweite – d. h. der Abstand zwischen dem Objekt und dem Auge, bei dem die meisten Menschen gut lesen können. Die Vergrößerung wird also **mit einem „bloßen Auge bei 250 mm verglichen**. Mehr dazu später bei der „Akkommodation“ des Auges.
 
-## Experiment 2: Optik \- Linsen {#experiment-2:-optik---linsen}
+### Experiment 2: Optik \- Linsen {#experiment-2:-optik---linsen}
 
-### Lernziel:
+#### Lernziel:
 
 Grundsätzliches Verständnis dafür schaffen, wie Linsen funktionieren und welchen Einfluss positive und negative Brennweiten haben.
 
-### Notwendige Bauteile
+#### Notwendige Bauteile
 
 - [ ] Würfel mit 50mm Linse  
 - [ ] Würfel mit 100mm Linse  
@@ -650,11 +655,11 @@ Grundsätzliches Verständnis dafür schaffen, wie Linsen funktionieren und welc
 
 Die Brennweite der Linse findet sich als aufgedruckte Zahl am Linsenhalter.
 
-### Aufbau:
+#### Aufbau:
 
 Erneut muss noch nichts im klassischen Sinne aufgebaut werden. Es werden lediglich die drei Linsen in den Würfeln benötigt.
 
-### Durchführung:
+#### Durchführung:
 
 ![][image13]
 
@@ -664,14 +669,14 @@ Erneut muss noch nichts im klassischen Sinne aufgebaut werden. Es werden ledigli
 * Auch hier wird der Objektabstand variiert.  
 * Die Bildwirkungen beider Linsen werden miteinander verglichen.
 
-### Beobachtung:
+#### Beobachtung:
 
 * Die Sammellinse erzeugt unter geeigneten Bedingungen ein vergrößertes Bild.  
 * Die Zerstreuungslinse erzeugt kein vergrößertes reelles Bild.  
 * Bei der Zerstreuungslinse erscheint das Objekt verkleinert und weiter entfernt.  
 * Trotz gleichen Aufbaus unterscheiden sich die Bildwirkungen deutlich.
 
-### Erklärung:
+#### Erklärung:
 
 In der Strahlenoptik wird Licht als Bündel von Strahlen (Pfeilen) dargestellt, was die physikalischen Eigenschaften des Lichts vereinfacht. Ein Strahl hat eine Richtung und wird daher mit einem Pfeil gezeichnet. Eine Linse „bricht“ den Strahl und ändert dessen Richtung.
 
@@ -711,14 +716,14 @@ Die Art, wie eine Linse ein Bild erzeugt, ist vorhersehbar, wenn man die Brennwe
 
 Die Vergrößerung und der Ort, an dem das Bild entsteht, hängen von der Brennweite der Linse und dem Abstand zwischen Linse und Objekt ab. Mit der Zerstreuungslinse (f \= \-50 mm) sehen Sie immer ein verkleinertes virtuelles Bild. Ein virtuelles Bild kann nur mit dem Auge betrachtet werden. 
 
-## Experiment 3: Optik \- Der Projektor {#experiment-3:-optik---der-projektor}
+### Experiment 3: Optik \- Der Projektor {#experiment-3:-optik---der-projektor}
 
-### Lernziel:
+#### Lernziel:
 
 Hier möchten wir einen ersten “Aha-Moment” kreieren: Die Lernenden können die Vergrößerung der Probe als Schattenbild an die Wand werfen. So erhalten sie ein anschauliches Verständnis von Strahlengängen.  
 Darüber hinaus lernen sie durch Veränderung der Position des gesamten Aufbaus sowie Vor- oder Zurückschieben der Linse oder Probe innerhalb der Würfel, welche Faktoren einen Einfluss auf das entstehende (Schatten-)Bild entwickeln.
 
-### Notwendige Bauteile:
+#### Notwendige Bauteile:
 
 - [ ] Probenhalter mit Probe  
 - [ ] Würfel mit 50mm Linse  
@@ -726,7 +731,7 @@ Darüber hinaus lernen sie durch Veränderung der Position des gesamten Aufbaus 
 - [ ] Taschenlampe  
 - [ ] 4x Puzzle Teil
 
-### Aufbau:
+#### Aufbau:
 
 ![][image17]
 
@@ -736,9 +741,9 @@ Darüber hinaus lernen sie durch Veränderung der Position des gesamten Aufbaus 
 * Nun werden zwei weitere Puzzleteile oben auf die Würfel gesetzt, um die Stabilität zu erhöhen  
 * Die Würfel werden so ausgerichtet, dass die Linse auf eine Wand o.ä. zeigt, die als Projektionsfläche genutzt wird
 
-### —
+#### —
 
-### Durchführung:
+#### Durchführung:
 
 Nachdem die Würfel ausgerichtet wurden, beginnt das Experiment damit, die Taschenlampe zu nutzen. 
 
@@ -757,14 +762,14 @@ Für ein scharfes Bild sollten grob folgende Entfernungen eingestellt werden:
 * Abstand zwischen Probe & Linse: ca. 50 mm  
 * Abstand zwischen Probe & Projektionsfläche: ca. 200 mm
 
-### Beobachtung:
+#### Beobachtung:
 
 * Auf der Projektionsfläche entsteht ein reelles Bild des Objekts.  
 * Das Bild ist gegenüber dem Objekt auf dem Kopf stehend.  
 * Die Bildgröße verändert sich mit dem Abstand zwischen Linse und Projektionsfläche.  
 * Nur bei bestimmten Kombinationen der Abstände erscheint das Bild scharf.
 
-### Erklärung:
+#### Erklärung:
 
 ![][image18]			*Entfernung **g** des Gegenstands	Entfernung **b** des Bildes*
 
@@ -782,21 +787,21 @@ Unsere Linse hat eine Brennweite von f= 40 mm. Damit können wir folgendes berec
 
 Der Projektor erzeugt immer ein vergrößertes, invertiertes (umgekehrtes) Bild. Die Position des Bildes und seine Vergrößerung hängen von der Position und Größe des Objekts ab.
 
-## Experiment 4: Optik \- Galilei-Teleskop {#experiment-4:-optik---galilei-teleskop}
+### Experiment 4: Optik \- Galilei-Teleskop {#experiment-4:-optik---galilei-teleskop}
 
-### Lernziel:
+#### Lernziel:
 
 Nun arbeiten wir zum ersten Mal damit, Linsen zu kombinieren. Das Ziel ist es, den Lernenden ein Verständnis dafür zu vermitteln, welche optischen Effekte aus dieser Kombination entstehen. Ein Beispiel dafür ist, welchen Effekt die Distanz zwischen den Linsen auf die Bildschärfe hat. 
 
 In diesem Experiment bauen wir ein Galilei-Teleskop und zeigen damit auf, wie ein Teleskop dabei hilft, ferne Objekte optisch näher oder größer erscheinen zu lassen.
 
-### Notwendige Bauteile:
+#### Notwendige Bauteile:
 
 - [ ] Würfel mit 100mm Linse  
 - [ ] Würfel mit \-50mm Linse  
 - [ ] 4x Puzzle Teil
 
-### Aufbau:
+#### Aufbau:
 
 * Zunächst werden zwei Puzzleteile zusammengesteckt  
 * 100mm Würfel auf eines der Teile setzen  
@@ -805,20 +810,20 @@ In diesem Experiment bauen wir ein Galilei-Teleskop und zeigen damit auf, wie ei
 
 ![][image21]
 
-### Durchführung:
+#### Durchführung:
 
 Zunächst den Abstand zwischen der negativen und positiven Linse auf maximale Distanz justieren.  
 ![][image22]  
 Nun durch den Würfel mit der **\-50mm Linse** auf ein weit entferntes Objekt blicken. Jetzt kann der Abstand zwischen den beiden Linsen justiert werden, um ein scharfes Bild zu sehen.
 
-### Beobachtung:
+#### Beobachtung:
 
 * Entfernte Objekte erscheinen vergrößert.  
 * Das Bild ist aufrecht.  
 * Bei falschem Linsenabstand ist das Bild unscharf oder verzerrt.  
 * Der optimale Abstand ist eindeutig erkennbar.
 
-### Erklärung:
+#### Erklärung:
 
 Ein Teleskop ist ein optisches Instrument, das entfernte Objekte um ein Vielfaches näher oder größer erscheinen lässt. Die Linse auf der Objektseite wird **Objektiv** genannt.  
 ![][image23]  
@@ -835,7 +840,7 @@ Das Bild ist immer
 
 Das Sichtfeld ist klein. 
 
-## Exkurs: Einen Würfel auseinander bauen {#exkurs:-einen-würfel-auseinander-bauen}
+### Exkurs: Einen Würfel auseinander bauen {#exkurs:-einen-würfel-auseinander-bauen}
 
 Wir haben bis jetzt gelernt, wie man Würfel miteinander kombinieren kann. Doch es ist auch möglich, die Würfel selbst auseinanderzubauen. Ein Würfel besteht aus zwei Einzelhälften. Diese können auseinandergezogen werden, so dass ausgetauscht werden kann, was sich in einem Würfel befindet.   
 ![][image26]  
@@ -845,20 +850,20 @@ Es gibt insbesondere zwei Anwendungsfälle, für die ein Würfel auseinander gen
 
 Der andere Fall ist, dass ein **leerer Würfel** benötigt wird \- so wie bei Experiment 5\.
 
-## Experiment 5: Optik \- Kepler Teleskop {#experiment-5:-optik---kepler-teleskop}
+### Experiment 5: Optik \- Kepler Teleskop {#experiment-5:-optik---kepler-teleskop}
 
-### Lernziel:
+#### Lernziel:
 
 Hier sollten die Lernenden wieder einen Aha-Moment erleben: Der Aufbau schafft eine höhere Vergrößerung als das Galilei-Teleskop \- aber das Bild “steht Kopf”. Wir finden heraus, warum das so ist.
 
-### Notwendige Bauteile:
+#### Notwendige Bauteile:
 
 - [ ] Würfel mit 100mm Linse  
 - [ ] Würfel mit 50mm Linse  
 - [ ] 8x Puzzle Teil  
 - [ ] 2x leerer Würfel
 
-### Aufbau:
+#### Aufbau:
 
 * Zunächst werden 4 Puzzleteile in Reihe zusammengesteckt  
 * Dann werden die Linsenwürfel jeweils an den Enden aufgesetzt  
@@ -867,18 +872,18 @@ Hier sollten die Lernenden wieder einen Aha-Moment erleben: Der Aufbau schafft e
 
 ![][image27]
 
-### Durchführung:
+#### Durchführung:
 
 Das Teleskop in die Hand nehmen und auf ein entferntes Objekt schauen. Dabei die Linsen so verschieben, dass das Bild scharf wird. Nun sollten die Lernenden feststellen, dass das Bild “auf dem Kopf steht”.
 
-### Beobachtung:
+#### Beobachtung:
 
 * Entfernte Objekte erscheinen deutlich vergrößert.  
 * Das Bild ist im Vergleich zum Objekt auf dem Kopf stehend.  
 * Die Vergrößerung ist stärker als beim Galilei-Teleskop.  
 * Der Aufbau reagiert empfindlicher auf Abstandsänderungen.
 
-### Erklärung:
+#### Erklärung:
 
 Während das Galilei-Teleskop aus einer Sammellinse (positive Brennweite) im Objektiv und einer Zerstreuungslinse (negative Brennweite) im Okular besteht, besteht das Kepler-Teleskop aus zwei Sammellinsen. Das Objektiv erzeugt ein reelles, umgekehrtes Bild. Das Okular vergrößert dieses Bild nur – es dreht es nicht wieder zurück.  
 ![][image28]
@@ -906,13 +911,13 @@ Kepler kann im Gegensatz zu Galilei ein reelles Zwischenbild erzeugen. Beim Gali
 
 Kepler Teleskope sind sehr beliebt in der Astronomie \- Bei der Betrachtung von Sternen ist es unerheblich, ob das Bild “auf dem Kopf steht”.
 
-## Experiment 6: Mikroskopie \- Lichtmikroskop mit Unendlich- keitsoptik {#experiment-6:-mikroskopie---lichtmikroskop-mit-unendlich--keitsoptik}
+### Experiment 6: Mikroskopie \- Lichtmikroskop mit Unendlich- keitsoptik {#experiment-6:-mikroskopie---lichtmikroskop-mit-unendlich--keitsoptik}
 
-### Lernziel: 
+#### Lernziel:
 
 Nun sehen die Lernenden zum ersten Mal, wie ein Mikroskop aufgebaut ist und wie es funktioniert. Sie erkennen auch, wie wichtig in diesem Aufbau die korrekten Abstände zwischen den Linsen sind und dass man nur dann etwas sieht, wenn die Blickrichtung ganz genau ausgerichtet ist.
 
-### Notwendige Bauteile:
+#### Notwendige Bauteile:
 
 - [ ] Würfel mit 100mm Linse  
 - [ ] Würfel mit 50mm Linse  
@@ -923,7 +928,7 @@ Nun sehen die Lernenden zum ersten Mal, wie ein Mikroskop aufgebaut ist und wie 
 - [ ] Probenhalter mit Probe  
 - [ ] Taschenlampe
 
-### Aufbau:
+#### Aufbau:
 
 * Zunächst werden 5 Puzzleteile in Reihe zusammengesteckt  
 * ganz vorne wird der Probenhalter mit der Probe aufgesetzt. Darauf achten, dass die Probe mittig im Probenhalter platziert wird.  
@@ -937,17 +942,17 @@ Nun sehen die Lernenden zum ersten Mal, wie ein Mikroskop aufgebaut ist und wie 
 ![][image29]  
 *Unendlichkeits Mikroskop*
 
-### Durchführung:
+#### Durchführung:
 
 Die Taschenlampe einschalten und von oben durch die gedrehte 50mm-Linse (Okular) schauen. Dabei die anderen beiden Linsen (Objektiv und Tubuslinse) so verschieben, dass das Bild scharf wird. 
 
-### Beobachtung:
+#### Beobachtung:
 
 * Die Probe erscheint deutlich vergrößert.  
 * Der Aufbau reagiert empfindlich auf Abstandsänderungen, ähnlich wie beim Kepler-Teleskop  
 * Das Bild ist umgekehrt und seitenvertauscht 
 
-### Erklärung:
+#### Erklärung:
 
 Ein Mikroskop ist ein Gerät, das Objekte mit hoher Vergrößerung betrachtet oder abbildet. Dabei besteht es aus einem Objektiv, einer Tubuslinse und einem Okular. Das Bild hinter dem Okular ist umgekehrt, vergrößert und virtuell. Das virtuelle Bild kann mit dem Auge gesehen werden.
 
@@ -987,15 +992,15 @@ Weil der Abstand zwischen Probe und Objektiv so gewählt ist, dass das Objektiv 
 Der Abstand zwischen Objektiv und Tubuslinse ist dabei **nicht wirklich unendlich**.  
 Er wird durch die mechanische Bauform des Mikroskops und die verwendeten Brennweiten begrenzt. Optisch ist dieser Abstand aber entkoppelt, weil das Licht zwischen Objektiv und Tubuslinse parallel verläuft. Diese Konfiguration ist sehr nützlich in modernen Mikroskopen, da sie das Einfügen zusätzlicher Komponenten wie Filter zwischen Objektiv und Tubuslinse erlaubt, ohne den optischen Weg zu beeinflussen.
 
-## Experiment 7: Mikroskopie \- Lichtmikroskop mit Endlichkeits- optik {#experiment-7:-mikroskopie---lichtmikroskop-mit-endlichkeits--optik}
+### Experiment 7: Mikroskopie \- Lichtmikroskop mit Endlichkeits- optik {#experiment-7:-mikroskopie---lichtmikroskop-mit-endlichkeits--optik}
 
-### Lernziel:
+#### Lernziel:
 
 Die Lernenden können den Abstand zwischen den Linsen mithilfe einer mechanischen Z-Stage gezielt einstellen und beobachten, wie sich dies auf die Abbildung auswirkt.
 
 Die Lernenden verstehen die grundlegenden Funktionsprinzipien von Endlich- und Unendlich-Optiken und können deren praktische Unterschiede beschreiben.
 
-### Notwendige Bauteile:
+#### Notwendige Bauteile:
 
 - [ ] mechanische Z-Stage   
 - [ ] 4x-Objektiv  
@@ -1006,7 +1011,7 @@ Die Lernenden verstehen die grundlegenden Funktionsprinzipien von Endlich- und U
 - [ ] Probenhalter mit Probe  
 - [ ] Taschenlampe
 
-### Aufbau:
+#### Aufbau:
 
 * Zunächst werden 5 Puzzleteile in Reihe zusammengesteckt  
 * ganz vorne wird der Probenhalter mit der Probe aufgesetzt. Darauf achten, dass die Probe mittig im Probenhalter platziert wird.  
@@ -1027,20 +1032,20 @@ Die Lernenden verstehen die grundlegenden Funktionsprinzipien von Endlich- und U
 
 ![][image31]
 
-### 
 
-### Durchführung:
+
+#### Durchführung:
 
 Die Taschenlampe einschalten und von oben durch die gedrehte 50mm-Linse (Okular) schauen. Dabei die anderen beiden Linsen (Objektiv und Tubuslinse) so verschieben, dass das Bild scharf wird. 
 
-### Beobachtung: 
+#### Beobachtung:
 
 * Die Vergrößerung ist stärker als beim vorherigen Mikroskop mit der “Unendlich-Optik”  
 * Das Sichtfeld ist kleiner als beim vorherigen Mikroskop.  
 * Der Aufbau reagiert empfindlich auf Abstandsänderungen, ähnlich wie beim Kepler-Teleskop  
 * Das Bild ist umgekehrt und seitenvertauscht 
 
-### Erklärung:
+#### Erklärung:
 
 Linsen aus älteren oder kleineren Mikroskopen sind meist sogenannte *endliche* Linsen. Sie verhalten sich wie eine Linse mit extrem kurzer Brennweite und erzeugen ein Zwischenbild hinter der Linse in einem Abstand, der durch die Tubuslänge definiert ist. Diese Länge ist auf der Linse aufgedruckt und beträgt bei unserer Linse 160 mm. Dort entsteht ein reelles Zwischenbild, das anschließend durch das Okular vergrößert wird.
 
@@ -1077,15 +1082,15 @@ Das verwendete 4x Objektiv ist auch eine Sammellinse mit kurzer Brennweite. Das 
 Das 4x Objektiv besteht aus nur einer Linse  Objektive mit stärkerer Vergrößerung sind ganze Linsensysteme (in der Abbildung sind es z.B. 4 Linsen).  
 ![][image36]
 
-## 
 
-## Experiment 8: Mikroskopie \- Das Smartphone Mikroskop {#experiment-8:-mikroskopie---das-smartphone-mikroskop}
 
-### Lernziel:
+### Experiment 8: Mikroskopie \- Das Smartphone Mikroskop {#experiment-8:-mikroskopie---das-smartphone-mikroskop}
+
+#### Lernziel:
 
 Hier möchten wir den finalen Aha-Moment erzielen. Die Lernenden können ihr eigenes Smartphone oder Tablet als Mikroskop benutzen. Sie lernen dabei, wie ein digitales Optik-Setup mit Kamera aufgebaut ist.
 
-### Notwendige Bauteile:
+#### Notwendige Bauteile:
 
 - [ ] Würfel  
       - [ ] 2x Würfel mit 45° Spiegel  
@@ -1098,7 +1103,7 @@ Hier möchten wir den finalen Aha-Moment erzielen. Die Lernenden können ihr eig
 - [ ] Taschenlampe  
 - [ ] Objektiv
 
-### Aufbau:
+#### Aufbau:
 
 Bevor mit dem eigentlichen Aufbau begonnen wird, muss die z-Stage innerhalb des Würfels um 90° gedreht werden:  
 ![][image37]
@@ -1108,7 +1113,7 @@ Der weitere Aufbau ist hier grafisch beschrieben:
 ![][image39]  
 ![][image40]
 
-### Durchführung:
+#### Durchführung:
 
 **Teil 1: Probe einsetzen**  
 Nun kann eine Probe in den Probenhalter eingesetzt werden. Dafür wird der obere Magnet angehoben, um eine Probe zwischen die Magneten zu schieben. Probe möglichst zentral einsetzen. Dann die Taschenlampe so einschalten, dass sie dauerhaftes Licht gibt. Die Lernenden können nun durch das Okular die Probe betrachten.
@@ -1119,12 +1124,12 @@ Anschließend muss nur noch das Smartphone in den Halter eingesetzt werden und d
 **Teil 3:**   
 Nun wird das Ramsden-Okular durch die beiden 50mm Linsen ersetzt, wobei beide Linsen zusammen in einen Würfel platziert werden. Die Lernenden sollen nun ermitteln, welche Art von Okular für das Smartphone und welche für das menschliche Auge besser geeignet ist. 
 
-### Beobachtung: 
+#### Beobachtung:
 
 * Mit dem Smartphone erhält man eine bessere Vergrößerung als mit dem Auge.  
 * Dieser Unterschied wird durch das nachträgliche Heranzoomen noch deutlicher. 
 
-### Erklärung:
+#### Erklärung:
 
 Smartphone Kamera   
 Die Smartphone Kamera hat eine Linse mit sehr kurzer Brennweite, da diese in das dünne Smartphone passen muss. Die Linse erzeugt dann ein Bild auf dem Kamera-Sensor, dessen Eigenschaften dem menschlichen Auge ähneln. 
@@ -1146,17 +1151,17 @@ fRamsden-Okular= 3/4fLinse
 
 Das Sichtfeld ist größer und das Bild sieht mit dem Ramsden-Okular klarer aus.
 
-# 
 
-# 5\. Unterrichtsstunden {#5.-unterrichtsstunden}
 
-## Stunde 1 \- Einstieg in die Optik: Die Lupe {#stunde-1---einstieg-in-die-optik:-die-lupe}
+## 5\. Unterrichtsstunden {#5.-unterrichtsstunden}
 
-### Ziel der Stunde
+### Stunde 1 \- Einstieg in die Optik: Die Lupe {#stunde-1---einstieg-in-die-optik:-die-lupe}
+
+#### Ziel der Stunde
 
 Einführung in das Strahlenmodell des Lichts und erste Erfahrungen mit der Wirkung von Sammellinsen.
 
-### Vorbereitung der Stunde
+#### Vorbereitung der Stunde
 
 - [ ] CoreBoxen auf Vollständigkeit prüfen  
 - [ ] Benötigtes Experiment: **E1 – Lupe**  
@@ -1165,33 +1170,33 @@ Einführung in das Strahlenmodell des Lichts und erste Erfahrungen mit der Wirku
 - [ ] Gruppenbildung: 2–3 Schüler\*innen pro Box  
 - [ ] Tafel/Beamer für einfache Skizzen verfügbar
 
-### Kompetenzen
+#### Kompetenzen
 
 * Lichtausbreitung qualitativ beschreiben  
 * Vergrößerung als optischen Effekt erkennen  
 * Beobachtungen strukturiert festhalten
 
-### Zentrale Experimente
+#### Zentrale Experimente
 
 Experiment 1: Lupe
 
-### Stundenverlauf
+#### Stundenverlauf
 
 * Einstieg: Alltagsbeispiele von Lupen und Vergrößerung  
 * Experimentelle Phase: Aufbau und Variation der Lupe  
 * Sicherung: Zusammenfassung der Beobachtungen (aufrecht, vergrößert, Abstand entscheidend)
 
-### Ergebnis der Stunde
+#### Ergebnis der Stunde
 
 Vergrößerung entsteht durch geeignete Anordnung von Objekt und Sammellinse.
 
-## Stunde 2 \- Sammel- und Zerstreuungslinsen {#stunde-2---sammel--und-zerstreuungslinsen}
+### Stunde 2 \- Sammel- und Zerstreuungslinsen {#stunde-2---sammel--und-zerstreuungslinsen}
 
-### Ziel der Stunde
+#### Ziel der Stunde
 
 Unterscheidung der Wirkung verschiedener Linsentypen.
 
-### Vorbereitung der Stunde
+#### Vorbereitung der Stunde
 
 - [ ] CoreBoxen vollständig  
 - [ ] Benötigtes Experiment: E2 – Sammel- vs. Zerstreuungslinse  
@@ -1200,33 +1205,33 @@ Unterscheidung der Wirkung verschiedener Linsentypen.
 - [ ] Gruppenbildung wie in Stunde 1  
 - [ ] Möglichkeit zur Ergebnissicherung (Tafel / Plakat)
 
-### Kompetenzen
+#### Kompetenzen
 
 * Optische Bauteile vergleichen  
 * Wirkungen systematisch untersuchen  
 * Ergebnisse begründet gegenüberstellen
 
-### Zentrale Experimente
+#### Zentrale Experimente
 
 Experiment 2: Sammel- vs. Zerstreuungslinse
 
-### Stundenverlauf
+#### Stundenverlauf
 
 * Wiederholung: Lupe als Sammellinse  
 * Experimentelle Phase: Vergleich beider Linsen  
 * Sicherung: Gegenüberstellung der Bildwirkungen
 
-### Ergebnis der Stunde
+#### Ergebnis der Stunde
 
 Sammellinsen bündeln Licht, Zerstreuungslinsen streuen Licht und erzeugen keine Vergrößerung.
 
-## Stunde 3 \- Bildentstehung: Der Projektor {#stunde-3---bildentstehung:-der-projektor}
+### Stunde 3 \- Bildentstehung: Der Projektor {#stunde-3---bildentstehung:-der-projektor}
 
-### Ziel der Stunde
+#### Ziel der Stunde
 
 Verständnis für reelle Bilder und Bildumkehr.
 
-### Vorbereitung der Stunde
+#### Vorbereitung der Stunde
 
 - [ ] CoreBoxen vollständig  
 - [ ] Benötigtes Experiment: E3 – Projektor  
@@ -1235,33 +1240,33 @@ Verständnis für reelle Bilder und Bildumkehr.
 - [ ] Raum ggf. leicht abdunkelbar  
 - [ ] Gruppenbildung festlegen
 
-### Kompetenzen
+#### Kompetenzen
 
 * Reelle und virtuelle Bilder unterscheiden  
 * Zusammenhang zwischen Abständen und Bildgröße erkennen  
 * Optische Achse nutzen
 
-### Zentrale Experimente
+#### Zentrale Experimente
 
 Experiment 3: Projektor
 
-### Stundenverlauf
+#### Stundenverlauf
 
 * Einstieg: Projektor im Alltag (Beamer, Kino)  
 * Experimentelle Phase: Bildprojektion auf Schirm  
 * Sicherung: Merkmale reeller Bilder
 
-### Ergebnis der Stunde
+#### Ergebnis der Stunde
 
 Reelle Bilder entstehen nur bei bestimmten Abständen und sind invertiert.
 
-## Stunde 4 \- Vertiefung Bildentstehung & Sicherung {#stunde-4---vertiefung-bildentstehung-&-sicherung}
+### Stunde 4 \- Vertiefung Bildentstehung & Sicherung {#stunde-4---vertiefung-bildentstehung-&-sicherung}
 
-### Ziel der Stunde
+#### Ziel der Stunde
 
 Festigung der Bildentstehung durch Variation und Wiederholung.
 
-### Vorbereitung der Stunde
+#### Vorbereitung der Stunde
 
 - [ ] CoreBoxen wie in Stunde 3  
 - [ ] Benötigtes Experiment: E3 – Projektor (Vertiefung)  
@@ -1269,33 +1274,33 @@ Festigung der Bildentstehung durch Variation und Wiederholung.
 - [ ] Skizzenmaterial oder Tafel für Zusammenfassung  
 - [ ] Raum weiterhin abdunkelbar
 
-### Kompetenzen
+#### Kompetenzen
 
 * Experimente variieren  
 * Beobachtungen systematisieren  
 * Modelle überprüfen
 
-### Zentrale Experimente
+#### Zentrale Experimente
 
 Experiment 3: Projektor (Vertiefung)
 
-### Stundenverlauf
+#### Stundenverlauf
 
 * Wiederholung Kernaussagen  
 * Erweiterte Variationen (Abstände, Bildgröße)  
 * Sicherung: Zusammenfassung der Bedingungen für scharfe Bilder
 
-### Ergebnis der Stunde
+#### Ergebnis der Stunde
 
 Bildentstehung folgt festen Gesetzmäßigkeiten, die experimentell überprüfbar sind.
 
-## Stunde 5 \- Fernrohre: Galilei & Kepler {#stunde-5---fernrohre:-galilei-&-kepler}
+### Stunde 5 \- Fernrohre: Galilei & Kepler {#stunde-5---fernrohre:-galilei-&-kepler}
 
-### Ziel der Stunde
+#### Ziel der Stunde
 
 Optische Fernrohre als Systeme aus Objektiv und Okular verstehen und die Unterschiede zwischen Galilei- und Kepler-Fernrohr hinsichtlich Bildorientierung, Vergrößerung und Systemaufbau erkennen.
 
-### Vorbereitung der Stunde
+#### Vorbereitung der Stunde
 
 - [ ] CoreBoxen auf Vollständigkeit prüfen  
 - [ ] Benötigte Experimente: E4 (Galilei) und E5 (Kepler)  
@@ -1305,20 +1310,20 @@ Optische Fernrohre als Systeme aus Objektiv und Okular verstehen und die Untersc
 - [ ] Ausreichend Platz für längere optische Aufbauten einplanen  
 - [ ] Gruppenbildung: 2–3 Schüler\*innen pro Box
 
-### Kompetenzen
+#### Kompetenzen
 
 * Optische Geräte als Kombination mehrerer Linsen analysieren  
 * Objektiv und Okular funktional unterscheiden  
 * Bildorientierung (aufrecht / invertiert) beschreiben und erklären  
 * Technische Systeme vergleichen und bewerten
 
-### Zentrale Experimente
+#### Zentrale Experimente
 
 Experiment 4: Galilei-Teleskop
 
 Experiment 5: Kepler-Teleskop
 
-### Stundenverlauf
+#### Stundenverlauf
 
 * Einstieg: Fernrohre in Astronomie, Seefahrt und Technik  
 * Wiederholung: Rolle von Objektiv und Okular  
@@ -1326,17 +1331,17 @@ Experiment 5: Kepler-Teleskop
 * Vergleichsphase: systematischer Vergleich der Bildwirkungen  
 * Sicherung: Zusammenführung der Unterschiede im Plenum
 
-### Ergebnis der Stunde
+#### Ergebnis der Stunde
 
 Fernrohre unterscheiden sich nicht nur in ihrer Vergrößerung, sondern vor allem im optischen Aufbau und in der Art der Bildentstehung. Die Wahl des Okulars bestimmt entscheidende Eigenschaften des Gesamtsystems.
 
-## Stunde 6 \- Das klassische (endliche) Mikroskop {#stunde-6---das-klassische-(endliche)-mikroskop}
+### Stunde 6 \- Das klassische (endliche) Mikroskop {#stunde-6---das-klassische-(endliche)-mikroskop}
 
-### Ziel der Stunde
+#### Ziel der Stunde
 
 Grundverständnis der Mikroskopie und des Zwischenbildes.
 
-### Vorbereitung der Stunde
+#### Vorbereitung der Stunde
 
 - [ ] CoreBoxen vollständig  
 - [ ] Benötigtes Experiment: E7 – Endliches Mikroskop  
@@ -1345,33 +1350,33 @@ Grundverständnis der Mikroskopie und des Zwischenbildes.
 - [ ] Stabile Arbeitsflächen bereitstellen  
 - [ ] Gruppenbildung festlegen
 
-### Kompetenzen
+#### Kompetenzen
 
 * Mikroskop als optisches System erklären  
 * Zwischenbild identifizieren  
 * Vergrößerung als Systemleistung verstehen
 
-### Zentrale Experimente
+#### Zentrale Experimente
 
 Experiment 7: Endliches Mikroskop
 
-### Stundenverlauf
+#### Stundenverlauf
 
 * Einstieg: Mikroskope in Schule und Forschung  
 * Experimentelle Phase: Aufbau, Fokussierung, Beobachtung  
 * Sicherung: Skizze des Mikroskopaufbaus
 
-### Ergebnis der Stunde
+#### Ergebnis der Stunde
 
 Ein Mikroskop erzeugt ein vergrößertes Bild über ein Zwischenbild.
 
-## Stunde 7 \- Das moderne Mikroskop: Unendlichkeitsoptik {#stunde-7---das-moderne-mikroskop:-unendlichkeitsoptik}
+### Stunde 7 \- Das moderne Mikroskop: Unendlichkeitsoptik {#stunde-7---das-moderne-mikroskop:-unendlichkeitsoptik}
 
-### Ziel der Stunde
+#### Ziel der Stunde
 
 Einblick in moderne Mikroskoptechnik.
 
-### Vorbereitung der Stunde
+#### Vorbereitung der Stunde
 
 - [ ] CoreBoxen vollständig  
 - [ ] Benötigtes Experiment: E6 – Unendlichkeitsmikroskop  
@@ -1380,33 +1385,33 @@ Einblick in moderne Mikroskoptechnik.
 - [ ] Probenmaterial wie in Stunde 6  
 - [ ] Vergleichsmöglichkeit zum endlichen Mikroskop vorbereiten
 
-### Kompetenzen
+#### Kompetenzen
 
 * Klassische und moderne Systeme vergleichen  
 * Rolle der Tubuslinse verstehen  
 * Technische Weiterentwicklungen einordnen
 
-### Zentrale Experimente
+#### Zentrale Experimente
 
 Experiment 6: Mikroskop mit Unendlichkeitsoptik
 
-### Stundenverlauf
+#### Stundenverlauf
 
 * Einstieg: Moderne Forschungseinrichtungen  
 * Experimentelle Phase: Aufbau und Variation  
 * Sicherung: Vergleich endliche vs. unendliche Optik
 
-### Ergebnis der Stunde
+#### Ergebnis der Stunde
 
 Moderne Mikroskope nutzen Unendlichkeitsoptik für flexible Erweiterbarkeit.
 
-## Stunde 8 \- Smartphone-Mikroskopie {#stunde-8---smartphone-mikroskopie}
+### Stunde 8 \- Smartphone-Mikroskopie {#stunde-8---smartphone-mikroskopie}
 
-### Ziel der Stunde
+#### Ziel der Stunde
 
 Übertragung der Optik auf digitale Bildgebung.
 
-### Vorbereitung der Stunde
+#### Vorbereitung der Stunde
 
 - [ ] CoreBoxen vollständig  
 - [ ] Benötigtes Experiment: E8 – Smartphone-Mikroskop  
@@ -1416,23 +1421,23 @@ Moderne Mikroskope nutzen Unendlichkeitsoptik für flexible Erweiterbarkeit.
 - [ ] Datenschutz-/Schulregelungen beachten  
 - [ ] Probenmaterial vorbereiten
 
-### Kompetenzen
+#### Kompetenzen
 
 * Digitale und analoge Beobachtung vergleichen  
 * Medienkompetenz anwenden  
 * Mikroskopie alltagsnah erleben
 
-### Zentrale Experimente
+#### Zentrale Experimente
 
 Experiment 8: Smartphone-Mikroskop
 
-### Stundenverlauf
+#### Stundenverlauf
 
 * Einstieg: Smartphone als Messgerät  
 * Experimentelle Phase: Aufnahme von Mikroskopieaufnahmen  
 * Sicherung: Vergleich der Beobachtungen
 
-### Ergebnis der Stunde
+#### Ergebnis der Stunde
 
 Verständnis dafür, wie digitale Mikroskope funktionieren.
 

@@ -150,21 +150,26 @@ This guide will walk you through the microscope assembly step by step. You can f
 
 ## Step 2: Electronics
 
-**⚠️ ATTENTION!**
+:::danger Laser
 
-NEVER LOOK DIRECTLY INTO THE LASER! EYE WILL BE DAMAGED DIRECTLY
+Never look directly into the laser, it damages the eye at once. Never switch it on without a reason. The beam always has to point away from you.
 
-NEVER SWITCH ON THE LASER WITHOUT INTENDED USE
-
-BEAM HAS TO GO AWAY FROM ONESELF - ALWAYS!
+:::
 
 ### 2.1: Plug in the Electronics as Shown Below
 
-**⚠️ Caution!**
-If you need to change any of the cables or their position, always unplug the 12V power cable before doing so. Otherwise, the electronic components might get damaged!
+:::warning Unplug the 12 V power first
 
-These instructions based on the Pinlay-Out of the **ESO32-DEV-based UC2 standalone board V3 (beta)**)
-find the Pin-layout for the **ESO32-DEV-based UC2 standalone board V4** [here](https://docs.openuc2.com/docs/Electronics/UC2StandaloneBoard/uc2e2v4)
+Unplug the 12V power cable before you change any of the cables or their position. Otherwise the electronic components might get damaged.
+
+:::
+
+
+:::note Board version
+
+These instructions are for the ESP32-DEV-based UC2 standalone board V3 (beta). The pin layout of the V4 board is [here](https://docs.openuc2.com/docs/Electronics/UC2StandaloneBoard/uc2e2v4).
+
+:::
 
 ![](./IMAGES/lightsheet_10_04_2025_16.jpg)
 *Electronic without XYZ-Stage*
@@ -243,7 +248,7 @@ After completing the test, go back to the first tab to control the other compone
 - `LED (on)` and `LED (off)` control the LED-matrix panel,  as well as the other buttons in this section to turn on single LEDs or a ring pattern.
 
 
-### 2.5: Pairing the PS4 Controller &#x1F3AE;
+### 2.5: Pairing the PS4 Controller
 
 The UC2-ESP firmware supports various input devices, including the PS4 controller, to make interacting with the microscope easier. While you've already worked with USB serial commands, using the PS4 controller offers a more flexible, hands-on approach. For more detailed instructions on pairing, refer to the[UC2 PS4 Controller Pairing Guide](https://docs.openuc2.com/docs/Electronics/PS4-Controller/PS4-Controller). Here’s a brief summary:
 
@@ -273,7 +278,7 @@ Refer again to the alignment diagram that shows how the light sheet should inter
 
 Following these steps carefully will ensure that the light sheet is centered within the field of view (FOV) and in focus with the detection objective. This alignment is crucial for obtaining high-resolution and reliable imaging results with the OpenUC2 light-sheet microscope.
 
-👉 For additional tips and tricks, see:  
+For additional tips and tricks, see:  
 - [Light Sheet Sample Guide](https://docs.openuc2.com/docs/Toolboxes/LightsheetBox/LightSheet%20Sample/)  
 - [Alignment video of an older light-sheet version](https://docs.openuc2.com/docs/Toolboxes/LightsheetBox/LightsheetCalibration)
 
@@ -419,7 +424,7 @@ The Video below will show you how to run Imswitch and genereate data stacks.
 </div>
 
 
-## Brain imaging using dedicated Sample Adapter 
+## Brain imaging using dedicated Sample Adapter
 
 This is an SLA-printed chamber for Ethyl cinnemate with dentist glue to seal the chamber with the coverslips. 
 
@@ -433,7 +438,7 @@ This is an SLA-printed chamber for Ethyl cinnemate with dentist glue to seal the
 *This is a volume of (mostly autofluorescent) blood vessels and GFP-labelled neurons (I guess)*
 
 
-### Stack of mouse brain images at 488nm 
+### Stack of mouse brain images at 488nm
 
 The stripe artifacts come from the fact that we do not (yet) wiggle the single mode fiber or destroy coherence otherwise. On our Todo-List :)
 

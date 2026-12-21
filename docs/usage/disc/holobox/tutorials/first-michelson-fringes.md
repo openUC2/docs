@@ -8,7 +8,7 @@ description: Build a Michelson interferometer from the HoloBox and see light can
 
 
 
-*Learning-oriented. Follow along start to finish — by the end you will have seen interference with your own eyes. About 30 minutes.*
+Follow along start to finish. By the end you will have seen interference with your own eyes. About 30 minutes.
 
 In this tutorial you'll build a **Michelson interferometer** and watch two beams of light combine into a pattern of bright and dark rings. You'll even see light **cancel itself into darkness** — the clearest proof there is that light travels as a wave.
 
@@ -24,7 +24,7 @@ You don't need to understand the theory first. Just build it and look. (If you g
 ></iframe>
 
 
-:::note 🖼️ Image placeholder — `michelson-finished.jpg`
+:::note Picture to come: `michelson-finished.jpg`
 **Show:** The finished Michelson interferometer built from openUC2 cubes, with a clear
 circular fringe pattern visible on the screen. This is the "you'll make this" promise
 shot.
@@ -56,7 +56,7 @@ From the HoloBox Base Set:
 - A red laser pointer is low power, but treat it with respect.
 :::
 
-## Step 1 — Lay out the beam splitter and laser
+## Step 1: Lay out the beam splitter and laser
 
 Click the fiber adapter cube and the beam-splitter cube onto base plates so the laser fires straight into the beam splitter. Don't turn the laser on yet. We insert the fiber into the lsaer-based fiber tester. 
 
@@ -74,7 +74,7 @@ The beam splitter does exactly what its name says: it splits the incoming beam i
 
 
 
-## Step 2 — Add the two mirrors
+## Step 2: Add the two mirrors
 
 Place a mirror cube on each of the two beam-splitter outputs — one "straight ahead," one "off to the side." Make sure the **adjustable (kinematic) mirror** is one of them; its screws are how you'll fine-tune the pattern later.
 
@@ -97,7 +97,7 @@ Place a mirror cube on each of the two beam-splitter outputs — one "straight a
 Each mirror bounces its beam straight back into the beam splitter, where the two beams recombine and head toward the screen.
 
 
-## Step 3 — Add the screen and switch on
+## Step 3: Add the screen and switch on
 
 Put the screen on the fourth side of the beam splitter (opposite the laser). Now turn the laser on.
 
@@ -113,13 +113,13 @@ You'll probably see **two separate red dots or red circles** on the screen — o
 
 ![](./IMAGES/OFFAXIS/IMG_20260625_082932-EDIT.jpg)
 
-## Step 4 — Overlap the two dots
+## Step 4: Overlap the two dots
 
 Using the hex screwdriver, gently turn the **two screws on the adjustable mirror**. Watch one of the dots move. Walk it across the screen until it sits **exactly on top of** the other dot.
 
 Go slowly — a small turn moves the dot a long way. Patience here is the whole game.
 
-## Step 5 — Add the lens and find the fringes
+## Step 5: Add the lens and find the fringes
 
 Now click the converging **lens** into the beam path between the laser and the beam splitter. This spreads each dot into a broad disc of light. Where the two discs overlap, you'll start to see **fringes** — and as you fine-tune the screws, they curl into a set of
 **concentric rings** (called Newton's rings).

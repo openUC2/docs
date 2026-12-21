@@ -6,11 +6,11 @@ description: Where dark streaks, bright dots, a sheared dot lattice and bright c
 
 # Stripes, dots and lines in FLIM images
 
-*Understanding-oriented. What a bench test on 17 November 2026 found when FLIM LABS images of
+What a bench test on 17 November 2026 found when FLIM LABS images of
 the galvo scanner showed streaks, dots and lines. Setup: FLIM LABS card, XIAO galvo board
 (firmware `UC2_canopen_slave_galvo_debug`, commit 439395b), FLIM Imager on a Mac, PLF
 reconstruction, laser at 40 MHz, 256 × 256 pixels. What each scan parameter does is in
-[Scan parameters](../reference/scan-parameters.md).*
+[Scan parameters](../reference/scan-parameters.md).
 
 ## What you see, and what to do
 

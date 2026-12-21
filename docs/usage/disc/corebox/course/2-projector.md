@@ -11,7 +11,7 @@ description: You build a projector and see how a lens brings a picture from the 
 
 You draw a face, smaller than a one-cent coin. In a moment it will be as big as your hand on the wall.
 
-<p className="eckdaten">about 20 minutes · in pairs · no cube is opened · dark room</p>
+This takes about 20 minutes and works best in pairs, in a dark room. No cube has to be opened.
 
 ## What you need
 
@@ -57,38 +57,23 @@ Plus a marker that writes on glass and a light-coloured wall.
 
 </div>
 
-## What do you see?
-
-- Which way up is the face on the wall? Which eye is winking?
-- Move the slide a little to the left. Which way does the face move?
-- Measure: how many times larger is it on the wall?
+Look closely: which way up is the face on the wall, and which eye is winking? Push the slide a little to the left. Which way does the face move? Then take a ruler and find out how many times larger it has become.
 
 <details>
 <summary>Solution</summary>
 
-- It is upside down, and left and right are swapped. Put the slide in upside down, then it is the right way up on the wall.
-- It moves to the right, so exactly the other way.
-- At a distance of 50 cm it is about 9 times as large.
+The face is upside down, and left and right are swapped. If you put the slide in upside down, it is the right way up on the wall. It also moves the other way round: you push the slide to the left, and the face moves to the right. At a distance of 50 cm it is about 9 times as large.
 
 </details>
 
 ## What it's called
 
-Light travels in all directions from every point on the glass. The lens collects it and brings it back together in one point on the wall. Point by point, the whole picture appears. This is called **imaging**.
+Light travels in all directions from every point on the glass. The lens collects it and brings it back together in one point on the wall. Point by point, the whole picture appears. This is called **imaging**. A video projector does the same. So do your phone camera and your eye, only there the image gets smaller instead of larger.
 
-A video projector does the same. So do your phone camera and your eye, only there the image gets smaller instead of larger.
+If you want to go on, move closer to the wall, to about 30 cm. The image blurs. Now pull the two plates a few millimetres apart and watch what happens. You can also draw an animal, a pattern or your name. How do you have to write your name so that everyone can read it on the wall?
 
-## Try more
+## If it doesn't work
 
-- Move closer to the wall, to about 30 cm. The image blurs. Now pull the two plates a few millimetres apart. What happens?
-- Draw something else: your name, an animal, a pattern. How do you have to write your name so that you can read it on the wall?
+Do you only get a bright spot that never becomes sharp? Then look at the clip of the sample holder. It has to face the torch; the wrong way round, the slide is too close to the lens. If the image is pale, make the room darker and move the torch closer. And if it lands on the table, put everything higher up, on the box or on a few books.
 
-## It doesn't work?
-
-| Problem | What helps |
-|---|---|
-| Only a bright spot, it never gets sharp | Does the clip face the torch? The wrong way round, the slide is too close to the lens. |
-| The image is pale | Make the room darker and move the torch closer. |
-| The image lands on the table | Put everything higher up, on the box or on a few books. |
-
-**Next:** [Experiment 3 · Two lenses, two telescopes](./3-telescope.md) · [What is behind it?](./7-what-is-behind-it.md#imaging)
+Next comes [experiment 3, two lenses, two telescopes](./3-telescope.md). How the picture gets to the wall is explained in [What is behind it?](./7-what-is-behind-it.md#imaging)

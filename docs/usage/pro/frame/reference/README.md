@@ -5,7 +5,7 @@ sidebar_label: Reference
 
 # Technical Reference
 
-Information-oriented lookup pages — for both users and developers.
+Pages for looking things up, for users and developers.
 
 - [Specifications](./specifications/README.md)
 - [Hardware ID10–ID20](./hardware-id10-id20/README.md): optical path, mechanics, electronics and safety functions, measured stage repeatability and drift

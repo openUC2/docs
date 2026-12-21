@@ -6,11 +6,12 @@ description: When two waves meet they add up — sometimes to something brighter
 
 # Interference and diffraction
 
-*Understanding-oriented. Read after [Light as a wave](./light-as-a-wave.md).*
+Read after [Light as a wave](./light-as-a-wave.md).
 
 In [light as a wave](./light-as-a-wave.md) we talked about the fact that we cannot see the phase of the light since its frequency is too fast. Well, there is a trick to visualize it: Interference. What this is and how we can get it under which circumstances, will be explained here. 
 
-![](IMAGES/two-source-interference.gif) 
+![](IMAGES/two-source-interference.gif)
+
 *Two point sources emit waves and they add up at any xy-point in time. 
 
 
@@ -20,19 +21,19 @@ When two waves arrive at the same place, they simply **add together**, point by 
 This adding-up is called **superposition**, and the result depends entirely on their **phase** — whether their crests line up or not.
 
 
-![](IMAGES/constructive-destructive.png) 
+![](IMAGES/constructive-destructive.png)
 
 - **Crests on crests** => the waves reinforce each other => a **brighter** result. This is **constructive interference**.
 - **Crests on troughs** => the waves cancel each other => **darkness**. This is **destructive interference**.
 
 The astonishing part: **light + light can make darkness.** That only makes sense if light is a wave. It is the most direct evidence you can show a student that the wave model is real and the Michelson interferometer lets them see it with their own eyes.
 
-:::note 🖼️ Image placeholder — `constructive-destructive.svg`
+:::note Picture to come: `constructive-destructive.svg`
 **Show:** Two waves on top, their sum below. One column "in phase → bright," one column "opposite phase → dark." This is the key diagram of the page; make it crisp.
 :::
 
 
-![](IMAGES/constructive-destructive.gif) 
+![](IMAGES/constructive-destructive.gif)
 
 ## Path difference: a tiny detour changes everything
 
@@ -46,7 +47,8 @@ enough that giant versions (LIGO) detect ripples in spacetime from colliding bla
 In a Michelson interferometer, each time you slide the mirror by **half a wavelength**, one full bright-to-bright cycle (one "fringe") passes by. Counting fringes literally measures distance in steps of a few hundred nanometres. See [Your first Michelson fringes](../tutorials/first-michelson-fringes.md).
 :::
 
-![](IMAGES/michelson-path-difference.gif) 
+![](IMAGES/michelson-path-difference.gif)
+
 *In the Michelson Interferometer you move one 
 
 ## Diffraction: light bends around edges
@@ -63,7 +65,7 @@ screen is the result.
 - A **double slit** adds fine stripes inside that band — Thomas Young's famous 1801 experiment, the original proof that light is a wave.
 - A **grating** (many slits) sharpens those stripes into crisp, widely spaced dots.
 
-![](IMAGES/slit-double-grating.png) 
+![](IMAGES/slit-double-grating.png)
 
 ## Why holography needs both
 
@@ -76,16 +78,16 @@ Holography is diffraction and interference working together:
 So before you can understand a hologram, you need these two ideas firmly in place. That's
 the subject of the next page.
 
-![](IMAGES/inline-geometry.png) 
+![](IMAGES/inline-geometry.png)
 
-## Vanishing Contrast in poor lasers 
+## Vanishing Contrast in poor lasers
 
 Low-cost lasers often haben multiple wavelengths e.g. a major peak at one wavelength and then (multiple) sideband(s) next to it. In an interferemeter that means that you have two concurrent interference pattern with a contrast envelop that changes over the optical path difference periodically 
 
-![](./IMAGES/coherence-beating.gif) 
+![](./IMAGES/coherence-beating.gif)
 
 You can also see that in the below chart with the resulting contrast function: 
 
 ![](./IMAGES/coherence-visibility.png)
 
-**Next:** [What *is* a hologram? →](./what-is-a-hologram.md)
+**Next:** [What *is* a hologram?](./what-is-a-hologram.md)

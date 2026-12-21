@@ -6,7 +6,7 @@ description: Why a random-looking black-and-white pattern turns into a picture i
 
 # How a printed hologram works
 
-*Understanding-oriented. The physics and the maths behind [Print your own hologram](../tutorials/print-a-hologram.md). No equipment needed.*
+The physics and the maths behind [Print your own hologram](../tutorials/print-a-hologram.md). No equipment needed.
 
 ## Calculated, not recorded
 

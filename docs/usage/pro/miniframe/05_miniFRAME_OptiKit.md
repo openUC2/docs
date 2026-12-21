@@ -57,7 +57,6 @@ The engine is made of layers, shown at the bottom right:
 4. Click the part, then click the empty cell. **Esc** stops placing.
 
 ![The upper layer from above in the 2D view: the filter cube at the back, the new lens cube at the front](./miniFRAME/optikit_layer.webp)
-
 *The upper layer after the exchange: the LED at the front has been replaced by the f = 160 mm lens.*
 
 Use the 2D view for this. In 3D it is easy to hit the cell next to the one you want.

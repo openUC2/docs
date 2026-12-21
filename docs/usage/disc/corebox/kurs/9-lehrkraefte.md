@@ -10,74 +10,62 @@ description: Ablauf, Zeiten, Vorbereitung, typische Fehler, Sicherheit und Lehrp
 
 Sie müssen kein Physikstudium haben, um diesen Kurs zu begleiten. Jeder Versuch beginnt mit etwas, das man sieht. Den Fachbegriff gibt es danach, die Formel nur auf Wunsch.
 
-## So läuft jeder Versuch
+Zuerst bauen die Schülerinnen und Schüler nach Bildern, mit zwei oder drei kurzen Sätzen pro Schritt. Dann beantworten sie die Fragen unter den Bildern, bevor jemand erklärt. Auf der Webseite klappen sie die Auflösung auf, im Heft steht sie auf dem Kopf. Erst jetzt bekommt das Phänomen seinen Namen, ein oder zwei Begriffe pro Versuch. Strahlen und Formeln stehen getrennt unter [Was steckt dahinter?](./7-was-steckt-dahinter.md), Sie können sie also weglassen oder vertiefen.
 
-1. **Ausprobieren.** Bauen nach Bildern, pro Schritt höchstens drei kurze Sätze.
-2. **Hinschauen.** Die Fragen unter „Was siehst du?“ beantworten, bevor jemand erklärt.
-3. **Auflösen.** Auf der Webseite aufklappen, im Heft steht die Lösung auf dem Kopf.
-4. **Benennen.** Ein Begriff pro Versuch.
-5. **Vertiefen, wenn es passt.** Strahlen und Formeln stehen getrennt unter [Was steckt dahinter?](./7-was-steckt-dahinter.md)
-
-## Auf einen Blick
+## Die Versuche auf einen Blick
 
 | Versuch | Phänomen | Begriff | Zeit | Würfel öffnen |
 |---|---|---|---|---|
-| [1 Fenster](./1-brennweite.md) | Das Fenster steht auf dem Papier, aber auf dem Kopf | Brennweite | 20 min | nein |
-| [2 Projektor](./2-projektor.md) | Ein winziges Gesicht wird 9-mal so groß | Abbildung | 20 min | nein |
-| [3 Teleskope](./3-teleskop.md) | Zwei Linsen holen die Ferne heran | Objektiv, Okular | 25 min | nein |
-| [4 Mikroskop](./4-mikroskop.md) | Das umgedrehte Teleskop vergrößert Kleines | Zwischenbild | 30 min | nein |
-| [4 mit Objektiv](./4-mikroskop.md#noch-stärker-mit-einem-echten-objektiv) | 50-mal größer, scharf per Knopf | Vergrößerung | 40 min | 2 Würfel |
-| [5 Handy](./5-handy-mikroskop.md) | Alle sehen mit | Strahlengang | 60 min | 5 Würfel |
+| [1 Fenster](./1-brennweite.md) | Das Fenster steht auf dem Papier, aber auf dem Kopf | Brennweite | 20 min | nein |
+| [2 Projektor](./2-projektor.md) | Ein winziges Gesicht wird 9-mal so groß | Abbildung | 20 min | nein |
+| [3 Teleskope](./3-teleskop.md) | Zwei Linsen holen die Ferne heran | Objektiv, Okular | 25 min | nein |
+| [4 Mikroskop](./4-mikroskop.md) | Das umgedrehte Teleskop vergrößert Kleines | Zwischenbild | 30 min | nein |
+| [4 mit Objektiv](./4-mikroskop.md#noch-stärker-mit-einem-echten-objektiv) | 50-mal größer, scharf per Knopf | Vergrößerung | 40 min | 2 Würfel |
+| [5 Handy](./5-handy-mikroskop.md) | Alle sehen mit | Strahlengang | 60 min | 5 Würfel |
 | [6 Challenge](./6-challenge.md) | Eigene Proben, eigene Bilder | | offen | |
 
 Die Zeiten sind geschätzt und noch nicht im Unterricht gemessen. Ideal sind zwei bis drei Kinder pro Box.
 
-## Vier Wege durch den Kurs
+Wenn Sie nur eine Schulstunde haben, nehmen Sie Versuch 4 bis zum Okular. Dafür muss kein Würfel umgebaut werden. Stecken Sie das lange Teleskop aus Versuch 3 vorher zusammen, dann bleibt Zeit zum Schauen.
 
-- **Eine Schulstunde:** Versuch 4 bis zum Okular. Sie brauchen keinen Würfel umzubauen. Stecken Sie das lange Teleskop aus Versuch 3 vorher zusammen, dann bleibt Zeit zum Schauen.
-- **Biologie:** Warum Mikroskope? → Versuch 4 → Versuch 5 → Challenge.
-- **Physik:** Versuch 1 → 2 → 3 → 4 → Was steckt dahinter?
-- **Projekttag, AG, Ferienkurs:** alles der Reihe nach.
+Für die Biologie empfehlen wir [Warum Mikroskope?](./0-warum-mikroskope.md), danach die Versuche 4 und 5 und die Challenge. In der Physik machen Sie die Versuche 1 bis 4 der Reihe nach und schließen mit [Was steckt dahinter?](./7-was-steckt-dahinter.md) ab. Am Projekttag, in der AG oder im Ferienkurs ist Zeit für alles.
 
 ## Vorbereitung
 
-- [ ] Vollständig? Neun Würfel, elf Platten, Objektiv, Lampe mit Halter, Handyhalter, Proben
-- [ ] Lampe: drei frische AAA-Batterien, Stufe 1 leuchtet ruhig
-- [ ] Für Versuch 2 und 4: Raum lässt sich verdunkeln
-- [ ] Für Versuch 2: Folienstifte, freie Wandfläche
-- [ ] Für Versuch 5: fünf Würfel umbauen, am besten vor der Stunde. Das dauert beim ersten Mal etwa eine Viertelstunde.
-- [ ] Nach der Stunde: alle Einsätze zurückdrehen, Linsen nur mit dem Tuch putzen
+- [ ] Die Box ist vollständig: neun Würfel, elf Platten, Objektiv, Lampe mit Halter, Handyhalter, Proben
+- [ ] In der Lampe sind drei frische AAA-Batterien, und sie leuchtet in Stufe 1 ruhig
+- [ ] Für Versuch 2 und 4 lässt sich der Raum verdunkeln
+- [ ] Für Versuch 2 sind Folienstifte und eine freie Wandfläche da
+- [ ] Für Versuch 5 sind die fünf Würfel umgebaut, am besten vor der Stunde. Das dauert beim ersten Mal etwa eine Viertelstunde
+- [ ] Nach der Stunde sind alle Einsätze zurückgedreht, und die Linsen werden nur mit dem Tuch geputzt
 
 ## Was am häufigsten schiefgeht
 
-| Versuch | Typischer Fehler | Was hilft |
-|---|---|---|
-| 1 | Zu nah am Fenster, zu hell im Raum | Drei Meter Abstand, Licht aus |
-| 2 | Der Probenhalter steht falsch herum | Die Klammer muss zur Lampe zeigen. Sonst steht das Glas innerhalb der Brennweite. |
-| 3 | Das Auge ist beim langen Teleskop zu nah dran | Etwa 7 cm Abstand halten |
-| 4 | Das Okular wird gesucht, bevor es ein Zwischenbild gibt | Erst das Bild auf dem Papier finden, dann das Okular hinstellen |
-| 4, 5 | Das Objektiv sitzt im falschen Gewinde | Stage steht: Gewinde 0. Stage hängt: Gewinde +5. |
-| 5 | Ein Spiegel ist falsch gedreht | Von oben muss man in beide Spiegel hineinsehen |
+In Versuch 1 stehen die Gruppen meist zu nah am Fenster, oder der Raum ist zu hell. Mit drei Metern Abstand und ausgeschaltetem Licht klappt es. In Versuch 2 steht oft der Probenhalter falsch herum: Seine Klammer muss zur Lampe zeigen, sonst steht das Glas innerhalb der Brennweite. Beim langen Teleskop in Versuch 3 muss das Auge etwa 7 cm Abstand halten.
+
+In Versuch 4 suchen viele mit dem Okular, bevor es überhaupt ein Zwischenbild gibt. Lassen Sie zuerst das Bild auf dem Papier finden. Beim Objektiv kommt es auf das Gewinde an: Die stehende Stage braucht Gewinde 0, die hängende Gewinde +5. In Versuch 5 ist es meist ein falsch gedrehter Spiegel. Von oben muss man in beide Spiegel hineinsehen können.
 
 ## Sicherheit
 
-- **Sonne:** Nie durch Linsen oder Teleskope in die Sonne schauen. Linsen und Aufbauten nicht in der Sonne stehen lassen: **Brandgefahr**.
-- **Lampe:** Sie ist hell. Nicht in die Augen leuchten. Strobo-Stufe nicht benutzen.
-- **Stage:** Nicht in den Spalt fassen, während jemand am Knopf dreht. Darauf weist auch der Aufkleber hin.
-- **Glas:** Objektträger können splittern. Scherben nicht mit der Hand aufheben.
-- **Magnete** im Probenhalter: nicht verschlucken, Abstand zu Herzschrittmachern.
-- **Proben:** Nach Arbeiten mit Teichwasser oder Erde Hände waschen.
+:::danger Sonne und Magnete
+
+Nie durch Linsen oder Teleskope in die Sonne schauen. Linsen und Aufbauten nicht in der Sonne stehen lassen, denn sie können einen Brand auslösen.
+
+Im Probenhalter sind Magnete. Sie dürfen nicht verschluckt werden, und wer einen Herzschrittmacher trägt, muss Abstand halten.
+
+:::
+
+Die Lampe ist hell. Man darf damit niemandem in die Augen leuchten, und die Strobo-Stufe wird nicht gebraucht. Niemand greift in den Spalt der Stage, während jemand am Knopf dreht; darauf weist auch der Aufkleber hin. Objektträger können splittern, Scherben hebt man deshalb nicht mit der Hand auf. Nach Arbeiten mit Teichwasser oder Erde waschen sich alle die Hände.
 
 ## Bezug zum Lehrplan
 
-| Thema | Nordrhein-Westfalen, Realschule | Thüringen, neue Pläne ab 2026/27 |
-|---|---|---|
-| Mikroskop | Biologie, etwa Kl. 5/6: Präparate herstellen, Zellen beschreiben und zeichnen, Größen vergleichen | Biologie, bis Ende Kl. 8: Mikroskop bedienen, Frischpräparate herstellen, zeichnen |
-| Linse | Physik, etwa Kl. 7 bis 10: Vermutungen zu Linsen im Versuch prüfen | Physik und Astronomie, Kl. 7/8: Brennweite als Größe kennen und im Versuch bestimmen |
-| Geräte | Physik: Kamera, Fernrohr, Sehhilfe | Kamera und Auge vergleichen, Planeten mit dem Fernrohr beobachten |
-| Geschichte | | Physik: Glas- und optische Industrie als Beispiel für den Standort Thüringen |
+Als Beispiele haben wir uns zwei Bundesländer angesehen.
 
-Am besten passt der Kurs in NRW zum **Wahlpflichtfach Physik**: Das Inhaltsfeld „Große und kleine Bilder“ nennt Kameras, Projektoren, Fernrohre und Mikroskope.
+In **Nordrhein-Westfalen** (Realschule) stellen die Schülerinnen und Schüler in Biologie etwa in Klasse 5 und 6 Präparate her, beschreiben und zeichnen Zellen und vergleichen Größen. In Physik prüfen sie etwa in Klasse 7 bis 10 Vermutungen zu Linsen im Versuch und lernen Kamera, Fernrohr und Sehhilfe kennen. Am besten passt der Kurs zum Wahlpflichtfach Physik: Das Inhaltsfeld „Große und kleine Bilder“ nennt Kameras, Projektoren, Fernrohre und Mikroskope.
+
+In **Thüringen** gelten ab 2026/27 neue Lehrpläne. Bis Ende der Klasse 8 können die Schülerinnen und Schüler in Biologie ein Mikroskop bedienen, Frischpräparate herstellen und zeichnen. In Physik und Astronomie lernen sie in Klasse 7 und 8 die Brennweite kennen und bestimmen sie im Versuch, vergleichen Kamera und Auge und beobachten Planeten mit dem Fernrohr. Die Glas- und optische Industrie wird als Beispiel für den Standort Thüringen genannt, dazu passt [Vier aus Jena](./8-vier-aus-jena.md).
+
+Ein ausführliches Konzept mit acht Stunden steht auf Englisch unter [Teaching with the CoreBox](../for-teachers.md).
 
 <details>
 <summary>Quellen</summary>
@@ -86,7 +74,3 @@ Am besten passt der Kurs in NRW zum **Wahlpflichtfach Physik**: Das Inhaltsfeld 
 - Thüringen: [Biologie, Regelschule](https://www.schulportal-thueringen.de/web/guest/media/detail?tspi=20538), [Physik und Astronomie, Regelschule](https://www.schulportal-thueringen.de/web/guest/media/detail?tspi=20539)
 
 </details>
-
-## Mehr
-
-Das ausführliche Konzept mit acht Stunden steht auf Englisch unter [Teaching with the CoreBox](../for-teachers.md).

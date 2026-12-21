@@ -6,11 +6,11 @@ description: Lookup tables — what's in the box, and every reconstruction setti
 
 # Parts and parameters
 
-*Information-oriented. Look things up here; don't read it cover to cover.*
+Look things up here; don't read it cover to cover.
 
 ## What's in the HoloBox
 
-### Base Set — interferometry & wave optics
+### Base Set: interferometry & wave optics
 
 | Component | Purpose |
 |---|---|
@@ -39,7 +39,7 @@ Enables: Michelson interferometer, Mach–Zehnder interferometer, diffraction ex
 
 Enables: inline holography, lensless microscopy, computational imaging.
 
-:::note 🖼️ Image placeholder — `box-contents-labelled.jpg`
+:::note Picture to come: `box-contents-labelled.jpg`
 **Show:** A flat-lay photo of the full HoloBox contents with each part numbered to match
 these tables.
 :::

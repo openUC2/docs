@@ -6,10 +6,10 @@ description: Why a FLIM LABS decay showed a second, delayed peak - an electrical
 
 # Signal cables and a second peak in the decay
 
-*Understanding-oriented. A bench test on 24 and 25 November 2026: the TCSPC histogram of a
+A bench test on 24 and 25 November 2026: the TCSPC histogram of a
 2.5 ns calibration slab showed a second, smaller peak after the main one. Setup: FLIM LABS
 card, 488 nm pulsed laser, galvo scanner on the 7 × 4 plate, Thorlabs long-pass emission
-filter, PLF reconstruction. The cause was the coax cable from the detector to the card.*
+filter, PLF reconstruction. The cause was the coax cable from the detector to the card.
 
 ## In short
 
@@ -85,7 +85,7 @@ after).
 The new cable most likely has the impedance the detector and the card expect (50 Ω), so
 almost nothing is reflected.
 
-:::note ✏️ TODO - Benedict
+:::note To do (Benedict)
 Add the type and length of the old long, old short and new detector cable, and the
 detector model. The delays above predict about 1.2 m and 0.64 m for the two old cables.
 :::

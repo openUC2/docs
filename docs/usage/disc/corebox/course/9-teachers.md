@@ -10,76 +10,62 @@ description: Structure, times, preparation, typical mistakes, safety and curricu
 
 You don't need a physics degree to run this course. Every experiment starts with something you can see. The technical term comes afterwards, the formula only if you want it.
 
-## How every experiment works
+First the students build from pictures, with two or three short sentences per step. Then they answer the questions below the pictures, before anyone explains. On the website they unfold the solution, in the booklet it is printed upside down. Only now does the phenomenon get its name, one or two terms per experiment. Rays and formulas are kept separate under [What is behind it?](./7-what-is-behind-it.md), so you can leave them out or go deeper.
 
-1. **Try it out.** Build from pictures, with at most three short sentences per step.
-2. **Look closely.** Answer the questions under "What do you see?" before anyone explains.
-3. **Solve it.** On the website you unfold the solution, in the booklet it is printed upside down.
-4. **Name it.** One term per experiment.
-5. **Go deeper if it fits.** Rays and formulas are kept separate under [What is behind it?](./7-what-is-behind-it.md)
-
-## At a glance
+## The experiments at a glance
 
 | Experiment | Phenomenon | Term | Time | Open cubes |
 |---|---|---|---|---|
-| [1 Window](./1-focal-length.md) | The window is on the paper, but upside down | Focal length | 20 min | no |
-| [2 Projector](./2-projector.md) | A tiny face becomes 9 times as large | Imaging | 20 min | no |
-| [3 Telescopes](./3-telescope.md) | Two lenses bring distant things closer | Objective, eyepiece | 25 min | no |
-| [4 Microscope](./4-microscope.md) | The telescope turned around magnifies small things | Intermediate image | 30 min | no |
-| [4 with objective](./4-microscope.md#even-stronger-with-a-real-objective) | 50 times larger, focused with a knob | Magnification | 40 min | 2 cubes |
-| [5 Phone](./5-phone-microscope.md) | Everyone can watch | Light path | 60 min | 5 cubes |
+| [1 Window](./1-focal-length.md) | The window is on the paper, but upside down | Focal length | 20 min | no |
+| [2 Projector](./2-projector.md) | A tiny face becomes 9 times as large | Imaging | 20 min | no |
+| [3 Telescopes](./3-telescope.md) | Two lenses bring distant things closer | Objective, eyepiece | 25 min | no |
+| [4 Microscope](./4-microscope.md) | The telescope turned around magnifies small things | Intermediate image | 30 min | no |
+| [4 with objective](./4-microscope.md#even-stronger-with-a-real-objective) | 50 times larger, focused with a knob | Magnification | 40 min | 2 cubes |
+| [5 Phone](./5-phone-microscope.md) | Everyone can watch | Light path | 60 min | 5 cubes |
 | [6 Challenge](./6-challenge.md) | Their own samples, their own pictures | | open | |
 
 The times are estimates and have not been measured in class yet. Two to three children per box are ideal.
 
-## Four ways through the course
+If you only have a single lesson, take experiment 4 up to the eyepiece. No cubes have to be rebuilt. Put the long telescope from experiment 3 together beforehand, then there is time left for looking.
 
-- **A single lesson:** Experiment 4 up to the eyepiece. You don't have to rebuild any cubes. Put the long telescope from experiment 3 together beforehand, then there is time left for looking.
-- **Biology:** Why microscopes? → Experiment 4 → Experiment 5 → Challenge.
-- **Physics:** Experiment 1 → 2 → 3 → 4 → What is behind it?
-- **Project day, club, holiday course:** everything in order.
+For biology we suggest [Why microscopes?](./0-why-microscopes.md), followed by experiments 4 and 5 and the challenge. In physics, do experiments 1 to 4 in order and finish with [What is behind it?](./7-what-is-behind-it.md) On a project day, in a club or in a holiday course you have time for everything.
 
 ## Preparation
 
-- [ ] Complete? Nine cubes, eleven plates, objective, torch with holder, phone holder, samples
-- [ ] Torch: three fresh AAA batteries, mode 1 shines steadily
-- [ ] For experiments 2 and 4: the room can be darkened
-- [ ] For experiment 2: markers that write on glass, a free area of wall
-- [ ] For experiment 5: rebuild five cubes, preferably before the lesson. The first time, this takes about a quarter of an hour.
-- [ ] After the lesson: turn all inserts back, clean lenses only with the cloth
+- [ ] The box is complete: nine cubes, eleven plates, objective, torch with holder, phone holder, samples
+- [ ] The torch has three fresh AAA batteries and shines steadily in mode 1
+- [ ] For experiments 2 and 4 the room can be darkened
+- [ ] For experiment 2 there are markers that write on glass and a free area of wall
+- [ ] For experiment 5 the five cubes are rebuilt, preferably before the lesson. The first time, this takes about a quarter of an hour
+- [ ] After the lesson all inserts are turned back, and lenses are cleaned only with the cloth
 
 ## What goes wrong most often
 
-| Experiment | Typical mistake | What helps |
-|---|---|---|
-| 1 | Too close to the window, too bright in the room | Three metres of distance, lights off |
-| 2 | The sample holder is the wrong way round | The clip has to face the torch. Otherwise the slide is inside the focal length. |
-| 3 | The eye is too close to the long telescope | Keep a distance of about 7 cm |
-| 4 | Trying to place the eyepiece before there is an intermediate image | Find the image on the paper first, then add the eyepiece |
-| 4, 5 | The objective is in the wrong thread | Stage stands: thread 0. Stage hangs: thread +5. |
-| 5 | A mirror is turned the wrong way | You have to be able to look into both mirrors from above |
+In experiment 1 the groups usually stand too close to the window, or the room is too bright. Three metres of distance and lights off solve both. In experiment 2 the sample holder is often the wrong way round: its clip has to face the torch, otherwise the slide is inside the focal length. With the long telescope in experiment 3 the eye has to keep a distance of about 7 cm.
+
+In experiment 4 many try to place the eyepiece before there is an intermediate image. Let them find the image on the paper first. With the objective, look at the thread: the standing stage needs thread 0, the hanging one thread +5. In experiment 5 it is usually a mirror that is turned the wrong way. You have to be able to look into both mirrors from above.
 
 ## Safety
 
-- **Sun:** Never look at the sun through lenses or telescopes. Don't leave lenses and builds standing in the sun: **fire hazard**.
-- **Torch:** It is bright. Don't shine it into anyone's eyes. Don't use the strobe mode.
-- **Stage:** Don't reach into the gap while someone is turning the knob. The sticker also points this out.
-- **Glass:** Microscope slides can splinter. Don't pick up the pieces with your bare hands.
-- **Magnets** in the sample holder: don't swallow them, keep them away from pacemakers.
-- **Samples:** Wash hands after working with pond water or soil.
+:::danger Sun and magnets
+
+Never look at the sun through lenses or telescopes. Don't leave lenses and builds standing in the sun, because they can start a fire.
+
+There are magnets in the sample holder. They must not be swallowed, and people with a pacemaker have to keep their distance.
+
+:::
+
+The torch is bright. It must not be pointed at anyone's eyes, and the strobe mode is not needed. Nobody should reach into the gap of the stage while someone is turning the knob; the sticker also points this out. Microscope slides can splinter, so don't let anyone pick up the pieces with bare hands. After working with pond water or soil, everyone washes their hands.
 
 ## Links to the curriculum
 
-Two German states as examples:
+We have looked at two German states as examples.
 
-| Topic | North Rhine-Westphalia, Realschule | Thuringia, new curricula from 2026/27 |
-|---|---|---|
-| Microscope | Biology, about years 5/6: prepare slides, describe and draw cells, compare sizes | Biology, by the end of year 8: operate a microscope, prepare fresh slides, draw |
-| Lens | Physics, about years 7 to 10: test assumptions about lenses by experiment | Physics and astronomy, years 7/8: know the focal length as a quantity and determine it by experiment |
-| Instruments | Physics: camera, telescope, visual aid | Compare camera and eye, observe planets with a telescope |
-| History | | Physics: the glass and optics industry as an example of Thuringia as an industrial region |
+In **North Rhine-Westphalia** (Realschule) students prepare slides in biology in about years 5 and 6, describe and draw cells and compare sizes. In physics, in about years 7 to 10, they test their assumptions about lenses by experiment and get to know camera, telescope and visual aids. The course fits best into the elective subject physics (Wahlpflichtfach): its topic "Große und kleine Bilder" (large and small images) names cameras, projectors, telescopes and microscopes.
 
-In North Rhine-Westphalia the course fits best into the **elective subject physics** (Wahlpflichtfach): its topic "Große und kleine Bilder" (large and small images) names cameras, projectors, telescopes and microscopes.
+In **Thuringia** new curricula apply from 2026/27. By the end of year 8, students can operate a microscope, prepare fresh slides and draw them. In physics and astronomy in years 7 and 8 they get to know the focal length and determine it by experiment, compare camera and eye and observe planets with a telescope. The glass and optics industry is named as an example of Thuringia as an industrial region, which fits well with [Four from Jena](./8-four-from-jena.md).
+
+A detailed concept with eight lessons is in [Teaching with the CoreBox](../for-teachers.md).
 
 <details>
 <summary>Sources</summary>
@@ -88,7 +74,3 @@ In North Rhine-Westphalia the course fits best into the **elective subject physi
 - Thuringia (in German): [biology, Regelschule](https://www.schulportal-thueringen.de/web/guest/media/detail?tspi=20538), [physics and astronomy, Regelschule](https://www.schulportal-thueringen.de/web/guest/media/detail?tspi=20539)
 
 </details>
-
-## More
-
-The detailed concept with eight lessons is in [Teaching with the CoreBox](../for-teachers.md).

@@ -85,7 +85,6 @@ The landing page provides:
 * Developer tools
 
 ![The landing page of an openUC2 machine](../frame/tutorials/day-1/first-connection/Landing-page-260709.png)
-
 *The landing page. On the miniFRAME it looks the same as on the FRAME shown here.*
 
 ---

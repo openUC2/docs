@@ -2,7 +2,11 @@
 
 This notebook provides comprehensive documentation for integrating Jupyter notebooks with ImSwitch using the `extipy` package. This integration allows you to connect Jupyter Lab/Notebook to a running ImSwitch instance for live hardware control, data analysis, and debugging.
 
-⚠️ **Important Warning**: When using this integration, the ImSwitch application cannot be stopped with ordinary means (Ctrl+C) because the embedded kernel takes control of the main thread. Use this feature carefully in production environments.
+:::warning ImSwitch can't be stopped with Ctrl+C
+
+When using this integration, the ImSwitch application cannot be stopped with ordinary means (Ctrl+C) because the embedded kernel takes control of the main thread. Use this feature carefully in production environments.
+
+:::
 
 ## 1. Installation and Setup
 

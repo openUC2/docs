@@ -34,7 +34,7 @@ A companion machine-readable [`docs/setup-config.schema.json`](setup-config.sche
 
 This is the mechanism behind the observation that *"some options are visible based on the JSON, some are not."* There isn't one mechanism — there are three, layered, and only some widgets opt into all three.
 
-### 2.1 `availableWidgets` — the master switch (backend, controller instantiation)
+### 2.1 `availableWidgets`: the master switch (backend, controller instantiation)
 
 `availableWidgets` (declared on `ViewSetupInfo`, **not** on `SetupInfo` itself — see the trap in § 2.4) is a JSON array of widget-key strings, e.g.:
 
@@ -120,7 +120,7 @@ explicit comment: *"required for the correct functioning of other controllers"*)
 and its widget key is force-added to `enabledDockKeys` even if missing from
 `availableWidgets` (`ImConMainView.py:29-33`).
 
-### 2.3 Three different things happen when a section is missing — read this before assuming "missing = hidden"
+### 2.3 Three different things happen when a section is missing: read this before assuming "missing = hidden"
 
 `availableWidgets` controls whether a controller is *attempted*, but what happens
 when the controller *is* attempted with its config section `null` varies **per
@@ -141,7 +141,7 @@ Only two features actually behave this way today:
   (`imswitch/imcontrol/controller/controllers/LEDMatrixController.py:11-24`) does a
   **hard-coded lookup** `self._master.LEDMatrixsManager._subManagers['ESP32 LEDMatrix']`.
   This raises `KeyError` — and the controller fails to construct — unless a device
-  in `LEDMatrixs` is named **exactly** `"ESP32 LEDMatrix"`. ⚠ A real LED matrix
+  in `LEDMatrixs` is named **exactly** `"ESP32 LEDMatrix"`. A real LED matrix
   configured under any other name is silently treated the same as "not configured."
 
 **(b) Constructs successfully, degrades gracefully — still counts as "available."**
@@ -182,7 +182,7 @@ ever added to `availableWidgets`, the dynamic controller import in
 these three can be deleted from a config with zero effect, and none are worth
 documenting further than "present for a feature that isn't implemented (yet)."
 
-**⚠ Startup-crash risk — not a hide, a crash.** `ImConMainController.py:69-72`
+**Startup-crash risk — not a hide, a crash.** `ImConMainController.py:69-72`
 special-cases the `"Scan"` widget key **outside** the try/except that guards every
 other controller's construction:
 ```python
@@ -199,7 +199,7 @@ content is read only by `SetupInfo.getMicroscopeStandName()`
 (`SetupInfo.py:944-955`) to display a name string — it doesn't hide or show
 anything, regardless of whether it's `null`.
 
-### 2.4 Frontend gating — only partially wired to § 2.1/2.2, and not fully centralized even where it is
+### 2.4 Frontend gating: only partially wired to § 2.1/2.2, and not fully centralized even where it is
 
 The React app has a real, generic mechanism for "grey out / redirect away from
 what's unavailable," but **only six app entries use it**:
@@ -254,7 +254,7 @@ with `requiredControllers`" closes the nav-drawer/App-Manager gap (§7, Step 3),
 a handful of in-widget checks like these are a separate, one-off pattern to be
 aware of if auditing gating exhaustively.
 
-### 2.5 `nonAvailableWidgets` — present in files, read by nothing
+### 2.5 `nonAvailableWidgets`: present in files, read by nothing
 
 Several example configs (`FRAME.json`, `FRAME2b.json`, `example_uc2.json`,
 `example_virtual_microscope.json`, …) also set a `nonAvailableWidgets` array, e.g.:
@@ -431,7 +431,7 @@ Grouped by theme; field lists are exhaustive per the dataclass, required fields
 - `PulseStreamerInfo`: `ipAddress`.
 - `StorageInfo`: `activeDataPath` (runtime-set, not normally hand-authored).
 - `HistoScanInfo`: `PreviewCamera` (detector name to use as HistoScan preview —
-  ⚠ typed `str`, used as `null`, see §5).
+  typed `str`, used as `null`, see §5).
 - `MMCoreSettingsInfo`: `savedProperties` (runtime-persisted, not hand-authored).
 
 ---
@@ -587,7 +587,7 @@ answers the three "steps" and Dirk/Armin's grey-out recommendation as directly a
 the code allows, and separates *technical facts* from *decisions that are yours (or
 the team's) to make* — this document can't make organizational calls for you.
 
-### Step 1 — who else should be able to author a customer-specific JSON, besides Bene?
+### Step 1: who else should be able to author a customer-specific JSON, besides Bene?
 
 This is a people/process decision, not something the codebase answers. What the
 codebase *does* tell you is what's required to do it safely today:
@@ -612,14 +612,14 @@ hardware using the Configuration Wizard, while genuinely new hardware integratio
 (new `managerName`, new `managerProperties` shape) stays with whoever can read the
 manager source, i.e. Bene until the schema/docs are trusted enough to hand off.
 
-### Step 2 — document the current principal settings and parameters
+### Step 2: document the current principal settings and parameters
 
 Done by this document (§2–§5) plus the generated schema (§6). Keep it current: the
 schema-generation script means "re-run it and diff" is cheap, but the prose in §2–§5
 is hand-written and will drift from the code if not revisited alongside future
 `SetupInfo.py` / `MasterController.py` / `appRegistry.js` changes.
 
-### Step 3 — which currently-permanent features should also become JSON-configurable?
+### Step 3: which currently-permanent features should also become JSON-configurable?
 
 §2.4 gives you the concrete, actionable list: **every `appRegistry.js` entry
 without a `requiredControllers` array is a candidate.** For each one, the fix is

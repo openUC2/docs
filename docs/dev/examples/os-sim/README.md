@@ -69,11 +69,11 @@ Uses a Fourier filter to remove higher diffraction orders, creating cleaner inte
 4. **Image Acquisition:** Camera captures one image per phase
 5. **Reconstruction:** Mathematical combination removes out-of-focus light
 
-## Safety Warning ⚠️
+:::danger Laser
 
-**Laser Safety:** This system uses a 488nm laser. Always wear appropriate safety goggles.
+This system uses a 488 nm laser. Always wear appropriate safety goggles. The DMD acts as a grating and creates multiple diffraction orders. Block all stray beams so that none can reach an eye.
 
-**DMD Diffraction:** The DMD acts as a grating, creating multiple diffraction orders. Ensure all stray beams are properly blocked to prevent eye exposure.
+:::
 
 ## Key Advantages
 

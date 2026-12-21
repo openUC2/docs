@@ -7,13 +7,13 @@ In this workshop, we will guide you through building a low-cost, DMD-based struc
 
 ---
 
-## Safety Warning ⚠️
+:::danger Laser
 
-**Laser Safety**: This setup involves a 488 nm laser. Always wear appropriate safety goggles.
+This setup involves a 488 nm laser. Always wear appropriate safety goggles.
 
-**DMD Diffraction**: When installing and debugging the DMD, be extremely careful with the **diffracted laser light**. The DMD acts as a grating, and the reflected light will split into multiple diffraction orders. Ensure that stray beams are properly blocked and do not enter your eyes or scatter dangerously in the room.
+Be extremely careful with the **diffracted laser light** when installing and debugging the DMD. It acts as a grating, and the reflected light splits into multiple diffraction orders. Block stray beams properly, so that they do not enter your eyes or scatter dangerously in the room.
 
----
+:::
 
 ## Theory of Operation
 

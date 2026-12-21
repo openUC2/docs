@@ -11,7 +11,6 @@ The zero position of the XYZ stage corresponds to the A1 position of a standard 
 A calibration sample is provided to help locate the central reference point at coordinates xy = 63.5/46 mm:
 
 ![](../IMAGES/04/frame-calibration3.png)
-
 *Calibration target with crosshair lines to help navigate to the center position*
 
 The calibration target features lines that help users navigate to the center position and can also be used with fluorescence illumination.
@@ -25,7 +24,6 @@ ToDo Armin 250804: Mehr erklärungen dazu? Was sehe ich hier und warum?
 The maximum travel range is 127 x 86 mm, suitable for multiwell plates:
 
 ![](../IMAGES/04/frame-coordiantesystem.png)
-
 *Stage coordinate system showing maximum travel range*
 
 ToDo Armin 250804: Das linke untere Bild ist für mich schwer verständlich und ergibt auch keinen Sinn (die Objektive sind verschoben zum Strahlengang/beleuchtung)
@@ -36,7 +34,6 @@ Was soll die Aussage des Bildes sein?
 The coordinate system directions and orientations are defined as follows:
 
 ![](../IMAGES/04/frame-coordinatesystem-2.png)
-
 *Detailed coordinate system showing axis directions and orientations*
 
 ToDo Armin 250804: Was sagt das a ... 0 im rechten oberen Bild aus?

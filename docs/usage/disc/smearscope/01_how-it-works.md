@@ -6,7 +6,6 @@ sidebar_position: 1
 # How the Smearscope works
 
 ![Inside the Smearscope: front half removed](./IMAGES/render_inside_side.png)
-
 *The Smearscope with its front half hidden. The translucent cone and tube show the light path.*
 
 ## Light path

@@ -1,15 +1,15 @@
-.maker { margin: 1rem 0 1.5rem; padding: 1rem; border: 1px solid var(--ifm-color-emphasis-300); border-radius: 8px; }
+.maker { margin: 1rem 0 1.5rem; padding: 1rem; border: 1px solid var(--ifm-color-emphasis-300); border-radius: 0; }
 .controls { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; align-items: center; margin-bottom: 1rem; }
 .controls label { display: inline-flex; align-items: center; gap: 0.4rem; }
 .controls input[type='number'] { width: 4rem; }
 .panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.75rem; }
 .panels figure { margin: 0; }
-.panels canvas { width: 100%; aspect-ratio: 1; image-rendering: pixelated; background: #000; border-radius: 4px; }
+.panels canvas { width: 100%; aspect-ratio: 1; image-rendering: pixelated; background: #000; border-radius: 0; }
 .panels figcaption { font-size: 0.85rem; text-align: center; }
 .info { margin: 0.75rem 0; min-height: 3em; }
 .error { color: var(--ifm-color-danger); }
 .placement { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; }
 .placement p { margin-bottom: 0.5rem; }
 .placement > div:last-child { flex: 1 1 220px; }
-.sheet { position: relative; width: 140px; aspect-ratio: 210 / 297; background: #fff; border: 1px solid var(--ifm-color-emphasis-400); box-shadow: 0 1px 4px rgb(0 0 0 / 20%); cursor: crosshair; }
+.sheet { position: relative; width: 140px; aspect-ratio: 210 / 297; background: #fff; border: 1px solid var(--ifm-color-emphasis-400); cursor: crosshair; }
 .print { position: absolute; background: repeating-conic-gradient(#222 0 25%, #888 0 50%) 0 0 / 4px 4px; outline: 1px solid var(--ifm-color-primary); pointer-events: none; }

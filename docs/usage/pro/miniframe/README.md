@@ -8,18 +8,15 @@ description: The miniFRAME is a motorised microscope built from openUC2 cubes. I
 The miniFRAME is a complete motorised microscope built from openUC2 cubes. It needs 15 × 25 cm on the table, plus the controller next to it. Two layers of cubes, closed by an aluminium plate at the bottom and one at the top, form the **optical engine**. A small XYZ stage, the objective and an illumination arm sit on the top plate. A Raspberry Pi runs ImSwitch, and you operate the microscope in the browser. (**The renderings below are exported from Autodesk Inventor and rendered using Blender; They don't show all the cubes to better indicate the optically relevant parts like lenses, filters, etc.**)
 
 ![The miniFRAME with its parts named: illumination arm, sample holder, XYZ stage, top plate, optical engine, camera and controller](./miniFRAME/miniframe_overview.webp)
-
 *A miniFRAME for brightfield and laser fluorescence (638 nm). All renderings on this page are made from the CAD files.*
 
 ![](https://shop.openuc2.com/web/image/product.product/2893/image_1024/Professional%20%7C%20miniFRAME?unique=dafb838)
-
 *A real miniFRAME equipped with the same configuration*
 
 
 ## Between the boxes and the FRAME
 
 ![Three instruments at the same scale: an interferometer from the Discovery boxes, the miniFRAME and the FRAME. The cubes are blue in all three](./miniFRAME/family.webp)
-
 *The same cubes (blue) in all three, drawn at the same scale.*
 
 
@@ -40,7 +37,6 @@ You can try an idea with the cubes of a box, build it into a miniFRAME once it w
 This works because the optical engine is one part. Once the bottom and the top plate are locked in place, the cubes between them can no longer shift. You take the small stage and the objective off the top plate, slide the engine into the FRAME, and have a fully automated microscope:
 
 ![The miniFRAME and the FRAME side by side in light grey, with the same blue optical engine in both](./miniFRAME/same_engine.webp)
-
 *The same optical engine (blue) in the miniFRAME and in the FRAME.*
 
 :::info

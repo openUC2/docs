@@ -102,7 +102,7 @@ marked. The result gives the **contact position** (where the objective first tou
 deviation reached at the end of the push, so the board trips about halfway into such a push, and
 never less than 8 × the noise. Press **Apply** to store it on the board.
 
-:::caution
+:::warning The auto-stop cuts the power
 If the auto-stop is armed and the board trips during the probe, bus power is cut and the stage
 stays at the contact until you reset the alarm. The stage's travel limits apply to the probe; a
 refused move ends it.

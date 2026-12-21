@@ -14,7 +14,7 @@ All clients (Python, browser, Android app, ImSwitch) send the same one-line JSON
 <b>Installing the USB Serial Driver</b> Depending on the board, the USB-serial chip is a CP2102 (<a href="https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers">Silicon Labs driver</a>) or a CH340 (<a href="https://learn.sparkfun.com/tutorials/how-to-install-ch340-drivers/all">Sparkfun guide</a>). Baud rate: 115200, or 921600 for the HAT+ (<code>UC2_canopen_master</code>).
 </div>
 
-## 🐍 Python Bindings
+## Python Bindings
 
 In order to interact with the electronics, we implemented a Python library called `UC2-REST`, available [here](https://github.com/openUC2/UC2-REST/tree/master/uc2rest) that will help you to work with the device. Install it with pip and import it as `uc2rest`:
 
@@ -40,15 +40,15 @@ Tutorial
 
 
 
-## 📲 Android APP
+## Android APP
 
 See [UC2Serial Android app](./07_Controlling_the_ESP32_APP.md). It sends the same JSON commands over USB.
 
-## 💻 Browser APP
+## Browser APP
 
 The [WebSerial test page](https://youseetoo.github.io/indexWebSerialTest.html) sends JSON commands from Chrome or Edge over USB, without any installation.
 
-## 🎮 Playstation 3 or Playstation 4 Controller (comming soon)
+## Playstation 3 or Playstation 4 Controller (comming soon)
 
 With the open-source libraries PS3Controller and PS4Controller we are able to make use of the Bluetooth-able joysticks from your beloved game console.
 

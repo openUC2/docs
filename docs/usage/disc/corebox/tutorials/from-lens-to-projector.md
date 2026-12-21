@@ -7,8 +7,8 @@ description: Hold a lens, feel what focal length means, then throw a real, enlar
 
 # Tutorial: From lens to projector
 
-*Learning-oriented. Follow along start to finish — by the end you will have projected
-a real image onto the wall. About 30 minutes.*
+Follow along start to finish. By the end you will have projected
+a real image onto the wall. About 30 minutes.
 
 In this tutorial you'll start with the simplest optical instrument there is — a
 single lens used as a **magnifying glass** — and end with a working **projector**
@@ -29,7 +29,7 @@ From the CoreBox:
 - 4 **puzzle base plates**
 - Something with small print (this page, a ticket, a coin)
 
-:::note 🖼️ Image placeholder — `projector-parts.jpg`
+:::note Picture to come: `projector-parts.jpg`
 **TODO (Benedict):** bright flat-lay of exactly these parts, each labelled. Embossed
 focal-length numbers on the lens cubes must be readable in the photo.
 :::
@@ -40,7 +40,7 @@ Every lens cube has its **focal length printed on the lens holder**: `50`, `100`
 [Open and reconfigure a cube](../how-to/open-and-reconfigure-a-cube.md) shows how.
 :::
 
-## Step 1 — Use a lens as a magnifying glass
+## Step 1: Use a lens as a magnifying glass
 
 Take one **50 mm lens cube** out of the box. Hold it close to this text and look
 through it.
@@ -55,7 +55,7 @@ Now slowly pull the lens away from the page while you keep looking through it.
 
 That flip distance *is* the focal length. You just measured ~50 mm without a ruler.
 
-## Step 2 — Compare the other lenses
+## Step 2: Compare the other lenses
 
 Look at the same text through the **100 mm lens** and then the **−50 mm lens**.
 
@@ -67,7 +67,7 @@ Look at the same text through the **100 mm lens** and then the **−50 mm lens**
   diverging lens cannot form a magnified image on its own — but you'll need exactly
   this behaviour later for the [Galilean telescope](./build-a-telescope.md).
 
-## Step 3 — Build the projector
+## Step 3: Build the projector
 
 Now we make the image **real** — one you can catch on a wall.
 
@@ -89,7 +89,7 @@ about 45 mm, closer than the focal length, and no image can form on the wall.
 
 :::
 
-## Step 4 — Switch on and focus
+## Step 4: Switch on and focus
 
 Place the torch in its holder directly behind the sample and switch it to its
 **brightest constant mode** (press the button repeatedly to skip the blink modes).

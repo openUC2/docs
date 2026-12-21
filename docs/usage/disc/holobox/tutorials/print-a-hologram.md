@@ -8,7 +8,7 @@ import HologramMaker from '@site/src/components/HologramMaker';
 
 # Tutorial: Print your own hologram
 
-*Learning-oriented. By the end you'll have printed a hologram on a piece of overhead foil and seen your own picture appear on the wall in laser light. About 45 minutes, plus a trip to a laser printer.*
+By the end you'll have printed a hologram on a piece of overhead foil and seen your own picture appear on the wall in laser light. About 45 minutes, plus a trip to a laser printer.
 
 In [Your first hologram](./your-first-hologram.md) the camera *recorded* a hologram and the computer *reconstructed* the image. Here we turn it around: the **computer calculates the hologram** and the **light does the reconstruction**. The printed pattern looks like grey noise, but put it in a laser beam and your picture appears on the wall.
 
@@ -122,7 +122,7 @@ This takes two minutes and saves you an evening of staring at speckle. Look at t
 
 It doesn't matter which side is black and which is clear: the inverted pattern makes exactly the same picture (that's Babinet's principle).
 
-:::note 🖼️ Image placeholder: `cgh-printed-foil.jpg`
+:::note Picture to come: `cgh-printed-foil.jpg`
 **Show:** The printed square on the transparency film next to a ruler, with a close-up through a magnifying glass.
 :::
 
@@ -220,7 +220,7 @@ The picture needs three things: a print that really contains the pattern, a beam
 
 You calculated how light has to be blocked so that the waves coming from thousands of tiny clear pixels add up to your picture far away, and cancel each other everywhere else. Nothing on the foil looks like your picture. The picture only exists in the way the waves interfere. That is exactly what a hologram is: not a picture, but a recipe for a wave (see [What is a hologram?](../explanation/what-is-a-hologram.md)).
 
-**Next:** [How a printed hologram works →](../explanation/computer-generated-holograms.md)
+**Next:** [How a printed hologram works](../explanation/computer-generated-holograms.md)
 
 ## Going further
 

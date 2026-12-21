@@ -21,34 +21,34 @@ Diese Datei ist nur für das Team. Sie erscheint nicht auf der Webseite.
 
 Bitte immer alles zusammen einchecken: die Seite, ihr Gegenstück und die Hefte.
 
-Das Skript sucht einige Wörter in den Seiten, zum Beispiel „Weiter:“ und „Auflösung“, auf Englisch „Next:“ und „Solution“. Sie stehen oben im Skript unter `LANG`.
+Das Skript sucht einige Wörter in den Seiten, zum Beispiel „Auflösung“ und „Quellen“, auf Englisch „Solution“ und „Sources“. Sie stehen oben im Skript unter `LANG`.
 
 ## So ist eine Versuchsseite aufgebaut
 
 Erst das Phänomen, dann der Begriff, die Theorie nur verlinkt:
 
-1. Titel, Bild, zwei Sätze, die neugierig machen, Eckdaten. *Daraus wird im Heft die Titelseite.*
+1. Titel, Bild, zwei Sätze, die neugierig machen, dann Dauer und Gruppengröße in einem Satz. *Daraus wird im Heft die Titelseite.*
 2. **Das brauchst du**
-3. **Probier es aus** oder **Bauen**: pro Schritt ein Bild und höchstens drei kurze Sätze.
-4. **Was siehst du?** mit einer zugeklappten **Auflösung**. *Im Heft stehen unter den Fragen Schreiblinien, die Lösung steht auf dem Kopf.*
-5. **So heißt das**: ein Begriff.
-6. **Probier weiter**, **Es klappt nicht?**, **Weiter**
+3. **Probier es aus**: pro Schritt ein Bild und höchstens drei kurze Sätze. Darunter die Fragen als Absatz und eine zugeklappte **Auflösung**. *Im Heft stehen davor Schreiblinien, und die Lösung steht auf dem Kopf.*
+4. **So heißt das**: ein Begriff, danach etwas zum Weiterprobieren.
+5. **Wenn es nicht klappt**: die häufigsten Fehler in ganzen Sätzen, am Ende der Link zum nächsten Versuch.
+
+Wie wir schreiben, steht in [Style of these docs](../../../../dev/design/docs-style.md): ganze Sätze, wenige Listen, Tabellen nur zum Vergleichen.
 
 Formeln und Strahlengänge stehen nur in `7-was-steckt-dahinter.md`.
 
 ## Die Blöcke
 
-Alles ist normales Markdown. Ein `<div>` mit einer Klasse macht aus einer Liste Karten. Die Leerzeilen nach `<div …>` und vor `</div>` müssen bleiben.
+Alles ist normales Markdown. Ein `<div>` mit einer Klasse gestaltet die Liste darin. Die Leerzeilen nach `<div …>` und vor `</div>` müssen bleiben.
 
 | Klasse | Macht daraus | Inhalt |
 |---|---|---|
 | `teile` | Teileliste | Liste: Bild, **Anzahl ×**, Name |
 | `schritte` | nummerierte Bauschritte | nummerierte Liste: Bild, Leerzeile, Text (eingerückt) |
 | `umbau` | vorher → nachher | Liste: zwei Bilder, Leerzeile, Text (eingerückt) |
-| `karten` | Karten mit Link | Liste: Bild mit Link, Leerzeile, Text (eingerückt) |
+| `karten` | Übersicht mit Bild und Link | Liste: Bild mit Link, Leerzeile, Text (eingerückt) |
 | `paar` | zwei Dinge nebeneinander | zwei Absätze |
 | `gross` | ein großes Bild | ein Bild |
-| `eckdaten` (an einem `<p>`) | Zeit, Gruppe, Umbau | Text mit ` · ` getrennt |
 
 Beispiel:
 
@@ -64,11 +64,9 @@ Beispiel:
 
 Außerdem:
 
-- `---` in einer Seite beginnt im Heft eine neue Seite.
 - Eine Tabellenzelle mit `&nbsp;` wird im Heft zu einem Feld zum Ausfüllen.
-- Eine Frage, die mit „Zeichne“ beginnt, bekommt im Heft einen Kreis zum Zeichnen.
 
-Die Gestaltung steht in `src/css/kurs.css` (Webseite) und oben in `tools/kurs_hefte.py` (Hefte). Farben und Schrift folgen den Brand Guidelines. Objectivity (freie Lizenz, `static/fonts/objectivity`) ersetzt dort Stolzl.
+Die Gestaltung steht in `src/css/openuc2.css` (Webseite) und oben in `tools/kurs_hefte.py` (Hefte). Farben und Schrift folgen den Brand Guidelines. Objectivity (freie Lizenz, `static/fonts/objectivity`) ersetzt dort Stolzl.
 
 ## Bilder
 

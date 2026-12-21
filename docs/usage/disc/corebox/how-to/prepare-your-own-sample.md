@@ -6,7 +6,7 @@ description: Make a microscope slide from things around you with the blank slide
 
 # How to prepare your own sample
 
-*Task-oriented. The two prepared slides are nice — your own sample is better.*
+The two prepared slides are nice. Your own sample is better.
 
 The CoreBox includes a small sample-prep kit: a **blank slide**, **tweezers**, and a
 **pipette**. That's enough for dry mounts and simple wet mounts.
@@ -63,7 +63,7 @@ cover slip.
 - Onion cells are nearly transparent: try slightly **oblique light** (move the torch
   off-axis) for relief-like contrast.
 
-:::note 🖼️ Image placeholder — `diy-sample-sequence.jpg`
+:::note Picture to come: `diy-sample-sequence.jpg`
 **TODO (Benedict):** photo sequence of the onion-skin prep: peeling with tweezers →
 water drop with pipette → mounted slide in the holder → resulting phone image.
 :::

@@ -130,6 +130,7 @@ Efficient alignment of the light-sheet with the microscope objective lens's focu
    - Utilize a syringe for convenient application of the fluorescent solution.
 
 ![](./IMAGES/LightsheetSample/LightsheetTutorial_10.jpg)
+
 7. **Sample Cube Handling:**
    - The sample cube is magnetically held, facilitating easy removal for cleaning.
    - Take care as the sample cube's coverslips are relatively thin and can break.
@@ -251,6 +252,7 @@ Glue the sample on an M5 set screw using super glue or blutek (non-safe, sample 
 ## Sample preparation á la agarose-in-syringe method
 
 [SRC](https://hcbi.fas.harvard.edu/files/lightsheetz1_sample-preparation_zeiss.pdf)
+
 ![](./IMAGES/LightsheetSample/Samplemount.png)
 
 

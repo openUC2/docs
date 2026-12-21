@@ -60,7 +60,6 @@ The source code for the firmware can be found here: https://github.com/openUC2/T
 ![](../IMAGES/image5.png)
 
 ![](../IMAGES/odmr_components.jpg)
-
 *All components in the kit*
 
 
@@ -92,7 +91,6 @@ The ODMR effect relies on spin-dependent fluorescence:
 4. **Magnetic Sensitivity**: External magnetic fields shift resonance frequencies via the Zeeman effect
 
 ![](../IMAGES/image8.png)
-
 *NV Center in a diamond lattice*
 
 **The Zeeman Effect and Magnetic Field Sensing**
@@ -140,32 +138,31 @@ NV stands for Nitrogen-Vacancy, referring to a diamond with a specific "impurity
 - Single NV centers can be addressed and controlled optically
 
 ---
-# Tutorial: ODMR Setup
+## Tutorial: ODMR Setup
 
 This guide will walk you through the assembly step by step. You can follow the process according to the functional modules or refer to the diagram above for orientation.
 
-### SAFETY INSTRUCTIONS
+### Safety instructions
 
-**⚠️ ATTENTION!**
+:::danger Laser
 
-**Laser Safety:**
-* The laser is only turned on when it is mounted on the base plate.
-* The laser must be turned off each time it is repositioned.
-* Before switching on, verify the direction of the beam. It should always run parallel to the table surface.
-* Remove or cover reflective jewelry (rings, watches, bracelets).
-* Remove reflective objects from the table (e.g. cases, rulers, wallets, phones).
-* NEVER LOOK DIRECTLY INTO THE LASER! EYE WILL BE DAMAGED DIRECTLY
-* NEVER SWITCH ON THE LASER WITHOUT INTENDED USE
-* BEAM HAS TO GO AWAY FROM ONESELF - ALWAYS!
+Never look directly into the laser, it damages the eye at once. Never switch it on without a reason, and only when it is mounted on the base plate. Switch it off every time you move it.
 
-**Magnet Safety:**
-* Individuals with implants must inform the supervisor. Special precautions may be necessary.
-* Keep devices like phones, tablets, computers, and credit cards away from the experiment.
-* Loose magnets must never be swallowed. Inform the instructor immediately if a magnet comes loose.
+Before you switch it on, check the direction of the beam: it has to run parallel to the table and always away from you. Take off or cover reflective jewellery (rings, watches, bracelets) and remove reflective objects from the table, such as cases, rulers, wallets and phones.
+
+:::
+
+:::danger Magnets
+
+People with implants must tell the supervisor; special precautions may be necessary. Loose magnets must never be swallowed. Tell the instructor at once if a magnet comes loose.
+
+Keep phones, tablets, computers and credit cards away from the experiment.
+
+:::
 
 ## Step 1: Assemble the Optical Components
 
-## 1.1 Setting up the ODMR setup with images
+### 1.1 Setting up the ODMR setup with images
 Build the setup as shown in the photos. This creates a confocal microscopy configuration optimized for ODMR measurements. This is the basic configuration where the laser is focused on the diamond and then the fluorescence signal is going back to the detector.
 
 This is a suggested step-by-step guide on how to build the ODMR setup. You can do it the way you like. Things like the xy stage and the baseplate may be upgraded in your version. This does not affect the function or the result.
@@ -231,7 +228,6 @@ This is a suggested step-by-step guide on how to build the ODMR setup. You can d
 ### 2.1: Plug in the Electronics as Shown Below
 
 ![](../IMAGES/odmr_setupreal.jpg)
-
 *Complete electronic setup image showing every wire connected correctly for ODMR: The photodiode connects to the ESP32s3 board via the I2C Stemma cable and the antenna connects to the board via the SMA cable*
 
 - the laser diode has its own battery, so you can use the switch in the rear
@@ -291,13 +287,14 @@ Plug the board in via USB and click **Connect device** (Chrome or Edge on a comp
   src="https://youseetoo.github.io/odmr/"
   title="openUC2 ODMR control app"
   allow="serial"
-  style={{width: '100%', height: '850px', border: '1px solid #ddd', borderRadius: '8px'}}
+  style={{width: '100%', height: '850px', border: '1px solid var(--uc2-line)'}}
 />
 
 
 ### 2.4: Testing in the Web Interface
 
 1. Control the various components via the web interface:
+
 ![](../IMAGES/odmr_web.png)
 
    - Monitor photodiode signal levels
@@ -391,7 +388,7 @@ Once you insert the magnet, you can see that the two levels are seperated furthe
 ---
 
 
-# The QuantumMiniLabs Project
+## The QuantumMiniLabs Project
 
 The QuantumMiniLabs project is developing an open-source ecosystem that enables low-cost, scalable, modular, and repairable quantum tech experiments. The goal is to deploy the system at 100 educational locations across Germany.
 

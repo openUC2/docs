@@ -2,7 +2,7 @@
 title: CoreBox for Schools
 sidebar_position: 0
 pagination_next: usage/disc/corebox/course/index
-description: Hands-on geometrical optics for the classroom — build magnifiers, projectors, telescopes and real microscopes with the openUC2 CoreBox.
+description: Hands-on geometrical optics for the classroom. Build magnifiers, projectors, telescopes and real microscopes with the openUC2 CoreBox.
 ---
 
 # CoreBox for Schools
@@ -25,74 +25,47 @@ Six experiments from the first lens to a microscope with your phone. Picture by 
 
 </div>
 
-*With the CoreBox you can build real optical instruments (a magnifier, a projector, a telescope, a microscope) and understand them from the ground up.*
+The CoreBox is a box of openUC2 cubes with lenses, mirrors, a real microscope objective and a smartphone holder. With it you build a magnifier, a projector, two telescopes and three kinds of microscope, and you understand them because you put them together yourself. It is also the foundation for the other Discovery boxes.
 
-The **CoreBox** is a box of openUC2 cubes with lenses, mirrors, a real microscope objective and a smartphone holder. It covers **geometrical optics** from the first "why does a lens magnify?" all the way to a working **smartphone microscope**. It is also the foundation for every other openUC2 Discovery box (Electronics, Infinity, Fluorescence, LightSheet, HoloBox). Curious? Continue reading! :)
+These pages are written for students and their teachers. You need no university maths, only curiosity.
 
-The guiding idea, straight from the teaching concept:
-
-> **"Understand optics by building it."**
-
-These pages are written for **students and their teachers**. No university maths required; the only thing you need is curiosity.
-
-![](./IMAGES/coreBOX.jpg)
-*The CoreBox: some cubes, lenses, puzzle base plates and the torch.*
+![Cubes, lenses, base plates and the torch of the CoreBox](./IMAGES/coreBOX.jpg)
+*The CoreBox: cubes, lenses, puzzle base plates and the torch.*
 
 ## What's in the box?
 
-| # | Component | What it's for |
-|---|---|---|
-| 1 | 2× 45° mirror (fixed, front-surface) | Fold the beam path, e.g. to look from above |
-| 2 | 2× 50 mm lens (converging) | Magnifier, eyepiece, objective, condenser |
-| 3 | 1× 100 mm lens (converging) | Tube lens, telescope objective |
-| 4 | 1× −50 mm lens (diverging) | Galilean telescope eyepiece |
-| 5 | 1× eyepiece (wide field, 10×) | Comfortable viewing with the eye |
-| 6 | 1× objective lens 4×, NA 0.1 (finite, RMS thread) | The "real" microscope objective |
-| 7 | 1× Z-stage (10 mm travel, golden knob) | Fine focusing |
-| 8 | 1× sample holder | Holds microscope slides with magnets |
-| 9 | 1× universal smartphone holder | Turn your phone into the camera |
-| 10 | 1× torch (flashlight) with holder | Transmitted-light illumination |
-| 11 | 11× puzzle base plates | Click cubes into stable setups |
-| 12 | 2× prepared microscopic samples + 1 blank slide for DIY sample prep | Something to look at |
-| 13 | Tweezers, pipette | Prepare your own samples |
-| 14 | Ruler / calibration target | Measure distances and calibrate magnification |
-| 15 | 2.5 mm hex key, lens cloth | Assembly and lens care |
-| 16 | QR code card | Links straight back to these pages |
-
-(Always up-to-date list: on our [shop page](https://shop.openuc2.com/shop/discovery-corebox-1556))
-
-Full details on every part: [Parts and parameters](./reference/parts-and-parameters.md).
-
-## What can you build?
-
-At least **eight experiments**, in two groups:
-
-| Optics | Microscopy |
+| Part | What it's for |
 |---|---|
-| Magnifying glass | Infinity-corrected microscope |
-| Focal lengths & lens types | Finite microscope with Z-stage |
-| Projector | Smartphone microscope |
-| Galilean telescope | |
-| Kepler telescope (+ spotting scope) | |
+| 2 × mirror, 45° | Fold the beam path, for example to look from above |
+| 2 × lens 50 mm (converging) | Magnifier, eyepiece, objective, condenser |
+| 1 × lens 100 mm (converging) | Tube lens, telescope objective |
+| 1 × lens −50 mm (diverging) | Eyepiece of the Galilean telescope |
+| 1 × eyepiece, wide field, 10× | Comfortable viewing with the eye |
+| 1 × objective 4×, NA 0.1 (finite, RMS thread) | The "real" microscope objective |
+| 1 × Z stage with golden knob, 10 mm travel | Fine focusing |
+| 1 × sample holder | Holds microscope slides with magnets |
+| 1 × smartphone holder | Turns your phone into the camera |
+| 1 × torch with holder | Lights the sample from behind |
+| 11 × puzzle base plate | Click cubes into stable setups |
+| 2 × prepared sample, 1 × blank slide | Something to look at |
+| Tweezers and pipette | Prepare your own samples |
+| Ruler or calibration target | Measure distances, calibrate the magnification |
+| Hex key 2.5 mm and lens cloth | Assembly and lens care |
+| Card with QR code | Links back to these pages |
+
+The [shop page](https://shop.openuc2.com/shop/discovery-corebox-1556) always has the current list, and [Parts and parameters](./reference/parts-and-parameters.md) describes every part in detail.
 
 ## Where do I start?
 
-**New to the CoreBox? Take the course:** [in English](./course/index.md) or [auf Deutsch](./kurs/index.md). It leads you through six experiments, one after the other.
+If the CoreBox is new to you, take the course, [in English](./course/index.md) or [auf Deutsch](./kurs/index.md). It leads you through six experiments, one after the other. The older pages below go into more detail on single topics.
 
-Everything else follows [Diátaxis](https://diataxis.fr/) and is split into four
-kinds of page. Pick the one that matches what you want **right now**:
+### Build something today
 
-### I want to build something today => **Tutorials**
+These tutorials take you from the open box to a working instrument. [From lens to projector](./tutorials/from-lens-to-projector.md) starts with a single lens and ends with an image on the wall. In [Build a telescope](./tutorials/build-a-telescope.md) you compare Galilei with Kepler and find out why one image is upside down. Both take about 30 minutes. [Your first microscope](./tutorials/your-first-microscope.md) is the smartphone microscope and takes about 45 minutes.
 
-Step-by-step, can't-fail walkthroughs. Start here if you have the box in front of you.
+### Solve one particular task
 
-- [**From lens to projector**](./tutorials/from-lens-to-projector.md): hold a lens, find its focal length, project an image on the wall. ~30 min.
-- [**Build a telescope**](./tutorials/build-a-telescope.md): Galilean and Kepler, and why one image is upside-down. ~30 min.
-- [**Your first microscope**](./tutorials/your-first-microscope.md): the smartphone microscope, yup, build your own microscope in  ~45 min.
-
-### I know the basics and have a specific goal => **How-to guides**
-
-Short, practical recipes for one task each.
+Each of these short guides covers one task:
 
 - [Measure the focal length of a lens](./how-to/measure-a-focal-length.md)
 - [Open and reconfigure a cube](./how-to/open-and-reconfigure-a-cube.md)
@@ -102,57 +75,28 @@ Short, practical recipes for one task each.
 - [Calibrate the magnification](./how-to/calibrate-magnification.md)
 - [Troubleshoot the smartphone microscope](./how-to/troubleshoot-the-smartphone-microscope.md)
 
-### I want to understand *why* it works => **Explanation**
+### Understand why it works
 
-Read these on the couch. No equipment needed. We'll provide you with images and text. 
+These pages are for reading on the couch, without any equipment. Begin with [light rays and lenses](./explanation/light-rays-and-lenses.md) and [how images form](./explanation/how-images-form.md). After that you will understand [how telescopes work](./explanation/how-telescopes-work.md) and [how a microscope works](./explanation/how-a-microscope-works.md), including what "4× / NA 0.1" on the objective means. If you only need a word or a number, look it up in the [glossary](./reference/glossary.md) (English and German) or under [Parts and parameters](./reference/parts-and-parameters.md).
 
-- [Light rays and lenses](./explanation/light-rays-and-lenses.md): focal length, converging vs. diverging.
-- [How images form](./explanation/how-images-form.md): real vs. virtual, the lens equation, why the magnifier magnifies.
-- [How telescopes work](./explanation/how-telescopes-work.md): Galilei vs. Kepler.
-- [How a microscope works](./explanation/how-a-microscope-works.md): finite vs. infinity optics, and what "4× / NA 0.1" means.
+## For teachers
 
-### I just need a number or a definition => **Reference**
+The easiest way into your lessons is the [course](./course/index.md) with its [page for teachers](./course/9-teachers.md). If you are planning a longer unit of your own, [Teaching with the CoreBox](./for-teachers.md) has eight lesson plans, the KMK competencies and checklists for preparation.
 
-- [Parts and parameters](./reference/parts-and-parameters.md)
-- [Glossary](./reference/glossary.md) (English + German terms)
-
-### I'm a teacher planning a unit => **For teachers**
-
-- [Teaching with the CoreBox](./for-teachers.md): lesson plans (8 lessons), KMK
-  competencies, classroom organisation, preparation checklists.
-
-## A suggested classroom journey
-
-The easiest way is the [course](./course/index.md) with its [page for teachers](./course/9-teachers.md). If you're planning a longer unit of your own, this order matches the physics build-up used in the
-CoreBox teaching concept ("Didaktikkonzept"):
-
-1. **Read** [Light rays and lenses](./explanation/light-rays-and-lenses.md).
-2. **Build** [From lens to projector](./tutorials/from-lens-to-projector.md): students *see* a real image appear on the wall.
-3. **Discuss** [How images form](./explanation/how-images-form.md): connect what they saw to the lens equation.
-4. **Build** [a telescope](./tutorials/build-a-telescope.md) and let students discover the upside-down Kepler image themselves.
-5. **Build** [your first microscope](./tutorials/your-first-microscope.md) and let everyone photograph a sample with their own phone.
-6. **Go deeper** with [How a microscope works](./explanation/how-a-microscope-works.md) and the [infinity](./how-to/build-the-infinity-microscope.md) / [finite](./how-to/build-the-finite-microscope.md) builds.
-
-## What can you actually observe?
-
-- A letter **magnified** through a single lens and the exact distance where the effect flips.
-- A **real image** on the wall: enlarged, upside-down, and predictable with one small formula.
-- A distant object pulled closer by a telescope **you assembled from two lenses**.
-- Cells and structures in a prepared sample, photographed with **your own smartphone**.
+The order that has proven itself in our teaching concept starts with a short look at [light rays and lenses](./explanation/light-rays-and-lenses.md). The class then builds the [projector](./tutorials/from-lens-to-projector.md), sees a real image appear on the wall and connects it with [how images form](./explanation/how-images-form.md). Next comes the [telescope](./tutorials/build-a-telescope.md), where the students discover the upside-down image themselves, and after that the [smartphone microscope](./tutorials/your-first-microscope.md) with a photo of the sample for everyone. Those who want to go deeper compare the [infinity-corrected](./how-to/build-the-infinity-microscope.md) with the [finite microscope](./how-to/build-the-finite-microscope.md).
 
 ## Safety
 
-The CoreBox contains **no laser and no heat source**. It is designed for unsupervised student group work (age 14+). Four common-sense rules:
+The CoreBox contains no laser and no heat source. It is made for students aged 14 and over who work in groups without constant supervision.
 
-- **Never look at the sun** through any lens or telescope. Ever.
-- **Never leave a lens lying in the sun.** It can focus the light and start a fire.
-- The torch is bright: don't shine it directly into anyone's eyes.
-- If glass ever breaks, don't pick up the pieces with bare hands.
+:::danger Never look at the sun
+
+Never look at the sun through a lens or a telescope. Don't leave a lens lying in the sun either: it can focus the light and start a fire.
+
+:::
+
+The torch is bright, so don't shine it into anyone's eyes. If glass breaks, don't pick up the pieces with bare hands.
 
 ## Open source
 
-Everything about the CoreBox is open: the hardware (CAD files), the 3D-printing files, and these teaching materials. You may copy, remix, and reprint them for your class. See the [openUC2 docs home](https://docs.openuc2.com/) for licences.
-
-:::info Looking for the old pages?
-The previous CoreBox documentation (English + Italiano, incl. the PDF manual) is preserved under [Archive](./ARCHIVE/README.md).
-:::
+Everything about the CoreBox is open: the CAD files, the files for 3D printing and these teaching materials. You may copy, change and reprint them for your class. The licences are on the [start page of the docs](https://docs.openuc2.com/). The previous documentation in English and Italian, with the PDF manual, is kept in the [archive](./ARCHIVE/README.md).

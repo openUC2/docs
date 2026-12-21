@@ -6,7 +6,7 @@ description: The single idea most people get wrong about holograms — and what 
 
 # What *is* a hologram?
 
-*Understanding-oriented. This is the most important page in the whole set.*
+This is the most important page in the whole set.
 
 *Disclaimer:* Here, A hologramm is not a glowing 3-D Princess Leia floating in the air, or a moving image on a banknote. We mean something else. Behold.
 
@@ -25,7 +25,7 @@ It helps to separate two stages that are somewhat blurry
 
 The 3-D image is the *output* of a hologram, not the hologram itself.
 
-![](IMAGES/hologram-vs-image.png) 
+![](IMAGES/hologram-vs-image.png)
 
 
 
@@ -58,7 +58,7 @@ onto the sensor.
 
 
 
-![](IMAGES/dz-refocus.gif) 
+![](IMAGES/dz-refocus.gif)
 
 
 ## The catch: the twin image
@@ -66,7 +66,7 @@ onto the sensor.
 Inline holography has one built-in flaw worth knowing about. Because the camera only records brightness, the reconstruction can't tell whether the object sat *in front of* or *behind* the focus plane. So it produces **two** overlapping images at once — the real one and a ghostly, out-of-focus mirror copy called the **twin image**. It shows up as a faint
 halo or ringing around your sample.
 
-![](IMAGES/twin-image.png) 
+![](IMAGES/twin-image.png)
 
 This isn't a mistake you made; it's a fundamental property of the simple inline setup.
 Researchers remove it with clever algorithms, but for a first hologram it's perfectly fine (e.g. Gerchberg Saxton as it's done in our software) to just see it and understand where it comes from. (More advanced **off-axis** holography, on the Mach–Zehnder, tilts the reference beam to push the twin image out of the way.)
@@ -75,4 +75,4 @@ Researchers remove it with clever algorithms, but for a first hologram it's perf
 
 So is the floating-Princess-Leia hologram fake? Mostly, yes — those are usually clever projections or reflections, not true holograms. A *real* hologram is the quiet, ringy pattern on your sensor. It's less flashy than science fiction, but far more remarkable: it's a photograph that remembers the *shape of a light wave itself*.
 
-**Next:** [How the reconstruction works →](./how-reconstruction-works.md)
+**Next:** [How the reconstruction works](./how-reconstruction-works.md)

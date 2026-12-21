@@ -203,11 +203,11 @@ The firmware is configurable through various compiling switches and settings, al
 
 
 
-## 9. **Common Controller Functions**
+## 9. Common Controller Functions
 
 Each controller in the `uc2-esp32` firmware typically implements a standardized set of functions: `act()`, `get()`, `setup()`, and `loop()`. These functions define how each controller interacts with the system, handles commands, and maintains its state. This common structure ensures consistency across different modules, making it easier to manage and extend the firmware.
 
-### 9.1 **`setup()` Function**
+### 9.1 `setup()` Function
 
 - **Purpose**: The `setup()` function is called during the initialization phase of the firmware. Its primary role is to configure the controller and prepare it for operation. This may involve setting up hardware peripherals, initializing communication interfaces, and configuring initial parameters.
 
@@ -221,7 +221,7 @@ Each controller in the `uc2-esp32` firmware typically implements a standardized 
   - In a motor controller, `setup()` might configure the motor driver pins and initialize the stepper motor library.
   - For the CANopen module, `setup()` starts the CAN driver and the CANopen stack.
 
-### 9.2 **`loop()` Function**
+### 9.2 `loop()` Function
 
 - **Purpose**: The `loop()` function is executed continuously in the main loop of the firmware. It handles ongoing tasks and ensures that the controller maintains its operations over time. This function is essential for tasks that require regular updates, such as checking sensor readings or managing ongoing communications.
 
@@ -235,7 +235,7 @@ Each controller in the `uc2-esp32` firmware typically implements a standardized 
   - In a laser controller, `loop()` could check and maintain the laser's power level and operational state.
   - A PID controller might use `loop()` to constantly read sensor inputs and adjust outputs to maintain the desired state.
 
-### 9.3 **`act()` Function**
+### 9.3 `act()` Function
 
 - **Purpose**: The `act()` function is called in response to specific commands or actions that need to be taken by the controller. This function processes incoming commands, interprets them, and executes the appropriate actions. It is often invoked based on external inputs or events triggered by other parts of the system.
 
@@ -248,7 +248,7 @@ Each controller in the `uc2-esp32` firmware typically implements a standardized 
   - In a motor controller, `act()` could be used to receive commands for moving to a specific coordinate and then executing the move.
   - For the CANopen module, `act()` handles `/can_act` (scan, node IDs, raw SDO).
 
-### 9.4 **`get()` Function**
+### 9.4 `get()` Function
 
 - **Purpose**: The `get()` function is used to retrieve the current state or value from the controller. This function provides a way to access real-time data or the current configuration of the controller. It is often used for monitoring, diagnostics, or feedback purposes.
 
@@ -261,7 +261,7 @@ Each controller in the `uc2-esp32` firmware typically implements a standardized 
   - In a temperature controller, `get()` could return the current temperature reading.
   - For a laser controller, `get()` might provide information on whether the laser is currently active and at what power level.
 
-### 9.5 **Integration of Common Functions**
+### 9.5 Integration of Common Functions
 
 These common functions (`act()`, `get()`, `setup()`, and `loop()`) are registered within each controller and integrated into the overall system architecture of the `uc2-esp32` firmware. The `setup()` function is typically called once during initialization, while `loop()` runs continuously. `act()` and `get()` are invoked as needed based on user commands or system events.
 

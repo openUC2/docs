@@ -6,7 +6,7 @@ description: How a computer turns a ringy hologram into a sharp image — explai
 
 # How the computer reconstruction works
 
-*Understanding-oriented. The trickiest idea in the topic, told without heavy maths.*
+The trickiest idea in the topic, told without heavy maths.
 
 You've recorded a hologram — a pattern of fine rings that doesn't look like anything (see
 [What is a hologram?](./what-is-a-hologram.md)). Now the computer turns it into a sharp
@@ -19,7 +19,7 @@ right **mental picture** instead. If you want the real formulas, they're in the 
 thesis and in [Parts and parameters](../glossary/parts-and-parameters.md).
 :::
 
-## Step 1: light waves keep travelling — so we can "rewind" them
+## Step 1: light waves keep travelling, so we can "rewind" them
 
 Here's the key insight. The hologram on the sensor is a *frozen snapshot* of a light wave
 at the moment it hit the camera. But light waves obey simple, predictable rules as they
@@ -34,7 +34,7 @@ Think of it like rewinding a video of ripples spreading on a pond. The ripples o
 sensor are blurry and spread out; rewind them and they collapse back into the sharp little
 splash that made them — your sample.
 
-:::note 🖼️ Image placeholder — `backpropagation-pond.svg`
+:::note Picture to come: `backpropagation-pond.svg`
 **Show:** A "rewinding ripples" metaphor — spread-out rings on the right (sensor), an
 arrow labelled "back-propagate" pointing left, and a sharp point/object on the left
 (sample plane). Optionally a real before/after reconstruction underneath.
@@ -69,7 +69,7 @@ frequencies first turns a gigantic calculation into a quick one. It's the same r
 sorting your laundry by colour first makes the whole job faster.
 :::
 
-## Step 3: the distance dial — refocusing after the photo
+## Step 3: the distance dial, refocusing after the photo
 
 Here's the part that feels like magic. **You** tell the computer how far to rewind. In the
 software this is the **`dz`** distance slider (the propagation distance — see
@@ -83,7 +83,7 @@ photograph that was already taken** — and even focus on objects at different d
 same shot. An ordinary camera can never do this; once it presses the shutter, the focus is
 locked forever. The hologram kept the wave, so the focus stays adjustable.
 
-:::note 🖼️ Image placeholder — `dz-refocus.gif`
+:::note Picture to come: `dz-refocus.gif`
 **Show:** A short loop of the reconstruction sharpening and blurring as the `dz` slider is
 dragged — ideally a screen recording of the ImSwitch inline-holography widget refocusing a
 real sample.

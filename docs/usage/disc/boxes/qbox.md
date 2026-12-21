@@ -1,3 +1,7 @@
+---
+title: "Shop text: qBox"
+---
+
 openUC2 GmbH
 Search...
 All Products

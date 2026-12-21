@@ -6,8 +6,8 @@ description: Point scanning, the confocal pinhole, the 4f pupil relay that turns
 
 # How laser scanning works
 
-*Understanding-oriented. Read this to know why the scanner is built the way it is. Most of
-it comes from the openUC2 FLIM laser-scanning workshop ("One point at a time").*
+Read this to know why the scanner is built the way it is. Most of
+it comes from the openUC2 FLIM laser-scanning workshop ("One point at a time").
 
 ## Why scan one point at a time?
 

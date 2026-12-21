@@ -5,7 +5,7 @@ sidebar_label: v4
 
 
 <!----------------------------------------->
-## 🔌 Board layout and schematics (UC2 Standalon v4)
+## Board layout and schematics (UC2 Standalon v4)
 
 The board comes with 4 motor controllers (e.g. A4988 Bipolar Stepper controller or TMC drivers with pololu pinout), the ESP32 Dev Kit, a bunch of pins for in/outgoing connections, 3 darlington transistors (BD809) and the power distribution. It is inspired by the CNC shield and can
 
@@ -26,6 +26,7 @@ We use the ESP32 in order to ensure connectivity via
 
 
 ### pinouts
+
 ![](./IMAGES/standalone-jacks-pinout_V04.jpg)
 
 ## Interfaces

@@ -70,7 +70,7 @@ fast steps, which a slow pattern on a wall does not show; watch the corners of a
 pattern instead (next section). To see symmetry, scan close to the full range: one half of the
 pattern should grow while the other stays.
 
-:::note ✏️ TODO - Benedict
+:::note To do (Benedict)
 Confirm P2-P5 with a fast square pattern, find out what P7 does, and check the input range of
 our boards (±5 V or more). The printed trimmer values are read from a photo and need a check.
 :::

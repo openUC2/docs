@@ -6,8 +6,8 @@ description: Two-stage magnification, finite vs. infinity-corrected optics, what
 
 # How a microscope works
 
-*Understanding-oriented. The deepest page of the CoreBox docs — worth it, because
-after this you understand every research microscope you'll ever meet.*
+The deepest page of the CoreBox docs. Worth it, because
+after this you understand every research microscope you'll ever meet.
 
 A microscope is not "a stronger magnifying glass". It magnifies in **two stages**:
 an **objective** forms an enlarged real image of the sample, and an **eyepiece**

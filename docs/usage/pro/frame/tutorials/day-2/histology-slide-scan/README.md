@@ -10,7 +10,6 @@ In this tutorial you scan every tissue section on up to four slides with the 4x 
 Everything happens in the *Wellplate* app. The steps build on the tutorial [Run a large-area (stitched) scan on a slide](../stitching-scan-on-a-slide/README.md); read that one first if the app is new to you. *Why* each step works the way it does is explained in [How scanning works](../../../explanations/how-scanning-works/README.md).
 
 ![The Wellplate app after Detect tissue](./IMAGES/wellplate-after-detect-tissue.jpg)
-
 *The Wellplate app after Detect tissue: the prescan of two slides under the plate map, focus points (crosses) on the sections, one position per section in the list and 268 tiles in the summary.*
 
 ## What you need
@@ -20,20 +19,20 @@ Everything happens in the *Wellplate* app. The steps build on the tutorial [Run 
 - A homed stage: the slide outlines of the layout assume the stage was homed after it was switched on ([homing](../../../guides/day-2/homing/README.md)).
 - Free disk space: about 30 MB per tile with both the OME-Zarr and the stitched OME-TIFF on. The 1.3 × 3.4 cm section shown at the end of this page was 195 tiles at 4x, about 6 GB. The size estimate in the app is lower than that.
 
-## Step 1 — Focus and set the light in Live View
+## Step 1: Focus and set the light in Live View
 
 - In the *Live View* app, move to a section, switch on the *LED* and bring the section into focus.
 - If you cannot find the focus, for example on a new slide or in another holder, press *Find sample* in the *Wellplate* app or in the autofocus panel of *Live View*. The window shows how far Z will move before anything starts. Z moves up in coarse steps from *From Z* and never goes above *To Z*, then stops at the sharpest plane. Other sharp planes, such as dust on the coverslip, are listed with a *Go to* button. In the *Wellplate* app the light of the first channel is switched on for the search.
 - Set the exposure so that the glass is bright but not white: nothing in the histogram may sit at the right end. On our FRAME 0.25 ms worked. At 0.28 ms parts of the glass were saturated, and the shading reference (step 7) is refused when more than 0.2 % of its pixels are.
 - The FRAME remembers this exposure for the objective in use: when the turret comes back to it, the exposure comes back too.
 
-## Step 2 — Select the slides
+## Step 2: Select the slides
 
 - Open the *Wellplate* app and choose the layout *4 Slide Heidstar*.
 - Choose *Well* in the tool row and click each slide that carries sections. Each click adds the whole slide as one position.
 - Alternatively, choose *Area* and drag one rectangle over the slides.
 
-## Step 3 — Prescan
+## Step 3: Prescan
 
 - Under *Channels* (step 5), the *LED* must be on: the prescan switches on the first channel's light by itself and switches it back afterwards. Without a channel it leaves the light as it is.
 - *Prescan with* chooses the objective for the prescan, normally the 4x. If another objective is in the beam, the FRAME switches to the prescan objective, with its stored focus and exposure, and back afterwards.
@@ -42,7 +41,7 @@ Everything happens in the *Wellplate* app. The steps build on the tutorial [Run 
 - *Strobe*, next to the buttons, only works on FRAMEs whose electronics flash the LED for every frame. Otherwise leave it as it is.
 - If the *Stage Map* app is still mapping, the prescan stops it and says so.
 
-## Step 4 — Detect tissue
+## Step 4: Detect tissue
 
 - Press *Detect tissue*. After a second a message says what it did, for example:
 
@@ -57,18 +56,18 @@ Everything happens in the *Wellplate* app. The steps build on the tutorial [Run 
 - Correct an area with *Brush* in the tool row. *Add* paints tissue that was missed, and *Erase* removes what is not tissue, such as a smear or a pen mark next to a section. Set the size of the brush in *Brush radius (µm)*. A stroke changes the area it starts in. The scan outline keeps its margin around the green tissue, and the tiles and focus points follow when you let go. A stroke away from all areas makes a new area. Erasing a whole area removes it.
 - With a greyscale camera, delete the areas that cover pen marks.
 
-## Step 5 — Check the channel
+## Step 5: Check the channel
 
 - On the *Channels* tab the *LED* must be on, with the intensity and exposure from step 1. If not, press *Read and apply current exp/gain/LED settings*.
 - If no channel is on, the scan keeps the light exactly as it is at the start. The message in step 4 says so.
 
-## Step 6 — Check the focus settings
+## Step 6: Check the focus settings
 
 - On the *Z / Focus* tab keep *Single Z*: the focus map sets the Z of every tile.
 - Under *Advanced Settings*, *Range (±μm)* and *Resolution (μm)* define each focus search. At 4x, ±150 µm in steps of 15 µm worked; one focus point takes about 8 seconds. When the best focus lies just outside the range, the FRAME searches once more, centred on that edge.
 - On the *Focus Map* tab, *Enable Focus Mapping* must be on. *Planned Grid Points* lists the focus points of each area.
 
-## Step 7 — Check the shading correction
+## Step 7: Check the shading correction
 
 - On the *Output* tab, the card *Shading Correction (flat-field)* must be on. It shows the clear-glass spot from step 4. At the start of the scan the FRAME takes the reference there: 9 frames of the glass and one with the light off, in about 10 seconds.
 - *Clear glass is here* sets the spot to the current stage position. Use it when you know a cleaner spot of glass.
@@ -76,7 +75,7 @@ Everything happens in the *Wellplate* app. The steps build on the tutorial [Run 
 - Only the stitched image is corrected. The single tiles stay as the camera recorded them.
 - Choose the files to write. The OME-Zarr and the stitched OME-TIFF each hold the whole image; keeping only one of them halves the data.
 
-## Step 8 — Start the scan
+## Step 8: Start the scan
 
 Press *Start*. The scan runs in three phases:
 
@@ -86,7 +85,7 @@ Press *Start*. The scan runs in three phases:
 
 On our FRAME, 5 sections on two slides with 22 focus points and 268 tiles took 4 minutes for the focus map and 3 minutes for the tiles.
 
-## Step 9 — Open the result
+## Step 9: Open the result
 
 Each run gets its own folder, `ExperimentController/<date>_<time>` in the data folder. It holds:
 
@@ -97,7 +96,6 @@ Each run gets its own folder, `ExperimentController/<date>_<time>` in the data f
 When the scan has finished, the bar under *Start* shows the last scan. *Open image* opens it in the *OME-Zarr Viewer* app, and *Show in File Manager* opens its folder. Open the OME-TIFF in QuPath or Fiji.
 
 ![One section of the test run, scanned at 4x](./IMAGES/slide2-result.jpg)
-
 *One section of the test run, 195 tiles at 4x, shading-corrected and kept in focus by the focus map.*
 
 ## Scan with the 20x after a 4x prescan

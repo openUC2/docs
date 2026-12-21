@@ -6,8 +6,8 @@ description: Bring the FLIM scanner back after shipping or moving it - only the 
 
 # How to re-align the scanner after transport
 
-*Task-oriented. Use this when the system worked before and now gives a weak, cut or
-off-centre beam.*
+Use this when the system worked before and now gives a weak, cut or
+off-centre beam.
 
 The lenses and the galvo sit in cubes on the 50 mm grid and do not drift. After transport
 you touch **two kinematic cubes** and **one software setting**:

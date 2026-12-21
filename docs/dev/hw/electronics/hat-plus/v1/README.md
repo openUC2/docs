@@ -86,10 +86,13 @@ The ESP32-WROOM-32E runs the CAN master firmware (env `UC2_canopen_master`, node
 ## Bus power and termination
 
 The 12 V on the CAN connector is only switched on when the E-stop loop on the 3.5 mm jack is closed (NC switch between Tip and Ring). Without an E-stop box, bridge Tip and Ring at the marked pads:
+
 ![](./CANEmergency.png)
 
 Close JP1001 for the 120 Ω CAN termination (only if the HAT is at one end of the bus) and JP1002 for the CAN activity LED:
+
 ![](./CANIndicator.png)
 
 The other end of the bus needs the same 120 Ω termination, e.g. JP502 on the stepper backpack (Rev C):
+
 ![](./CANMotorTermination.png)

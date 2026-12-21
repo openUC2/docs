@@ -6,8 +6,8 @@ description: Build the smartphone microscope with the 4× objective and Z-stage,
 
 # Tutorial: Your first microscope
 
-*Learning-oriented. Follow along start to finish — by the end you will have a
-micrograph taken with your own phone. About 45 minutes.*
+Follow along start to finish. By the end you will have a
+micrograph taken with your own phone. About 45 minutes.
 
 In this tutorial you'll build the **smartphone microscope**: a real microscope with
 a genuine 4× objective, fine focus with the Z-stage, and your phone as the
@@ -38,10 +38,11 @@ From the CoreBox:
 ### The plan (side view)
 
 ![](../IMAGES/MINIBOXTUTORIAL/image98.png)
+
 *Light path: torch → condenser lens → sample → 4× objective → two mirrors fold the
 beam → eyepiece → smartphone camera.*
 
-## Step 1 — Prepare the Z-stage
+## Step 1: Prepare the Z-stage
 
 As delivered, the Z-stage already fits: the golden knob and the objective thread point
 **upward**. (If somebody has turned it, rotate the insert back by 90° inside its cube.)
@@ -60,7 +61,7 @@ upright, as here. Use `+5` when the stage is turned so that its arm hangs down t
 puzzle plate into the cube below: it makes up for the 5 mm of the plate.
 :::
 
-## Step 2 — Build the horizontal beam path
+## Step 2: Build the horizontal beam path
 
 Click **four base plates** in a row. Place, in order: the **Z-stage/objective cube**,
 the **two mirror cubes facing each other** (they periscope the light along the row),
@@ -79,7 +80,7 @@ eyepiece. If a mirror faces the wrong way, open the cube and re-seat the insert:
 [Open and reconfigure a cube](../how-to/open-and-reconfigure-a-cube.md).
 :::
 
-## Step 3 — Add the eyepiece
+## Step 3: Add the eyepiece
 
 Place the **eyepiece cube** above the second mirror (with an empty cube as spacer if
 your geometry needs it). **Mind the orientation of the eyepiece**: the wide end marked
@@ -91,7 +92,7 @@ eyepiece lies on its side, so
 
 ![](../IMAGES/MINIBOXTUTORIAL/image90.png)
 
-## Step 4 — Sample, condenser, light
+## Step 4: Sample, condenser, light
 
 1. Put the **sample holder cube** on top of the objective. Lift the top magnet, slide
    the prepared slide between the magnets, sample **centred over the objective**.
@@ -106,13 +107,13 @@ eyepiece lies on its side, so
 
 Switch the torch to its **constant bright mode** (click through the blink modes).
 
-## Step 5 — Look with your eye first
+## Step 5: Look with your eye first
 
 Before the phone: look into the eyepiece and slowly turn the **golden knob** until
 the sample comes into focus. If you see nothing, nudge the slide so the sample
 really is over the objective, and check that both mirrors send the light your way.
 
-## Step 6 — Add the smartphone
+## Step 6: Add the smartphone
 
 Lay the **smartphone holder plate** over the eyepiece, camera lens aligned with the
 eyepiece opening, and slide the phone until the **whole eyepiece circle is bright**

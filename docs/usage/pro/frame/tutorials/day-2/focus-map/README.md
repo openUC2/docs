@@ -25,7 +25,7 @@ This Focus Mapping video was previously on the Day-*n* guides page; it lives her
 the tutorial. Decide whether to keep the video, replace with screenshots, or both.
 :::
 
-## Step 1 — Place focus points
+## Step 1: Place focus points
 
 - How to add focus reference points across the region and focus each one.
 
@@ -35,7 +35,7 @@ Focus-map point placement UI. Notion source:
 ("Testing large area scan 20x Fokus Map").
 :::
 
-## Step 2 — Run the mapped scan
+## Step 2: Run the mapped scan
 
 - Start the scan using the interpolated focus; how it differs from single-Z.
 

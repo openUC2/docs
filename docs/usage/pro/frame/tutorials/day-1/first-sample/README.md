@@ -32,6 +32,7 @@ Take a microscope slide with a sample and place it on one of the slots of the sl
 
 As we can see above, first one shorter edge of the microscope slide is placed against the flat edge of the slide slot; and then a finger pulls back the spring-loaded edge at the other end of the slot; and then the other shorter edge of the microscope slide is dropped into the spring-loaded edge of the slot.
 Now you can let go of the spring-loaded edge:
+
 ![slide holder: let go of spring-loaded edge](./slide-holder-insert-let-go.jpg)
 
 Now that we've inserted your first sample on a microscope slide, we can continue to the tutorial section to [Open the ImSwitch Live View App](#open-the-imswitch-live-view-app).
@@ -160,7 +161,7 @@ Now that you have done all the work to find the best parameters for an optimum *
 
 You can find the *Stream Presets* section in the main column of the *Live View* App underneath the preview window. If you have not yet saved any preset it will look like the picture below.    
 
-![Stream-Presets](./Stream-Presets.png)  
+![Stream-Presets](./Stream-Presets.png)
 
 Press *Save Current* and a pop-up window opens. It will show you all current parameters saved in this particular *Stream Preset*, asks you to enter a *Preset name* and gives you some Checkbox options on what or what not to include in the saved parameter set (on default all boxes are ticked).
 

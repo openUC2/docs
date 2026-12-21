@@ -6,9 +6,9 @@ description: Build the two-path interferometer that lets you slide a sample into
 
 # How to build a Mach–Zehnder interferometer
 
-*Task-oriented. Best attempted after you've succeeded with the
+Best attempted after you've succeeded with the
 [Michelson](../tutorials/first-michelson-fringes.md), since the alignment skills carry
-over.*
+over.
 
 The **Mach–Zehnder** interferometer does the same fundamental thing as the Michelson: 
 split a beam, send the halves on different journeys, recombine them and interfere. But

@@ -6,8 +6,8 @@ description: Build a Galilean and then a Kepler telescope from two lens cubes �
 
 # Tutorial: Build a telescope
 
-*Learning-oriented. Follow along start to finish — by the end you will have looked
-through two telescopes you built yourself. About 30 minutes.*
+Follow along start to finish. By the end you will have looked
+through two telescopes you built yourself. About 30 minutes.
 
 In this tutorial you'll combine **two lenses** for the first time. You'll build the
 telescope Galileo pointed at Jupiter in 1610, then upgrade to the type Kepler
@@ -26,12 +26,12 @@ From the CoreBox:
 - 8 **puzzle base plates**
 - A window with something interesting far away
 
-## Part 1 — The Galilean telescope
+## Part 1: The Galilean telescope
 
 ![](../IMAGES/MINIBOXTUTORIAL/image5.gif)
 *The Galilean telescope in action.*
 
-### Step 1 — Mount the two lens cubes
+### Step 1: Mount the two lens cubes
 
 Click two base plates together. Put the **100 mm lens** on one and the **−50 mm
 lens** on the other, then lock both cubes with two more plates on top.
@@ -42,7 +42,7 @@ lens** on the other, then lock both cubes with two more plates on top.
 ![](../IMAGES/MINIBOXTUTORIAL/image52.png)
 *…and on the bottom make the pair rigid.*
 
-### Step 2 — Set the lens spacing
+### Step 2: Set the lens spacing
 
 Slide the lenses inside their cubes so the distance between the two lens surfaces is
 **as large as possible** (about 50 mm — the difference of the focal lengths,
@@ -53,7 +53,7 @@ Slide the lenses inside their cubes so the distance between the two lens surface
 ![](../IMAGES/MINIBOXTUTORIAL/image93.png)
 *Maximise the distance between the negative and the positive lens.*
 
-### Step 3 — Look through it
+### Step 3: Look through it
 
 Hold the telescope up with the **−50 mm lens at your eye** and the 100 mm lens
 pointing out the window. Fine-tune the spacing until a distant object is sharp.
@@ -65,12 +65,12 @@ survives today in opera glasses: compact, and the world stays the right way up.
 
 $$M = \frac{f_\text{objective}}{|f_\text{eyepiece}|} = \frac{100\,\text{mm}}{50\,\text{mm}} = 2$$
 
-## Part 2 — The Kepler telescope
+## Part 2: The Kepler telescope
 
 ![](../IMAGES/MINIBOXTUTORIAL/image75.gif)
 *The Kepler telescope in action.*
 
-### Step 4 — Rebuild with two converging lenses
+### Step 4: Rebuild with two converging lenses
 
 Now swap the −50 mm eyepiece for the **50 mm lens** and stretch the tube: the lenses
 must sit further apart (the **sum** of the focal lengths, 100 + 50 = 150 mm).
@@ -86,7 +86,7 @@ must sit further apart (the **sum** of the focal lengths, 100 + 50 = 150 mm).
 ![](../IMAGES/MINIBOXTUTORIAL/image76.png)
 *Fixed top and bottom.*
 
-### Step 5 — Look again
+### Step 5: Look again
 
 Eye at the **50 mm lens**, objective out the window, fine-tune the spacing.
 
@@ -126,7 +126,7 @@ The full ray diagrams are in
   [archive](../ARCHIVE/en/03_core_telescope.md)). Terrestrial telescopes do exactly
   this with prisms.
 
-:::note ✏️ TODO — Benedict
+:::note To do (Benedict)
 The spotting-scope / erecting-lens build needs a proper parts list and step photos —
 the archived version only has schematic images (MINIBOXNEW/29-30). Decide whether it
 becomes its own how-to page.

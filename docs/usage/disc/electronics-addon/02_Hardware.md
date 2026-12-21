@@ -4,7 +4,7 @@ title: Replace Hardware
 ---
 
 
-### ❌ Replacing parts
+### Replacing parts
 Duration:1
 
 

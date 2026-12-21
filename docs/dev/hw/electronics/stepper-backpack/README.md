@@ -27,7 +27,6 @@ One board per motor. It screws to the back of a NEMA 11 stepper, takes 12 V and 
 - Plug the XIAO in with its USB port pointing to the edge marked "XIAO USB here".
 
 ![An early revision with the XIAO plugged in](./IMG_20241010_175137.jpg)
-
 *An early revision with the XIAO plugged in. Up to Rev. D the motor coils go to a screw terminal, Rev. E has a JST PH jack.*
 
 ## Connectors

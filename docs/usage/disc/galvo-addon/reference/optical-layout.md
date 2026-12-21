@@ -6,8 +6,8 @@ description: Every optical element of the FLIM scanner module (CAD OPM - 0004 - 
 
 # Optical layout of the FLIM module (OPM-0004)
 
-*Information-oriented. Numbers from the CAD assembly `OPM - 0004 - FLIM 488` and from the
-Optiland model of it ([simulation](./simulation.md)).*
+Numbers from the CAD assembly `OPM - 0004 - FLIM 488` and from the
+Optiland model of it ([simulation](./simulation.md)).
 
 ![](../IMAGES/svg/opm0004_map.svg)
 

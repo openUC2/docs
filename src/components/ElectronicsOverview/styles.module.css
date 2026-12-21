@@ -8,9 +8,9 @@
 .note { font: 400 12.5px var(--ifm-font-family-base); fill: currentColor; opacity: 0.7; }
 .busLabel { font: 700 13px var(--ifm-font-family-base); fill: var(--ifm-color-primary); }
 
-.box { fill: var(--ifm-color-emphasis-100); stroke: var(--ifm-color-emphasis-400); stroke-width: 1.5; }
+.box { rx: 0; fill: var(--ifm-color-emphasis-100); stroke: var(--ifm-color-emphasis-400); stroke-width: 1.5; }
 .wire { stroke: var(--ifm-color-emphasis-500); stroke-width: 2; stroke-dasharray: 5 4; }
-.bus { fill: none; stroke: var(--ifm-color-primary); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.bus { fill: none; stroke: var(--ifm-color-primary); stroke-width: 4; stroke-linecap: butt; stroke-linejoin: miter; }
 
 .board { cursor: pointer; }
 .board:hover { text-decoration: none; }

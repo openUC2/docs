@@ -6,7 +6,7 @@ description: Which objective for the FLIM scanner - focus size, depth of focus, 
 
 # How to choose an objective for the scanner
 
-*Task-oriented. Use the table to pick an objective, then measure the focus with beads.*
+Use the table to pick an objective, then measure the focus with beads.
 
 The excitation focus depends on how well the beam fills the objective's back aperture. The
 pupil diameter is 2 × NA × f_obj. The beam in the pupil is the beam at the galvo times 3.2
@@ -66,7 +66,7 @@ with f_c the focal length of the lens in front of the detection fibre. For f_c =
 efficient light collection but little sectioning. Around 1 AU needs a few-µm core or a
 longer f_c.
 
-:::note ✏️ TODO - Benedict
+:::note To do (Benedict)
 Add the core diameter of the FLIM LABS detection fibre and the focal length of the coupling
 lens in the detection arm, then fill in the Airy units for each objective.
 :::

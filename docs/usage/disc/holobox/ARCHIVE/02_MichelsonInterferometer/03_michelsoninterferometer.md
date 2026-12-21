@@ -41,7 +41,6 @@ In this workshop, we will construct a Michelson Interferometer using the UC2 mod
 ### Diagram
 
 ![](./IMAGES/uc2_michelson.png)
-
 *Black and white box diagram showing the Michelson Interferometer layout with components labeled for easier understanding*
 
 
@@ -59,6 +58,7 @@ In ray optics, light is represented as a bundle of rays (arrows), which entails 
 if we extend the beam splitter by to mirrors the split light is reflected back to them. the consequence that the two parts of the light unite again and form a new wave. This is called Interference.
 
 ![](./IMAGES/beamsplitter_mirrors.png)
+
 ----
 
 ### Theoretical Background
@@ -68,6 +68,7 @@ if we extend the beam splitter by to mirrors the split light is reflected back t
 Interference is a phenomenon that occurs when two or more waves overlap in space and combine their amplitudes. When waves are in-phase (their crests and troughs align), they constructively interfere, resulting in a larger amplitude. When they are out of phase (their crests and troughs are misaligned), they destructively interfere, resulting in a smaller or zero amplitude. Interference is a fundamental concept in wave physics and plays a crucial role in understanding the behavior of light.
 
 **Wave Superposition and Path Difference**
+
 ![](./IMAGES/wave.png)
 
 The fundamental principle underlying interferometry is the superposition of electromagnetic waves. When two coherent light beams recombine, the resulting intensity follows:
@@ -147,6 +148,7 @@ The Michelson Interferometer remains an essential tool in modern optics and has 
 *Add the screen*
 
 ![](./IMAGES/MichelsonStepByStep/Michelson_Interferometer_9.jpg)
+
 *Turn on the laser and align the screws of the kinamtic mirrors such that the two beams are exactly on top of each other* **extended tutorial below**
 
 ![](./IMAGES/MichelsonStepByStep/Michelson_Interferometer_10.jpg)
@@ -203,7 +205,6 @@ Adjust the exposure time of the camera. You should see a fringe pattern. Try to 
 Turn on the laser and observe the interference pattern on the screen or camera. Document the circular fringe pattern (Newton's rings) that results from the interference of two slightly divergent beams.
 
 ![](./IMAGES/IMG_20230812_144849.jpg)
-
 *Picture of older setup with camera - Fully assembled UC2 interferometer with green laser diode, camera, beamsplitter, kinematic mirror and translatable mirror*
 
 ### 1.2: Record the Pattern
@@ -211,7 +212,6 @@ Turn on the laser and observe the interference pattern on the screen or camera. 
 Using the camera, capture images of the interference pattern. Note the bright and dark fringes and their spacing.
 
 ![](./IMAGES/IMG_20230812_144127.jpg)
-
 *Picture of older setup with camera - Newton rings interference pattern showing circular fringes from two overlapping spherical wavefronts*
 
 ## Experiment 2: Path Difference Measurement (for camera-setup only)
@@ -225,7 +225,6 @@ Carefully move the variable mirror using the fine adjustment screws. Observe how
 Count the number of bright fringes that pass a fixed point as you move the mirror. Each fringe corresponds to a path difference change of one wavelength (λ ≈ 532 nm for green light).
 
 ![](./IMAGES/IMG_20230812_144857.jpg)
-
 *Picture of older setup with camera - Quantitative measurement using ESP32 camera to track beam motion and measure distances*
 
 ### 2.3: Calculate Distance Moved

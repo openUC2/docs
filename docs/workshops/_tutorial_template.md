@@ -74,7 +74,7 @@ This guide will walk you through the assembly step by step. You can follow the p
 
      *only if Laser is used*
 
-      **⚠️ ATTENTION!**
+      **ATTENTION!**
 
       NEVER LOOK DIRECTLY INTO THE LASER! EYE WILL BE DAMAGED DIRECTLY
 
@@ -85,13 +85,18 @@ This guide will walk you through the assembly step by step. You can follow the p
 
 ### 2.1: Plug in the Electronics as Shown Below
 
-**⚠️ Caution!**
-If you need to change any of the cables or their position, always unplug the 12V power cable before doing so. Otherwise, the electronic components might get damaged!
+:::warning Unplug the 12 V power first
 
-**⚠️**
+Unplug the 12V power cable before you change any of the cables or their position. Otherwise the electronic components might get damaged.
 
-These instructions based on the Pinlay-Out of the **ESO32-DEV-based UC2 standalone board V3 (beta)**)
-find the Pin-layout for the **ESO32-DEV-based UC2 standalone board V4** [here](https://docs.openuc2.com/docs/Electronics/UC2StandaloneBoard/uc2e2v4)
+:::
+
+
+:::note Board version
+
+These instructions are for the ESP32-DEV-based UC2 standalone board V3 (beta). The pin layout of the V4 board is [here](https://docs.openuc2.com/docs/Electronics/UC2StandaloneBoard/uc2e2v4).
+
+:::
 
         *image of complete Electronic setup (you can see every wire connected correctly)*
 
@@ -175,7 +180,7 @@ After completing the test, go back to the first tab to control the other compone
 
 
 
-### 2.5: Pairing the PS4 Controller &#x1F3AE;
+### 2.5: Pairing the PS4 Controller
         *only if some sort of motorized stage is used*
 
 The UC2-ESP firmware supports various input devices, including the PS4 controller, to make interacting with the microscope easier. While you've already worked with USB serial commands, using the PS4 controller offers a more flexible, hands-on approach. For more detailed instructions on pairing, refer to the[UC2 PS4 Controller Pairing Guide](https://docs.openuc2.com/docs/Electronics/PS4-Controller/PS4-Controller). Here’s a brief summary:

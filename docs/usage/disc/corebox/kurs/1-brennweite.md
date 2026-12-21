@@ -11,7 +11,7 @@ description: Du findest die Brennweite einer Linse, ganz ohne Formel. Mit einem 
 
 Halte ein Stück Glas zwischen Fenster und Papier. Plötzlich ist das Fenster auf dem Papier, mit Himmel und Bäumen. Nur etwas stimmt nicht damit.
 
-<p className="eckdaten">etwa 20 Minuten · zu zweit · kein Würfel wird geöffnet</p>
+Der Versuch dauert etwa 20 Minuten und geht am besten zu zweit. Du musst keinen Würfel öffnen.
 
 ## Das brauchst du
 
@@ -63,24 +63,14 @@ Schau nie durch eine Linse in die Sonne. Scheint sie ins Fenster, dann nimm ein 
 
 </div>
 
-## Was siehst du?
-
-| Würfel | Scharf nach wie vielen Platten? | Wie steht das Fenster da? |
-|---|---|---|
-| f = 50 mm | &nbsp; | &nbsp; |
-| f = 100 mm | &nbsp; | &nbsp; |
-| f = −50 mm | &nbsp; | &nbsp; |
-
-- Welche Linse macht das größere Bild?
-- Was passiert mit den Buchstaben, wenn du den Würfel immer höher hebst?
+Nach wie vielen Platten war das Fenster bei jedem Würfel scharf? Und wie herum stand es da? Schreib es auf, bevor du die Auflösung öffnest. Schau dir dann noch einmal die Buchstaben im Buch an: Was passiert mit ihnen, wenn du den Würfel immer höher hebst?
 
 <details>
 <summary>Auflösung</summary>
 
-- **f = 50 mm:** scharf nach einer Platte. **f = 100 mm:** scharf nach zwei Platten. Das Fenster steht auf dem Kopf.
-- Bei f = 100 mm ist das Bild doppelt so groß.
-- Bei f = −50 mm bleibt das Papier leer. Schau durch die Linse: Alles wird kleiner.
-- Die Buchstaben werden erst größer, dann verschwimmen sie. Hebst du noch höher, stehen sie auf dem Kopf.
+Mit f = 50 mm ist das Fenster nach einer Platte scharf, mit f = 100 mm nach zwei Platten. Beide Male steht es auf dem Kopf, und mit f = 100 mm ist es doppelt so groß. Mit f = −50 mm bleibt das Papier leer. Schau stattdessen durch die Linse hindurch: Alles wird kleiner.
+
+Die Buchstaben im Buch werden erst größer, dann verschwimmen sie. Hebst du den Würfel noch höher, stehen sie auf dem Kopf.
 
 </details>
 
@@ -90,17 +80,10 @@ Der Abstand von der Linse bis zum scharfen Bild heißt **Brennweite**. Die Abkü
 
 Das stimmt so nur, wenn das Fenster weit weg ist. Was passiert, wenn etwas nah an der Linse steht, siehst du in Versuch 2.
 
-## Probier weiter
+Wenn du weiterprobieren willst, nimm eine Lampe an der Decke statt des Fensters. Wird ihr Bild an derselben Stelle scharf? Oder stell zwei Linsenwürfel direkt hintereinander und such die scharfe Stelle noch einmal.
 
-- Nimm eine Lampe an der Decke statt des Fensters. Wird ihr Bild an derselben Stelle scharf?
-- Stell zwei Linsenwürfel direkt hintereinander. Wo ist das Bild jetzt scharf?
+## Wenn es nicht klappt
 
-## Es klappt nicht?
+Auf dem Papier ist nichts zu sehen? Mach den Raum dunkler und dreh die Linse gerade zum Fenster. Ein winziges Bild ist richtig so: Bei f = 50 mm ist das Fenster nur ein bis zwei Zentimeter groß. Wird es nirgends scharf, geh weiter weg vom Fenster und schieb das Papier ganz langsam.
 
-| Problem | Das hilft |
-|---|---|
-| Auf dem Papier ist nichts zu sehen | Mach den Raum dunkler. Die Linse muss gerade zum Fenster schauen. |
-| Das Bild ist winzig | Das ist richtig so. Bei f = 50 mm ist das Fenster nur ein bis zwei Zentimeter groß. |
-| Es wird nirgends scharf | Geh weiter weg vom Fenster und schieb das Papier ganz langsam. |
-
-**Weiter:** [Versuch 2 · Dein Gesicht an der Wand](./2-projektor.md) · [Was steckt dahinter?](./7-was-steckt-dahinter.md#brennweite)
+Weiter geht es mit [Versuch 2, deinem Gesicht an der Wand](./2-projektor.md). Wie eine Brennweite zustande kommt, steht unter [Was steckt dahinter?](./7-was-steckt-dahinter.md#brennweite)

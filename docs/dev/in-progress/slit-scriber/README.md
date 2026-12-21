@@ -56,7 +56,7 @@ Want to look around first? Press **Simulator** in the app. Everything works the 
 1. Press **Connect** and choose the printer.
 2. Press **Home all**. The knife first goes all the way up (Z 22), then to the corner X 0, Y 0.
 
-:::caution Keep a hand near STOP
+:::warning Keep a hand near STOP
 The app does not know where the mirror, the tape or the clamps are. **STOP** in the top right corner halts the machine at
 once and lifts the knife. Pressing Esc twice does the same.
 :::

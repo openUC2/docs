@@ -21,7 +21,7 @@ How to print, buy and assemble revision D. What the parts do is explained on the
 
 ## Before you print
 
-:::caution The tube has a light leak
+:::warning The tube has a light leak
 The newest Inventor file of the tube (`PRT - 9537 - RLYTUBE - V04 - D.ipt`, 9 December) lets light in. Its two channels for
 the belt are 25 mm deep, but the motor housing covers only the first 23.5 mm. Two slots of about 7 × 1.5 mm stay open.
 

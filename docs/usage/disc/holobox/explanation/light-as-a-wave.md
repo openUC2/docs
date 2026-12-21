@@ -6,7 +6,7 @@ description: What it really means to say light is a wave — wavelength, phase, 
 
 # Light as a wave
 
-*Understanding-oriented. No equipment needed — read this before you build.*
+No equipment needed. Read this before you build.
 
 
 
@@ -21,13 +21,13 @@ A water wave needs water. A rope wave needs rope. But a **light wave needs nothi
 
 So when we draw light as a wavy line, the up-and-down of that line does **not** mean the light is physically moving up and down through the air. It is a graph of *how strong the field is*, plotted as the wave moves forward.
 
-![](IMAGES/plane-wave.gif) 
+![](IMAGES/plane-wave.gif)
 *A plane wave over time*
 
-![](IMAGES/point-spherical-wave.gif) 
+![](IMAGES/point-spherical-wave.gif)
 *A point source/spherical wave over time*
 
-![](IMAGES/spherical-to-plane.gif) 
+![](IMAGES/spherical-to-plane.gif)
 *A point source that becomes a plane wave at very long distances*
 
 
@@ -71,7 +71,7 @@ There are two kinds:
 
 This is exactly why the experiments use either a **laser pointer** (the interferometers) or an **LED + colour filter + pinhole** (the holographic microscope). Both are just ways of producing orderly, coherent light.
 
-![](IMAGES/coherent-vs-incoherent.gif) 
+![](IMAGES/coherent-vs-incoherent.gif)
 
 ## Where this shows up in the HoloBox
 
@@ -84,4 +84,4 @@ This is exactly why the experiments use either a **laser pointer** (the interfer
 
 ---
 
-**Next:** [Interference and diffraction →](./interference-and-diffraction.md)
+**Next:** [Interference and diffraction](./interference-and-diffraction.md)

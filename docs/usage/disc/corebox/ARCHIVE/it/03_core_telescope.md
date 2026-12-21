@@ -74,6 +74,7 @@ Il campo visivo è piccolo.
 ![](../../IMAGES/MINIBOXTUTORIAL/image125.png)
 
 ### Diagramma (vista laterale):
+
 ![](../../IMAGES/MINIBOXTUTORIAL/image4.png)
 
 ### Istruzioni per assemblare il telescopio di Galileo:
@@ -81,22 +82,31 @@ Il campo visivo è piccolo.
 **Passo 1: Posiziona le piastre di base sopra**
 
 ![](../../IMAGES/MINIBOXTUTORIAL/image19.png)
+
 Posiziona una piastra di base sopra ogni cubo lente.
 
 **Passo 2: Posiziona le piastre di base sotto**
+
 ![](../../IMAGES/MINIBOXTUTORIAL/image52.png)
+
 Posiziona una piastra di base sotto ogni cubo lente.
 
 **Passo 3: Assembla i cubi**
+
 ![](../../IMAGES/MINIBOXTUTORIAL/image18.png)
+
 Assembla i due cubi in modo che la distanza tra le superfici delle lenti sia la massima.
 
 **Passo 4: Regola la distanza delle lenti**
+
 ![](../../IMAGES/MINIBOXTUTORIAL/image93.png)
+
 Regola la distanza tra lente negativa e positiva al massimo possibile.
 
 **Passo 5: Usa il telescopio!**
+
 ![](../../IMAGES/MINIBOXTUTORIAL/image117.png)
+
 Cerca un oggetto in distanza e usa il telescopio di Galileo per guardarlo.
 
 
@@ -159,6 +169,7 @@ più grande che con il telescopio di Galileo.
 - Due cubi vuoti
 
 ![](../../IMAGES/MINIBOXTUTORIAL/image127.png)
+
 ### Diagramma (vista laterale):
 
 ![](../../IMAGES/MINIBOXTUTORIAL/image22.png)

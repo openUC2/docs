@@ -6,8 +6,8 @@ description: Use the calibration ruler to measure the true magnification of your
 
 # How to calibrate the magnification
 
-*Task-oriented. "40×" is a claim — here you measure it, and afterwards you can give
-real sizes in micrometres.*
+"40×" is a claim. Here you measure it, and afterwards you can give
+real sizes in micrometres.
 
 ## What you need
 
@@ -15,13 +15,13 @@ real sizes in micrometres.*
   [smartphone microscope](../tutorials/your-first-microscope.md))
 - The **calibration ruler / scale target** from the box
 
-:::note ✏️ TODO — Benedict
+:::note To do (Benedict)
 State the exact calibration target shipped in the current CoreBox (stage micrometer
 with 0.1 mm divisions? printed ruler?). The archive photos show a `div = 0.1`
 micrometer scale.
 :::
 
-## Step 1 — Photograph the scale
+## Step 1: Photograph the scale
 
 Put the calibration ruler in the sample holder instead of a sample, focus, and take
 a photo **without digital zoom** (zoom changes the calibration!).
@@ -29,7 +29,7 @@ a photo **without digital zoom** (zoom changes the calibration!).
 ![](../IMAGES/showcase/Scale_4x_div0.1.jpg)
 *The 0.1 mm scale through the 4× objective.*
 
-## Step 2 — Count pixels per division
+## Step 2: Count pixels per division
 
 Open the photo, zoom in, and measure how many **pixels** one division (0.1 mm =
 100 µm) covers. Most gallery apps show pixel coordinates when you crop; or transfer
@@ -40,7 +40,7 @@ $$\text{pixel size in the sample} = \frac{100\ \text{µm}}{\text{pixels per divi
 Example: one division spans 250 px → every pixel corresponds to **0.4 µm** in the
 sample plane.
 
-## Step 3 — Use it
+## Step 3: Use it
 
 From now on every photo from this *unchanged* setup can be measured:
 

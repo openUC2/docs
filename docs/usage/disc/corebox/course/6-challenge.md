@@ -15,27 +15,17 @@ description: Go outside, collect samples, make them big and show your pictures.
 
 </div>
 
-**Go outside. Take something with you. Make it big. Show it to everyone.**
+Go outside and take something with you. Make it big and show it to everyone. You have built a microscope, and now you use it to find pictures that nobody has taken before.
 
-You have built a microscope. Now you use it to find pictures that nobody has taken before.
+For this you need the microscope from [experiment 5](./5-phone-microscope.md). You can work alone or in a team, for as long as you like.
 
-<p className="eckdaten">as long as you like · alone or in a team · with the microscope from experiment 5</p>
+## Collect
 
-## 1. Collect
-
-Pick three things from your list. Take small pieces, you don't need more.
-
-| Outside | In the kitchen | On you |
-|---|---|---|
-| pollen | onion skin | a hair |
-| a thin leaf | salt and sugar | a thread from your jumper |
-| moss | flour | a crumb from your pocket |
-| water from a puddle | paprika or pepper | |
-| a dead insect | kitchen paper | |
+Pick three things. Outside you find pollen, moss, thin leaves, a dead insect or water from a puddle. In the kitchen there are onion skin, salt, sugar, flour, pepper and kitchen paper. And something is always on you: a hair, a thread from your jumper or a crumb from your pocket. Small pieces are enough.
 
 Living animals stay outside. Wash your hands after touching puddle water and soil.
 
-## 2. Prepare
+## Prepare
 
 <div className="teile">
 
@@ -45,26 +35,21 @@ Living animals stay outside. Wash your hands after touching puddle water and soi
 
 </div>
 
-- **Dry:** Put a tiny piece in the middle of the slide with the tweezers. Done.
-- **Wet:** Does the slide have a small hollow in the middle? Put your piece into it and add a drop of water with the pipette. The outside of the slide has to stay dry.
-- **Thin is better.** You have to be able to see through it. With an onion, take only the fine skin between the layers.
+If your sample is dry, put a tiny piece in the middle of the slide with the tweezers, and you are done. For a wet sample, use a slide with a small hollow in the middle. Put your piece into it and add a drop of water with the pipette. The outside of the slide has to stay dry.
 
-## 3. Photograph
+The thinner the sample, the better, because you have to be able to see through it. With an onion, take only the fine skin between the layers.
 
-- Move the sample slowly until you find an exciting spot.
-- Focus with the golden knob. Then tap on the image so that the phone focuses.
-- Take several pictures. The first one is rarely the best.
-- With water, a **video** is worth it. Maybe something is moving.
+## Photograph
 
-## 4. Show
+Move the sample slowly until you find an exciting spot. Focus with the golden knob, then tap on the image so that the phone focuses too. Take several pictures, because the first one is rarely the best. With water, try a video. Maybe something is moving.
+
+## Show
 
 <div className="paar">
 
 ![The dog with sunglasses points at you](../kurs/img/k_hund.webp)
 
-- **The riddle:** Show only the picture and ask: *What is this?* The answer comes the next day.
-- **Before and after:** First the thing in your hand, then the same thing under the microscope.
-- **The smallest thing:** Who finds something that you can't see at all without a microscope?
+Turn your picture into a riddle: show only the picture, ask "What is this?" and give the answer the next day. Or show the thing in your hand first, and then the same thing under the microscope. And who finds something that you can't see at all without a microscope?
 
 </div>
 
@@ -72,11 +57,9 @@ Living animals stay outside. Wash your hands after touching puddle water and soi
 
 Share your picture in class, on your school's website or in the [openUC2 forum](https://openuc2.discourse.group). On social media use **#openUC2**, then we will find it.
 
-:::caution Before you post something
+:::note Before you post something
 
-- Ask your parents or your teacher.
-- Don't show any faces and don't add any names, not your surname or your school either.
-- Only post pictures that you took yourself.
+Ask your parents or your teacher. Don't show any faces and don't add any names, not your surname or your school either. Only post pictures that you took yourself.
 
 :::
 
@@ -89,4 +72,4 @@ Share your picture in class, on your school's website or in the [openUC2 forum](
 | Dry or wet? | &nbsp; | &nbsp; | &nbsp; |
 | What surprised you? | &nbsp; | &nbsp; | &nbsp; |
 
-**Next:** [What is behind it?](./7-what-is-behind-it.md) · [Four from Jena](./8-four-from-jena.md)
+If you want to know why your microscope can do all this, go on with [What is behind it?](./7-what-is-behind-it.md) And in [Four from Jena](./8-four-from-jena.md) you meet the people who turned microscopes into science.

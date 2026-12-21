@@ -6,7 +6,7 @@ description: The ray model of light, what focal length really means, and how con
 
 # Light rays and lenses
 
-*Understanding-oriented. No equipment needed — read this before you build.*
+No equipment needed. Read this before you build.
 
 Every experiment in the CoreBox rests on one simple model: **light travels in
 straight lines, and lenses bend those lines in a predictable way.** This page
@@ -98,4 +98,4 @@ instrument in this box.
 
 ---
 
-**Next:** [How images form →](./how-images-form.md)
+**Next:** [How images form](./how-images-form.md)

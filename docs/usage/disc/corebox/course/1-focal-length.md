@@ -11,16 +11,16 @@ description: You find the focal length of a lens, without any formula. With a wi
 
 Hold a piece of glass between a window and some paper. Suddenly the window is on the paper, with sky and trees. But something isn't right about it.
 
-<p className="eckdaten">about 20 minutes · in pairs · no cube is opened</p>
+This takes about 20 minutes and works best in pairs. No cube has to be opened.
 
 ## What you need
 
 <div className="teile">
 
 - ![Plate](../kurs/img/t_platte.webp) **3 ×** plate
-- ![Lens cube](../kurs/img/t_f50.webp) **1 ×** lens f = 50 mm
-- ![Lens cube](../kurs/img/t_f100.webp) **1 ×** lens f = 100 mm
-- ![Lens cube](../kurs/img/t_fm50.webp) **1 ×** lens f = −50 mm
+- ![Lens cube](../kurs/img/t_f50.webp) **1 ×** lens f = 50 mm
+- ![Lens cube](../kurs/img/t_f100.webp) **1 ×** lens f = 100 mm
+- ![Lens cube](../kurs/img/t_fm50.webp) **1 ×** lens f = −50 mm
 - ![Paper](../kurs/img/t_papier.webp) **1 ×** sheet of paper
 
 </div>
@@ -39,7 +39,7 @@ Never look at the sun through a lens. If it is shining through the window, use a
 
 1. ![The cube lies on a book page as a magnifying glass](../kurs/img/v1_1.webp)
 
-   Put the cube **f = 50 mm** on a book page so that you look through the lens from above. Lift it slowly.
+   Put the cube **f = 50 mm** on a book page so that you look through the lens from above. Lift it slowly.
 
 2. ![The cube goes on the first of three plates](../kurs/img/v1_2.webp)
 
@@ -53,34 +53,24 @@ Never look at the sun through a lens. If it is shining through the window, use a
 
    Stop when the window is sharp! How many plates is the paper away from the lens?
 
-5. ![With the lens f = 100 mm the paper stands two plates away](../kurs/img/v1_5.webp)
+5. ![With the lens f = 100 mm the paper stands two plates away](../kurs/img/v1_5.webp)
 
-   Now take the cube **f = 100 mm**. Look for the sharp spot again.
+   Now take the cube **f = 100 mm**. Look for the sharp spot again.
 
-6. ![With the lens f = −50 mm the paper stays empty](../kurs/img/v1_6.webp)
+6. ![With the lens f = −50 mm the paper stays empty](../kurs/img/v1_6.webp)
 
-   And now **f = −50 mm**. Can you find an image?
+   And now **f = −50 mm**. Can you find an image?
 
 </div>
 
-## What do you see?
-
-| Cube | Sharp after how many plates? | Which way up is the window? |
-|---|---|---|
-| f = 50 mm | &nbsp; | &nbsp; |
-| f = 100 mm | &nbsp; | &nbsp; |
-| f = −50 mm | &nbsp; | &nbsp; |
-
-- Which lens makes the larger image?
-- What happens to the letters when you lift the cube higher and higher?
+After how many plates did the window become sharp with each cube? Which way up was it? Write it down before you open the solution. Then do the same with the letters in the book: what happens when you lift the cube higher and higher?
 
 <details>
 <summary>Solution</summary>
 
-- **f = 50 mm:** sharp after one plate. **f = 100 mm:** sharp after two plates. The window is upside down.
-- With f = 100 mm the image is twice as large.
-- With f = −50 mm the paper stays empty. Look through the lens: everything gets smaller.
-- The letters first get larger, then they blur. If you lift even higher, they are upside down.
+With f = 50 mm the window is sharp after one plate, with f = 100 mm after two. Both times it is upside down, and with f = 100 mm it is twice as large. With f = −50 mm the paper stays empty. Look through the lens instead: everything gets smaller.
+
+The letters in the book first get larger, then they blur. If you lift the cube even higher, they are upside down.
 
 </details>
 
@@ -90,17 +80,10 @@ The distance from the lens to the sharp image is called the **focal length**. It
 
 This is only true if the window is far away. You will see what happens when something is close to the lens in experiment 2.
 
-## Try more
+If you want to try more, use a ceiling lamp instead of the window. Does its image become sharp in the same place? Or put two lens cubes directly behind each other and look for the sharp spot again.
 
-- Use a ceiling lamp instead of the window. Does its image become sharp in the same place?
-- Put two lens cubes directly behind each other. Where is the image sharp now?
+## If it doesn't work
 
-## It doesn't work?
+Is there nothing to see on the paper? Make the room darker and turn the lens straight towards the window. A tiny image is fine: with f = 50 mm the window is only one or two centimetres tall. If it doesn't get sharp anywhere, move further away from the window and move the paper very slowly.
 
-| Problem | What helps |
-|---|---|
-| There is nothing to see on the paper | Make the room darker. The lens has to face the window straight on. |
-| The image is tiny | That's how it should be. With f = 50 mm the window is only one or two centimetres tall. |
-| It doesn't get sharp anywhere | Move further away from the window and move the paper very slowly. |
-
-**Next:** [Experiment 2 · Your face on the wall](./2-projector.md) · [What is behind it?](./7-what-is-behind-it.md#focal-length)
+Next comes [experiment 2, your face on the wall](./2-projector.md). How a focal length works is explained in [What is behind it?](./7-what-is-behind-it.md#focal-length)

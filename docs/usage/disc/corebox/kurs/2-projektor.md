@@ -11,7 +11,7 @@ description: Du baust einen Projektor und siehst, wie eine Linse ein Bild vom Gl
 
 Du malst ein Gesicht, kleiner als ein Cent-Stück. Gleich ist es an der Wand so groß wie deine Hand.
 
-<p className="eckdaten">etwa 20 Minuten · zu zweit · kein Würfel wird geöffnet · dunkler Raum</p>
+Der Versuch dauert etwa 20 Minuten und geht am besten zu zweit in einem dunklen Raum. Du musst keinen Würfel öffnen.
 
 ## Das brauchst du
 
@@ -57,38 +57,23 @@ Dazu ein Folienstift und eine helle Wand.
 
 </div>
 
-## Was siehst du?
-
-- Wie steht das Gesicht an der Wand? Welches Auge zwinkert?
-- Schieb das Glas ein kleines Stück nach links. Wohin wandert das Gesicht?
-- Miss nach: Wie viel Mal größer ist es an der Wand?
+Schau genau hin: Wie herum steht das Gesicht an der Wand, und welches Auge zwinkert? Schieb das Glas ein kleines Stück nach links. Wohin wandert das Gesicht? Nimm dann ein Lineal und miss nach, wie viel Mal größer es geworden ist.
 
 <details>
 <summary>Auflösung</summary>
 
-- Es steht auf dem Kopf, und links und rechts sind vertauscht. Steck das Glas kopfüber ein, dann steht es an der Wand richtig herum.
-- Es wandert nach rechts, also genau andersherum.
-- Bei 50 cm Abstand ist es etwa 9-mal so groß.
+Das Gesicht steht auf dem Kopf, und links und rechts sind vertauscht. Steckst du das Glas kopfüber ein, steht es an der Wand richtig herum. Auch beim Schieben ist alles andersherum: Du schiebst das Glas nach links, und das Gesicht wandert nach rechts. Bei 50 cm Abstand ist es etwa 9-mal so groß.
 
 </details>
 
 ## So heißt das
 
-Von jedem Punkt auf dem Glas läuft Licht in alle Richtungen. Die Linse sammelt es ein und bringt es an der Wand wieder in einem Punkt zusammen. Punkt für Punkt entsteht so das ganze Bild. Das heißt **Abbildung**.
+Von jedem Punkt auf dem Glas läuft Licht in alle Richtungen. Die Linse sammelt es ein und bringt es an der Wand wieder in einem Punkt zusammen. Punkt für Punkt entsteht so das ganze Bild. Das heißt **Abbildung**. Ein Beamer macht das genauso. Deine Handykamera und dein Auge auch, nur wird dort das Bild kleiner statt größer.
 
-Ein Beamer macht das genauso. Deine Handykamera und dein Auge auch, nur wird dort das Bild kleiner statt größer.
+Wenn du weiterprobieren willst, geh näher an die Wand, auf etwa 30 cm. Das Bild wird unscharf. Zieh jetzt die beiden Platten ein paar Millimeter auseinander und schau, was passiert. Du kannst auch ein Tier, ein Muster oder deinen Namen malen. Wie musst du deinen Namen schreiben, damit man ihn an der Wand lesen kann?
 
-## Probier weiter
+## Wenn es nicht klappt
 
-- Geh näher an die Wand, auf etwa 30 cm. Das Bild wird unscharf. Zieh jetzt die beiden Platten ein paar Millimeter auseinander. Was passiert?
-- Mal etwas anderes: deinen Namen, ein Tier, ein Muster. Wie musst du deinen Namen malen, damit man ihn an der Wand lesen kann?
+Siehst du nur einen hellen Fleck, der nie scharf wird? Dann schau dir die Klammer am Probenhalter an. Sie muss zur Lampe zeigen; falsch herum ist das Glas zu nah an der Linse. Ist das Bild blass, mach den Raum dunkler und rück die Lampe dichter heran. Und wenn es auf dem Tisch landet, stell alles höher, auf die Box oder auf ein paar Bücher.
 
-## Es klappt nicht?
-
-| Problem | Das hilft |
-|---|---|
-| Nur ein heller Fleck, es wird nie scharf | Zeigt die Klammer zur Lampe? Falsch herum ist das Glas zu nah an der Linse. |
-| Das Bild ist blass | Mach den Raum dunkler und rück die Lampe dichter heran. |
-| Das Bild landet auf dem Tisch | Stell alles höher, auf die Box oder auf ein paar Bücher. |
-
-**Weiter:** [Versuch 3 · Zwei Linsen, zwei Teleskope](./3-teleskop.md) · [Was steckt dahinter?](./7-was-steckt-dahinter.md#abbildung)
+Weiter geht es mit [Versuch 3, zwei Linsen und zwei Teleskopen](./3-teleskop.md). Wie das Bild an die Wand kommt, steht unter [Was steckt dahinter?](./7-was-steckt-dahinter.md#abbildung)

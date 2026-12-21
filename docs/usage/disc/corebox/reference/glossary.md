@@ -6,7 +6,7 @@ description: Plain-language definitions of the key geometrical-optics terms, wit
 
 # Glossary
 
-*Information-oriented. Quick definitions, English and German.*
+Quick definitions, English and German.
 
 Several of these terms are habitually confused because they sound alike — *object
 distance* vs *image distance*, *real* vs *virtual*, *focal point* vs *focal plane*.

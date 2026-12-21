@@ -17,7 +17,7 @@ stack at one position and then across a small grid.
 
 - Thick / uneven samples; capturing the sharpest plane; later extended-depth-of-field.
 
-## Step 1 — Set the Z-range and step count
+## Step 1: Set the Z-range and step count
 
 - How to set the centre plane, the Z-range, and the number of steps.
 - Note the automatic stop at the upper/lower stage limits.
@@ -28,11 +28,11 @@ Z-stack parameter panel. Notion source:
 ("testing Z-Stack at one position with 20x and diffusor").
 :::
 
-## Step 2 — Acquire at a single position
+## Step 2: Acquire at a single position
 
 - Run; scroll through the resulting planes.
 
-## Step 3 — Acquire a Z-stack across a grid
+## Step 3: Acquire a Z-stack across a grid
 
 - Combine Z-stack with a small (e.g. 3x3) area scan.
 - Note file size growth and OME-TIFF output.

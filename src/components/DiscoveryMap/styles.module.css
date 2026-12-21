@@ -4,13 +4,12 @@
   aspect-ratio: 352 / 224;
   container-type: inline-size;
   border: 4px solid #22303f;
-  border-radius: 14px;
   overflow: hidden;
   background: #a9d15c;
 }
-.land { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; image-rendering: pixelated; }
+.land { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; object-fit: fill; image-rendering: pixelated; }
 
-.station { position: absolute; border-radius: 10px; color: #023773; text-decoration: none; }
+.station { position: absolute; color: #023773; text-decoration: none; }
 .station:hover, .station:focus-visible { z-index: 2; color: #023773; text-decoration: none; background: rgb(255 255 255 / 0.22); box-shadow: 0 0 0 0.35cqw rgb(255 255 255 / 0.9); outline: none; }
 
 /* the sign below a station */
@@ -26,7 +25,6 @@
   align-items: center;
   padding: 0.28em 0.6em 0.24em;
   border: 2px solid #22303f;
-  border-radius: 0.5em;
   background: #fff;
   font-size: clamp(9.5px, 1.75cqw, 17px);
   font-weight: 700;
@@ -61,7 +59,6 @@
   display: flow-root;
   padding: 0.75rem 1.1rem;
   border: 4px double #22303f;
-  border-radius: 12px;
   background: #fff;
   color: #1c2733;
 }

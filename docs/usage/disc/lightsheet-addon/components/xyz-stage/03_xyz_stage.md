@@ -56,6 +56,7 @@ This is the combination of the coreBOX, ElectroBOX and infinityBOX + xyz Stage w
 ![](./IMAGES/IMG_20250203_102212.jpg)
 
 **Mount the Sample Mount to the xyz stage:**
+
 ![](./IMAGES/IMG_20250203_100434.jpg)
 
 **Wire Up everything:**
@@ -64,7 +65,9 @@ This is the combination of the coreBOX, ElectroBOX and infinityBOX + xyz Stage w
 - add 12V
 - USB to your computer
 - LED goes to 12V (ensure correct polarity - GND: black, 12V: red), then the two controlling wires go to PWM1 and PWM2
+
 ![](./IMAGES/IMG_20250203_102216.jpg)
 
 **Double check the wiring:**
+
 ![](./IMAGES/IMG_20250203_112041.jpg)

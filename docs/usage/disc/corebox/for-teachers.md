@@ -80,7 +80,7 @@ what they have in common. None would exist without optics research.
 
 ## KMK competency mapping (short form)
 
-- **Erkenntnisgewinnung:** hypothesise => build => vary (distance, lens, light) =>   evaluate; the ray model as a worked example of modelling.
+- **Erkenntnisgewinnung:** hypothesise, build, vary (distance, lens, light) and evaluate; the ray model as a worked example of modelling.
 - **Fachwissen:** lens action, focal length, magnification (qualitative Sek I, quantitative Sek II), ray construction, instrument principles.
 - **Kommunikation:** sketching setups and ray paths, correct use of terms (Brennweite, Zwischenbild, Vergrößerung — see [glossary](./reference/glossary.md)), documenting with photos, team roles.
 - **Bewertung:** limits of instruments (field of view vs. magnification, [empty magnification](./explanation/how-a-microscope-works.md#numerical-aperture-the-real-limit)),
@@ -90,7 +90,7 @@ what they have in common. None would exist without optics research.
 
 **Roles that work** (rotate them): one student directs the build from the instructions, one builds, one documents observations.
 
-**Methods mix:** short demonstration impulses => group experiments => sketch/model phase => (digital) documentation => reflection. Compatible with 5E (Engage/Explore/Explain/Elaborate/Evaluate).
+**Methods mix:** short demonstration impulses, then group experiments, a sketch and model phase, (digital) documentation and reflection. Compatible with 5E (Engage/Explore/Explain/Elaborate/Evaluate).
 
 ### Preparation checklist (per box)
 

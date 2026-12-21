@@ -2,7 +2,11 @@
 
 This section contains experimental features and development tools for ImSwitch. These features are under active development and may be unstable.
 
-> **⚠️ Warning**: The content in this section is experimental and may not work reliably in production environments.
+:::warning Experimental
+
+The content in this section is experimental and may not work reliably in production environments.
+
+:::
 
 ## Available Experimental Features
 

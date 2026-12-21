@@ -15,14 +15,9 @@ description: Was man mit Mikroskopen sieht, wer sie braucht und wie klein eine Z
 
 *Zellen unter FRAME, dem Forschungsmikroskop von openUC2. Die feinen Linien sind Fasern im Inneren der Zellen. Sie sind mit einem leuchtenden Farbstoff markiert, die Farben kommen vom Computer.*
 
-**Aus solchen Zellen bestehst du.** Es sind etwa 30 Billionen. Ohne Mikroskop wüssten wir nicht einmal, dass es sie gibt.
+Aus solchen Zellen bestehst du, aus etwa 30 Billionen davon. Ohne Mikroskop wüssten wir nicht einmal, dass es sie gibt.
 
-## Wer braucht das?
-
-- **Ärztinnen und Ärzte** finden mit dem Mikroskop Krebszellen, Bakterien und Parasiten.
-- **Forschende** schauen zu, was ein neues Medikament mit einer Zelle macht.
-- **Umweltlabore** suchen im Wasser nach winzigen Algen und nach Mikroplastik.
-- **Chipfabriken** prüfen damit die Schaltungen, die in deinem Handy stecken.
+Ärztinnen und Ärzte finden mit dem Mikroskop Krebszellen, Bakterien und Parasiten. Forschende schauen zu, was ein neues Medikament mit einer Zelle macht. Umweltlabore suchen im Wasser nach winzigen Algen und nach Mikroplastik. Und auch die Schaltungen in deinem Handy wurden in der Fabrik unter einem Mikroskop geprüft.
 
 ## Wie klein ist klein?
 
@@ -33,7 +28,7 @@ description: Was man mit Mikroskopen sieht, wer sie braucht und wie klein eine Z
 | Ein Bakterium | 0,001 mm | ein gutes Labormikroskop |
 | Ein Virus | 0,0001 mm | nur noch Spezialgeräte |
 
-Im Jahr 1873 hat Ernst Abbe in Jena gezeigt: Mit Licht ist bei etwa 0,0002 mm Schluss. Das galt über hundert Jahre lang. 2014 gab es den Nobelpreis für Mikroskope, die diese Grenze überlisten. Einer der drei Preisträger forscht in Göttingen: Stefan Hell.
+Im Jahr 1873 hat Ernst Abbe in Jena gezeigt, dass Licht eine Grenze hat: Kleineres als etwa 0,0002 mm kann man damit nicht sehen. Das galt über hundert Jahre lang. 2014 gab es den Nobelpreis für Mikroskope, die diese Grenze überlisten. Einer der drei Preisträger, Stefan Hell, forscht in Göttingen.
 
 ## Und was hat das mit dir zu tun?
 
@@ -49,7 +44,7 @@ Im Jahr 1873 hat Ernst Abbe in Jena gezeigt: Mit Licht ist bei etwa 0,0002 mm Sc
 
 Beide Mikroskope arbeiten mit demselben Trick: Eine Linse macht ein vergrößertes Bild, und eine zweite macht es noch größer. Den Trick baust du jetzt selbst.
 
-**Weiter:** [So funktionieren die Würfel](./0-wuerfel.md)
+Schau dir vorher noch an, [wie die Würfel funktionieren](./0-wuerfel.md).
 
 <details>
 <summary>Quellen</summary>

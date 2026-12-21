@@ -26,21 +26,27 @@ Feel free to copy the template design we created for you: [Tinkercad UC2 Insert 
 ### Steps to get your tinkercad design ready for 3D printing:
 
 Go to Tinkercad.com and login or register for a free account.
+
 ![](./images/tinkercad/tinkercad_6.png)
 
 As a student of teacher you have access to this for free:
+
 ![](./images/tinkercad/tinkercad_5.png)
 
 You can also use your google account to login:
+
 ![](./images/tinkercad/tinkercad_4.png)
 
 Once you're logged in, you can start with a new design or copy our template by clicking on the link above.
+
 ![](./images/tinkercad/tinkercad_3.png)
 
 Here, we have imported the STL file from below which you can now freely modify or derive it from our template.
+
 ![](./images/tinkercad/tinkercad_2.png)
 
 You can download the file as an STL and print it. 
+
 ![](./images/tinkercad/tinkercad_1.png)
 
 
@@ -48,7 +54,7 @@ The link to this file can be found here:
 [www.tinkercad.com/things/j9oYjW6ftqo-openuc2-insert-template](https://www.tinkercad.com/things/j9oYjW6ftqo-openuc2-insert-template)
 
 
-## Design your own insert in Fusion 360 
+## Design your own insert in Fusion 360
 
 We provide an example Fusion360 file for a lens insert that you can modify to create your own insert design. Since we exported it from Autodesk Inventor, the ability to alter the design is lost unfortunately. It is very similar to a STP file in that sense. 
 You can find the file here: [https://a360.co/3ZvHHal](https://a360.co/3ZvHHal)
@@ -125,7 +131,7 @@ We are currently developing a **CadQuery tool** that will allow you to take any 
 **Need help with your design?**
 If you need support integrating a specific sensor or optical component into the v4 system, reach out to us at `support@openuc2.com`. We are eager to help you get your project off the ground!
 
-### Online Lens Insert Maker 
+### Online Lens Insert Maker
 
 We are also working on an online tool that will allow you to create custom lens inserts by simply inputting your lens parameters (focal length, diameter, thickness). The tool will then generate a ready-to-print STL file for you to use with the v4 cube. Stay tuned for updates on this! You can find the current version of the tool here: [https://youseetoo.github.io/openuc2-lens-designer](https://youseetoo.github.io/openuc2-lens-designer)
 

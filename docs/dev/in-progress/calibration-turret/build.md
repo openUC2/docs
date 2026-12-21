@@ -23,7 +23,7 @@ We have not tested these steps yet: they come from the CAD model. If something d
 
 ## Before you print
 
-:::caution Three holes are too shallow
+:::warning Three holes are too shallow
 In the newest files (12 November), the three holes for the lid's thread inserts are only 2.8 mm deep. The inserts are 4 mm
 long, so they do not fit.
 

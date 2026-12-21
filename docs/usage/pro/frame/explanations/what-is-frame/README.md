@@ -8,7 +8,6 @@ sidebar_position: 10
 The FRAME (Fast Rigid Automated Microscope Engine) is an inverted, motorised microscope built from the openUC2 cube system. The optics stay fixed; the sample moves.
 
 ![FRAME ID10–ID20](../../reference/hardware-id10-id20/IMAGES/frame-overview-labelled.png)
-
 *For people deciding whether a FRAME fits their work.*
 
 ## The core idea: fixed optics, moving sample

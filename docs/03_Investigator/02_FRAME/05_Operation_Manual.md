@@ -11,9 +11,11 @@
    - [ ] Verify environmental conditions are within specifications
 
 2. **Power-On Sequence**:
-   ```
-   ⚠️ CAUTION: Always follow proper startup sequence to avoid damage.
-   ```
+   :::warning Caution
+
+   Always follow proper startup sequence to avoid damage.
+
+   :::
    - Connect 12V power supply
    - Wait for system self-test to complete (LED indicators and homing on startup)
 
@@ -61,15 +63,19 @@ The FRAME system is fully motorized and operated through software interfaces. Al
 - PS4 Controller - not connected
 
 ![WhatsApp Bild 2025-08-14 um 11 05 17_498f94de](https://github.com/user-attachments/assets/a0b7e141-a334-4607-95d2-2729d8efb479)
+
 PS4-Controller 
 
 ![WhatsApp Bild 2025-08-14 um 11 05 17_d300ffc5](https://github.com/user-attachments/assets/069ecc4b-a7b7-4256-9b9e-94d18f680e71)
+
 Light Bar (PS4 turned off)
 
 ![WhatsApp Bild 2025-08-14 um 14 08 59_3c7d1f66](https://github.com/user-attachments/assets/003850d0-cb88-4d72-8557-a0642de52a87)
+
 Light Bar PS4 Connected (red)
 
 ![WhatsApp Bild 2025-08-14 um 14 04 31_b3826f29](https://github.com/user-attachments/assets/15081a01-7b6e-4a5b-b9b1-5adbf17462ed)
+
 Light Bar PS4 charging and NOT connected (yellow)
 
 - Press Home button for a couple of seconds (triangular button between joysticks), light bar shortly blinks and then shows steady light = succesful connection
@@ -78,7 +84,7 @@ Test X/Y/Z movement and lamp on/off according to
 
 (X/Y and Z Joystick testet, A not implemented, Lamp on/off tested, Z buttons not tested (needs imaging))  
 
-Turning off PS4 => press home button for roughly 30s 
+To turn off the PS4 controller, press the home button for roughly 30 s. 
 If PS4 cannot connect light bar blinks for around 15s,then turns off
 If connection gets lost, light bar tunrs off after around 5s.
 
@@ -127,17 +133,21 @@ All illumination settings are accessible through the main GUI illumination contr
  
 
 2. **LED Matrix Illumination Setup**:
-   ```
-   📝 NOTE: Köhler illumination provides optimal image quality.
-   ```
+   :::note
+
+   Köhler illumination provides optimal image quality.
+
+   :::
 
 **LED Matrix Operation**: The LEDs arranged concentrically around the high-power LED enable various contrast mechanisms including darkfield, quantitative phase contrast, and Fourier ptychography. These can also be used for annular intensity diffraction tomography.
 
-   ```
-   ⚠️ CAUTION: Running all LEDs in bright mode consumes ~20W and generates significant heat.
+   :::warning Caution
+
+   Running all LEDs in bright mode consumes ~20W and generates significant heat.
    The LED array will automatically shut off if temperature exceeds 100°C.
    Do not operate all LEDs simultaneously for extended periods.
-   ```
+
+   :::
 
 Different illumination patterns can be selected from the LED Matrix menu in the UI:
 
@@ -198,9 +208,11 @@ The FRAME microscope employs a unique modular cube drawer system that forms the 
 Before installing any cube modules:
 
 1. **Visual Inspection**:
-   ```
-   ⚠️ CAUTION: Handle cube modules carefully to avoid damage to optical surfaces.
-   ```
+   :::warning Caution
+
+   Handle cube modules carefully to avoid damage to optical surfaces.
+
+   :::
    - Check cube holders for damage or debris
    - Verify drawer rails are clean and smooth
    - Inspect optical surfaces for cleanliness
@@ -243,7 +255,7 @@ Before installing any cube modules:
 - **Position 3**: Objective cube
 - **Position 4**: Camera/detector cube
 
-##### Fluorescence Configuration  
+##### Fluorescence Configuration
 - **Position 1**: Excitation filter cube
 - **Position 2**: Dichroic mirror cube
 - **Position 3**: Emission filter cube
@@ -285,7 +297,7 @@ Before installing any cube modules:
 3. Inspect for physical damage to rails or cube interfaces
 4. Apply specified lubricant if recommended in maintenance manual
 
-#### Optical Misalignment After Cube Installation  
+#### Optical Misalignment After Cube Installation
 **Symptoms**: Reduced image quality, vignetting, or focus issues
 
 **Possible Causes**:
@@ -312,11 +324,13 @@ Before installing any cube modules:
 2. Inspect locking interface for damage  
 3. Contact technical support if mechanism repair is required (see our forum) 
 
-### Safety Considerations for working on Inner Cube System 
+### Safety Considerations for working on Inner Cube System
 
-```
-⚠️ WARNING: Always power down system before cube manipulation
-```
+:::danger Warning
+
+Always power down system before cube manipulation
+
+:::
 
 1. **Electrical Safety**:
    - Ensure system is completely powered off
@@ -379,9 +393,11 @@ The experiment controller has a built-in sample overview map where you can selec
 
 #### PS4 Controller Operation
 
-```
-📝 NOTE: The FRAME system supports wireless PS4 controller for intuitive operation.
-```
+:::note
+
+The FRAME system supports wireless PS4 controller for intuitive operation.
+
+:::
 
 ![](./IMAGES/05/FRAME_Manual_20.jpeg)
 *PS4 controller for wireless operation. Press the connect button (middle button) and wait for the controller to connect to the microscope (will flash a few times and then glow continuously). For detailed function explanations, see: https://docs.openuc2.com/docs/Electronics/PS4-Controller/PS4-Controller/*
@@ -411,10 +427,12 @@ You can access the functions of the microscope using the serial interface. This 
 
 This interface is ideal for complex experiments where hardware, software, and image acquisition must work together.
 
-```
-📝 NOTE: The FRAME system includes a web-based interface for remote operation.
+:::note
+
+The FRAME system includes a web-based interface for remote operation.
 For more information: https://docs.openuc2.com/docs/ImSwitch/Quickstart
-```
+
+:::
 
 1. **Access Setup**:
    - Connect to system via browser: `http://[IP_ADDRESS]:8001`
@@ -566,9 +584,11 @@ For more information: https://docs.openuc2.com/docs/ImSwitch/Quickstart
 #### Fluorescence Microscopy
 
 1. **Safety Considerations**:
-   ```
-   ☀️ WARNING: UV radiation hazard. Use appropriate eye protection. in case of lasers ensure you follow laser safety guidelines
-   ```
+   :::danger UV radiation
+
+   Use appropriate eye protection. In case of lasers ensure you follow laser safety guidelines
+
+   :::
    - follow Laser safety steps
    - Minimize any radiation that could harm you
    - Ensure proper ventilation

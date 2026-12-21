@@ -49,7 +49,6 @@ In this workshop, we will construct an inline holographic microscope using the U
 ### Diagram
 
 ![](./IMAGES/UC2Holo.png)
-
 *Schematic diagram showing the inline holographic microscope layout with LED source, pinhole, sample, and detector*
 
 ### Theory of Operation
@@ -117,13 +116,15 @@ Inline holography has found applications in:
 
 ### SAFETY INSTRUCTIONS
 
-**⚠️ GENERAL SAFETY WARNINGS:**
+:::note Before you start
 
-1. **Handle optical components carefully** to avoid scratches and contamination
-2. **Work in controlled lighting conditions** to minimize background interference
-3. **Use proper sample handling techniques** to prevent contamination
-4. **Ensure stable mounting** to prevent component movement during measurements
-5. **Keep work area clean and organized** to avoid losing small components
+1. Handle optical components carefully to avoid scratches and contamination
+2. Work in controlled lighting conditions to minimize background interference
+3. Use proper sample handling techniques to prevent contamination
+4. Ensure stable mounting to prevent component movement during measurements
+5. Keep work area clean and organized to avoid losing small components
+
+:::
 
 ### 1.1: Prepare the Illumination Source
 
@@ -632,6 +633,7 @@ plt.imshow(np.abs(holo))
 In [this video](https://youtu.be/2P4FSSlXXQA) you will learn how to setup a UC2 system and also how to build the holographic Microscope
 
 ![](./IMAGES/YoutubeHolo.png)
+
 https://youtu.be/2P4FSSlXXQA
 
 
@@ -678,6 +680,7 @@ Here you will finde a guide how to setup the ImSwitch Software:
 This video will show you how to reconstruct holographic data using UC2 and ImSwitch.
 
 ![](./IMAGES/YoutubeHoloRecon.png)
+
 https://youtu.be/CWXx0Dw-Jro
 
 *Things to explore:*

@@ -25,7 +25,7 @@ and view the tiles stitched into one large overview image.
 - Objective chosen (4x is the easiest first scan — large field, forgiving focus).
 - Illumination set.
 
-## Step 1 — Define the scan region
+## Step 1: Define the scan region
 
 - How to set the scan area (corners / centre + size / well selection).
 - How to set tile overlap.
@@ -35,11 +35,11 @@ Screenshot of the scan/region setup panel. Notion source:
 `FRAME_DOKU_FROM_NOTION/FAT FRAME #0007 Korea - Part 5` ("First Stitching Test").
 :::
 
-## Step 2 — Choose single-Z (fixed focus) for now
+## Step 2: Choose single-Z (fixed focus) for now
 
 - Explain single-Z vs. autofocus vs. focus map (forward-reference the other tutorials).
 
-## Step 3 — Run the scan
+## Step 3: Run the scan
 
 - Start the scan; what the progress display shows; roughly how long 4x takes.
 
@@ -48,7 +48,7 @@ Scan-in-progress + resulting stitched overview. Notion source:
 `FAT FRAME #0007 Korea - Part 6` ("Stitching Tests 1-5") and `Part 7`/`Part 8`.
 :::
 
-## Step 4 — View and save the stitched result
+## Step 4: View and save the stitched result
 
 - Where the stitched image appears; how to save/export it (OME-TIFF).
 

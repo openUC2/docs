@@ -6,8 +6,8 @@ description: Stripes, glare, dark corners, low contrast — every common bad ima
 
 # How to troubleshoot the smartphone microscope
 
-*Task-oriented. Match your bad image to the pictures below; each has a one-line
-cause and fix.*
+Match your bad image to the pictures below; each has a one-line
+cause and fix.
 
 This is what you're aiming for — a fully working setup and a clean image:
 
@@ -87,7 +87,7 @@ Work down this list in order:
 2. **Focus range:** turn the knob of the Z-stage through its whole travel slowly; the focal
    plane of the 4× objective is thin.
 3. **Phone bumps into the torch tower?** Leave one cube of free space between the two mirrors:
-   [see the tutorial](../tutorials/your-first-microscope.md#step-6--add-the-smartphone).
+   [see the tutorial](../tutorials/your-first-microscope.md#step-6-add-the-smartphone).
 4. **Everything on one axis?** Objective, mirrors, eyepiece, camera — one tilted
    insert breaks the chain: [Open and reconfigure a cube](./open-and-reconfigure-a-cube.md).
 5. **Phone HDR/auto-enhance off** for scientific images — it invents detail.

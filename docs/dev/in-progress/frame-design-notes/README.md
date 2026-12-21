@@ -7,7 +7,7 @@ draft: true
 
 # FRAME design notes, October 2026 (draft)
 
-:::caution Not for publication yet
+:::warning Not for publication yet
 These pages are working notes. Every page is marked `draft: true`, so a production build of the docs leaves them out;
 they only show up with the local development server (`npm start`). Part numbers are provisional, nothing here is a
 build instruction, and several designs have not been printed or tested.

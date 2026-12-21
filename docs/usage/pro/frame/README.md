@@ -1,41 +1,21 @@
 # FRAME
 
-Welcome to the documentation for the openUC2 **FRAME** — a fast, automated microscope
-with fixed optics and a moving sample, built on open hardware, firmware, and software.
+The FRAME is a fast, automated microscope. The optics stay fixed and the sample moves, so everything that is aligned to the objective stays aligned. Hardware, firmware and software are open.
 
-:::note Draft — audience router
-TODO: turn this into three visual cards. For now, pick your path:
+![FRAME with its parts named](./reference/hardware-id10-id20/IMAGES/frame-overview-labelled.png)
 
-- **I'm setting one up** → [Day-1 tutorials](./tutorials/day-1/README.md)
-- **I operate one (routine imaging)** → [Day-2 tutorials](./tutorials/day-2/README.md)
-- **I'm building on it (hardware / apps / software)** → [Developers](./developers/README.md)
-- **I'm deciding whether FRAME fits me** → [Explanations](./explanations/README.md)
-:::
+## You are setting one up
 
-Our documentation is organized into:
+The [day-1 tutorials](./tutorials/day-1/README.md) take you from the closed box to the first image: unpacking, removing the transport lock, connecting and starting.
 
-- [Hands-on tutorials](./tutorials/README.md) to help you learn how to use the FRAME in an effective way.
+## You work with it
 
-  :::tip
+The [day-2 tutorials](./tutorials/day-2/README.md) show the daily work, from bright field to fluorescence and scanning a whole slide. Once you know your way around, the [how-to guides](./guides/README.md) help with single tasks, and the [reference](./reference/README.md) has the specifications, the dimensions and the settings. Optional modules are described under [Add-ons](./addons/README.md).
 
-  If this is your first time setting up a FRAME, please continue to our [day-1 tutorial](./tutorials/day-1/README.md), where you will learn how to deploy and use your FRAME.
+## You are building on it
 
-  :::
+The [developer pages](./developers/README.md) cover hardware add-ons, the connection to your own software over the REST API or Python, and extensions for ImSwitch.
 
-- [How-to guides](./guides/README.md) to help you accomplish practical goals with the FRAME, after you've finished our tutorials.
+## You are deciding whether it fits
 
-- [Reference guides](./reference/README.md) which you can consult for technical descriptions about our products & projects and how to use them
-
-- [In-depth explanations](./explanations/README.md) to help you understand the FRAME's design, from the perspective of a user or operator of a FRAME machine.
-
-  :::tip
-
-  If you don't have a FRAME yet and you're not sure whether a FRAME is the right solution for you, please continue to our [explanations](./explanations/README.md) of the FRAME's design and what problems it solves.
-
-  :::
-
-- [Developer documentation](./developers/README.md) for building on the FRAME: hardware
-  add-ons, application/workflow integration (REST API, Python), and extending the
-  ImSwitch control software.
-
-- [Add-ons](./addons/README.md): optional hardware modules for the FRAME.
+[What is the FRAME?](./explanations/what-is-frame/README.md) explains the idea behind it, who it is made for and where its limits are. The other [explanations](./explanations/README.md) go deeper into scanning, focusing and illumination.

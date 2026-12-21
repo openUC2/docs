@@ -41,7 +41,6 @@ The QBox is a collaboration between openUC2 and OQ3
 </div>
 
 ![](./IMAGES/MachZhender.png)
-
 *Black and white box diagram showing the Mach-Zehnder Interferometer layout*
 
 ### Theory of Operation
@@ -51,7 +50,6 @@ The Mach-Zehnder Interferometer splits coherent light into two separate paths (r
 Unlike the Michelson Interferometer, the Mach-Zehnder design provides separate, independent paths for reference and sample beams, offering greater flexibility for sample insertion and manipulation. This configuration is particularly advantageous for transmission microscopy and quantitative phase imaging applications.
 
 ![](./IMAGES/OffAxisHolo.png)
-
 *exemplary Setup for microscopicimaging showing off-axis holography configuration*
 
 ### Theoretical Background
@@ -124,13 +122,11 @@ Mach-Zehnder Interferometry has found extensive applications in:
 ## Tutorial: Mach-Zehnder Interferometer
 This guide will walk you through the assembly step by step. You can follow the process according to the functional modules or refer to the diagram above for orientation.
 
-**⚠️ ATTENTION!**
+:::danger Laser
 
-NEVER LOOK DIRECTLY INTO THE LASER! EYE WILL BE DAMAGED DIRECTLY
+Never look directly into the laser, it damages the eye at once. Never switch it on without a reason. The beam always has to point away from you.
 
-NEVER SWITCH ON THE LASER WITHOUT INTENDED USE
-
-BEAM HAS TO GO AWAY FROM ONESELF - ALWAYS!
+:::
 
 
  ###  Assemble the Optical Components
@@ -194,13 +190,15 @@ Make small adjustments to the reference mirror and observe how the fringe patter
 
 ### Laser Safety Protocol
 
-**⚠️ CRITICAL SAFETY WARNINGS:**
+:::danger Laser
 
-1. **NEVER look directly into the laser beam or its reflections**
-2. **Always wear appropriate laser safety goggles (OD 4+ for 532 nm)**
-3. **Ensure all laser beams are properly terminated or contained**
-4. **Post warning signs in the experimental area**
-5. **Maintain minimum necessary laser power for observations**
+1. NEVER look directly into the laser beam or its reflections
+2. Always wear appropriate laser safety goggles (OD 4+ for 532 nm)
+3. Ensure all laser beams are properly terminated or contained
+4. Post warning signs in the experimental area
+5. Maintain minimum necessary laser power for observations
+
+:::
 
 ### Experimental Safety Considerations
 

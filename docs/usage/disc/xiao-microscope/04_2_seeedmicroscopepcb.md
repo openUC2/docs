@@ -6,7 +6,7 @@ This PCB connects a Seeed Studio Xiao ESP32S3 module to the openUC2 modular cube
 
 ![](./IMAGES/xiao-insert-with-illumination/capture-2024-10-16T18_45_33.539Z.png)
 
-### **Components:**
+### Components:
 
 1. **Microcontroller:**
    - **Seeed Studio Xiao ESP32S3**: A small ESP32-based microcontroller module, mounted via header sockets. The microcontroller is responsible for handling the firmware (UC2-ESP) and communicating with the peripherals.
@@ -38,7 +38,7 @@ This PCB connects a Seeed Studio Xiao ESP32S3 module to the openUC2 modular cube
    - **I2C headers (J701, J702)** provide connections for the UC2 bus system, enabling the integration of additional peripherals (such as sensors or other cubes).
    - **I2C pull-up resistors (2.2kΩ)** are included onboard, with optional solder jumpers for enabling or disabling these pull-ups.
 
-### **Key Connections:**
+### Key Connections:
 
 1. **Microcontroller:**
    - D2 / D3: motor driver 1, IN1 / IN2.
@@ -53,14 +53,14 @@ This PCB connects a Seeed Studio Xiao ESP32S3 module to the openUC2 modular cube
    - **Motor drivers** controlled via IN1 and IN2 lines from the Xiao, providing forward/reverse motor control.
    - **Servo connectors** provide power and PWM signals to connected servos.
 
-### **Power Management:**
+### Power Management:
    - **5V input** powers the Xiao and is distributed to the other components, with onboard voltage regulation.
    - Capacitance to handle high inrush current (max. 470uF).
 
-### **Firmware Integration:**
+### Firmware Integration:
    - The board runs its own firmware with a Wi-Fi web interface and a UC2-ESP compatible JSON serial interface. See [Tutorial for the new firmware](#tutorial-for-the-new-firmware).
 
-### **Usage Notes:**
+### Usage Notes:
    - Ensure all components are connected before powering the system via USB.
    - The onboard Neopixel can be extended by attaching an external strip to the **Neopixel Extend** port.
    - For higher power requirements, ensure adequate power supply via the USB connection.

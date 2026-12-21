@@ -16,7 +16,7 @@ const CORE_TOPICS = {
   microscope: ['course/microscope', 'Experiment 4 · Turn your telescope around', 'kurs/mikroskop', 'Versuch 4 · Dreh dein Teleskop um'],
   objective: ['course/microscope#even-stronger-with-a-real-objective', 'Experiment 4 · With a real objective', 'kurs/mikroskop#noch-stärker-mit-einem-echten-objektiv', 'Versuch 4 · Mit einem echten Objektiv'],
   phone: ['course/phone-microscope', 'Experiment 5 · The phone microscope', 'kurs/handy-mikroskop', 'Versuch 5 · Das Handy-Mikroskop'],
-  help: ['course/phone-microscope#it-doesnt-work', 'Experiment 5 · It doesn’t work?', 'kurs/handy-mikroskop#es-klappt-nicht', 'Versuch 5 · Es klappt nicht?'],
+  help: ['course/phone-microscope#if-it-doesnt-work', 'Experiment 5 · If it doesn’t work', 'kurs/handy-mikroskop#wenn-es-nicht-klappt', 'Versuch 5 · Wenn es nicht klappt'],
   challenge: ['course/challenge', 'Experiment 6 · The challenge', 'kurs/challenge', 'Versuch 6 · Die Challenge'],
   theory: ['course/what-is-behind-it', 'What is behind it?', 'kurs/was-steckt-dahinter', 'Was steckt dahinter?'],
 };
@@ -73,13 +73,13 @@ export default function NewerPage({source}) {
   const [en, enTitle, de, deTitle] = CORE_TOPICS[topic];
   if (/\/minibox\/de\//.test(file)) {
     return (
-      <Admonition type="caution" title="Hier geht es zur neuen Anleitung">
+      <Admonition type="info" title="Hier geht es zur neuen Anleitung">
         <p>Diese Seite ist alt und wird nicht mehr gepflegt. Im neuen Kurs gibt es zu jedem Schritt ein Bild: <Link to={CORE + de}><b>{deTitle}</b></Link>. In English: <Link to={CORE + en}>{enTitle}</Link>.</p>
       </Admonition>
     );
   }
   return (
-    <Admonition type="caution" title="There is a newer version">
+    <Admonition type="info" title="There is a newer version">
       <p>This is an older page. Better go to the new course, it has a clear picture for every step: <Link to={CORE + en}><b>{enTitle}</b></Link>. Auf Deutsch: <Link to={CORE + de}>{deTitle}</Link>.</p>
     </Admonition>
   );

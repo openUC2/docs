@@ -1,3 +1,7 @@
+---
+title: "Shop text: CoreBox"
+---
+
 openUC2 GmbH
 Search...
 All Products

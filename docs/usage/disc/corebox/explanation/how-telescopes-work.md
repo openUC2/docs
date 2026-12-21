@@ -6,8 +6,7 @@ description: Galilean vs. Kepler — how two lenses make distant things look clo
 
 # How telescopes work
 
-*Understanding-oriented. Read after (or instead of) building —
-[the tutorial](../tutorials/build-a-telescope.md) is the hands-on version.*
+You can read this page after building, or instead of it. [The tutorial](../tutorials/build-a-telescope.md) is the hands-on version.
 
 A telescope does something odd if you think about it: the Moon is no brighter and no
 closer after you build one. What a telescope really enlarges is the **angle** under
@@ -89,4 +88,4 @@ solve the same problem compactly with prisms.
 
 ---
 
-**Next:** [How a microscope works →](./how-a-microscope-works.md)
+**Next:** [How a microscope works](./how-a-microscope-works.md)

@@ -16,12 +16,15 @@ However, installing python and starting a script sometimes is a bit cumbersome. 
 Visit the page https://youseetoo.github.io/indexWebSerialTest.html
 
 Connect to the board by hitting the *connect* button
+
 ![](./IMAGES/webserial_3.png)
 
 Choose the device that represents your ESP32
+
 ![](./IMAGES/webserial_2.png)
 
 Control Motors by hitting the button, observe the serial output or send commands on your own by entering it in the bar in the lower end
+
 ![](./IMAGES/webserial_1.png)
 
 ## Cheat-sheet for the different control commands

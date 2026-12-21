@@ -6,8 +6,8 @@ description: When scanned images look elongated along one axis - measure the sca
 
 # How to fix a stretched (elongated) image
 
-*Task-oriented. Use this when round objects come out as ellipses, or when a rectangular scan
-range is needed to get an undistorted image.*
+Use this when round objects come out as ellipses, or when a rectangular scan
+range is needed to get an undistorted image.
 
 ## First: it is not the optics
 
@@ -87,7 +87,7 @@ or set over the API (`setGalvoAxisScale`).
 The scale makes the image square, but it does not fix the cause. A factor far from 1, or
 one that changes from day to day, still points to the hardware checks above.
 
-:::note ✏️ TODO - Benedict
+:::note To do (Benedict)
 Add the measured angle per volt of the galvo drivers we ship (degrees per DAC count at the
 default gain), so that users can compare their calibration with a reference value.
 :::

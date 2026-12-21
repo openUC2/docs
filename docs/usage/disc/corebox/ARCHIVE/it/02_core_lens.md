@@ -221,6 +221,7 @@ Fai scorrere la lente avanti e indietro nel cubo e vedi quando l'immagine è a f
 ### Dov'è l'immagine?
 Quando un oggetto viene immaginato attraverso una lente convergente, la posizione e la dimensione dell'immagine dipendono dalla distanza (g) dell'oggetto dalla lente e dalla sua lunghezza focale (f).
 L'equazione della lente descrive la relazione tra distanza dell'immagine (b) e distanza dell'oggetto (g):
+
 ![](../../IMAGES/MINIBOX/UC2_minibox_10.png)
 
 ### Quanto è grande l'immagine?

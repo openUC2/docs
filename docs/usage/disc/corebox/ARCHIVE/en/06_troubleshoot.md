@@ -20,10 +20,12 @@ Overall, with the updated components, the setup should look like something like 
 
 ![](../../IMAGES/flashlightmodes.png)
 ![](../../IMAGES/SmartphoneMicroscopeTroubleshoot_9.jpeg)
+
 - the flashlight has a funky feature to do morse code, this is not helpful, press the button a couple of times to see the brightes light of all different modes
 - The stripes you see is the beating of the pwm controlled intensity and the rolling shutter of the camera
 
 ## Flashlight too much focussed
+
 ![](../../IMAGES/SmartphoneMicroscopeTroubleshoot_8.jpeg)
 
 - The front lens of the flashlight can be focussed - move it to see a more-less homogeneous illuminated sample - this is koehler condition when the led is in focus of the condenser that you move
@@ -31,6 +33,7 @@ Overall, with the updated components, the setup should look like something like 
 ## Flashlight too bright
 
 ![](../../IMAGES/SmartphoneMicroscopeTroubleshoot_7.jpeg)
+
 - use a diffuser or older batteries
 
 ## Distance between Smartphone and Eyepiece too large

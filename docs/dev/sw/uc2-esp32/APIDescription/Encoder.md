@@ -12,6 +12,7 @@ Please file an issue in the https://github.com/youseetoo/uc2-esp32/issues reposi
 This tutorial will guide you through integrating and utilizing the AS5311 linear encoder within the UC2-ESP firmware, focusing on implementing closed-loop feedback control for precise motor positioning. The AS5311 is a high-resolution magnetic linear encoder designed for accurately measuring linear displacement. Our application within the UC2-ESP system demonstrates its use in a feedback loop with an integrated PID controller, enhancing the precision and reliability of stepper motor-driven mechanisms.
 
 Feedback-loop in action:
+
 ![](./IMAGES/Encoder/AS5311_4.gif)
 
 
@@ -30,9 +31,11 @@ Feedback-loop in action:
 ### Electronic interface
 
 How to wire the UC2 AS5311 board to the UC2_V3 board?
+
 ![](./IMAGES/Encoder/encoderinterface.png)
 
 [Here](./IMAGES/Encoder/UC2_V3_schematics.pdf) are the ESP32 pins:
+
 ![](./IMAGES/Encoder/image.png)
 
 ### Understanding the AS5311 Encoder

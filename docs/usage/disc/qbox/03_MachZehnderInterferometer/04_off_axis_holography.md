@@ -136,13 +136,11 @@ Mach-Zehnder Interferometry has found extensive applications in:
 
 This guide will walk you through the assembly step by step. You can follow the process according to the functional modules or refer to the diagram above for orientation.
 
-**⚠️ ATTENTION!**
+:::danger Laser
 
-NEVER LOOK DIRECTLY INTO THE LASER! EYE WILL BE DAMAGED DIRECTLY
+Never look directly into the laser, it damages the eye at once. Never switch it on without a reason. The beam always has to point away from you.
 
-NEVER SWITCH ON THE LASER WITHOUT INTENDED USE
-
-BEAM HAS TO GO AWAY FROM ONESELF - ALWAYS!
+:::
 
 ### 1.1: Build the Base Plate Configuration
 
@@ -254,7 +252,6 @@ Prepare transparent samples with known properties:
 Place samples in the sample arm and record the resulting fringe patterns. Compare with reference measurements without the sample.
 
 ![](./IMAGES/image133.png)
-
 *Setup modifications showing the linear stage for precise sample positioning*
 
 ### 2.3: Data Processing
@@ -262,7 +259,6 @@ Place samples in the sample arm and record the resulting fringe patterns. Compar
 Process the data using phase unwrapping algorithms. Using Lei's code or similar algorithms, the need for a linear stage for the sample has been identified. Adjusting the objective and tube lens enhances the interference, making it crucial to use the ImSwitch interface to see the FFT in real time and optimize.
 
 ![](./IMAGES/image99.png)
-
 *Data processing and phase unwrapping interface*
 
 ## Experiment 3: Dynamic Measurements
@@ -279,7 +275,6 @@ Set up continuous recording to observe dynamic processes in samples:
 The final goal is to move the position of the first order interference to use Lei's algorithm (or some Phase unwrapping algorithm) to retrieve the phase. To achieve this, two images need to be acquired: a sample image and a background image (without a cover slide or a slide region with no specimen).
 
 ![](./IMAGES/image72.png)
-
 *Result of Phase Unwrapping showing quantitative phase map*
 
 ### 2.3: Quantitative Analysis
@@ -295,13 +290,15 @@ Convert phase measurements to physical quantities:
 
 ### Laser Safety Protocol
 
-**⚠️ CRITICAL SAFETY WARNINGS:**
+:::danger Laser
 
-1. **NEVER look directly into the laser beam or its reflections**
-2. **Always wear appropriate laser safety goggles (OD 4+ for 532 nm)**
-3. **Ensure all laser beams are properly terminated or contained**
-4. **Post warning signs in the experimental area**
-5. **Maintain minimum necessary laser power for observations**
+1. NEVER look directly into the laser beam or its reflections
+2. Always wear appropriate laser safety goggles (OD 4+ for 532 nm)
+3. Ensure all laser beams are properly terminated or contained
+4. Post warning signs in the experimental area
+5. Maintain minimum necessary laser power for observations
+
+:::
 
 ### Experimental Safety Considerations
 

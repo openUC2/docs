@@ -9,12 +9,13 @@ description: Zeiss baut, Abbe rechnet, Schott macht das Glas, Haeckel schaut hin
 
 Vor 150 Jahren waren gute Mikroskope Glückssache. In Jena haben drei Leute das geändert, und ein vierter hat der Welt gezeigt, was man damit sieht. Keiner von ihnen hätte es allein geschafft.
 
-| | Wer | Was er beitrug |
-|---|---|---|
-| **Carl Zeiss** (1816–1888) | Mechaniker | **Er baut.** 1846 eröffnet er in Jena eine Werkstatt. Er will Mikroskope bauen, die jedes Mal gleich gut sind. |
-| **Ernst Abbe** (1840–1905) | Physiker | **Er rechnet.** Bisher hat man Linsen ausprobiert, bis es passte. Abbe findet die Formeln dahinter. 1873 zeigt er, wie klein man mit Licht höchstens sehen kann. |
-| **Otto Schott** (1851–1935) | Chemiker | **Er macht das Glas.** Abbes Formeln brauchen Glas, das es noch nicht gibt. 1884 gründet er mit Abbe und Zeiss in Jena ein Labor dafür. |
-| **Ernst Haeckel** (1834–1919) | Zoologe | **Er schaut hindurch.** Er untersucht Meerestiere und zeichnet, was er sieht. So sehen auch Menschen ohne Mikroskop, was darin steckt. |
+**Carl Zeiss** (1816–1888) war Mechaniker. 1846 eröffnete er in Jena eine Werkstatt. Er wollte Mikroskope bauen, die jedes Mal gleich gut sind, aber niemand wusste, wie das geht. Bis dahin probierte man Linsen aus, bis es passte.
+
+**Ernst Abbe** (1840–1905) war Physiker und fand die Formeln dahinter. Von da an konnte man ein Mikroskop berechnen, bevor man es baute. 1873 zeigte er, wie klein die kleinsten Dinge sind, die man mit Licht sehen kann.
+
+Abbes Formeln brauchten Glas, das es noch nicht gab. Hier kam der Chemiker **Otto Schott** (1851–1935) ins Spiel. 1884 gründete er mit Abbe und Zeiss in Jena ein Labor für neue Glassorten.
+
+**Ernst Haeckel** (1834–1919) war Zoologe. Er untersuchte Meerestiere unter dem Mikroskop und zeichnete, was er sah. So konnten auch Menschen ohne Mikroskop sehen, was darin steckt.
 
 <div className="gross">
 
@@ -26,14 +27,7 @@ Vor 150 Jahren waren gute Mikroskope Glückssache. In Jena haben drei Leute das 
 
 ## Und ihr?
 
-Verteilt die vier Rollen in eurem Team, wenn ihr das Handy-Mikroskop baut:
-
-- **Zeiss** baut.
-- **Abbe** liest die Anleitung und passt auf, dass die Abstände stimmen.
-- **Schott** kümmert sich um Linsen, Spiegel und Licht. Alles sauber? Alles richtig herum?
-- **Haeckel** schaut hindurch, fotografiert und zeigt es den anderen.
-
-Nach jedem Versuch tauscht ihr.
+Verteilt die vier Rollen in eurem Team, wenn ihr das Handy-Mikroskop baut. Zeiss baut. Abbe liest die Anleitung und passt auf, dass die Abstände stimmen. Schott kümmert sich um Linsen, Spiegel und Licht: Ist alles sauber und richtig herum? Haeckel schaut hindurch, fotografiert und zeigt es den anderen. Nach jedem Versuch tauscht ihr.
 
 ## Was man auch wissen sollte
 

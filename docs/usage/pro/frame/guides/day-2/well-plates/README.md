@@ -20,7 +20,7 @@ This guide sets up a multi-well plate, for example a 384-well plate, on the plat
 - A low-magnification objective (4x) is in the beam and the bottom of the wells is in focus, so that you see the edges of the wells.
 - The *Wellplate* app is open (*Multi-dimensional acquisition* in the app list), with the *Plate Map* tab on the left.
 
-:::caution The stage moves
+:::warning The stage moves
 *Go to* and a click on the map with the *Move* tool drive the stage straight to an absolute X/Y position; Z does not move. The move buttons in the position list do the same, one of them including Z. Watch the first moves on a real instrument. A target outside the stage's travel limits is refused with a message: the limit is the answer, do not switch it off.
 :::
 

@@ -20,10 +20,12 @@ Nel complesso, con i componenti aggiornati, la configurazione dovrebbe sembrare 
 
 ![](../../IMAGES/flashlightmodes.png)
 ![](../../IMAGES/SmartphoneMicroscopeTroubleshoot_9.jpeg)
+
 - la torcia ha una funzione strana per fare il codice morse, questo non è utile, premi il pulsante un paio di volte per vedere la luce più brillante di tutte le diverse modalità
 - Le strisce che vedi sono il battimento dell'intensità controllata da pwm e l'otturatore rotante della fotocamera
 
 ## Torcia troppo focalizzata
+
 ![](../../IMAGES/SmartphoneMicroscopeTroubleshoot_8.jpeg)
 
 - La lente frontale della torcia può essere focalizzata - muovila per vedere un campione illuminato più o meno omogeneamente - questa è la condizione di Koehler quando il LED è a fuoco del condensatore che muovi
@@ -31,6 +33,7 @@ Nel complesso, con i componenti aggiornati, la configurazione dovrebbe sembrare 
 ## Torcia troppo brillante
 
 ![](../../IMAGES/SmartphoneMicroscopeTroubleshoot_7.jpeg)
+
 - usa un diffusore o batterie più vecchie
 
 ## Distanza tra Smartphone e Oculare troppo grande

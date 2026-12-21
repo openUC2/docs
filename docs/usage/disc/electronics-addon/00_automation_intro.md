@@ -41,14 +41,18 @@ This kit is perfect for classrooms or workshops where participants learn how to 
 In this first experiment, we’ll walk through how to control the motorized Z-stage and LED array using the web-based serial interface.
 
 ### Step 1: Hardware Setup for Testing and controlling the Z-focus Motor
-**⚠️ Caution!**
-If you need to change any of the cables or their position, always unplug
- the 12V power cable before doing so. Otherwise, the electronic
-components might get damaged!
+:::warning Unplug the 12 V power first
 
-**⚠️**
-These instructions based on the Pin-layout of the **ESO32-DEV-based UC2 standalone board V3 (beta)**)
-find the Pin-layout for the **ESO32-DEV-based UC2 standalone board V4** [here](https://docs.openuc2.com/docs/Electronics/UC2StandaloneBoard/uc2e2v4)
+Unplug the 12V power cable before you change any of the cables or their position. Otherwise the electronic components might get damaged.
+
+:::
+
+
+:::note Board version
+
+These instructions are for the ESP32-DEV-based UC2 standalone board V3 (beta). The pin layout of the V4 board is [here](https://docs.openuc2.com/docs/Electronics/UC2StandaloneBoard/uc2e2v4).
+
+:::
 
 - connect the LED-Matrix to the Mainboard at `LED1`
 - Connect the Z-stage to the position `Z-Motor` on the main board. Ensure there's a motor driver.

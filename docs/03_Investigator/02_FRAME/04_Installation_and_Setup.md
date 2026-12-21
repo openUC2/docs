@@ -23,7 +23,7 @@ Before beginning installation, ensure you have:
    - Keep packaging materials until installation is complete
    - Verify all components against the packing list
 
-### Standard Package Contents - Packing List 
+### Standard Package Contents - Packing List
 
 #### Main System Components
 - [ ] FRAME main unit (frame and base assembly)
@@ -37,7 +37,7 @@ Before beginning installation, ensure you have:
 - [ ] USB-A to USB-C Cable
 - [ ] Emergency Stop
 
-#### Optical Components 
+#### Optical Components
 - [ ] Optical Module preconfigured (3x3x2 Cubes) 
 - [ ] Objectives as ordered
 - [ ] Camera interface adapter
@@ -87,12 +87,14 @@ Before beginning installation, ensure you have:
 
 ![](./IMAGES/04/Transport-lock-on-top-of-FRAME.jpeg)
 ![](./IMAGES/04/Transport-lock.jpeg)
-*Remove the Transport lock on top of the FRAME.* 
+*Remove the Transport lock on top of the FRAME.*
 
 ![](./IMAGES/04/FRAME-in-open-case+parts.jpeg)
+
 *The FRAME is covered with packaging material, foam and bubble foil, unwrap the parts and take out the components, starting with the smaller parts, including the illumination arm. The FRAME body itself is very heavy, so please make sure you get additional support and move the box out of the suitcase carefully. Hold it from the lower end* **don't lift it holding the Z-stage!**, *put this on a surface that is decently stable!*
 
 ![](./IMAGES/04/Transport-protection-within-stage.jpeg)
+
 **Don't forget to remove all foam parts inside the stage.** 
 
 ## Frame Positioning and Setup
@@ -100,9 +102,11 @@ Before beginning installation, ensure you have:
 ### Initial Frame Positioning
 
 1. **Position Main Frame**:
-   ```
-   ⚠️ CAUTION: Use proper lifting techniques. Two-person lift recommended.
-   ```
+   :::warning Caution
+
+   Use proper lifting techniques. Two-person lift recommended.
+
+   :::
    - Place frame on designated work surface
 
 2. **Level the System**:
@@ -151,10 +155,11 @@ Before beginning installation, ensure you have:
 **Getting electronics to work**
 
 ![](./IMAGES/04/FRAME_Manual_12.jpeg)
+
 *Plugging in the Emergency stop (Audio Jack) into the rear electronics that controls the microscope. Plug it into the slot with the audio jack that says emergency stop*. **Activate the emergency stop by pressing it**
 
 ![](./IMAGES/04/FRAME_Manual_13.jpeg)
-*Connect the ESP32 control board that runs the UC2 Firmware (youseetoo.github.io) with the Raspberry Pi using the USB-C to USB-A cable (you can either use the blue USB3 or black USb2 slots)* 
+*Connect the ESP32 control board that runs the UC2 Firmware (youseetoo.github.io) with the Raspberry Pi using the USB-C to USB-A cable (you can either use the blue USB3 or black USb2 slots)*
 
 ![](./IMAGES/04/FRAME_Manual_15.jpeg)
 *Mount the USB3 Camera cable and lock the screws on the camera side*
@@ -201,7 +206,7 @@ The PS4 controller and web interface operations are covered in detail in the [Op
 
 The objective order and other system parameters must be properly configured in ImSwitch. A complete sample configuration file is provided at:
 
-📁 **Configuration File**: [`config_examples/FRAME_ImSwitch_Configuration.json`](./config_examples/FRAME_ImSwitch_Configuration.json)
+[`config_examples/FRAME_ImSwitch_Configuration.json`](./config_examples/FRAME_ImSwitch_Configuration.json)
 
 This configuration file contains:
 - Camera settings and detection parameters
@@ -210,8 +215,7 @@ This configuration file contains:
 - Objective definitions and magnifications
 - Available widgets and software components
 
-You can also reference the online configuration repository:
-🔗 https://github.com/openUC2/ImSwitchConfig/blob/master/imcontrol_setups/FRAME2.json
+You can also reference the online configuration repository: https://github.com/openUC2/ImSwitchConfig/blob/master/imcontrol_setups/FRAME2.json
 
 
 ## Software Installation and Configuration
@@ -256,9 +260,11 @@ If you need to install ImSwitch locally on your computer:
 
 ### Laser Safety Overview
 
-⚠️ **CRITICAL SAFETY INFORMATION**
+:::danger Laser radiation
 
 Laser safety is paramount when working with the FRAME system. The device incorporates three safety mechanisms that switch the lasers off when the enclosure is opened. The laser classification of the FRAME configurations has not been published yet. Treat an instrument with open covers, or a removed optics block, as a source of hazardous laser radiation: never look into the beam or its reflections, keep all covers closed during operation, and remove the key when the lasers are not in use.
+
+:::
 
 ![](./IMAGES/04/FRAME_Manual_25.jpeg)
 *add the laser cover at the side*
@@ -338,7 +344,11 @@ The FRAME incorporates three primary safety systems:
 ![](./IMAGES/04/FRAME_Manual_45.jpeg)
 *Power indicator: Green LED confirms the laser module is receiving power. The hardwired interlock system requires active key switch activation before laser operation is possible.*
 
-**⚠️ SAFETY REMINDER**: Before activating the key switch, ensure there are no unprotected reflective surfaces in the beam path that could redirect laser light.
+:::danger Laser
+
+Before activating the key switch, ensure there are no unprotected reflective surfaces in the beam path that could redirect laser light.
+
+:::
 
 #### Step 5: Laser Connection (External Laser Configurations)
 
@@ -364,7 +374,11 @@ The FRAME incorporates three primary safety systems:
 ![](./IMAGES/04/FRAME_Manual_53.jpeg)
 *Carefully remove the protective cap and insert the fiber into the ferrule. Secure with the fiber holder nut.*
 
-**⚠️ FIBER SAFETY**: Never touch the fiber end face as this may damage the core and degrade light transmission.
+:::warning Fibre end
+
+Never touch the fiber end face as this may damage the core and degrade light transmission.
+
+:::
 
 ![](./IMAGES/04/FRAME_Manual_56.jpeg)
 *Completed laser installation (configuration may vary depending on internal vs. external laser setup)*
@@ -422,7 +436,7 @@ The optical alignment involves three main steps:
 
 Complete step-by-step optical alignment procedures are provided in:
 
-📁 **Reference Document**: [`config_examples/Optical_Alignment_Procedures.md`](./config_examples/Optical_Alignment_Procedures.md)
+**Reference Document**: [`config_examples/Optical_Alignment_Procedures.md`](./config_examples/Optical_Alignment_Procedures.md)
 
 This document covers:
 - Internal optics cube preparation and Köhler illumination setup
@@ -456,7 +470,7 @@ This document covers:
 
 The FRAME uses a well-defined coordinate system for precise positioning. Complete details about the coordinate system, calibration procedures, and reference points are provided in:
 
-📁 **Reference Document**: [`config_examples/Coordinate_System_Reference.md`](./config_examples/Coordinate_System_Reference.md)
+**Reference Document**: [`config_examples/Coordinate_System_Reference.md`](./config_examples/Coordinate_System_Reference.md)
 
 ### Key Points:
 

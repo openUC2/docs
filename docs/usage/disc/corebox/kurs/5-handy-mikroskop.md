@@ -11,7 +11,7 @@ description: Das große Mikroskop mit Objektiv, Spiegeln und Okular. Dein Handy 
 
 Bis jetzt konnte immer nur eine Person hineinschauen. Jetzt wird dein Handy zur Kamera, und alle sehen mit.
 
-<p className="eckdaten">etwa 60 Minuten · zu dritt · fünf Würfel werden umgebaut</p>
+Der Versuch dauert etwa 60 Minuten und geht am besten zu dritt. Fünf Würfel werden umgebaut.
 
 ## Das brauchst du
 
@@ -36,7 +36,7 @@ Bis jetzt konnte immer nur eine Person hineinschauen. Jetzt wird dein Handy zur 
 
 ## Vorher: fünf Würfel umbauen
 
-Links siehst du, wie der Einsatz in der Box liegt. Rechts, wie du ihn brauchst. Wie du einen Würfel öffnest, steht bei [So funktionieren die Würfel](./0-wuerfel.md#einen-würfel-öffnen).
+Links siehst du, wie der Einsatz in der Box liegt, rechts, wie du ihn brauchst. Wie du einen Würfel öffnest, steht bei [So funktionieren die Würfel](./0-wuerfel.md#einen-würfel-öffnen).
 
 <div className="umbau">
 
@@ -118,16 +118,9 @@ Die Stage bleibt, wie sie ist: Der Knopf und das Objektiv zeigen nach oben.
 
 </div>
 
-:::tip Wozu die Lücke?
+Die Lücke aus Schritt 7 hat einen Grund: Bei vielen Handys sitzt die Kamera nicht ganz am Rand. Dank der Lücke stößt das Handy nicht an den Turm mit der Lampe.
 
-Bei vielen Handys sitzt die Kamera nicht ganz am Rand. Dank der Lücke stößt das Handy nicht an den Turm mit der Lampe.
-
-:::
-
-## Was siehst du?
-
-- Was ist auf deinem Foto? Lass die anderen raten.
-- Verfolge das Licht mit dem Finger: von der Lampe bis zum Handy. Durch welche Würfel läuft es?
+Zeig den anderen dein Foto und lass sie raten, was darauf ist. Verfolge dann das Licht mit dem Finger, von der Lampe bis zum Handy. Durch welche Würfel läuft es?
 
 <details>
 <summary>Auflösung</summary>
@@ -140,22 +133,16 @@ Bei vielen Handys sitzt die Kamera nicht ganz am Rand. Dank der Lücke stößt d
 
 </div>
 
-Das Licht läuft von der Lampe nach unten durch Probe und Objektiv. Der erste Spiegel schickt es nach rechts, der zweite nach oben ins Okular.
-
-Durch f = 100 mm, f = −50 mm und f = 50 mm läuft kein Licht. Sie sind hier nur Stützen.
+Das Licht läuft von der Lampe nach unten durch Probe und Objektiv. Der erste Spiegel schickt es nach rechts, der zweite nach oben ins Okular. Durch f = 100 mm, f = −50 mm und f = 50 mm läuft kein Licht. Sie sind hier nur Stützen.
 
 Auf dem Foto rechts ist das Bein eines Insekts. Der ganze Kreis ist in echt nur knapp 4 mm breit.
 
 </details>
 
-## Es klappt nicht?
+## Wenn es nicht klappt
 
-| Problem | Das hilft |
-|---|---|
-| Es wird nicht ganz scharf, der Knopf ist am Ende | Öffne den Probenhalter und setz den Einsatz etwas tiefer oder höher. |
-| Im Okular ist es dunkel | Schau von oben in jeden Spiegel. Siehst du das Licht? Wenn nicht, ist ein Spiegel falsch herum. |
-| Das Handy zeigt nur einen kleinen Kreis | Zoom hinein. Schieb das Okular in seinem Würfel etwas höher. |
-| Das Bild ist zu grell | Nimm zwei Streifen Papier oder Stufe 2 der Lampe. |
-| Das Handy nimmt die falsche Kamera | Schalte auf 1× oder 2×, nicht auf 0,5×. |
+Schau zuerst mit dem Auge hinein und nimm das Handy erst dazu, wenn das Bild scharf ist. Ist der Knopf am Ende, und es ist noch nicht ganz scharf? Dann öffne den Probenhalter und setz den Einsatz etwas tiefer oder höher. Ist es im Okular dunkel, schau von oben in jeden Spiegel. In beiden musst du das Licht sehen. Wenn nicht, ist ein Spiegel falsch herum.
 
-**Weiter:** [Versuch 6 · Die Challenge](./6-challenge.md) · [Was steckt dahinter?](./7-was-steckt-dahinter.md#mikroskop)
+Zeigt das Handy nur einen kleinen Kreis, zoom hinein oder schieb das Okular in seinem Würfel etwas höher. Manche Handys nehmen von selbst die falsche Kamera; schalte dann auf 1× oder 2×, aber nicht auf 0,5×. Und wenn das Bild zu grell ist, nimm zwei Streifen Papier oder Stufe 2 der Lampe.
+
+Weiter geht es mit [Versuch 6, der Challenge](./6-challenge.md). Warum dein Mikroskop etwa 60-mal vergrößert, steht unter [Was steckt dahinter?](./7-was-steckt-dahinter.md#mikroskop)

@@ -101,7 +101,6 @@ A typical slide scan works like this:
 The camera, not the stage, defines where each field lies. In a 10 × 10 benchmark scan, the stage misplaced fields by up to 0.4 mm, but registration recovered every field's position to about 3 µm and no area was missed.
 
 ![Stitched 10 × 10 scan from a benchmark run](./IMAGES/e6_mosaic.png)
-
 *Benchmark scan: 100 fields in about two minutes, stitched by registration. The dark band at the bottom is an opaque marking on the slide. Example scans of smears will follow.*
 
 ## ImSwitch

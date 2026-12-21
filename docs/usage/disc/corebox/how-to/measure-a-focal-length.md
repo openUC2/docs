@@ -6,7 +6,7 @@ description: Determine the focal length of any converging lens with a screen —
 
 # How to measure a focal length
 
-*Task-oriented. You know what a focal length is and want a number.*
+You know what a focal length is and want a number.
 
 ## Converging lens (+50 mm, +100 mm): the distant-source method
 

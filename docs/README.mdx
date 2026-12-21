@@ -9,16 +9,24 @@ import { If, Choose } from 'react-extras';
 
 # {title}
 
-Welcome to the openUC2 documentation website! Here you'll find:
-- Documentation to help you [use openUC2 products](./usage/README.mdx), including:
-  - the [FRAME](./usage/pro/frame/README.md) microscope
-  - the [miniFRAME](./usage/pro/miniframe/README.md) microscope
-  - the [Discovery Line](./usage/disc/README.mdx) learning & prototyping kits
-- Documentation to help you [develop new things](./dev/README.md) with openUC2 products & projects
+openUC2 builds optical instruments from cubes. The same 50 mm cube holds a lens in a school kit and the light path of a research microscope. Here you find out how to use our products and how to develop something of your own with them.
 
-You can also find: {/* build:exclude=minimal */}
-- [Workshop tutorials](./workshops/README.md) {/* build:exclude=minimal */}
-- [Obsolete/deprecated documentation](./archive/README.md) {/* build:exclude=minimal */}
+![Three instruments at the same scale: an interferometer from the Discovery boxes, the miniFRAME and the FRAME. The cubes are blue in all three](./usage/pro/miniframe/miniFRAME/family.webp)
+*The same cubes (blue) in a Discovery box, in the miniFRAME and in the FRAME.*
+
+## Learn and experiment
+
+The [Discovery Line](./usage/disc/README.mdx) consists of kits for schools, workshops and prototypes. If you have just opened a CoreBox, go straight to the course [Build your own microscope](./usage/disc/corebox/course/index.md), or in German to [Bau dir dein eigenes Mikroskop](./usage/disc/corebox/kurs/index.md).
+
+## Work with a microscope
+
+The [miniFRAME](./usage/pro/miniframe/README.md) is a compact motorised microscope for building and testing your own methods. The [FRAME](./usage/pro/frame/README.md) takes over the same optics and images whole well plates automatically.
+
+## Develop something new
+
+The [development pages](./dev/README.md) describe our hardware, electronics and software for people who want to change or extend them. All source files are [on GitHub](https://github.com/openUC2).
+
+Tutorials from our courses are collected under [Workshops](./workshops/README.md), and pages that no longer apply are kept in the [archive](./archive/README.md). {/* build:exclude=minimal */}
 
 <If condition={variant !== 'full' || releaseChannel === 'offline'}>
   :::info
@@ -40,7 +48,7 @@ You can also find: {/* build:exclude=minimal */}
 </If>
 
 <If condition={releaseChannel !== 'offline' && releaseChannel !== 'production'}>
-  :::warning
+  :::info
 
   You're viewing the **{releaseChannel}** preview of the documentation.
 

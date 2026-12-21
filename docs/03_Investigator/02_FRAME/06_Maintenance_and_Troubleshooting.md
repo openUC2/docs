@@ -21,9 +21,11 @@
 #### Optical System Maintenance (15 minutes)
 
 1. **Objective Lens Cleaning**:
-   ```
-   ⚠️ CAUTION: Use only appropriate cleaning materials to avoid damage.
-   ```
+   :::warning Caution
+
+   Use only appropriate cleaning materials to avoid damage.
+
+   :::
    - Power off system before cleaning
    - Use lens cleaning paper and solution
    - Clean with gentle circular motions from center outward
@@ -43,9 +45,11 @@
    - Document any adjustments made
 
 4. **Inner Cube System Maintenance**:
-   ```
-   ⚠️ CAUTION: Power off system completely before cube manipulation.
-   ```
+   :::warning Caution
+
+   Power off system completely before cube manipulation.
+
+   :::
    - Remove each cube individually for inspection
    - Clean cube interfaces and optical surfaces
    - Check drawer rail alignment and smooth operation
@@ -111,9 +115,11 @@
 
 #### Motor Controller Firmware Updates
 
-```
-⚠️ CAUTION: Firmware updates should only be performed when necessary.
-```
+:::warning Caution
+
+Firmware updates should only be performed when necessary.
+
+:::
 
 The motor controllers may occasionally require firmware updates. Each axis controller can be updated individually, either over the CAN bus through the HAT+ without opening the box ([Update firmware over CAN](../../dev/sw/interface/how-to/update-firmware-over-can.md)) or by USB as shown below:
 
@@ -182,9 +188,11 @@ The motor controllers may occasionally require firmware updates. Each axis contr
 #### Step-by-Step Cleaning Process
 
 1. **Preparation**:
-   ```
-   ⚠️ WARNING: Power off system and allow cooling before cleaning.
-   ```
+   :::danger Warning
+
+   Power off system and allow cooling before cleaning.
+
+   :::
    - Turn off all power
    - Allow system to reach room temperature
    - Gather appropriate cleaning materials
@@ -210,9 +218,11 @@ The motor controllers may occasionally require firmware updates. Each axis contr
 
 #### Optics Cube Removal and Deep Cleaning
 
-```
-⚠️ CAUTION: Follow proper procedure to avoid damaging optical components.
-```
+:::warning Caution
+
+Follow proper procedure to avoid damaging optical components.
+
+:::
 
 When deeper cleaning or optical alignment is required, the inner optics cube can be removed:
 
@@ -285,9 +295,11 @@ When deeper cleaning or optical alignment is required, the inner optics cube can
    - Calibration software
 
 2. **Procedure**:
-   ```
-   📝 NOTE: Perform calibration at operating temperature.
-   ```
+   :::note
+
+   Perform calibration at operating temperature.
+
+   :::
    - Install stage micrometer
    - Home all axes
    - Measure known distances

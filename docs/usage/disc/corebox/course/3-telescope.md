@@ -11,7 +11,7 @@ description: You build two telescopes from two lenses each and find out which on
 
 Two lenses behind each other, and the house across the street moves a bit closer. You will build two telescopes. One of them turns the world upside down.
 
-<p className="eckdaten">about 25 minutes · in pairs · no cube is opened</p>
+This takes about 25 minutes and works best in pairs. No cube has to be opened.
 
 ## What you need
 
@@ -32,7 +32,7 @@ Never look at the sun with a telescope. It can damage your eye instantly and for
 
 :::
 
-## Telescope number 1: the short one
+## The short telescope
 
 <div className="schritte">
 
@@ -46,7 +46,7 @@ Never look at the sun with a telescope. It can damage your eye instantly and for
 
 </div>
 
-## Telescope number 2: the long one
+## The long telescope
 
 <div className="schritte">
 
@@ -64,47 +64,28 @@ Never look at the sun with a telescope. It can damage your eye instantly and for
 
 </div>
 
-## What do you see?
-
-| | Number 1, the short one | Number 2, the long one |
-|---|---|---|
-| Larger than without a telescope? | &nbsp; | &nbsp; |
-| Upright or upside down? | &nbsp; | &nbsp; |
-| How much of the outside fits in? | &nbsp; | &nbsp; |
-
-- Which one would you take on a ship? Which one to look at the stars?
+Now compare the two. Do they make things larger than you see them without a telescope? Is the world upright or upside down? And which one shows you more of the outside at once? Then decide: which telescope would you take on a ship, and which one to look at the stars?
 
 <details>
 <summary>Solution</summary>
 
 ![Three round images of a church tower: small without a telescope, twice as large and upright with number 1, twice as large and upside down with number 2](../kurs/img/v3_sehen.webp)
+*From left: without a telescope, with the short one, with the long one.*
 
-*From left: without a telescope, with number 1, with number 2.*
-
-- Both show everything about twice as large.
-- Number 1 shows the world upright. But you only see a small part of it.
-- Number 2 turns everything upside down, but shows more at once. With stars it doesn't matter that up is down.
+Both show everything about twice as large. The short one shows the world upright, but you only see a small part of it. That makes it good for a ship. The long one turns everything upside down, but it shows more at once. With stars it doesn't matter that up is down.
 
 </details>
 
 ## What it's called
 
-Number 1 is a **Galilean telescope**. With one like this, Galileo Galilei discovered four moons of Jupiter in 1610. Number 2 is a **Keplerian telescope**, named after Johannes Kepler.
+The short one is a **Galilean telescope**. With one like this, Galileo Galilei discovered four moons of Jupiter in 1610. The long one is a **Keplerian telescope**, named after Johannes Kepler. The lens at the front is called the **objective**, the lens at your eye is called the **eyepiece**.
 
-The lens at the front is called the **objective**. The lens at your eye is called the **eyepiece**.
+You can also turn the short telescope around and look in from the other side. What happens? And compare the distance between the two lenses with the numbers on the cubes. Do you notice something?
 
-## Try more
+Leave the long telescope as it is, because you will need it again in a moment.
 
-- Turn telescope number 1 around and look in from the other side. What happens?
-- How far apart do the two lenses have to be? Compare with the numbers on the cubes.
-- Leave number 2 as it is. You will need it again in a moment.
+## If it doesn't work
 
-## It doesn't work?
+If everything is blurred, pull the cube at your eye out by a few millimetres or push it in. With the long telescope you sometimes only see a small bright circle. Then move your eye back a little, to about 7 cm. And if you see nothing at all, check whether f = 100 mm faces outside.
 
-| Problem | What helps |
-|---|---|
-| Everything is blurred | Pull the cube at your eye out by a few millimetres or push it in. |
-| The image is only a small bright circle | With number 2 you have to move your eye back a little, about 7 cm. |
-| You see nothing | Does f = 100 mm face outside? |
-
-**Next:** [Experiment 4 · Turn your telescope around](./4-microscope.md) · [What is behind it?](./7-what-is-behind-it.md#telescopes)
+Next comes [experiment 4, turn your telescope around](./4-microscope.md). How the light gets through a telescope is explained in [What is behind it?](./7-what-is-behind-it.md#telescopes)

@@ -70,13 +70,13 @@ EN = {
     "L": dict(pdf="CoreBox_Teachers", md=["9-teachers.md"], title="For teachers", image="v4b_titel.webp",
               hook="Structure, times, preparation, typical mistakes, safety and links to the curriculum.", fill="notes"),
 }
-# The words the script looks for in the pages (next, solution, sources, see, draw, experiment, forum) and the ones it writes itself.
+# The words the script looks for in the pages (solution, sources, part2 = heading that starts a new sheet, forum) and the ones it writes itself.
 LANG = {
     "de": dict(lang="de", kurs=COREBOX / "kurs", out="hefte", hefte=DE, series="CoreBox-Kurs", booklet="Heft", teachers="Heft für Lehrkräfte",
-               next="Weiter:", solution="Auflösung", sources="Quellen", see="Was siehst du", draw="Zeichne", experiment="Versuch", forum="openUC2-Forum",
+               solution="Auflösung", sources="Quellen", part2="Noch stärker", forum="openUC2-Forum",
                draw_title="Zeichne, was du siehst", draw_rows=("Was ist es?", "Wie oft vergrößert?"), notes="Deine Notizen", notes_teachers="Ihre Notizen"),
     "en": dict(lang="en", kurs=COREBOX / "course", out="booklets", hefte=EN, series="CoreBox course", booklet="Booklet", teachers="Booklet for teachers",
-               next="Next:", solution="Solution", sources="Sources", see="What do you see", draw="Draw", experiment="Experiment", forum="openUC2 forum",
+               solution="Solution", sources="Sources", part2="Even stronger", forum="openUC2 forum",
                draw_title="Draw what you see", draw_rows=("What is it?", "How many times larger?"), notes="Your notes", notes_teachers="Your notes"),
 }
 W = LANG["de"]                                                      # the language being printed
@@ -89,7 +89,7 @@ CSS = """
 :root{--blau:#023773;--gruen:#85b918;--grau:#faf9f9;--linie:#d5dde6;--text:#1c2733}
 @page{size:A4;margin:13mm 15mm 17mm;
   @bottom-left{width:75mm;content:"FOOTER";font:400 8.5pt Objectivity;color:#023773;vertical-align:top;padding-top:5mm}
-  @bottom-center{width:30mm;content:"docs.openuc2.com";font:300 8.5pt Objectivity;color:#5b6b7c;vertical-align:top;padding-top:5mm}
+  @bottom-center{width:30mm;content:"docs.openuc2.com";font:400 8.5pt Objectivity;color:#5b6b7c;vertical-align:top;padding-top:5mm}
   @bottom-right{width:75mm;content:counter(page);font:400 10pt Objectivity;color:#023773;vertical-align:top;padding-top:5mm}}
 @page titel{margin:0;@bottom-left{content:none}@bottom-center{content:none}@bottom-right{content:none}}
 *{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -114,7 +114,7 @@ main>h2:first-child,main>h1:first-child,main>.block:first-child>h2{margin-top:0}
 .titel{page:titel;width:210mm;height:296.8mm;display:flex;flex-direction:column;overflow:hidden;break-after:page}
 .titel header{display:flex;justify-content:space-between;align-items:center;padding:13mm 15mm 0}
 .titel .logo{height:15mm;width:auto}
-.titel .reihe{font-weight:300;font-size:11.5pt;letter-spacing:.16em;text-transform:uppercase;color:var(--blau)}
+.titel .reihe{font-size:11.5pt;color:var(--blau)}
 .titel .bild{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:6mm 12mm}
 .titel .bild img{max-width:100%;max-height:100%;object-fit:contain}
 .titel .bild.voll{padding:13mm 0 0}
@@ -124,40 +124,36 @@ main>h2:first-child,main>h1:first-child,main>.block:first-child>h2{margin-top:0}
 .titel h1{color:#fff;font-size:32pt;line-height:1.14;margin:0 0 5mm}
 .titel .hook{font-size:13.5pt;line-height:1.5}
 .titel .hook p{margin:0 0 3mm}
-.titel .eckdaten{margin:6mm 0 0;padding:0;border:0;font-size:10.5pt;font-weight:400;color:#fff}
-.titel .eckdaten b{display:inline-block;font-weight:400;border:.35mm solid var(--gruen);border-radius:4mm;padding:.9mm 3.2mm .6mm;margin:0 1.6mm 1.8mm 0}
 
 /* steps */
-.schritte>ol{list-style:none;margin:0 0 5mm;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4.4mm 5mm}
-.schritte li{position:relative;margin:0;border:.3mm solid var(--linie);border-radius:3mm;overflow:hidden;break-inside:avoid}
-.schritte li::before{content:counter(list-item);position:absolute;top:2.4mm;left:2.4mm;width:9mm;height:9mm;border-radius:50%;background:var(--blau);color:#fff;font-size:13pt;font-weight:500;line-height:9.5mm;text-align:center}
-.schritte li p{margin:0;padding:0 4mm 2.8mm;font-size:10.6pt;line-height:1.44}
+.schritte>ol{counter-reset:schritt;list-style:none;margin:0 0 5mm;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4.4mm 5mm}
+.schritte li{margin:0;display:grid;grid-template-columns:8mm minmax(0,1fr);align-content:start;counter-increment:schritt;break-inside:avoid}
+.schritte li>*{grid-column:2}
+.schritte li::before{content:counter(schritt);grid-row:span 9;color:var(--blau);font-size:20pt;line-height:1}
+.schritte li p{margin:0;padding:0 0 2.8mm;font-size:10.6pt;line-height:1.44}
 .schritte li p:first-child{padding:0}
 .schritte li img{width:100%}
-.schritte li img[src*='/k_']{padding:3mm 3mm 1.5mm 11mm}
 .schritte>ol:has(>li:nth-child(3):last-child){grid-template-columns:repeat(3,1fr);gap:4mm}
-.schritte>ol:has(>li:nth-child(3):last-child) li p:not(:first-child){padding:0 3mm 3mm;font-size:10pt}
-.schritte>ol:has(>li:nth-child(3):last-child) li::before{top:1.8mm;left:1.8mm;width:7mm;height:7mm;font-size:10.5pt;line-height:7.4mm}
-.schritte>ol:has(>li:nth-child(3):last-child) li img:not([src*='/k_']){padding-top:7mm}
-.schritte>ol:has(>li:nth-child(3):last-child) li img[src*='/k_']{padding-left:9mm}
+.schritte>ol:has(>li:nth-child(3):last-child) li p:not(:first-child){font-size:10pt}
+.schritte>ol:has(>li:nth-child(3):last-child) li::before{font-size:16pt}
 
 /* parts */
 .teile>ul{list-style:none;margin:0 0 4mm;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:3mm}
-.teile li{margin:0;border:.3mm solid var(--linie);border-radius:3mm;padding:1.5mm 1.5mm 2.4mm;text-align:center;font-size:9.4pt;line-height:1.35;break-inside:avoid}
-.teile li img{width:27mm;margin:0 auto .5mm}
+.teile li{margin:0;font-size:9.4pt;line-height:1.35;break-inside:avoid}
+.teile li img{width:25mm;margin:0 0 1mm}
 .teile li strong{color:var(--blau)}
 
 /* before and after */
 .umbau>ul{list-style:none;margin:0 0 5mm;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:5mm}
-.umbau li{margin:0;border:.3mm solid var(--linie);border-radius:3mm;overflow:hidden;break-inside:avoid}
-.umbau li p{margin:0;padding:0 4mm 3.6mm;font-size:10.6pt;line-height:1.48}
+.umbau li{margin:0;break-inside:avoid}
+.umbau li p{margin:0;padding:0 0 3.6mm;font-size:10.6pt;line-height:1.48}
 .umbau li p:first-child{padding:0;display:grid;grid-template-columns:1fr 8mm 1fr;align-items:center}
 .umbau li p:first-child::before{content:'';order:1;width:6mm;height:6mm;margin:auto;background:var(--blau);clip-path:polygon(0 38%,55% 38%,55% 8%,100% 50%,55% 92%,55% 62%,0 62%)}
 .umbau li p:first-child img:last-child{order:2}
 
 .paar{display:grid;grid-template-columns:1fr 1fr;gap:5mm;align-items:center;margin:0 0 4mm;break-inside:avoid}
 .paar>p,.paar>ul{margin:0}
-.paar img,.gross img{width:100%;border-radius:3mm}
+.paar img,.gross img{width:100%}
 .gross{margin:0 0 3mm;break-inside:avoid}
 .gross img{height:112mm;object-fit:cover}
 .gross img[src*='haeckel']{width:auto;height:128mm;margin:auto}
@@ -172,29 +168,27 @@ td{border-bottom:.25mm solid var(--linie);vertical-align:top}
 tr{break-inside:avoid}
 tr.leer td{height:13mm}
 table.leer{table-layout:fixed}
-.kasten{border-radius:3mm;padding:4mm 5mm 3.4mm;margin:4mm 0 5mm;background:var(--grau);border:.3mm solid var(--linie);break-inside:avoid}
+.kasten{padding:3mm 0;margin:4mm 0 5mm;border:solid var(--linie);border-width:.3mm 0;break-inside:avoid}
 .kasten p:last-child,.kasten ul:last-child{margin-bottom:0}
-.kasten.danger{background:var(--blau);border:0;color:#fff}
+.kasten.danger{--rot:#c8102e;border:.6mm solid var(--rot);padding:0 4mm 3mm}
+.kasten.danger .kopf{background:var(--rot);color:#fff;margin:0 -4mm 2.5mm;padding:1.6mm 4mm 1.2mm}
 .kasten .kopf{font-size:12.5pt;font-weight:500;margin-bottom:1mm}
-.eckdaten{border-left:1.4mm solid var(--gruen);padding:.6mm 0 .3mm 3.5mm;font-weight:500;color:var(--blau)}
 
 /* lines to write on, solution upside down */
-.kreis{width:74mm;height:74mm;border:.4mm solid var(--blau);border-radius:50%;margin:2mm auto 0}
 .zeile{display:block;height:8.5mm;border-bottom:.25mm dotted #8a99a8}
-.frage{margin-bottom:5mm;break-inside:avoid}
-.loesung{transform:rotate(180deg);background:#fff;border:.3mm solid var(--linie);border-radius:3mm;padding:4mm 5mm 2.5mm;margin:5mm 0;font-size:9.8pt;line-height:1.45;break-inside:avoid}
+.antwort{margin:0 0 6mm;break-inside:avoid}
+.loesung{transform:rotate(180deg);border:solid var(--linie);border-width:.3mm 0;padding:3mm 0 1.5mm;margin:5mm 0;font-size:9.8pt;line-height:1.45;break-inside:avoid}
 .loesung h3{margin:0 0 1.5mm;font-size:12pt}
 .loesung .paar{grid-template-columns:54mm 34mm;margin-bottom:2mm}
 .loesung>p>img{max-height:34mm;width:auto}
-.mehr{background:var(--grau);border:.3mm solid var(--linie);border-radius:3mm;padding:4mm 5mm 2mm;margin:4mm 0;break-inside:avoid}
+.mehr{border:solid var(--linie);border-width:.3mm 0;padding:3mm 0 1mm;margin:4mm 0;break-inside:avoid}
 .mehr h3{margin:0 0 1.5mm}
 .quellen{font-size:8.6pt;line-height:1.45;color:#46566a;margin-top:6mm;break-inside:avoid}
 .quellen h3{font-size:10pt;margin:0 0 1mm}
 .quellen .url{overflow-wrap:anywhere}
-.weiter{margin-top:7mm;padding-top:3mm;border-top:.5mm solid var(--gruen);color:var(--blau);break-inside:avoid}
 .haken{list-style:none;padding-left:0}
 .haken li{padding-left:8mm;position:relative}
-.haken li::before{content:'';position:absolute;left:0;top:.6mm;width:4.2mm;height:4.2mm;border:.4mm solid var(--blau);border-radius:.8mm}
+.haken li::before{content:'';position:absolute;left:0;top:.6mm;width:4.2mm;height:4.2mm;border:.4mm solid var(--blau)}
 .haken input{display:none}
 .katex{font-size:1.12em}
 .katex-display{margin:3mm 0 4mm;break-inside:avoid}
@@ -240,32 +234,24 @@ def for_print(doc, tmp):
         head = d.find("summary"); text = head.get_text(strip=True); head.extract()
         d.name = "div"; d.attrs = {"class": {W["solution"]: "loesung", W["sources"]: "quellen"}.get(text, "mehr")}
         h = new("h3"); h.string = text; d.insert(0, h)
+        if text == W["solution"]:                                   # the questions stand above it: room to answer them
+            lines = new("div", attrs={"class": "antwort"}); d.insert_before(lines)
+            for _ in range(4):
+                lines.append(new("span", attrs={"class": "zeile"}))
     for a in doc.find_all("a"):
         href = a["href"]; page = href.split("#")[0].removeprefix("./")
-        para = a.find_parent(["p", "li", "td"]); nxt = para is not None and para.get_text().startswith(W["next"])
         if href.startswith("http"):
             if a.find_parent(class_="quellen") or a.get_text() == W["forum"]:
                 u = new("span", attrs={"class": "url"}); u.string = f" ({href.split('://')[1].rstrip('/')})"; a.insert_after(u)
         elif page in HEFT_OF:
             nr = HEFT_OF[page]; label = W["teachers"] if nr == "L" else f"{W['booklet']} {nr}"
-            if nxt:
-                prev = a.find_previous_sibling("a"); same = prev is not None and HEFT_OF.get(prev.get("data-md")) == nr
-                a.string = ("" if same else label + ": ") + re.sub(rf"^{W['experiment']} \d · ", "", a.get_text()); a["data-md"] = page; a["href"] = "#"
-                continue
-            elif not a.find_parent("td") and not a.find_parent("em") and nr not in doc.heft:
+            if not a.find_parent("td") and not a.find_parent("em") and nr not in doc.heft:
                 a.insert_after(f" ({label})")
             a.unwrap()
         elif href.startswith("../"):
             a["href"] = ONLINE + href.removeprefix("../").removesuffix(".md")
         else:
             a.unwrap()
-    for p in doc.find_all("p"):
-        if p.get_text().startswith(W["next"]):
-            p["class"] = "weiter"
-            if {HEFT_OF[a["data-md"]] for a in p.find_all("a")} <= doc.heft:
-                p.extract()                                         # the next page is in the same booklet
-            for a in p.find_all("a"):
-                a.unwrap()
     for t in doc.find_all(string=re.compile(r"\d (mm|cm|min|×)")):         # keep number and unit on one line
         t.replace_with(re.sub(r"(\d) (mm|cm|min|×)", "\\1\xa0\\2", re.sub(r"f = (−?\d)", "f\xa0=\xa0\\1", t)))
     for i in doc.find_all("img"):
@@ -275,18 +261,6 @@ def for_print(doc, tmp):
     for tr in doc.find_all("tr"):                                   # empty cells = room to write
         if any(c.get_text() == "\xa0" for c in tr.find_all("td")):
             tr["class"] = "leer"; tr.find_parent("table")["class"] = "leer"
-    for h in doc.find_all("h2"):
-        if h.get_text().startswith(W["see"]):
-            for el in h.find_next_siblings():
-                if el.name in ("h2", "hr"):
-                    break
-                if el.name == "ul":
-                    for li in el.find_all("li", recursive=False):
-                        li["class"] = "frage"
-                        if li.get_text().startswith(W["draw"]):
-                            li.append(new("div", attrs={"class": "kreis"}))
-                        for _ in range(0 if li.find(class_="kreis") else 2):
-                            li.append(new("span", attrs={"class": "zeile"}))
     for el in doc.find_all(class_=["schritte", "umbau", "teile", "paar", "gross"]) + [i.parent for i in doc.find_all("img") if i.parent.parent is doc]:
         b = el.find_previous_sibling()
         while b is not None and b.name in ("p", "h2", "h3") and not b.find("img"):   # the text above stays with the pictures
@@ -294,18 +268,16 @@ def for_print(doc, tmp):
     for h in doc.find_all("h2"):                                    # short sections are not torn apart
         sec = [h]
         for el in h.find_next_siblings():
-            if el.name in ("h2", "hr") or "weiter" in (el.get("class") or []) or "quellen" in (el.get("class") or []):
+            if el.name == "h2" or "quellen" in (el.get("class") or []):
                 break
             sec.append(el)
-        if sum(len(e.get_text()) for e in sec) < 900 and not any(e.find(class_="frage") or e.find("img") or "schritte" in (e.get("class") or []) or "umbau" in (e.get("class") or []) for e in sec):
+        if sum(len(e.get_text()) for e in sec) < 900 and not any(e.find("img") or "schritte" in (e.get("class") or []) or "umbau" in (e.get("class") or []) for e in sec):
             box = new("section", attrs={"class": "block"}); h.insert_before(box)
             for e in sec:
                 box.append(e.extract())
-    for hr in doc.find_all("hr"):                                   # a line in the page = new page in print
-        n = hr.find_next_sibling()
-        if n:
-            n["class"] = "neu"
-        hr.extract()
+    for h in doc.find_all("h2"):
+        if h.get_text().startswith(W["part2"]):
+            h["class"] = "neu"
 
 
 def picture(src, tmp):
@@ -316,12 +288,11 @@ def picture(src, tmp):
     return out.as_uri()
 
 
-def cover(nr, title, hook, facts, image, full):
-    facts = "".join(f"<b>{html.escape(x)}</b>" for x in facts)
+def cover(nr, title, hook, image, full):
     number = f'<div class="nr">{nr}</div>' if nr != "L" else "<div></div>"
     return (f'<section class="titel"><header><img class="logo" src="{LOGO.as_uri()}" alt="openUC2"><span class="reihe">{W["series"]}</span></header>'
             f'<div class="bild{" voll" if full else ""}"><img src="{image}" alt=""></div>'
-            f'<div class="blau">{number}<div><h1>{html.escape(title)}</h1><div class="hook">{hook}</div><div class="eckdaten">{facts}</div></div></div></section>')
+            f'<div class="blau">{number}<div><h1>{html.escape(title)}</h1><div class="hook">{hook}</div></div></div></section>')
 
 
 def fill(kind):
@@ -347,7 +318,7 @@ def free_mm(pdf):
 
 
 def booklet(nr, tmp):
-    h = W["hefte"][nr]; title, hook, facts, image, body = h.get("title"), h.get("hook"), [], h.get("image"), ""
+    h = W["hefte"][nr]; title, hook, image, body = h.get("title"), h.get("hook"), h.get("image"), ""
     for k, name in enumerate(h["md"]):
         doc = page_html(name); doc.heft = {nr}
         if not title:                                               # cover from the top of the page
@@ -358,8 +329,6 @@ def booklet(nr, tmp):
                 img = el.find("img")
                 if img:
                     image = image or img["src"]
-                elif "eckdaten" in (el.get("class") or []):
-                    facts = el.get_text().split(" · ")
                 else:
                     hook += str(el)
                 el.extract()
@@ -373,7 +342,7 @@ def booklet(nr, tmp):
     label = title if nr == "L" else f"{W['booklet']} {nr} · {title}"
     css = CSS.replace("FONTS", FONTS.as_uri()).replace("FOOTER", label.replace('"', "'"))
     katex = (ROOT / "node_modules/katex/dist/katex.min.css").as_uri()
-    top = cover(nr, title, hook if hook.startswith("<") else f"<p>{html.escape(hook)}</p>", facts, picture(image, tmp), h.get("full"))
+    top = cover(nr, title, hook if hook.startswith("<") else f"<p>{html.escape(hook)}</p>", picture(image, tmp), h.get("full"))
     page = lambda extra: (f'<!doctype html><html lang="{W["lang"]}"><head><meta charset="utf-8"><title>{W["series"]} · {html.escape(label)}</title>'
                           f'<link rel="stylesheet" href="{katex}"><style>{css}</style></head><body>{top}<main>{body}</main>{extra}</body></html>')
     out = W["kurs"] / W["out"] / (h["pdf"] + ".pdf"); out.parent.mkdir(exist_ok=True)

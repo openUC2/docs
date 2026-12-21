@@ -10,8 +10,7 @@ If this is your first time, go through the [Day-2 tutorials](../../tutorials/day
 instead — these guides are concise recipes, not for learning.
 :::
 
-Task-oriented recipes for operators who already know the FRAME. Grouped into
-calibration and operation.
+Recipes for operators who already know the FRAME, grouped into calibration and operation.
 
 ## Calibration
 

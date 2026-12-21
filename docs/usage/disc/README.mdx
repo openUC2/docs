@@ -2,162 +2,51 @@ import DiscoveryMap from '@site/src/components/DiscoveryMap';
 
 # Discovery Line
 
-Modular, educational kits to explore optics — from basics to advanced microscopy and quantum experiments.
+The Discovery boxes are kits for learning optics by building it. Every box contains openUC2 cubes that you click together, from a single lens up to a light-sheet microscope. Pick a station on the map.
 
 <DiscoveryMap />
 
-**Follow the numbers:** the add-ons build on each other, from the CoreBox to the light-sheet microscope. The other boxes work on their own.
+The numbers show the long road: the add-ons build on each other, from the CoreBox to the light-sheet microscope. The other boxes work on their own. If you are not sure which box you need, the [Kit Explorer](./kit-explorer.mdx) tells you for every experiment what you need to build it.
 
-**Start building right away** with the new step-by-step courses, with a picture for every step:
+Two boxes have a course with a picture for every step. In the CoreBox course you [build your own microscope](./corebox/course/index.md), or in German: [Bau dir dein eigenes Mikroskop](./corebox/kurs/index.md).
+The qBox course is a first draft and leads [from green stripes to a diamond that feels magnets](./qbox/course/index.md). {/* build:exclude=minimal */}
 
-- **CoreBox:** [Build your own microscope](./corebox/course/index.md) · auf Deutsch: [Bau dir dein eigenes Mikroskop](./corebox/kurs/index.md)
-- **qBox** (first draft): [From green stripes to a diamond that feels magnets](./qbox/course/index.md) {/* build:exclude=minimal */}
+## The long road
 
-👉 Not sure which box you need? Use the [**Kit Explorer**](./kit-explorer.mdx).
+### CoreBox
 
----
+The [CoreBox](./corebox/index.md) is where everything starts. With lenses, mirrors and a phone holder you measure a focal length, build a telescope and end up with a microscope that takes pictures with your phone. It needs no electronics and no prior knowledge.
 
-## CoreBox – *Entry-Level Education Box*
+### Electronics Add-On
 
-The foundation of the UC2 Discovery Series.
-Perfect for classrooms, workshops, and self-learners.
+The [Electronics Add-On](./electronics-addon/README.md) brings motion and controlled light into the CoreBox. A motorised stage moves the focus, an LED matrix lights the sample from any direction, and you learn how a microcontroller drives both. With light from different sides you can do digital phase contrast.
 
-**What you’ll learn:**
+### Infinity Add-On
 
-* Basic principles of geometric optics
-* How to build a lens, telescope, and simple microscope
-* Puzzle-based assembly of components
+The [Infinity Add-On](./infinity-addon/README.md) takes the step to an infinity-corrected microscope with a real objective, a tube lens and an industrial camera. You align the tube lens and the camera yourself and take digital images. Cameras from Daheng and HIK work, and so do USB microscopes.
 
-**Included experiments:**
+### Fluorescence Add-On
 
-* Focal length measurement
-* Telescope assembly
-* Smartphone microscope
+The [Fluorescence Add-On](./fluorescence-addon/README.md) builds on the Infinity Add-On. A laser or a strong LED excites the sample, a filter cube lets only the fluorescent light through, and stained samples begin to glow.
 
-📄 [Course: build your own microscope →](./corebox/course/index.md) · [auf Deutsch →](./corebox/kurs/index.md)
+### Light-Sheet Add-On
 
-📄 [All CoreBox pages →](./corebox/index.md)
+The [Light-Sheet Add-On](./lightsheet-addon/README.md) is the end of the road. A cylindrical lens turns a laser beam into a thin sheet of light, and motorised stages move a transparent sample through it. This way you record it layer by layer and get a picture in 3D.
 
----
+## Boxes that work on their own
 
-## ElectronicsBox – *Enhance with Interactivity*
+### qBox
 
-Expands the CoreBox with electronics modules to enable illumination and motion control.
+In the qBox you work with laser light: Michelson and Mach-Zehnder interferometer, polarisation, holography and a diamond that measures magnetic fields.
+All experiments are on the [qBox pages](./qbox/README.mdx). {/* build:exclude=minimal */}
+All experiments are on the [qBox pages](https://docs.openuc2.com/usage/disc/qbox/). {/* build:exclude=full */}
 
-**What you’ll learn:**
+### HoloBox
 
-* Working with microcontrollers (e.g., ESP32)
-* Digital phase contrast with LED arrays
-* Motorized Z-stage for focus control
+With the [HoloBox](./holobox/index.md) you build interferometers, record digital holograms with a Raspberry Pi camera and bring the hidden image into focus on the computer.
 
-**Included modules:**
+### XIAO Microscope
 
-* LED Matrix
-* Motor driver + linear stage
-* Neopixels + touch buttons
-
-[Documentation →](./electronics-addon/README.md)
-
----
-
-## 🔬 InfinityBox – *Camera-Based Imaging*
-
-Adds optical components for infinity-corrected microscopy.
-
-**What you’ll learn:**
-
-* How to use objective lenses in an infinity-corrected system
-* Aligning tube lenses and cameras
-* Capturing digital images with CMOS sensors
-
-**Compatible with:**
-
-* USB microscopes
-* Daheng / HIK industrial cameras
-
-[Documentation →](./infinity-addon/README.md)
-
----
-
-## FluoBox – *Fluorescence Microscopy*
-
-Expands on the InfinityBox with fluorescence modules.
-
-**What you’ll learn:**
-
-* Excitation/emission principles
-* Filter cube design
-* Using lasers or high-power LEDs for illumination
-
-**Experiments:**
-
-* Visualizing stained samples
-* Building a basic epifluorescence microscope
-
-📄 [Documentation →](./fluorescence-addon/README.md)
-
----
-
-## LightSheetBox – *3D Imaging of Transparent Samples*
-
-Create a laser-based light-sheet microscope using XYZ motion.
-
-**What you’ll learn:**
-
-* Optical sectioning via light sheet illumination
-* Using linear stages for scanning
-* Working with cylindrical lenses
-
-**Included modules:**
-
-* Galvo or mirror scanning
-* Fluorescence + sheet shaping optics
-* Motorized XYZ movement
-
-📄 [Documentation →](./lightsheet-addon/README.md)
-
----
-
-## QBox – *Quantum & Interference Experiments*
-
-Explore the wave nature of light and the quantum world.
-
-**Experiments:**
-
-* Michelson & Mach-Zehnder Interferometer
-* Brewster angle and polarization
-* Newton’s rings
-* Holography-based reconstruction
-
-**What you’ll learn:**
-
-* Optical coherence
-* Interference and diffraction
-* Digital holography
-
-📄 [Course (first draft) →](./qbox/course/index.md) {/* build:exclude=minimal */}
-
-📄 [Documentation →](qbox/README.mdx) {/* build:exclude=minimal */}
-📄 [Documentation →](https://docs.openuc2.com/usage/disc/qbox/) {/* build:exclude=full */}
-
----
-
-## Seeed Microscope – *Autonomous Smart Microscope*
-
-Built with Seeed Studio — a ready-to-use, standalone microscope.
-
-**Features:**
-
-* Raspberry Pi or ESP32 based
-* Autofocus + timelapse
-* Local image storage on SD card
-* Controlled via Wi-Fi or USB
-
-**Ideal for:**
-
-* Hackers
-* Field biologists
-* Schools and maker spaces
-
-📄 [Documentation →](./xiao-microscope/README.md) {/* build:exclude=minimal */}
-📄 [Documentation →](https://docs.openuc2.com/usage/disc/xiao-microscope/) {/* build:exclude=full */}
+The XIAO Microscope is a small, ready-to-use microscope that we developed together with Seeed Studio. It focuses by itself, takes time-lapse series, stores the images on an SD card and is controlled over Wi-Fi or USB. That makes it handy for field work, schools and maker spaces.
+Setup and software are described on the [XIAO Microscope pages](./xiao-microscope/README.md). {/* build:exclude=minimal */}
+Setup and software are described on the [XIAO Microscope pages](https://docs.openuc2.com/usage/disc/xiao-microscope/). {/* build:exclude=full */}

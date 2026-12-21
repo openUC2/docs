@@ -6,7 +6,7 @@ description: Experimental flex PCB that folds into a dome with 221 addressable L
 
 # Geodesic LED dome
 
-:::caution Experimental
+:::warning Experimental
 This is a prototype, not a product. It is here because it shows how quickly an idea can become hardware: one Python script writes the KiCad board, the assembly files, the LED coordinates and the printable holder. The first board has been folded and lights up. There is no dedicated firmware or ImSwitch support yet.
 :::
 

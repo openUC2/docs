@@ -6,7 +6,7 @@ description: Plain-language definitions of the key terms, with the German transl
 
 # Glossary
 
-*Information-oriented. Quick definitions, English and German.*
+Quick definitions, English and German.
 
 The Münster teaching research found that several of these terms get **confused with each
 other** because they sound alike — *object wave* vs *reference wave*, *object plane* vs
@@ -38,7 +38,7 @@ can see the contrast directly.
 | Fringe | Streifen / Interferenzstreifen | One bright or dark band in an interference pattern. |
 | Grating | Gitter | Many parallel slits; produces sharp, widely spaced diffraction spots. |
 
-## Holography — the easily-confused pairs
+## Holography: the easily-confused pairs
 
 | English | Deutsch | Meaning |
 |---|---|---|

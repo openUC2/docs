@@ -6,8 +6,8 @@ description: Step by step from a bare module to a scanned fluorescence image - c
 
 # Build and align the FLIM laser scanner
 
-*Learning-oriented. Work through the steps in order; each one ends with a check you can see.
-Plan about two hours for the first time.*
+Work through the steps in order; each one ends with a check you can see.
+Plan about two hours for the first time.
 
 You align the scanner of the FLIM add-on (CAD: `OPM - 0004 - FLIM 488`), one module at a
 time, from the fibre to the objective. The rule from the workshop holds: **make the static
@@ -15,6 +15,7 @@ beam perfect first, then scan**. Every step adds one element and checks it befor
 one goes in.
 
 ![](../IMAGES/svg/opm0004_map.svg)
+
 *The scan layer of the module seen from above. Blue: 488 nm excitation. Green: fluorescence
 back to the detection fibre. Yellow: the two kinematic cubes, the only optics you adjust
 after transport.*
@@ -104,7 +105,7 @@ same direction (dichroic tilt).
 Put the galvo cube back (galvo still powered and centred). The beam meets **mirror A** first
 (upper, it scans x) and then **mirror B**, 7.4 mm below it (it scans z).
 
-:::note ✏️ TODO - Benedict
+:::note To do (Benedict)
 Once the galvo cube is closed, the mirrors cannot be seen. Planned: a slide-out window (or a
 rotatable cover) in the galvo cube so that the spot on both mirrors can be checked without
 taking the cube out. Describe it here when the part exists.

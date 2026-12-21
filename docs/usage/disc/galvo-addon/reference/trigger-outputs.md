@@ -6,7 +6,7 @@ description: Oscilloscope measurements of the FRAME, LINE and PIXEL trigger outp
 
 # Profiling the trigger outputs of the GalvoBox
 
-*Information-oriented: measured behaviour of the trigger outputs.*
+Measured behaviour of the trigger outputs.
 
 Insights into the trigger outputs of the GalvoBox, which are used for synchronization with external devices. The trigger outputs are labeled "FRAME", "LINE", and "PIXEL" on the PCB, and they indicate the timing of frame, line, and pixel events during scanning.
 

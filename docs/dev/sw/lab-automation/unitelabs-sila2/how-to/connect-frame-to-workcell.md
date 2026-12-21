@@ -88,7 +88,7 @@ SetPlateOrientation is refused (validation error) when the distance between the 
 more than 5 % off the plate's, which means a well was named wrong. A well next to the named one
 is not caught that way: check step 4.
 
-:::caution Before SetPlateOrientation
+:::warning Before SetPlateOrientation
 Until the angle is measured, the plate is assumed to lie the way the ImSwitch plate map draws
 plates. If the plate map does not show plates the way they lie, with A1 at the bottom right
 instead of the top left (a FRAME whose stage homes at the front right, see

@@ -74,6 +74,7 @@ The field of view is small.
 ![](../../IMAGES/MINIBOXTUTORIAL/image125.png)
 
 ### Diagram (side view):
+
 ![](../../IMAGES/MINIBOXTUTORIAL/image4.png)
 
 ### Instructions for assembling Galileo's telescope:
@@ -81,22 +82,31 @@ The field of view is small.
 **Step 1: Place the base plates on top**
 
 ![](../../IMAGES/MINIBOXTUTORIAL/image19.png)
+
 Place one base plate on top of each lens cube.
 
 **Step 2: Place the base plates on the bottom**
+
 ![](../../IMAGES/MINIBOXTUTORIAL/image52.png)
+
 Place one base plate on the bottom of each lens cube.
 
 **Step 3: Assemble the cubes**
+
 ![](../../IMAGES/MINIBOXTUTORIAL/image18.png)
+
 Assemble the two cubes in such a way that the distance between the lenses' surfaces is the longest.
 
 **Step 4: Adjust the lenses' distance**
+
 ![](../../IMAGES/MINIBOXTUTORIAL/image93.png)
+
 Adjust distance between negative and positive lens to the maximum possible.
 
 **Step 5: Use the telescope!**
+
 ![](../../IMAGES/MINIBOXTUTORIAL/image117.png)
+
 Search for an object to the distance and use Galileo's telescope to look at it.
 
 
@@ -159,6 +169,7 @@ larger than with the Galileo telescope.
 - Two empty cubes
 
 ![](../../IMAGES/MINIBOXTUTORIAL/image127.png)
+
 ### Diagram (side view):
 
 ![](../../IMAGES/MINIBOXTUTORIAL/image22.png)

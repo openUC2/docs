@@ -3,7 +3,6 @@
 Welcome to the Android APP for the openUC2 Xiao microscope user guide! This app is designed to work with the ESP32s3 camera, and it enables streaming, downloading, and managing images and videos directly on your Android phone. Here's everything you need to know.
 
 ![](./IMAGES/OpenUC2xSeeed/SVID_20240721_113753_1.gif)
-
 *This is our Android APP that enables you to save video files as well*
 
 ## Table of Contents

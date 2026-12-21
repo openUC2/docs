@@ -1,34 +1,13 @@
 # Electronics Add-On
 
-The Electronics Box introduces you to the world of automated microscopy by combining optics with electronic control systems. This toolbox enables you to build a fully motorized digital microscope with smart automation features.
+The Electronics Add-On connects optics with control. A microcontroller moves the focus and switches the light, and your microscope becomes a small machine that you can program.
 
-## What You'll Learn
+You motorise the Z stage of the microscope, so that the focus can be set precisely and repeated. An LED array takes the place of the torch. Each LED can be switched on its own, and light from different directions makes details visible that you can't see in normal bright field. Because everything runs through an ESP32 board, you can let the microscope work by itself, for example to take an image every few minutes.
 
-- Control motorized Z-stages for precise focusing
-- Program LED arrays for advanced illumination techniques
-- Implement digital contrast methods
-- Automate microscopy experiments using electronic control systems
-- Interface with ESP32-based control boards
+## Tutorials
 
-## Applications
+Begin with the [tutorial](./00_automation_intro.md). It leads you from the cabling to a motorised microscope that you control from the browser. The [Quickstart](./01_Quickstart.md) is the short version for the electronics alone. Later you may need [how to replace a board or a motor driver](./02_Hardware.md) and [how to connect your own devices and program the ESP32](./03_Connect_to_Hardware.md).
 
-- Educational environments for teaching microscopy automation
-- Research projects requiring consistent imaging over time
-- Digital imaging experiments in maker spaces
-- Automated time-lapse microscopy
-- Remote-controlled microscopy setups
+## What you need
 
-## Tutorials in this Section
-
-- **Automation Introduction** - Comprehensive guide to building and operating a motorized microscope with electronic control
-
-## Required Components
-
-- openUC2 Electronic Board (ESP32-based)
-- Motorized Z-Stage (NEMA 11 stepper motor)
-- openUC2 LED Array with NeoPixels
-- PlayStation-style controller
-- 12V power supply
-- UC2 cubes and baseplates
-
-Perfect for educators, students, and hobbyists interested in combining microscopy, optics, and electronics!
+The add-on contains the openUC2 board with the ESP32, the motorised Z stage (NEMA 11 stepper motor), the LED array, a PlayStation-style controller and a 12 V power supply. The cubes and base plates come from the [CoreBox](../corebox/index.md).

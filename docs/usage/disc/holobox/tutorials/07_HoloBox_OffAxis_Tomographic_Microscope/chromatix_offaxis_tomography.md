@@ -141,6 +141,7 @@ A walk-through can be found here using the [off-axis holography app](https://git
 ![](./IMAGES/chromatix_offaxis_tomography/figure_03_phase_to_hologram.png)
 
 2. Take its Fourier transform (FFT)
+
 ![](./IMAGES/chromatix_offaxis_tomography/figure_04_hologram_fft.png)
 
 3. Crop out the cross-correlation term (filtering) and compensate for background phase
@@ -148,6 +149,7 @@ A walk-through can be found here using the [off-axis holography app](https://git
 ![](./IMAGES/chromatix_offaxis_tomography/figure_05_filter_and_bg_compensation.png)
 
 4. Inverse FFT to get the complex field, then take the phase
+
 ![](./IMAGES/chromatix_offaxis_tomography/figure_06_phase_reconstruction.png)
 
 

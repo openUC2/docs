@@ -41,7 +41,7 @@ The different functionalities of our PS4 controllers are mapped out like this:
 
 
 
-# Installation
+## Installation
 
 **Attention** Chrome only!
 
