@@ -9,7 +9,7 @@ Every FRAME board runs the openUC2 ESP32 firmware ([youseetoo/uc2-esp32](https:/
 
 | Board | Image (`env`) | CAN node | Update via |
 |---|---|---|---|
-| HAT+ v2 ESP32 (master) | `UC2_canopen_master` | 1 | USB-C, [web flasher](https://youseetoo.github.io/flasher.html) |
+| HAT+ v2 ESP32 (master) | `UC2_canopen_master` | 1 | the serial port that ImSwitch uses, or USB |
 | Motor satellites A/X/Y/Z | `UC2_canopen_slave_motor` | 10/11/12/13 | CAN, or USB |
 | Laser board | `UC2_canopen_slave_laser` | 20 | CAN, or USB |
 | LED / illumination board | `UC2_canopen_slave_led` | 30 | CAN, or USB |
@@ -24,9 +24,10 @@ Over CAN, the master streams the binary into the free one of the two firmware sl
 
 ## Update and verify
 
-1. Stop ImSwitch; it holds the serial port.
-2. Master: flash `UC2_canopen_master` with the [web flasher](https://youseetoo.github.io/flasher.html) over the HAT+ USB-C port.
-3. Satellites: [update over CAN](../../../../../../dev/sw/interface/how-to/update-firmware-over-can.md) through the master, without opening the FRAME. A replacement board: [add a CAN satellite](../../../../../../dev/sw/interface/how-to/add-can-satellite.md) (flash, set node ID, wire).
-4. Check: ImSwitch `UC2ConfigController/getFirmwareInfo` shows `pindef` `UC2_canopen_master` and `fwVersion`; the serial command `{"task":"/can_act","scan":true}` lists every node with its `fwVersion`.
+ImSwitch and all boards have to speak the same protocol (the number `uc2` in the reply to `/state_get`). When a board speaks an older one, ImSwitch brings all of them up to date by itself after its start. Otherwise the update is started on the page **Board & firmware**: [steps for operators](../../../guides/day-1/sw-install/README.md#update-the-firmware). The setup file can switch the automatic update off, or point it to another source of images: [`uc2Config`](../../../reference/config-json/README.md#uc2config). The order of the steps and what happens when one fails are described in [Firmware updates](../../../../../../dev/sw/interface/explanation/firmware-update.md).
+
+Without ImSwitch, stop it first, because it holds the serial port. Then `tools/flash_frame.py` of the firmware repository updates the master and all satellites in one go, and [Update firmware over CAN](../../../../../../dev/sw/interface/how-to/update-firmware-over-can.md) describes a single board. A replacement board needs its node ID first: [Add a CAN satellite](../../../../../../dev/sw/interface/how-to/add-can-satellite.md).
+
+To check the result, ask ImSwitch for `UC2ConfigController/getFirmwareInfo`, which names the version of the master, or send `{"task":"/can_act","qid":1,"scan":true}`, which lists every node with its `fwVersion` and its protocol. [Test a board](../../../../../../dev/sw/interface/how-to/test-a-board.md) goes further and tries the motors and lights as well.
 
 Node IDs and routing: [Boards, roles & node IDs](../../../../../../dev/sw/interface/reference/boards-and-node-ids.md). Hardware: [Electronics and controllers](../../hardware/electronics-controllers/README.md). Operator-level steps: [Day-1 software install](../../../guides/day-1/sw-install/README.md).
