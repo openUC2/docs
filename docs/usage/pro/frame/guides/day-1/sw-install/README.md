@@ -55,3 +55,5 @@ Board names, node numbers and commands: [firmware for developers](../../../devel
 - The *About* page of ImSwitch shows the versions of the user interface and the server.
 - **Check firmware versions**, on the tab **Board & firmware** of **System & connection**, shows the version of each board on the bus.
 - If a board reports another version than the files on the Raspberry Pi, update it.
+
+![The tab Board & firmware: a table with the installed and the available version of every board](./firmware-versions.png)
