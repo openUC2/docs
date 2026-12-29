@@ -40,7 +40,7 @@ Expected traffic within a second:
 
 ```text
   can0  70B   [1]  05                    heartbeat of node 11 (0x05 = operational)
-  can0  18B   [6]  00 00 00 00 02 00     TPDO1 of node 11: position, status, homing
+  can0  18B   [6]  00 00 00 00 02 FF     TPDO1 of node 11: position, status, id of the last command (FF = none since the start)
   can0  701   [1]  05                    heartbeat of the ESP32 master
 ```
 

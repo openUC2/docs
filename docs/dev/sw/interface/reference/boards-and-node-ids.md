@@ -12,7 +12,7 @@ description: Firmware environments, CAN roles, default node IDs, routing, CAN pi
 
 | Role | `canRole` | What it does |
 |---|---|---|
-| Standalone | 0 | serial JSON only, all devices local |
+| Standalone | 0 | serial commands only, all devices local |
 | CAN master | 1 | node 1; serial JSON in, routes each device locally or via SDO to a satellite |
 | CAN slave (satellite) | 2 | executes OD writes, reports via TPDO; still accepts serial JSON on its own USB |
 | Bridge | 2 | slave that also sends SDOs to other nodes (PS4 controller, PTZ keyboard, M5 dial) |
@@ -55,7 +55,7 @@ Most CAN envs also exist as `_release` and `_debug`; `_debug` builds print more 
 | 61, 62 | PTZ bridge, M5 dial |
 
 - Motor satellites built without an axis suffix are all node 11. Set unique IDs before connecting several ([how](../how-to/add-can-satellite.md)).
-- Single-axis motor satellites report back only from nodes 10–13; multi-axis satellites (standalone v4) from any node.
+- Single-axis motor satellites work only as nodes 10–13, because the main board listens to these four ([why](../explanation/architecture.md#feedback)); multi-axis satellites (standalone v4) work as any node.
 - `uc2canopen` (`NODE.*`) and ImSwitch's `UC2CANOpenManager` use different defaults: motor A 14, LED 20, laser 21, galvo 30. Pass node IDs explicitly.
 
 ## Default routing on the masters
@@ -66,12 +66,14 @@ Logical ids → where `/motor_act`, `/laser_act`, … go. Inspect with `{"task":
 |---|---|---|
 | motor / home / TMC 0–3 (A X Y Z) | node 10–13, sub id+1 | local |
 | motor 4–9 | via `/route_set`, e.g. v4 satellite: node 14, sub 1–4 | — |
-| laser 0–3 | node 20, sub 1–4 | local (pins for 1–3) |
+| laser 0–3 | node 20, sub 1–4 | 1–3 local, there is no laser 0 |
 | laser 4 | node 30, sub 1 | node 30, sub 1 |
 | laser ≥ 5 | via `/route_set`, e.g. v4 satellite lasers 1–3: node 14, sub 2–4 | — |
 | LED array | node 30 | node 30 + local mirror |
 | galvo | node 40 | node 40 |
 | digital I/O, gpio, i2c with `"node"` | node 60 | node 60 |
+
+How the board makes this table when it starts is in [Native, CANopen and hybrid operation](../explanation/operating-modes.md#routing).
 
 ## Bus wiring
 
