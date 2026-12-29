@@ -29,7 +29,11 @@ The software is newer than the firmware on the boards, for example after an upda
 
 ### "The microscope is not connected"
 
-ImSwitch found no board. Check these points in this order:
+ImSwitch found no board.
+
+![The window with the title The microscope is not connected and the button Search all ports](./firmware-search.png)
+
+Check these points in this order:
 
 1. The power supply of the electronics is switched on.
 2. The USB cable between the electronics and the computer is plugged in at both ends.
@@ -39,7 +43,7 @@ Then press **Search all ports** in the window. ImSwitch looks for the board at e
 
 ### The update failed
 
-The window names the board and the reason. A board that was not updated keeps its old firmware and starts with it again. Try again on the page **System**, tab **Board & firmware**, with **Update firmware…**; the steps are in [Software install](../../day-1/sw-install/README.md#update-the-firmware). A board that does not answer over the CAN bus can be updated there with its own USB cable.
+The window names the board and the reason. A board that was not updated keeps its old firmware and starts with it again. Try again on the page **System & connection**, tab **Board & firmware**, with **Update firmware…**; the steps are in [Software install](../../day-1/sw-install/README.md#update-the-firmware). A board that does not answer over the CAN bus can be updated there with its own USB cable.
 
 ## Configuration file problems
 

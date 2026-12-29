@@ -23,7 +23,7 @@ Put the controller in pairing mode by first pressing and holding the *Share/Turb
 
 ![Bluetooth controller pairing](./controller-bluetooth-pairing.png)
 
-In ImSwitch open **System**, then the tab **Board & firmware**, and scroll to **UC2 Hardware Control**.
+In ImSwitch click the gear icon at the top right, choose **System & connection**, open the tab **Board & firmware**, and scroll to **UC2 Hardware Control**.
 
 Switch *Enable UC2 hardware control* on. The button *Bluetooth Pairing* becomes now available (blue). Click the button and pairing starts.
 

@@ -64,7 +64,7 @@ Other ways to set it:
 | How | |
 |---|---|
 | Environment variable `UC2_DEVICE_NAME` | ImSwitch sends this instead of the hostname |
-| ImSwitch → **System → Board & firmware → Status Display → Send device name** | looks the name up again and sends it |
+| ImSwitch → **System & connection → Board & firmware → Status Display → Send device name** | looks the name up again and sends it |
 | Python | `esp.display.set_name("my-frame")` |
 | Serial | `{"task":"/display_act","display":{"name":"my-frame"}}` (`""` brings back `openuc2`) |
 
@@ -99,7 +99,7 @@ All three are stored on the ESP and survive a reboot.
 | Rotate by 180° (other mounting orientation) | **Rotate picture by 180°** | `esp.display.set_flip(True)` | `{"flip":1}` |
 | Brightness 0-255, default 143 | – | `esp.display.set_contrast(40)` | `{"contrast":40}` |
 
-In ImSwitch the card is on **System → Board & firmware → Status Display**. It only appears when the firmware has the display module, and it says *OLED detected* or *no OLED found*. The same switches exist as REST calls on `UC2ConfigController`: `getDisplayState`, `setDisplayEnabled`, `setDisplayFlip`, `setDisplayName`, `updateDisplayDeviceName`.
+In ImSwitch the card is on **System & connection → Board & firmware → Status Display**. It only appears when the firmware has the display module, and it says *OLED detected* or *no OLED found*. The same switches exist as REST calls on `UC2ConfigController`: `getDisplayState`, `setDisplayEnabled`, `setDisplayFlip`, `setDisplayName`, `updateDisplayDeviceName`.
 
 ## Troubleshooting
 

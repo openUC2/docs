@@ -112,7 +112,7 @@ The `UC2CANOpen*` device managers read the same keys as their serial counterpart
 | Symptom | Cause | Fix |
 |---|---|---|
 | `connected: false`, no reply | wrong baud rate, cable or power | 921600 for the HAT+ master, 115200 for standalone boards. The web app says **The microscope is not connected** and offers **Search all ports** |
-| No stage, laser or LED; the web app says that the firmware does not fit | a board with another protocol number | wait for the automatic update, or start it on **System → Board & firmware** ([Firmware updates](../../../interface/explanation/firmware-update.md)) |
+| No stage, laser or LED; the web app says that the firmware does not fit | a board with another protocol number | wait for the automatic update, or start it on **System & connection → Board & firmware** ([Firmware updates](../../../interface/explanation/firmware-update.md)) |
 | `Permission denied` on `/dev/ttyUSB0` | user not in `dialout` | `sudo usermod -aG dialout $USER`, log in again |
 | `Device or resource busy` | port held by another process (second ImSwitch, serial monitor, web flasher, script) | close it; one process per port |
 | ImSwitch talks to a satellite instead of the master | the search found another USB board first | set `serialport`, or `requireMaster: true` / `deviceID` |

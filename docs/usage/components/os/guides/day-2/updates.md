@@ -18,6 +18,8 @@ sidebar_position: 100
    sudo systemctl soft-reboot
    ```
 
+The upgrade also brings the firmware for the electronics. If the boards do not fit the new ImSwitch, ImSwitch updates them by itself after the restart; with the nine boards of a FRAME this takes less than ten minutes. Leave the machine switched on until ImSwitch has restarted once more. What you see meanwhile is described in [Software and firmware updates](../../../../pro/frame/guides/day-1/sw-install/README.md#update-the-firmware).
+
 If the above command fails with an error message that you have changes which are not yet saved in a Git commit or which might not be in a remote Git repo:
 
 1. Run the following command to check for uncommitted changes:
