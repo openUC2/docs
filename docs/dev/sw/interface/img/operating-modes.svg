@@ -1,161 +1,148 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" width="1000" height="640" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="The three operating modes: native, CANopen and hybrid">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 664" width="760" height="664" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="The three operating modes: native, CANopen and hybrid">
   <title>The three operating modes: native, CANopen and hybrid</title>
-  <rect x="0" y="0" width="1000" height="640" fill="#ffffff"/>
+  <rect x="0" y="0" width="760" height="664" fill="#ffffff"/>
   <defs>
     <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker>
     <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f6fb2"/></marker>
   </defs>
 
+  <!-- columns: computer, main board, boards on the bus -->
+  <text x="75" y="20" font-size="13" text-anchor="middle" fill="#444">Computer</text>
+  <text x="345" y="20" font-size="13" text-anchor="middle" fill="#444">Main board, the one with the USB cable</text>
+  <text x="650" y="20" font-size="13" text-anchor="middle" fill="#444">Boards on the CAN bus</text>
+
   <!-- Native -->
-  <text x="175.0" y="34" font-size="18" text-anchor="middle" font-weight="bold" fill="#123d63">Native</text>
-  <text x="175.0" y="54" font-size="13" text-anchor="middle" fill="#444">one board, no bus</text>
-  <rect x="65" y="70" width="220" height="44" rx="4" fill="#f4f4f4" stroke="#666" stroke-width="1"/>
-  <text x="175" y="88.5" font-size="13" text-anchor="middle" fill="#222">PC or Raspberry Pi</text>
-  <text x="175" y="104.5" font-size="11" text-anchor="middle" fill="#444">ImSwitch, UC2-REST, your program</text>
-  <path d="M175,114 L175,160" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+  <rect x="4" y="30" width="752" height="164" rx="4" fill="#f7f9fb" stroke="#cfd8df" stroke-width="1"/>
+  <text x="16" y="55" font-size="17" font-weight="bold" fill="#123d63">Native</text>
+  <text x="16" y="73" font-size="12" fill="#444">one board,</text>
+  <text x="16" y="88" font-size="12" fill="#444">no bus</text>
+  <rect x="14" y="114" width="126" height="58" rx="4" fill="#f4f4f4" stroke="#666" stroke-width="1"/>
+  <text x="77" y="131" font-size="13" text-anchor="middle" fill="#222">ImSwitch,</text>
+  <text x="77" y="147" font-size="12" text-anchor="middle" fill="#444">UC2-REST or</text>
+  <text x="77" y="163" font-size="12" text-anchor="middle" fill="#444">your program</text>
+  <path d="M140,143 L203,143" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="170" y="136" font-size="12" text-anchor="middle" fill="#555">USB</text>
+  <text x="170" y="160" font-size="12" text-anchor="middle" fill="#555">115200</text>
+  <text x="170" y="174" font-size="12" text-anchor="middle" fill="#555">baud</text>
+  <rect x="205" y="42" width="280" height="140" rx="4" fill="#e9f2fa" stroke="#1f6fb2" stroke-width="2"/>
+  <text x="217" y="62" font-size="14" font-weight="bold" fill="#123d63">UC2 v3 or v4</text>
+  <text x="217" y="79" font-size="12" fill="#444">image UC2_3 or UC2_4, role standalone</text>
+  <text x="217" y="99" font-size="12" font-weight="bold" fill="#123d63">routing table: everything is here</text>
+  <rect x="217.0" y="130" width="59.5" height="42" rx="4" fill="#f4f4f4" stroke="#666" stroke-width="1"/>
+  <text x="246.75" y="147" font-size="13" text-anchor="middle" fill="#222">Motors</text>
+  <text x="246.75" y="163" font-size="12" text-anchor="middle" fill="#444">A X Y Z</text>
+  <rect x="282.5" y="130" width="59.5" height="42" rx="4" fill="#f4f4f4" stroke="#666" stroke-width="1"/>
+  <text x="312.25" y="147" font-size="13" text-anchor="middle" fill="#222">Lasers</text>
+  <text x="312.25" y="163" font-size="12" text-anchor="middle" fill="#444">PWM</text>
+  <rect x="348.0" y="130" width="59.5" height="42" rx="4" fill="#f4f4f4" stroke="#666" stroke-width="1"/>
+  <text x="377.75" y="147" font-size="13" text-anchor="middle" fill="#222">LEDs</text>
+  <text x="377.75" y="163" font-size="12" text-anchor="middle" fill="#444">array</text>
+  <rect x="413.5" y="130" width="59.5" height="42" rx="4" fill="#f4f4f4" stroke="#666" stroke-width="1"/>
+  <text x="443.25" y="147" font-size="13" text-anchor="middle" fill="#222">Pins</text>
+  <text x="443.25" y="163" font-size="12" text-anchor="middle" fill="#444">trigger</text>
+  <rect x="548" y="62" width="200" height="100" rx="4" fill="#fff8e6" stroke="#c9a227" stroke-width="1"/>
+  <text x="648" y="92" font-size="13" text-anchor="middle" fill="#222">No bus</text>
+  <text x="648" y="108" font-size="12" text-anchor="middle" fill="#444">What is not on this board</text>
+  <text x="648" y="124" font-size="12" text-anchor="middle" fill="#444">does not exist for it. A</text>
+  <text x="648" y="140" font-size="12" text-anchor="middle" fill="#444">request for it is refused.</text>
 
   <!-- CANopen -->
-  <text x="500.0" y="34" font-size="18" text-anchor="middle" font-weight="bold" fill="#123d63">CANopen</text>
-  <text x="500.0" y="54" font-size="13" text-anchor="middle" fill="#444">main board and satellites</text>
-  <rect x="390" y="70" width="220" height="44" rx="4" fill="#f4f4f4" stroke="#666" stroke-width="1"/>
-  <text x="500" y="88.5" font-size="13" text-anchor="middle" fill="#222">PC or Raspberry Pi</text>
-  <text x="500" y="104.5" font-size="11" text-anchor="middle" fill="#444">ImSwitch, UC2-REST, your program</text>
-  <path d="M500,114 L500,160" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+  <rect x="4" y="202" width="752" height="178" rx="4" fill="#f7f9fb" stroke="#cfd8df" stroke-width="1"/>
+  <text x="16" y="227" font-size="17" font-weight="bold" fill="#123d63">CANopen</text>
+  <text x="16" y="245" font-size="12" fill="#444">a main board</text>
+  <text x="16" y="260" font-size="12" fill="#444">and its satellites</text>
+  <rect x="14" y="292" width="126" height="58" rx="4" fill="#f4f4f4" stroke="#666" stroke-width="1"/>
+  <text x="77" y="309" font-size="13" text-anchor="middle" fill="#222">ImSwitch,</text>
+  <text x="77" y="325" font-size="12" text-anchor="middle" fill="#444">UC2-REST or</text>
+  <text x="77" y="341" font-size="12" text-anchor="middle" fill="#444">your program</text>
+  <path d="M140,321 L203,321" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="170" y="314" font-size="12" text-anchor="middle" fill="#555">USB</text>
+  <text x="170" y="338" font-size="12" text-anchor="middle" fill="#555">921600</text>
+  <text x="170" y="352" font-size="12" text-anchor="middle" fill="#555">baud</text>
+  <rect x="205" y="214" width="280" height="154" rx="4" fill="#e9f2fa" stroke="#1f6fb2" stroke-width="2"/>
+  <text x="217" y="234" font-size="14" font-weight="bold" fill="#123d63">HAT+, node 1</text>
+  <text x="217" y="251" font-size="12" fill="#444">image UC2_canopen_master, role master</text>
+  <text x="217" y="271" font-size="12" font-weight="bold" fill="#123d63">routing table: the devices are on nodes</text>
+  <rect x="217" y="302" width="256" height="56" rx="4" fill="#f4f4f4" stroke="#666" stroke-width="1"/>
+  <text x="345" y="317.5" font-size="12" text-anchor="middle" fill="#222">On the HAT+ itself</text>
+  <text x="345" y="332.5" font-size="12" text-anchor="middle" fill="#444">emergency stop, camera trigger,</text>
+  <text x="345" y="348.5" font-size="12" text-anchor="middle" fill="#444">display, gamepad</text>
+  <text x="530" y="232" font-size="12" font-weight="bold" fill="#123d63">CAN bus, 500 kbit/s</text>
+  <line x1="522" y1="222" x2="522" y2="368" stroke="#1f6fb2" stroke-width="5"/>
+  <path d="M485,295 L518,295" fill="none" stroke="#1f6fb2" stroke-width="1.6" marker-end="url(#b)"/>
+  <line x1="522" y1="262" x2="548" y2="262" stroke="#1f6fb2" stroke-width="1.6"/>
+  <line x1="522" y1="307" x2="548" y2="307" stroke="#1f6fb2" stroke-width="1.6"/>
+  <line x1="522" y1="352" x2="548" y2="352" stroke="#1f6fb2" stroke-width="1.6"/>
+  <rect x="548" y="242" width="62" height="40" rx="4" fill="#e9f2fa" stroke="#1f6fb2" stroke-width="2"/>
+  <text x="579" y="257.5" font-size="12" text-anchor="middle" fill="#123d63" font-weight="bold">Motor A</text>
+  <text x="579" y="272.5" font-size="12" text-anchor="middle" fill="#444">node 10</text>
+  <rect x="615" y="242" width="62" height="40" rx="4" fill="#e9f2fa" stroke="#1f6fb2" stroke-width="2"/>
+  <text x="646" y="257.5" font-size="12" text-anchor="middle" fill="#123d63" font-weight="bold">Motor X</text>
+  <text x="646" y="272.5" font-size="12" text-anchor="middle" fill="#444">node 11</text>
+  <rect x="682" y="242" width="62" height="40" rx="4" fill="#e9f2fa" stroke="#1f6fb2" stroke-width="2"/>
+  <text x="713" y="257.5" font-size="12" text-anchor="middle" fill="#123d63" font-weight="bold">Motor Y</text>
+  <text x="713" y="272.5" font-size="12" text-anchor="middle" fill="#444">node 12</text>
+  <rect x="548" y="287" width="62" height="40" rx="4" fill="#e9f2fa" stroke="#1f6fb2" stroke-width="2"/>
+  <text x="579" y="302.5" font-size="12" text-anchor="middle" fill="#123d63" font-weight="bold">Motor Z</text>
+  <text x="579" y="317.5" font-size="12" text-anchor="middle" fill="#444">node 13</text>
+  <rect x="615" y="287" width="62" height="40" rx="4" fill="#e9f2fa" stroke="#1f6fb2" stroke-width="2"/>
+  <text x="646" y="302.5" font-size="12" text-anchor="middle" fill="#123d63" font-weight="bold">Laser</text>
+  <text x="646" y="317.5" font-size="12" text-anchor="middle" fill="#444">node 20</text>
+  <rect x="682" y="287" width="62" height="40" rx="4" fill="#e9f2fa" stroke="#1f6fb2" stroke-width="2"/>
+  <text x="713" y="302.5" font-size="12" text-anchor="middle" fill="#123d63" font-weight="bold">Light</text>
+  <text x="713" y="317.5" font-size="12" text-anchor="middle" fill="#444">node 30</text>
+  <rect x="548" y="332" width="62" height="40" rx="4" fill="#e9f2fa" stroke="#1f6fb2" stroke-width="2"/>
+  <text x="579" y="347.5" font-size="12" text-anchor="middle" fill="#123d63" font-weight="bold">Galvo</text>
+  <text x="579" y="362.5" font-size="12" text-anchor="middle" fill="#444">node 40</text>
+  <rect x="615" y="332" width="62" height="40" rx="4" fill="#e9f2fa" stroke="#1f6fb2" stroke-width="2"/>
+  <text x="646" y="347.5" font-size="12" text-anchor="middle" fill="#123d63" font-weight="bold">Inputs</text>
+  <text x="646" y="362.5" font-size="12" text-anchor="middle" fill="#444">node 60</text>
 
   <!-- Hybrid -->
-  <text x="825.0" y="34" font-size="18" text-anchor="middle" font-weight="bold" fill="#123d63">Hybrid</text>
-  <text x="825.0" y="54" font-size="13" text-anchor="middle" fill="#444">own motors, the rest on the bus</text>
-  <rect x="715" y="70" width="220" height="44" rx="4" fill="#f4f4f4" stroke="#666" stroke-width="1"/>
-  <text x="825" y="88.5" font-size="13" text-anchor="middle" fill="#222">PC or Raspberry Pi</text>
-  <text x="825" y="104.5" font-size="11" text-anchor="middle" fill="#444">ImSwitch, UC2-REST, your program</text>
-  <path d="M825,114 L825,160" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
-  <text x="185.0" y="142" font-size="12" fill="#555">USB, 115200 baud</text>
-  <text x="510.0" y="142" font-size="12" fill="#555">USB, 921600 baud</text>
-  <text x="835.0" y="142" font-size="12" fill="#555">USB, 115200 baud</text>
+  <rect x="4" y="388" width="752" height="200" rx="4" fill="#f7f9fb" stroke="#cfd8df" stroke-width="1"/>
+  <text x="16" y="413" font-size="17" font-weight="bold" fill="#123d63">Hybrid</text>
+  <text x="16" y="431" font-size="12" fill="#444">own motors,</text>
+  <text x="16" y="446" font-size="12" fill="#444">the light on the bus</text>
+  <rect x="14" y="488" width="126" height="58" rx="4" fill="#f4f4f4" stroke="#666" stroke-width="1"/>
+  <text x="77" y="505" font-size="13" text-anchor="middle" fill="#222">ImSwitch,</text>
+  <text x="77" y="521" font-size="12" text-anchor="middle" fill="#444">UC2-REST or</text>
+  <text x="77" y="537" font-size="12" text-anchor="middle" fill="#444">your program</text>
+  <path d="M140,517 L203,517" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="170" y="510" font-size="12" text-anchor="middle" fill="#555">USB</text>
+  <text x="170" y="534" font-size="12" text-anchor="middle" fill="#555">115200</text>
+  <text x="170" y="548" font-size="12" text-anchor="middle" fill="#555">baud</text>
+  <rect x="205" y="400" width="280" height="176" rx="4" fill="#e9f2fa" stroke="#1f6fb2" stroke-width="2"/>
+  <text x="217" y="420" font-size="14" font-weight="bold" fill="#123d63">UC2 v4, node 1</text>
+  <text x="217" y="437" font-size="12" fill="#444">image UC2_canopen_standalone_v4,</text>
+  <text x="217" y="452" font-size="12" fill="#444">role master</text>
+  <text x="217" y="472" font-size="12" font-weight="bold" fill="#123d63">routing table: motors here, light on a node</text>
+  <rect x="217.0" y="518" width="81.33333333333333" height="42" rx="4" fill="#f4f4f4" stroke="#666" stroke-width="1"/>
+  <text x="257.667" y="535" font-size="13" text-anchor="middle" fill="#222">Motors</text>
+  <text x="257.667" y="551" font-size="12" text-anchor="middle" fill="#444">A X Y Z</text>
+  <rect x="304.3333333333333" y="518" width="81.33333333333333" height="42" rx="4" fill="#f4f4f4" stroke="#666" stroke-width="1"/>
+  <text x="345" y="535" font-size="13" text-anchor="middle" fill="#222">Lasers</text>
+  <text x="345" y="551" font-size="12" text-anchor="middle" fill="#444">1 to 3</text>
+  <rect x="391.66666666666663" y="518" width="81.33333333333333" height="42" rx="4" fill="#f4f4f4" stroke="#666" stroke-width="1"/>
+  <text x="432.333" y="535" font-size="13" text-anchor="middle" fill="#222">Pins</text>
+  <text x="432.333" y="551" font-size="12" text-anchor="middle" fill="#444">trigger</text>
+  <text x="530" y="424" font-size="12" font-weight="bold" fill="#123d63">CAN bus, 500 kbit/s</text>
+  <line x1="522" y1="414" x2="522" y2="550" stroke="#1f6fb2" stroke-width="5"/>
+  <path d="M485,482 L518,482" fill="none" stroke="#1f6fb2" stroke-width="1.6" marker-end="url(#b)"/>
+  <line x1="522" y1="460" x2="548" y2="460" stroke="#1f6fb2" stroke-width="1.6"/>
+  <rect x="548" y="440" width="62" height="40" rx="4" fill="#e9f2fa" stroke="#1f6fb2" stroke-width="2"/>
+  <text x="579" y="455.5" font-size="12" text-anchor="middle" fill="#123d63" font-weight="bold">Light</text>
+  <text x="579" y="470.5" font-size="12" text-anchor="middle" fill="#444">node 30</text>
+  <rect x="615" y="440" width="62" height="40" rx="4" fill="#e9f2fa" stroke="#1f6fb2" stroke-width="2"/>
+  <text x="646" y="455.5" font-size="12" text-anchor="middle" fill="#123d63" font-weight="bold">Galvo</text>
+  <text x="646" y="470.5" font-size="12" text-anchor="middle" fill="#444">node 40</text>
+  <rect x="682" y="440" width="62" height="40" rx="4" fill="#e9f2fa" stroke="#1f6fb2" stroke-width="2"/>
+  <text x="713" y="455.5" font-size="12" text-anchor="middle" fill="#123d63" font-weight="bold">Inputs</text>
+  <text x="713" y="470.5" font-size="12" text-anchor="middle" fill="#444">node 60</text>
+  <text x="548" y="506" font-size="12" fill="#444">This image sends the LED array</text>
+  <text x="548" y="521" font-size="12" fill="#444">and laser 4 to the light board.</text>
 
-  <!-- UC2 v3 or v4 -->
-  <rect x="20" y="162" width="310" height="226" rx="4" fill="#e9f2fa" stroke="#1f6fb2" stroke-width="2"/>
-  <text x="34" y="184" font-size="15" font-weight="bold" fill="#123d63">UC2 v3 or v4</text>
-  <text x="34" y="202" font-size="11" fill="#444">image UC2_3 or UC2_4, role standalone</text>
-  <rect x="34" y="214" width="282" height="46" rx="4" fill="#ffffff" stroke="#666" stroke-width="1"/>
-  <text x="175" y="233.5" font-size="13" text-anchor="middle" fill="#222">Where does the device sit?</text>
-  <text x="175" y="249.5" font-size="11" text-anchor="middle" fill="#444">Motion and DeviceRouter ask the routing table</text>
-
-  <!-- HAT+, node 1 -->
-  <rect x="345" y="162" width="310" height="226" rx="4" fill="#e9f2fa" stroke="#1f6fb2" stroke-width="2"/>
-  <text x="359" y="184" font-size="15" font-weight="bold" fill="#123d63">HAT+, node 1</text>
-  <text x="359" y="202" font-size="11" fill="#444">image UC2_canopen_master, role master</text>
-  <rect x="359" y="214" width="282" height="46" rx="4" fill="#ffffff" stroke="#666" stroke-width="1"/>
-  <text x="500" y="233.5" font-size="13" text-anchor="middle" fill="#222">Where does the device sit?</text>
-  <text x="500" y="249.5" font-size="11" text-anchor="middle" fill="#444">Motion and DeviceRouter ask the routing table</text>
-
-  <!-- UC2 v4, node 1 -->
-  <rect x="670" y="162" width="310" height="226" rx="4" fill="#e9f2fa" stroke="#1f6fb2" stroke-width="2"/>
-  <text x="684" y="184" font-size="15" font-weight="bold" fill="#123d63">UC2 v4, node 1</text>
-  <text x="684" y="202" font-size="11" fill="#444">image UC2_canopen_standalone_v4, role master</text>
-  <rect x="684" y="214" width="282" height="46" rx="4" fill="#ffffff" stroke="#666" stroke-width="1"/>
-  <text x="825" y="233.5" font-size="13" text-anchor="middle" fill="#222">Where does the device sit?</text>
-  <text x="825" y="249.5" font-size="11" text-anchor="middle" fill="#444">Motion and DeviceRouter ask the routing table</text>
-
-  <!-- on the board itself -->
-  <path d="M76,260 L76,289" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#a)"/>
-  <rect x="34" y="290" width="84" height="84" rx="4" fill="#f4f4f4" stroke="#666" stroke-width="1"/>
-  <text x="76" y="320.5" font-size="12" text-anchor="middle" fill="#222">Motors</text>
-  <text x="76" y="335.5" font-size="11" text-anchor="middle" fill="#444">A X Y Z</text>
-  <text x="76" y="350.5" font-size="11" text-anchor="middle" fill="#444">end switches</text>
-  <path d="M154,260 L154,289" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#a)"/>
-  <rect x="126" y="290" width="56" height="84" rx="4" fill="#f4f4f4" stroke="#666" stroke-width="1"/>
-  <text x="154" y="328" font-size="12" text-anchor="middle" fill="#222">Lasers</text>
-  <text x="154" y="343" font-size="11" text-anchor="middle" fill="#444">PWM</text>
-  <path d="M218,260 L218,289" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#a)"/>
-  <rect x="190" y="290" width="56" height="84" rx="4" fill="#f4f4f4" stroke="#666" stroke-width="1"/>
-  <text x="218" y="328" font-size="12" text-anchor="middle" fill="#222">LEDs</text>
-  <text x="218" y="343" font-size="11" text-anchor="middle" fill="#444">array</text>
-  <path d="M285,260 L285,289" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#a)"/>
-  <rect x="254" y="290" width="62" height="84" rx="4" fill="#f4f4f4" stroke="#666" stroke-width="1"/>
-  <text x="285" y="320.5" font-size="12" text-anchor="middle" fill="#222">Pins</text>
-  <text x="285" y="335.5" font-size="11" text-anchor="middle" fill="#444">trigger,</text>
-  <text x="285" y="350.5" font-size="11" text-anchor="middle" fill="#444">inputs</text>
-  <path d="M726,260 L726,289" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#a)"/>
-  <rect x="684" y="290" width="84" height="84" rx="4" fill="#f4f4f4" stroke="#666" stroke-width="1"/>
-  <text x="726" y="320.5" font-size="12" text-anchor="middle" fill="#222">Motors</text>
-  <text x="726" y="335.5" font-size="11" text-anchor="middle" fill="#444">A X Y Z</text>
-  <text x="726" y="350.5" font-size="11" text-anchor="middle" fill="#444">end switches</text>
-  <path d="M804,260 L804,289" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#a)"/>
-  <rect x="776" y="290" width="56" height="84" rx="4" fill="#f4f4f4" stroke="#666" stroke-width="1"/>
-  <text x="804" y="328" font-size="12" text-anchor="middle" fill="#222">Lasers</text>
-  <text x="804" y="343" font-size="11" text-anchor="middle" fill="#444">0 to 3</text>
-  <path d="M871,260 L871,289" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#a)"/>
-  <rect x="840" y="290" width="62" height="84" rx="4" fill="#f4f4f4" stroke="#666" stroke-width="1"/>
-  <text x="871" y="320.5" font-size="12" text-anchor="middle" fill="#222">Pins</text>
-  <text x="871" y="335.5" font-size="11" text-anchor="middle" fill="#444">trigger,</text>
-  <text x="871" y="350.5" font-size="11" text-anchor="middle" fill="#444">inputs</text>
-  <rect x="359" y="290" width="134" height="84" rx="4" fill="#f4f4f4" stroke="#666" stroke-width="1"/>
-  <text x="426" y="313" font-size="12" text-anchor="middle" fill="#222">On the HAT+</text>
-  <text x="426" y="328" font-size="11" text-anchor="middle" fill="#444">emergency stop,</text>
-  <text x="426" y="343" font-size="11" text-anchor="middle" fill="#444">trigger, display,</text>
-  <text x="426" y="358" font-size="11" text-anchor="middle" fill="#444">gamepad</text>
-  <path d="M426,260 L426,289" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#a)"/>
-
-  <!-- CAN bus -->
-  <path d="M570,260 L570,434" fill="none" stroke="#1f6fb2" stroke-width="1.6" marker-end="url(#b)"/>
-  <line x1="345" y1="438" x2="655" y2="438" stroke="#1f6fb2" stroke-width="5"/>
-  <text x="349" y="428" font-size="12" font-weight="bold" fill="#123d63">CAN bus, 500 kbit/s</text>
-  <path d="M922,260 L922,434" fill="none" stroke="#1f6fb2" stroke-width="1.6" marker-end="url(#b)"/>
-  <line x1="670" y1="438" x2="980" y2="438" stroke="#1f6fb2" stroke-width="5"/>
-  <text x="674" y="428" font-size="12" font-weight="bold" fill="#123d63">CAN bus, 500 kbit/s</text>
-  <text x="580" y="330" font-size="11" fill="#555">values written</text>
-  <text x="580" y="344" font-size="11" fill="#555">to the node</text>
-  <text x="930" y="330" font-size="11" fill="#555">to the</text>
-  <text x="930" y="344" font-size="11" fill="#555">node</text>
-  <line x1="380.75" y1="440" x2="380.75" y2="458" stroke="#1f6fb2" stroke-width="1.6"/>
-  <rect x="345.0" y="458" width="71.5" height="50" rx="4" fill="#e9f2fa" stroke="#1f6fb2" stroke-width="2"/>
-  <text x="380.75" y="479" font-size="12" text-anchor="middle" fill="#123d63" font-weight="bold">Motor A</text>
-  <text x="380.75" y="494" font-size="11" text-anchor="middle" fill="#444">node 10</text>
-  <line x1="460.25" y1="440" x2="460.25" y2="458" stroke="#1f6fb2" stroke-width="1.6"/>
-  <rect x="424.5" y="458" width="71.5" height="50" rx="4" fill="#e9f2fa" stroke="#1f6fb2" stroke-width="2"/>
-  <text x="460.25" y="479" font-size="12" text-anchor="middle" fill="#123d63" font-weight="bold">Motor X</text>
-  <text x="460.25" y="494" font-size="11" text-anchor="middle" fill="#444">node 11</text>
-  <line x1="539.75" y1="440" x2="539.75" y2="458" stroke="#1f6fb2" stroke-width="1.6"/>
-  <rect x="504.0" y="458" width="71.5" height="50" rx="4" fill="#e9f2fa" stroke="#1f6fb2" stroke-width="2"/>
-  <text x="539.75" y="479" font-size="12" text-anchor="middle" fill="#123d63" font-weight="bold">Motor Y</text>
-  <text x="539.75" y="494" font-size="11" text-anchor="middle" fill="#444">node 12</text>
-  <line x1="619.25" y1="440" x2="619.25" y2="458" stroke="#1f6fb2" stroke-width="1.6"/>
-  <rect x="583.5" y="458" width="71.5" height="50" rx="4" fill="#e9f2fa" stroke="#1f6fb2" stroke-width="2"/>
-  <text x="619.25" y="479" font-size="12" text-anchor="middle" fill="#123d63" font-weight="bold">Motor Z</text>
-  <text x="619.25" y="494" font-size="11" text-anchor="middle" fill="#444">node 13</text>
-  <rect x="345.0" y="516" width="71.5" height="50" rx="4" fill="#e9f2fa" stroke="#1f6fb2" stroke-width="2"/>
-  <text x="380.75" y="537" font-size="12" text-anchor="middle" fill="#123d63" font-weight="bold">Laser</text>
-  <text x="380.75" y="552" font-size="11" text-anchor="middle" fill="#444">node 20</text>
-  <rect x="424.5" y="516" width="71.5" height="50" rx="4" fill="#e9f2fa" stroke="#1f6fb2" stroke-width="2"/>
-  <text x="460.25" y="537" font-size="12" text-anchor="middle" fill="#123d63" font-weight="bold">Light</text>
-  <text x="460.25" y="552" font-size="11" text-anchor="middle" fill="#444">node 30</text>
-  <rect x="504.0" y="516" width="71.5" height="50" rx="4" fill="#e9f2fa" stroke="#1f6fb2" stroke-width="2"/>
-  <text x="539.75" y="537" font-size="12" text-anchor="middle" fill="#123d63" font-weight="bold">Galvo</text>
-  <text x="539.75" y="552" font-size="11" text-anchor="middle" fill="#444">node 40</text>
-  <rect x="583.5" y="516" width="71.5" height="50" rx="4" fill="#e9f2fa" stroke="#1f6fb2" stroke-width="2"/>
-  <text x="619.25" y="537" font-size="12" text-anchor="middle" fill="#123d63" font-weight="bold">Inputs</text>
-  <text x="619.25" y="552" font-size="11" text-anchor="middle" fill="#444">node 60</text>
-  <line x1="719.0" y1="440" x2="719.0" y2="458" stroke="#1f6fb2" stroke-width="1.6"/>
-  <rect x="670" y="458" width="98" height="50" rx="4" fill="#e9f2fa" stroke="#1f6fb2" stroke-width="2"/>
-  <text x="719" y="479" font-size="12" text-anchor="middle" fill="#123d63" font-weight="bold">Light</text>
-  <text x="719" y="494" font-size="11" text-anchor="middle" fill="#444">node 30</text>
-  <line x1="825.0" y1="440" x2="825.0" y2="458" stroke="#1f6fb2" stroke-width="1.6"/>
-  <rect x="776" y="458" width="98" height="50" rx="4" fill="#e9f2fa" stroke="#1f6fb2" stroke-width="2"/>
-  <text x="825" y="479" font-size="12" text-anchor="middle" fill="#123d63" font-weight="bold">Galvo</text>
-  <text x="825" y="494" font-size="11" text-anchor="middle" fill="#444">node 40</text>
-  <line x1="931.0" y1="440" x2="931.0" y2="458" stroke="#1f6fb2" stroke-width="1.6"/>
-  <rect x="882" y="458" width="98" height="50" rx="4" fill="#e9f2fa" stroke="#1f6fb2" stroke-width="2"/>
-  <text x="931" y="479" font-size="12" text-anchor="middle" fill="#123d63" font-weight="bold">Inputs</text>
-  <text x="931" y="494" font-size="11" text-anchor="middle" fill="#444">node 60</text>
-  <text x="670" y="528" font-size="12" fill="#444">LED array and laser 4 are on the light board.</text>
-  <rect x="20" y="402" width="310" height="164" rx="4" fill="#fff8e6" stroke="#c9a227" stroke-width="1"/>
-  <text x="175" y="464" font-size="13" text-anchor="middle" fill="#222">No bus</text>
-  <text x="175" y="480" font-size="12" text-anchor="middle" fill="#444">What is not on this board does not exist</text>
-  <text x="175" y="496" font-size="12" text-anchor="middle" fill="#444">for it. A request for it is refused, for</text>
-  <text x="175" y="512" font-size="12" text-anchor="middle" fill="#444">example with: there is no axis 5</text>
-
-  <!-- same language -->
-  <rect x="20" y="584" width="960" height="40" rx="4" fill="#ffffff" stroke="#666" stroke-width="1"/>
-  <text x="500" y="608" font-size="13" text-anchor="middle" fill="#222">In all three modes the host sends the same line and gets the same reply. It does not see where the device sits.</text>
+  <!-- the same for the computer -->
+  <rect x="4" y="598" width="752" height="54" rx="4" fill="#ffffff" stroke="#666" stroke-width="1"/>
+  <text x="380" y="621" font-size="13" text-anchor="middle" fill="#222">In all three modes the computer sends the same line and gets the same reply.</text>
+  <text x="380" y="637" font-size="13" text-anchor="middle" fill="#222">It does not see where a device sits.</text>
 </svg>

@@ -1,60 +1,60 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" width="1000" height="500" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="One move in native operation: the board drives the motor itself">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" width="760" height="520" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="One move in native operation: the board drives the motor itself">
   <title>One move in native operation: the board drives the motor itself</title>
-  <rect x="0" y="0" width="1000" height="500" fill="#ffffff"/>
+  <rect x="0" y="0" width="760" height="520" fill="#ffffff"/>
   <defs>
     <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker>
     <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f6fb2"/></marker>
   </defs>
 
   <!-- lifelines -->
-  <rect x="20.0" y="20" width="140" height="48" rx="4" fill="#f4f4f4" stroke="#666" stroke-width="1"/>
-  <text x="90" y="41" font-size="14" text-anchor="middle" fill="#222">Host</text>
-  <text x="90" y="58" font-size="11" text-anchor="middle" fill="#444">ImSwitch, UC2-REST</text>
-  <line x1="90" y1="68" x2="90" y2="480" stroke="#999" stroke-width="1" stroke-dasharray="5 5"/>
-  <rect x="325.0" y="20" width="190" height="48" rx="4" fill="#e9f2fa" stroke="#1f6fb2" stroke-width="2"/>
-  <text x="420" y="41" font-size="14" text-anchor="middle" fill="#123d63" font-weight="bold">Motion</text>
-  <text x="420" y="58" font-size="11" text-anchor="middle" fill="#444">motor/Motion.cpp</text>
-  <line x1="420" y1="68" x2="420" y2="480" stroke="#999" stroke-width="1" stroke-dasharray="5 5"/>
-  <rect x="580.0" y="20" width="200" height="48" rx="4" fill="#e9f2fa" stroke="#1f6fb2" stroke-width="2"/>
-  <text x="680" y="41" font-size="14" text-anchor="middle" fill="#123d63" font-weight="bold">FocusMotor</text>
-  <text x="680" y="58" font-size="11" text-anchor="middle" fill="#444">with AxisController</text>
-  <line x1="680" y1="68" x2="680" y2="480" stroke="#999" stroke-width="1" stroke-dasharray="5 5"/>
-  <rect x="835.0" y="20" width="150" height="48" rx="4" fill="#f4f4f4" stroke="#666" stroke-width="1"/>
-  <text x="910" y="41" font-size="14" text-anchor="middle" fill="#222">Motor driver</text>
-  <text x="910" y="58" font-size="11" text-anchor="middle" fill="#444">step and direction</text>
-  <line x1="910" y1="68" x2="910" y2="480" stroke="#999" stroke-width="1" stroke-dasharray="5 5"/>
+  <line x1="75" y1="62" x2="75" y2="508" stroke="#999" stroke-width="1" stroke-dasharray="5 5"/>
+  <rect x="10.0" y="12" width="130" height="50" rx="4" fill="#f4f4f4" stroke="#666" stroke-width="1"/>
+  <text x="75" y="33.5" font-size="14" text-anchor="middle" fill="#222">Host</text>
+  <text x="75" y="50.5" font-size="12" text-anchor="middle" fill="#444">ImSwitch, UC2-REST</text>
+  <line x1="290" y1="62" x2="290" y2="508" stroke="#999" stroke-width="1" stroke-dasharray="5 5"/>
+  <rect x="215.0" y="12" width="150" height="50" rx="4" fill="#e9f2fa" stroke="#1f6fb2" stroke-width="2"/>
+  <text x="290" y="33.5" font-size="14" text-anchor="middle" fill="#123d63" font-weight="bold">Motion</text>
+  <text x="290" y="50.5" font-size="12" text-anchor="middle" fill="#444">motor/Motion.cpp</text>
+  <line x1="500" y1="62" x2="500" y2="508" stroke="#999" stroke-width="1" stroke-dasharray="5 5"/>
+  <rect x="420.0" y="12" width="160" height="50" rx="4" fill="#e9f2fa" stroke="#1f6fb2" stroke-width="2"/>
+  <text x="500" y="33.5" font-size="14" text-anchor="middle" fill="#123d63" font-weight="bold">FocusMotor</text>
+  <text x="500" y="50.5" font-size="12" text-anchor="middle" fill="#444">with AxisController</text>
+  <line x1="685" y1="62" x2="685" y2="508" stroke="#999" stroke-width="1" stroke-dasharray="5 5"/>
+  <rect x="620.0" y="12" width="130" height="50" rx="4" fill="#f4f4f4" stroke="#666" stroke-width="1"/>
+  <text x="685" y="33.5" font-size="14" text-anchor="middle" fill="#222">Motor driver</text>
+  <text x="685" y="50.5" font-size="12" text-anchor="middle" fill="#444">step and direction</text>
 
   <!-- start -->
-  <path d="M90,104 L416,104" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
-  <text x="100" y="97" font-size="11" font-family="Menlo, Consolas, monospace" fill="#222">{"task":"/motor_act","qid":5,…</text>
-  <text x="100" y="119" font-size="11" fill="#555">X (1) to 1000 with 20000 steps/s</text>
-  <rect x="310" y="130" width="220" height="42" rx="4" fill="#fff8e6" stroke="#c9a227" stroke-width="1"/>
-  <text x="420" y="148" font-size="12" text-anchor="middle" fill="#444">no emergency stop, no scan,</text>
-  <text x="420" y="164" font-size="12" text-anchor="middle" fill="#444">end switch on that side free?</text>
-  <path d="M420,206 L676,206" fill="none" stroke="#1f6fb2" stroke-width="1.6" marker-end="url(#b)"/>
-  <text x="430" y="199" font-size="12" fill="#222">command: move, id 17</text>
-  <text x="430" y="221" font-size="11" fill="#555">a plain call, no bus</text>
-  <path d="M680,232 L906,232" fill="none" stroke="#1f6fb2" stroke-width="1.6" marker-end="url(#b)"/>
-  <text x="690" y="225" font-size="12" fill="#222">step pulses</text>
-  <text x="690" y="247" font-size="11" fill="#555">FastAccelStepper, in hardware</text>
-  <path d="M420,262 L94,262" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
-  <text x="110" y="255" font-size="11" font-family="Menlo, Consolas, monospace" fill="#222">{"qid":5,"ok":1}</text>
-  <text x="110" y="277" font-size="11" fill="#555">reply: checked and started</text>
+  <path d="M75,98 L286,98" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="85" y="91" font-size="12" font-family="Menlo, Consolas, monospace" fill="#222">{"task":"/motor_act",…}</text>
+  <text x="85" y="114" font-size="12" fill="#555">qid 5: X to 1000, 20000 steps/s</text>
+  <rect x="194" y="126" width="192" height="44" rx="4" fill="#fff8e6" stroke="#c9a227" stroke-width="1"/>
+  <text x="290" y="145" font-size="12" text-anchor="middle" fill="#444">No emergency stop, no scan,</text>
+  <text x="290" y="161" font-size="12" text-anchor="middle" fill="#444">end switch on that side free?</text>
+  <path d="M290,202 L496,202" fill="none" stroke="#1f6fb2" stroke-width="1.6" marker-end="url(#b)"/>
+  <text x="300" y="195" font-size="12" fill="#222">command: move, id 17</text>
+  <text x="300" y="218" font-size="12" fill="#555">a plain call, no bus</text>
+  <path d="M500,236 L681,236" fill="none" stroke="#1f6fb2" stroke-width="1.6" marker-end="url(#b)"/>
+  <text x="510" y="229" font-size="12" fill="#222">step pulses</text>
+  <text x="510" y="252" font-size="12" fill="#555">by FastAccelStepper</text>
+  <path d="M290,274 L79,274" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="91" y="267" font-size="12" font-family="Menlo, Consolas, monospace" fill="#222">{"qid":5,"ok":1}</text>
+  <text x="91" y="290" font-size="12" fill="#555">reply: checked and started</text>
 
   <!-- while it moves -->
-  <rect x="560" y="284" width="425" height="82" rx="4" fill="#f7fafd" stroke="#1f6fb2" stroke-dasharray="4 3"/>
-  <text x="572" y="303" font-size="12" font-weight="bold" fill="#123d63">in every pass of the main loop</text>
-  <text x="572" y="322" font-size="12" fill="#222">Is it there? Has an end switch closed?</text>
-  <text x="572" y="340" font-size="12" fill="#222">With an encoder: AxisController compares and corrects,</text>
-  <text x="572" y="356" font-size="12" fill="#222">without one it hands the move on unchanged.</text>
+  <rect x="396" y="300" width="356" height="84" rx="4" fill="#f7fafd" stroke="#1f6fb2" stroke-dasharray="4 3"/>
+  <text x="408" y="319" font-size="13" font-weight="bold" fill="#123d63">in every pass of the main loop</text>
+  <text x="408" y="339" font-size="12" fill="#222">Is the motor there? Has an end switch closed?</text>
+  <text x="408" y="356" font-size="12" fill="#222">With an encoder AxisController compares and corrects,</text>
+  <text x="408" y="373" font-size="12" fill="#222">without one it hands the move on unchanged.</text>
 
   <!-- end -->
-  <path d="M680,396 L424,396" fill="none" stroke="#1f6fb2" stroke-width="1.6" marker-end="url(#b)"/>
-  <text x="440" y="389" font-size="12" fill="#222">report: id 17, reached, at 1000</text>
-  <path d="M420,426 L94,426" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
-  <text x="110" y="419" font-size="11" font-family="Menlo, Consolas, monospace" fill="#222">{"qid":5,"end":"reached",</text>
-  <text x="110" y="441" font-size="11" fill="#555">"steppers":[{"stepperid":1,"position":1000,"end":"reached"}]}</text>
-  <rect x="590" y="412" width="180" height="42" rx="4" fill="#fff8e6" stroke="#c9a227" stroke-width="1"/>
-  <text x="680" y="430" font-size="12" text-anchor="middle" fill="#444">The position is saved,</text>
-  <text x="680" y="446" font-size="12" text-anchor="middle" fill="#444">it survives a restart.</text>
+  <path d="M500,416 L294,416" fill="none" stroke="#1f6fb2" stroke-width="1.6" marker-end="url(#b)"/>
+  <text x="306" y="409" font-size="12" fill="#222">id 17: reached, at 1000</text>
+  <rect x="516" y="420" width="180" height="44" rx="4" fill="#fff8e6" stroke="#c9a227" stroke-width="1"/>
+  <text x="606" y="439" font-size="12" text-anchor="middle" fill="#444">The position is saved.</text>
+  <text x="606" y="455" font-size="12" text-anchor="middle" fill="#444">It survives a restart.</text>
+  <path d="M290,452 L79,452" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="87" y="445" font-size="12" font-family="Menlo, Consolas, monospace" fill="#222">{"qid":5,"end":"reached",…</text>
+  <text x="87" y="468" font-size="12" fill="#555">with the position of each axis</text>
 </svg>

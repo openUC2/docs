@@ -10,13 +10,7 @@ description: How a program talks to a UC2 board over its serial port – lines, 
 
 This page describes protocol 3. A program that follows it always knows whether the board has taken a command, how a move has ended, and why something was refused. UC2-REST and ImSwitch speak the protocol for you, so you need this page only for a program of your own or to read what goes over the cable. A board with older firmware answers with lines like `++` and `--`; [Move to protocol 3](../how-to/move-to-protocol-3.md) tells what to do then.
 
-<div className="gross">
-
-![Six exchanges on one sheet: connect, move, stop, refused, scan and event](../img/serial-protocol.svg)
-
-</div>
-
-*Six exchanges between a program, UC2-REST, the main board and a motor board.*
+Six drawings on this page show who sends what: [the first request](#first-request), [a move](#acknowledgements), [a Stop](#stop), [a refusal](#refusals), [a scan](#scan) and [an event](#events). To print them, take [the sheet with all six](../img/serial-protocol.svg).
 
 ## Lines {#lines}
 
@@ -57,6 +51,12 @@ A move therefore looks like this. The reply says that the move has started, the 
 {"qid":5,"end":"reached","steppers":[{"stepperid":1,"position":1000,"end":"reached"}]}
 ```
 
+<div className="gross">
+
+![A move: request, reply when it has started, a question for the position on the way, and the end when the axis is at its target](../img/serial-move.svg)
+
+</div>
+
 The reply always comes before the end, and neither is ever dropped. The end can follow at once, for example when the axis stands at its target already. Requests are answered one after the other, in the order in which they came. Only the bus scan, which takes about a second, lets later requests pass, so that a Stop does not have to wait.
 
 | `end` | Means |
@@ -70,6 +70,16 @@ The reply always comes before the end, and neither is ever dropped. The end can 
 
 With several axes in one request, the request ends when all of them are over. Its `end` is `reached` if all arrived, else the word of the first axis that did not.
 
+### A Stop {#stop}
+
+A Stop has a reply of its own, which comes when the axis stands and says where. The move that it has ended gets its end as well, with the word `stopped`. Which of the two lines comes first is open, so do not rely on an order.
+
+<div className="gross">
+
+![A Stop: the reply comes when the axis stands, and the stopped move gets its end](../img/serial-stop.svg)
+
+</div>
+
 ## Refusals {#refusals}
 
 With `"ok":0` the board has done nothing. `error` is one word for your program and `message` a sentence for people:
@@ -77,6 +87,12 @@ With `"ok":0` the board has done nothing. `error` is one word for your program a
 ```json
 {"qid":6,"ok":0,"error":"limit","message":"axis 1 stands on the end switch of its minus side"}
 ```
+
+<div className="gross">
+
+![A refused request: the reply has ok 0 and one word for the reason, and nothing goes to the motor](../img/serial-refused.svg)
+
+</div>
 
 | `error` | Means |
 |---|---|
@@ -93,6 +109,12 @@ A Stop is never refused for one of these reasons. If a motor board does not conf
 
 Ask `/state_get` first, and go on only if `uc2` is the number your program was written for:
 
+<div className="gross">
+
+![Connecting: the program asks who the board is, and UC2-REST compares the protocol number](../img/serial-connect.svg)
+
+</div>
+
 ```json
 {"task":"/state_get","qid":1}
 {"qid":1,"ok":1,"uc2":3,"firmware":"v2026.2.0","image":"esp32_UC2_canopen_master_release.bin","board":"UC2_canopen_master","role":"master","node":1,"node_default":1,"mac":"AA:BB:CC:DD:EE:FF","uptime":12,"heap":132328,"dropped":0}
@@ -100,9 +122,25 @@ Ask `/state_get` first, and go on only if `uc2` is the number your program was w
 
 `uc2` is the number of the protocol. It goes up with every change that an older program, or an older board on the bus, would get wrong. The main board and all boards on its CAN bus must have the same number: a main board does not move the motor of a node with another one, but it can update it. The bus scan names the number of every node.
 
+## A scan {#scan}
+
+The main board can run a whole [stage scan](./serial-commands.md#stagescan) alone: it moves the axes, switches the light and triggers the camera. The scan has one reply and one end like a move, and in between the event `cam` says for every picture that the camera was triggered. If no trigger cable leads to the camera, `"hostTrigger":1` turns this round: the event then asks the computer to trigger, and the board waits until the computer reports that it has done so.
+
+<div className="gross">
+
+![A stage scan: for every picture the board moves, switches the light on, triggers and switches the light off](../img/serial-scan.svg)
+
+</div>
+
 ## Events {#events}
 
 Events come without a request. If your program reads too slowly, the board drops events, never replies or ends, and the next event then has `lost`, the number of events that are missing before it.
+
+<div className="gross">
+
+![An event: the gamepad has moved X, and the board says where the axis stands now](../img/serial-event.svg)
+
+</div>
 
 | `event` | Fields | Comes when |
 |---|---|---|

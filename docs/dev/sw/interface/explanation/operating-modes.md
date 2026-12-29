@@ -13,10 +13,9 @@ This page shows where a command goes after the main board has read it. A motor, 
 <div className="gross">
 
 ![Native operation with one board, CANopen operation with a main board and satellites, and hybrid operation with own motors and the light on the bus](../img/operating-modes.svg)
+*The three operating modes. The main board is the one with the USB cable.*
 
 </div>
-
-*The three operating modes. The main board is the one with the USB cable.*
 
 ## Native: one board does everything {#native}
 
@@ -24,8 +23,12 @@ A UC2 v3 or v4 board with the image `UC2_3` or `UC2_4` has the role `standalone`
 
 When a move comes in, the module `Motion` first checks whether it may start: the emergency stop is not pressed, no scan is running, and the end switch on that side is free. `FocusMotor` then starts the motor. The step pulses come from the FastAccelStepper library, which has the hardware of the ESP32 make them, so they stay even while the board answers other requests. If the axis has a linear encoder, every move also passes through `AxisController`, which compares the measured with the wanted position and corrects it. Without an encoder it hands the move on unchanged.
 
+<div className="gross">
+
 ![One move in native operation, from the request to the end](../img/move-native.svg)
 *One move in native operation.*
+
+</div>
 
 The board writes its positions to its flash memory whenever all motors have come to rest. After a restart it therefore still knows where the axes stand, but not that they were homed.
 
@@ -38,10 +41,9 @@ The checks are the same as in native operation, with one more: the motor board h
 <div className="gross">
 
 ![One move in CANopen operation: values, id and start go to the motor board, its reports come back](../img/move-canopen.svg)
+*One move in CANopen operation.*
 
 </div>
-
-*One move in CANopen operation.*
 
 While the motor turns, its board reports position, status and the id of the command every 10 ms, and every 500 ms when it stands. The id is what makes the end reliable: a report that still belongs to the command before cannot end the new one. Id 0 means that somebody else has moved the axis, for example a gamepad on a bridge board, and 255 that the motor board has started again and has forgotten its command. If no report comes for 3 s, the move ends with `error`.
 
@@ -51,8 +53,12 @@ A UC2 v4 board with the image `UC2_canopen_standalone_v4` drives its four motors
 
 The decision is made anew for each device in a request. In the drawing the motor still turns while the light changes, because the two have nothing to do with each other.
 
+<div className="gross">
+
 ![Hybrid operation: a move goes to the own motor driver, a light command to node 30](../img/hybrid.svg)
 *Hybrid operation: the move stays on the board, the light goes to node 30.*
+
+</div>
 
 A missing board on the bus only affects the devices that sit there. Without a light board the lamp is refused with `unreachable`, and the motors go on working. Two things are different from a HAT+: the hybrid talks at 115200 baud, and it cannot update the boards behind it over the CAN bus, because its image comes without that part. Update them over USB, or at a HAT+.
 
@@ -62,8 +68,12 @@ The same board can also be the satellite of a HAT+ and bring four more axes to a
 
 The board makes one table when it starts, with a row for every motor, laser, LED array and galvo. A row says that the device is here, on which node it is, or that it is off. Every command is looked up in it, by `Motion` for the motors and by `DeviceRouter` for the rest.
 
+<div className="gross">
+
 ![How the routing table comes about at the start of a board](../img/routing-table.svg)
 *How the routing table comes about.*
+
+</div>
 
 Three things decide on a row. The board's `PinConfig.h` can name the place directly with a `ROUTE_…` entry. Without such an entry, a device with a pin is local. A device without a pin is on its usual node if the board is a CAN master, and off if it is not. Routes that you have saved with `/route_set` come last and replace the others, for example to use a v4 satellite. That is why the three modes need no code of their own: they are three different tables.
 
@@ -87,9 +97,8 @@ The drawing shows the way of every request, in all three modes. It is meant for 
 <div className="gross">
 
 ![The way of a request through the firmware](../img/request-path.svg)
+*The way of a request through the firmware. A move has a reply at once and an end later.*
 
 </div>
-
-*The way of a request through the firmware. A move has a reply at once and an end later.*
 
 Requests are answered one after the other, in the order in which they arrive. Reading the port, running the requests and writing the answers are three separate tasks, so a slow reader never blocks a motor. Only the bus scan, which takes about a second, lets later requests pass, so that a Stop does not have to wait for it.

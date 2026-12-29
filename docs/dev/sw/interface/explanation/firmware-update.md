@@ -22,8 +22,12 @@ ImSwitch brings no firmware of its own. It asks the *firmware server*, a small w
 
 ImSwitch looks at the main board first. If its firmware speaks another protocol, or if a satellite does, it flashes them by itself 20 seconds after its start. Meanwhile the web app shows a window, **The microscope gets a new firmware**, with every board and how far it is. The window can be hidden; the update goes on.
 
+<div className="gross">
+
 ![What ImSwitch checks at its start and when it flashes by itself](../img/update-at-start.svg)
 *What ImSwitch checks at its start.*
+
+</div>
 
 First it switches the lights off, because a board that starts again does not know what was on before. Then come the main board over USB and the satellites over the CAN bus, one after the other. A FRAME with nine boards takes about eight minutes. If one of them fails, ImSwitch stops there and says so, and it does not try again until its next start. At the end it restarts itself, homes the axes again if the setup says so, and works with the new firmware.
 
@@ -38,10 +42,9 @@ A satellite inside the microscope has no cable to the computer, so its new image
 <div className="gross">
 
 ![The update of a satellite: request, check of the name, transfer in pieces, checksum and restart](../img/update-over-can.svg)
+*The update of a satellite over the CAN bus.*
 
 </div>
-
-*The update of a satellite over the CAN bus.*
 
 Three checks protect the board. The first piece contains the name of the image, and the main board refuses one that was made for another kind of board or another axis, with `wrong_image`. So the image of a lamp never gets onto a motor. At the end the satellite compares a checksum of the whole image and drops it if one bit is wrong. Then it starts the new firmware on probation: only when it has been on the bus for 10 seconds does the image stay. If it does not get there within 30 seconds, or crashes over and over, the board goes back to the image it had before.
 
@@ -62,9 +65,8 @@ A new firmware release does not reach a running microscope by itself, and that i
 <div className="gross">
 
 ![From a release of the firmware and of UC2-REST over the pallet to the boards of the microscope](../img/release-path.svg)
+*From a release to the boards. The last steps, from the firmware server to the boards, are automatic.*
 
 </div>
-
-*From a release to the boards. The last steps, from the firmware server to the boards, are automatic.*
 
 After the installation the microscope restarts, ImSwitch finds the new images on the firmware server, and then flashes the boards if they need it. Going back to an older pallet is not automatic. ImSwitch never puts a board back that is newer than itself, so flash the older firmware by hand, the main board first.
