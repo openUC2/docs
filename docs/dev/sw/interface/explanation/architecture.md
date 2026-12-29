@@ -1,72 +1,54 @@
 ---
 title: Architecture
 sidebar_position: 1
-description: How serial JSON, the CANopen master and the satellites fit together, and the limits of the current design.
+description: How the serial port, the CANopen main board and its satellites fit together, who may use the bus, and the limits of the design.
 ---
 
 # Architecture
 
 *Explanation. For lists of keys and objects see the [reference](../reference/serial-protocol.md).*
 
+This page gives you the overall picture of a UC2 system with several boards: which roles there are, who talks to whom, and what you must not do at the same time. How a single command travels is on the page [Native, CANopen and hybrid operation](./operating-modes.md).
+
 ![UC2 control topologies](../img/topology.svg)
 
-## One firmware with three different roles 
+## One firmware with three roles {#roles}
 
-All boards run the same firmware (`uc2-ESP`), built per board. The build selects:
+All boards run the same firmware, built once for each kind of board. The build decides on the devices that are compiled in, on their pins, and on the role: standalone, main board of a CAN bus (node 1), or satellite.
 
-- the **role**: standalone, CAN master (node 1) or CAN satellite;
-- the **devices** compiled in (motor, laser, LED, galvo, …);
-- the **routing defaults**: which device ids are local and which live on which CAN node.
+Every board takes the same commands on its own USB port, also a satellite. You can therefore test a motor board alone on the desk before it goes into the microscope, and find out with the same command whether a fault lies in the board or in the bus.
 
-Every build accepts serial JSON on its USB port, including satellites. That makes a satellite testable on its own before it goes on the bus.
+The computer does not see whether an axis is on the main board or behind the bus: the commands and the answers are the same. The version of the firmware matters, though. The main board and its satellites must have the same protocol number, and a main board refuses to move the motor of a satellite with another one. That sounds strict, but it is what makes an answer reliable, because both sides mean the same by each byte. The [update](./firmware-update.md) still works, so that you can bring them together again.
 
-## Move a motor by the json doc 
+## Why commands and reports go different ways {#feedback}
 
-![One remote motor move](../img/motor-move-sequence.svg)
+The main board writes each value of a command with an SDO, a message that the satellite confirms. So it knows that every value has arrived, and it can say at once which board has not answered. The satellite reports back with PDOs, single frames without a confirmation, because position and status change often and the next report makes up for a lost one.
 
-1. The host sends one JSON line, e.g. `/motor_act` for `stepperid` 1.
-2. On a master, `DeviceRouter` looks the device id up in the `RoutingTable`.
-3. **Local:** the ESP32 drives the stepper itself.
-4. **Remote:** the master writes the parameters into the satellite's object dictionary with expedited SDOs and rings a doorbell object (`0x2003` command word). One move costs 5–6 SDO round-trips.
-5. The satellite moves and publishes position and running status in TPDO1 (`0x180 + node`).
-6. On the running → stopped edge the master pushes the same `{"steppers":[…"isDone":1}]}` message a local axis would send, then `{"qid":…,"state":"done"}`.
+The main board assigns a report to a motor by the node and the axis on it. This sets three limits:
 
-The host does not see whether an axis is local or on CAN. The JSON and the replies are the same.
+- A board with one motor must have a node id from 10 to 13. The main board listens to the reports of these four only, and refuses a motor on another node with `unreachable`.
+- A board with several motors, for example a UC2 v4 as satellite, sends one report per axis on `0x480 + node` and may have any id. Up to four such boards fit on one bus.
+- The motors 0 to 3 have a route by default. More of them, up to number 9 on the HAT+, are added with [`/route_set`](../reference/serial-commands.md#route).
 
-**Why SDO for commands and PDO for status:** SDOs are confirmed, so the master knows each parameter arrived. They need no PDO mapping agreement between nodes and work for any object. Status changes often and is useful to every listener, which suits event-driven TPDOs.
+A UC2 v4 as main board drives its four motors itself and does not pass on others. Its CAN port serves the light board and the galvo.
 
-## Limits of the master's feedback {#feedback}
+## Two ways onto the bus of the HAT+ {#two-paths}
 
-The master matches feedback to a motor id by (node, `subAxis`) of its route:
+The HAT+ has two CAN controllers on the same bus. One belongs to the ESP32, the main board with node 1. The other one, an MCP2515, gives the Raspberry Pi an interface `can0` of its own.
 
-- **Single-axis satellites:** the master's receive PDOs are fixed in `OD.c` to COB-IDs `0x18A–0x18D`, i.e. TPDO1 of nodes **10–13**. A single-axis motor on any other node can be moved, but the master never sees it stop: no `isDone`, no `done`, no homing result.
-- **Multi-axis satellites** (standalone v4 in satellite mode, any node ID): one status frame per axis on `0x480 + node`. Up to 4 such nodes per master. See [Standalone v4 as CAN satellite](../how-to/standalone-v4-as-satellite.md).
-- Default routes cover motor ids 0–3. More motors (up to id 9 on the HAT+) are added with `/route_set`.
-- A standalone v4 running as **master** drives A/X/Y/Z itself and does not forward extra motors to CAN; its CAN port serves the illumination board (LED + laser id 4, node 30) and the galvo (node 40).
-- `/laser_get`, `/home_get` and `/ledarr_get` are not implemented for remote devices.
-
-## Two paths onto the HAT+ bus {#two-paths}
-
-The HAT+ carries two independent CAN controllers on the same bus: the ESP32 (master, node 1) and an MCP2515 that gives the Raspberry Pi its own `can0`.
-
-| | Path A: serial via the ESP32 master | Path B: direct CANopen from the Pi |
+| | Over the main board (serial port) | Straight from the Raspberry Pi (`can0`) |
 |---|---|---|
-| Host library | `uc2rest`, ImSwitch `ESP32Manager` | `uc2canopen`, ImSwitch `UC2CANOpenManager` |
-| Addressing | device ids (`stepperid`, `LASERid`) | node ID + OD sub-index |
-| Completion | firmware pushes `isDone` / `qid` done | poll TPDO1 / `wait_for_idle` |
-| Features | everything in the [command list](../reference/serial-commands.md) incl. stage scan, strobed sweep, OTA | expedited SDOs only: motion, homing, laser, LED fill, galvo, GPIO |
-| Extra latency | serial + routing | none |
+| Library | `uc2rest`, in ImSwitch `ESP32Manager` | `uc2canopen`, in ImSwitch `UC2CANOpenManager` |
+| Addresses | numbers of motors and lasers | node id and object |
+| End of a move | the board sends it, with the reason | the program watches the reports of the node |
+| Can do | all [commands](../reference/serial-commands.md), with scans, sweeps and updates | motors, homing, laser, LED colour, galvo, inputs |
 
-Rules for sharing the bus:
+Each satellite can deal with only one SDO at a time, and nothing keeps two programs apart. If both ways write to the same board at the same moment, they spoil each other's transfer. So choose one way for each board. When the Raspberry Pi drives the bus, send no moves through the main board: no scan, no sweep, and no gamepad.
 
-- Each satellite has **one** SDO server. Two clients writing to the same node at once corrupt each other's transfers. The master, the PS4/PTZ/dial bridges and the Pi are all SDO clients, and nothing arbitrates between them.
-- Pick one path per node. If the Pi drives the bus, send no motion commands to the ESP32 master (no stage scan, no strobed sweep, no gamepad jogging).
-- Never broadcast NMT *Reset Node*: the ESP32 nodes stop their CANopen stack instead of rebooting.
+:::note
+`uc2canopen` 0.2 was made for the protocol before number 3 and takes a move for finished too early, or homing for failed. Use the way over the main board until a version for protocol 3 is out.
+:::
 
-## Node identity
+## Who has which id {#node-identity}
 
-A node's ID comes from the build (`CAN_ID_CURRENT`, e.g. 11 for the default motor image) unless NVS holds `canNodeId`. NVS wins. It survives CAN firmware updates and `pio run -t upload`, but the web flasher writes a full image from 0x0 and resets it. IDs are changed over the bus with SDO `0x250A` (`/can_act {"setRemoteNodeId":…}`) or locally with `/can_act {"nodeId":…}`. There is no LSS master.
-
-## Firmware updates over CAN
-
-Satellites accept a new image through the manufacturer object `0x2F00` (SDO block download), verify a CRC-32, switch the boot partition and reboot. The image comes either from the HAT+ master (`/ota_start`, streamed over serial) or straight from the Pi/PC with python-canopen. See [Update firmware over CAN](../how-to/update-firmware-over-can.md).
+The id of a board comes from its image, for example 11 for the motor board of X. A stored id wins over it; you set one with `/can_act` and `setRemoteNodeId` over the bus, or with `nodeId` at the USB port of the board itself. A stored id survives an update over the bus. The web flasher writes the whole memory of the board and so erases it. After that the board has the id of its image again, and a board that had been moved to another place is missing in the next bus scan.
