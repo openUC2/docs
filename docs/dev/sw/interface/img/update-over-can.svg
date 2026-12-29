@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 880" width="1000" height="880" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Update of one board over the CAN bus">
+  <title>Update of one board over the CAN bus</title>
+  <rect x="0" y="0" width="1000" height="880" fill="#ffffff"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f6fb2"/></marker>
+  </defs>
+
+  <!-- lifelines -->
+  <rect x="20.0" y="20" width="180" height="48" rx="4" fill="#f4f4f4" stroke="#666" stroke-width="1"/>
+  <text x="110" y="41" font-size="14" text-anchor="middle" fill="#222">Host</text>
+  <text x="110" y="58" font-size="11" text-anchor="middle" fill="#444">ImSwitch or UC2-REST</text>
+  <line x1="110" y1="68" x2="110" y2="860" stroke="#999" stroke-width="1" stroke-dasharray="5 5"/>
+  <rect x="380.0" y="20" width="200" height="48" rx="4" fill="#e9f2fa" stroke="#1f6fb2" stroke-width="2"/>
+  <text x="480" y="41" font-size="14" text-anchor="middle" fill="#123d63" font-weight="bold">Main board</text>
+  <text x="480" y="58" font-size="11" text-anchor="middle" fill="#444">node 1</text>
+  <line x1="480" y1="68" x2="480" y2="860" stroke="#999" stroke-width="1" stroke-dasharray="5 5"/>
+  <rect x="700.0" y="20" width="200" height="48" rx="4" fill="#e9f2fa" stroke="#1f6fb2" stroke-width="2"/>
+  <text x="800" y="41" font-size="14" text-anchor="middle" fill="#123d63" font-weight="bold">Board to update</text>
+  <text x="800" y="58" font-size="11" text-anchor="middle" fill="#444">for example node 11</text>
+  <line x1="800" y1="68" x2="800" y2="860" stroke="#999" stroke-width="1" stroke-dasharray="5 5"/>
+
+  <!-- start -->
+  <path d="M110,106 L476,106" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="120" y="99" font-size="11" font-family="Menlo, Consolas, monospace" fill="#222">{"task":"/ota_start","qid":4,"ota":{"nodeId":11,</text>
+  <text x="120" y="121" font-size="11" fill="#555">"size":879632,"crc32":"0x1a2b3c4d"}}</text>
+  <rect x="370" y="130" width="220" height="42" rx="4" fill="#fff8e6" stroke="#c9a227" stroke-width="1"/>
+  <text x="480" y="148" font-size="12" text-anchor="middle" fill="#444">Is node 11 on the bus?</text>
+  <text x="480" y="164" font-size="12" text-anchor="middle" fill="#444">It waits up to 10 s for it.</text>
+  <path d="M480,200 L114,200" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="130" y="193" font-size="11" font-family="Menlo, Consolas, monospace" fill="#222">{"qid":4,"ok":1,"ota_status":"ready",…</text>
+  <text x="130" y="215" font-size="11" fill="#555">from here on raw bytes instead of lines</text>
+
+  <!-- first block -->
+  <path d="M110,246 L476,246" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="120" y="239" font-size="12" fill="#222">the first 4096 bytes of the image</text>
+  <path d="M480,278 L114,278" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="130" y="271" font-size="11" font-family="Menlo, Consolas, monospace" fill="#222">{"ota_rx":4096}</text>
+  <rect x="340" y="294" width="280" height="74" rx="4" fill="#fff8e6" stroke="#c9a227" stroke-width="1"/>
+  <text x="480" y="312" font-size="12" text-anchor="middle" fill="#444">The image has its own name inside.</text>
+  <text x="480" y="328" font-size="12" text-anchor="middle" fill="#444">Is it for the role and the axis of node 11?</text>
+  <text x="480" y="344" font-size="12" text-anchor="middle" fill="#444">If not: wrong_image, and nothing is</text>
+  <text x="480" y="360" font-size="12" text-anchor="middle" fill="#444">written to the board.</text>
+  <path d="M480,396 L796,396" fill="none" stroke="#1f6fb2" stroke-width="1.6" marker-end="url(#b)"/>
+  <text x="490" y="389" font-size="12" fill="#222">0x2F02  checksum</text>
+  <path d="M480,422 L796,422" fill="none" stroke="#1f6fb2" stroke-width="1.6" marker-end="url(#b)"/>
+  <text x="490" y="415" font-size="12" fill="#222">0x2F01  size</text>
+  <text x="812" y="418" font-size="11" fill="#555">opens its second</text>
+  <text x="812" y="433" font-size="11" fill="#555">place for a program</text>
+
+  <!-- loop -->
+  <rect x="100" y="446" width="712" height="106" rx="4" fill="none" stroke="#1f6fb2" stroke-dasharray="4 3"/>
+  <text x="122" y="465" font-size="12" font-weight="bold" fill="#123d63">until the image is over, about 50 s</text>
+  <path d="M110,492 L476,492" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="120" y="485" font-size="12" fill="#222">the next 4096 bytes</text>
+  <path d="M480,518 L114,518" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="130" y="511" font-size="11" font-family="Menlo, Consolas, monospace" fill="#222">{"ota_rx":8192}</text>
+  <text x="130" y="533" font-size="11" fill="#555">the next block may come</text>
+  <path d="M480,506 L796,506" fill="none" stroke="#1f6fb2" stroke-width="1.6" marker-end="url(#b)"/>
+  <text x="490" y="499" font-size="12" fill="#222">0x2F00  the block before</text>
+  <text x="490" y="521" font-size="11" fill="#555">SDO block transfer</text>
+
+  <!-- check -->
+  <rect x="690" y="568" width="220" height="58" rx="4" fill="#fff8e6" stroke="#c9a227" stroke-width="1"/>
+  <text x="800" y="586" font-size="12" text-anchor="middle" fill="#444">Checksum right?</text>
+  <text x="800" y="602" font-size="12" text-anchor="middle" fill="#444">Then this is the program</text>
+  <text x="800" y="618" font-size="12" text-anchor="middle" fill="#444">for the next start.</text>
+  <path d="M800,648 L484,648" fill="none" stroke="#1f6fb2" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#b)"/>
+  <text x="500" y="641" font-size="12" fill="#222">confirmed</text>
+  <path d="M480,672 L114,672" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="130" y="665" font-size="11" font-family="Menlo, Consolas, monospace" fill="#222">{"ota_status":"success"}</text>
+
+  <!-- probation -->
+  <rect x="640" y="692" width="340" height="76" rx="4" fill="#fff8e6" stroke="#c9a227" stroke-width="1"/>
+  <text x="810" y="711" font-size="12" text-anchor="middle" fill="#444">The board restarts with the new image, on trial:</text>
+  <text x="810" y="727" font-size="12" text-anchor="middle" fill="#444">10 s on the bus, and it stays.</text>
+  <text x="810" y="743" font-size="12" text-anchor="middle" fill="#444">Not on the bus after 30 s, or at the fourth</text>
+  <text x="810" y="759" font-size="12" text-anchor="middle" fill="#444">start: back to the image before.</text>
+  <path d="M110,806 L476,806" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="120" y="799" font-size="11" font-family="Menlo, Consolas, monospace" fill="#222">{"task":"/can_act","qid":5,"scan":true}</text>
+  <path d="M480,806 L796,806" fill="none" stroke="#1f6fb2" stroke-width="1.6" marker-end="url(#b)"/>
+  <text x="490" y="799" font-size="12" fill="#222">version, image, protocol?</text>
+  <path d="M480,836 L114,836" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="130" y="829" font-size="11" font-family="Menlo, Consolas, monospace" fill="#222">"fwVersion" of node 11</text>
+  <text x="130" y="851" font-size="11" fill="#555">done only when it reports the new version</text>
+</svg>

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 760" width="1000" height="760" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="What ImSwitch does with the firmware when it starts">
+  <title>What ImSwitch does with the firmware when it starts</title>
+  <rect x="0" y="0" width="1000" height="760" fill="#ffffff"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f6fb2"/></marker>
+  </defs>
+  <rect x="330" y="16" width="340" height="48" rx="4" fill="#f4f4f4" stroke="#666" stroke-width="1"/>
+  <text x="500" y="36.5" font-size="14" text-anchor="middle" fill="#222">ImSwitch starts</text>
+  <text x="500" y="53.5" font-size="12" text-anchor="middle" fill="#444">connects to the main board, asks every board</text>
+  <path d="M500,64 L500,86" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+  <path d="M500,88 L670,126 L500,164 L330,126 z" fill="#ffffff" stroke="#1f6fb2" stroke-width="1.6"/>
+  <text x="500" y="122" font-size="13" text-anchor="middle" fill="#123d63">Has every board the same</text>
+  <text x="500" y="138" font-size="13" text-anchor="middle" fill="#123d63">protocol number as ImSwitch?</text>
+  <path d="M670,126 L738,126" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="682" y="119" font-size="12" fill="#555">yes</text>
+  <rect x="740" y="98" width="240" height="56" rx="4" fill="#e9f2fa" stroke="#1f6fb2" stroke-width="2"/>
+  <text x="860" y="122" font-size="13" text-anchor="middle" fill="#123d63" font-weight="bold">Everything works</text>
+  <text x="860" y="138" font-size="12" text-anchor="middle" fill="#444">a newer version is only offered</text>
+  <path d="M500,164 L500,190" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="508" y="181" font-size="12" fill="#555">no</text>
+  <path d="M500,192 L670,228 L500,264 L330,228 z" fill="#ffffff" stroke="#1f6fb2" stroke-width="1.6"/>
+  <text x="500" y="224" font-size="13" text-anchor="middle" fill="#123d63">Is a board newer</text>
+  <text x="500" y="240" font-size="13" text-anchor="middle" fill="#123d63">than ImSwitch?</text>
+  <path d="M330,228 L262,228" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="306" y="221" font-size="12" fill="#555">yes</text>
+  <rect x="20" y="200" width="240" height="56" rx="4" fill="#fff8e6" stroke="#c9a227" stroke-width="1"/>
+  <text x="140" y="224" font-size="13" text-anchor="middle" fill="#222">Nothing is flashed</text>
+  <text x="140" y="240" font-size="12" text-anchor="middle" fill="#444">update ImSwitch instead</text>
+  <path d="M500,264 L500,290" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="508" y="281" font-size="12" fill="#555">no, older</text>
+  <rect x="300" y="292" width="400" height="48" rx="4" fill="#f4f4f4" stroke="#666" stroke-width="1"/>
+  <text x="500" y="312" font-size="13" text-anchor="middle" fill="#222">20 s later: get the images</text>
+  <text x="500" y="328" font-size="12" text-anchor="middle" fill="#444">from the firmware server on the microscope, or a GitHub release</text>
+  <path d="M500,340 L500,362" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+  <path d="M500,364 L670,402 L500,440 L330,402 z" fill="#ffffff" stroke="#1f6fb2" stroke-width="1.6"/>
+  <text x="500" y="398" font-size="13" text-anchor="middle" fill="#123d63">Is there a fitting image for</text>
+  <text x="500" y="414" font-size="13" text-anchor="middle" fill="#123d63">each board that needs one?</text>
+  <path d="M330,402 L262,402" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="306" y="395" font-size="12" fill="#555">no</text>
+  <rect x="20" y="374" width="240" height="56" rx="4" fill="#fff8e6" stroke="#c9a227" stroke-width="1"/>
+  <text x="140" y="391" font-size="13" text-anchor="middle" fill="#222">Nothing is flashed</text>
+  <text x="140" y="407" font-size="11" text-anchor="middle" fill="#444">the web page says so, choose</text>
+  <text x="140" y="422" font-size="11" text-anchor="middle" fill="#444">another source there</text>
+  <path d="M500,440 L500,466" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="508" y="457" font-size="12" fill="#555">yes</text>
+  <rect x="300" y="468" width="400" height="44" rx="4" fill="#f4f4f4" stroke="#666" stroke-width="1"/>
+  <text x="500" y="494" font-size="13" text-anchor="middle" fill="#222">Lasers off</text>
+  <path d="M500,512 L500,534" fill="none" stroke="#1f6fb2" stroke-width="1.6" marker-end="url(#b)"/>
+  <rect x="300" y="536" width="400" height="48" rx="4" fill="#e9f2fa" stroke="#1f6fb2" stroke-width="2"/>
+  <text x="500" y="556" font-size="13" text-anchor="middle" fill="#123d63" font-weight="bold">1. The main board, over USB</text>
+  <text x="500" y="572" font-size="12" text-anchor="middle" fill="#444">the others can only be asked through it</text>
+  <path d="M500,584 L500,606" fill="none" stroke="#1f6fb2" stroke-width="1.6" marker-end="url(#b)"/>
+  <rect x="300" y="608" width="400" height="48" rx="4" fill="#e9f2fa" stroke="#1f6fb2" stroke-width="2"/>
+  <text x="500" y="628" font-size="13" text-anchor="middle" fill="#123d63" font-weight="bold">2. The other boards, one by one over the CAN bus</text>
+  <text x="500" y="644" font-size="12" text-anchor="middle" fill="#444">about 50 s each, and each has to report the new version</text>
+  <path d="M500,656 L500,682" fill="none" stroke="#1f6fb2" stroke-width="1.6" marker-end="url(#b)"/>
+  <rect x="300" y="684" width="400" height="48" rx="4" fill="#f4f4f4" stroke="#666" stroke-width="1"/>
+  <text x="500" y="704" font-size="13" text-anchor="middle" fill="#222">ImSwitch restarts</text>
+  <text x="500" y="720" font-size="12" text-anchor="middle" fill="#444">and homes the axes that the setup names</text>
+  <rect x="740" y="548" width="240" height="96" rx="4" fill="#fff8e6" stroke="#c9a227" stroke-width="1"/>
+  <text x="860" y="570" font-size="13" text-anchor="middle" fill="#222">At the first failure it stops</text>
+  <text x="860" y="586" font-size="11" text-anchor="middle" fill="#444">The web page names the board and</text>
+  <text x="860" y="601" font-size="11" text-anchor="middle" fill="#444">the reason. There is one try per start;</text>
+  <text x="860" y="616" font-size="11" text-anchor="middle" fill="#444">the update dialog and a USB cable</text>
+  <text x="860" y="631" font-size="11" text-anchor="middle" fill="#444">work at any time.</text>
+  <path d="M700,560 L738,560" fill="none" stroke="#333" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#a)"/>
+  <path d="M700,632 L738,632" fill="none" stroke="#333" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#a)"/>
+  <rect x="20" y="548" width="240" height="96" rx="4" fill="#ffffff" stroke="#666" stroke-width="1"/>
+  <text x="140" y="577.5" font-size="13" text-anchor="middle" fill="#222">Switched off with</text>
+  <text x="140" y="593.5" font-size="11" text-anchor="middle" fill="#444">"autoUpdateFirmware": false</text>
+  <text x="140" y="608.5" font-size="11" text-anchor="middle" fill="#444">in uc2Config of the setup. Then</text>
+  <text x="140" y="623.5" font-size="11" text-anchor="middle" fill="#444">ImSwitch only opens the dialog.</text>
+</svg>

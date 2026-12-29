@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" width="1000" height="520" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="The way of a firmware release to the boards of a microscope">
+  <title>The way of a firmware release to the boards of a microscope</title>
+  <rect x="0" y="0" width="1000" height="520" fill="#ffffff"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f6fb2"/></marker>
+  </defs>
+  <text x="20" y="28" font-size="13" font-weight="bold" fill="#123d63">on GitHub</text>
+  <rect x="10" y="38" width="980" height="236" rx="4" fill="#f7fafd" stroke="#1f6fb2" stroke-dasharray="4 3"/>
+  <rect x="26" y="54" width="210" height="60" rx="4" fill="#f4f4f4" stroke="#666" stroke-width="1"/>
+  <text x="131" y="80.5" font-size="13" text-anchor="middle" fill="#222">uc2-esp32</text>
+  <text x="131" y="96.5" font-size="11" text-anchor="middle" fill="#444">firmware, tag v2026.…</text>
+  <path d="M236,84 L274,84" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+  <rect x="276" y="54" width="290" height="60" rx="4" fill="#e9f2fa" stroke="#1f6fb2" stroke-width="2"/>
+  <text x="421" y="73" font-size="13" text-anchor="middle" fill="#123d63" font-weight="bold">firmware-image-server</text>
+  <text x="421" y="89" font-size="11" text-anchor="middle" fill="#444">container with every image and version.json;</text>
+  <text x="421" y="104" font-size="11" text-anchor="middle" fill="#444">the GitHub release has the same images</text>
+  <path d="M566,84 L724,84 L724,134" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+  <rect x="26" y="134" width="210" height="60" rx="4" fill="#f4f4f4" stroke="#666" stroke-width="1"/>
+  <text x="131" y="160.5" font-size="13" text-anchor="middle" fill="#222">UC2-REST</text>
+  <text x="131" y="176.5" font-size="11" text-anchor="middle" fill="#444">push to master, tag v0.3.…</text>
+  <path d="M236,164 L274,164" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+  <rect x="276" y="134" width="110" height="60" rx="4" fill="#f4f4f4" stroke="#666" stroke-width="1"/>
+  <text x="331" y="160.5" font-size="13" text-anchor="middle" fill="#222">PyPI</text>
+  <text x="331" y="176.5" font-size="11" text-anchor="middle" fill="#444">uc2-rest</text>
+  <path d="M386,164 L414,164" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+  <rect x="416" y="134" width="150" height="60" rx="4" fill="#f4f4f4" stroke="#666" stroke-width="1"/>
+  <text x="491" y="153" font-size="13" text-anchor="middle" fill="#222">ImSwitch</text>
+  <text x="491" y="169" font-size="11" text-anchor="middle" fill="#444">uv.lock names</text>
+  <text x="491" y="184" font-size="11" text-anchor="middle" fill="#444">the version</text>
+  <path d="M566,164 L604,164" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+  <rect x="606" y="136" width="236" height="56" rx="4" fill="#e9f2fa" stroke="#1f6fb2" stroke-width="2"/>
+  <text x="724" y="160.5" font-size="13" text-anchor="middle" fill="#123d63" font-weight="bold">os-rpi (the pallet)</text>
+  <text x="724" y="176.5" font-size="11" text-anchor="middle" fill="#444">names the version of each container</text>
+  <text x="280" y="226" font-size="12" fill="#222">UC2-REST and ImSwitch have the protocol number too:</text>
+  <text x="280" y="243" font-size="12" fill="#222">firmware, ImSwitch and pallet belong to one release.</text>
+  <path d="M724,192 L724,306" fill="none" stroke="#1f6fb2" stroke-width="1.6" marker-end="url(#b)"/>
+  <text x="734" y="236" font-size="11" fill="#555">Upgrade pallet in ImSwitch,</text>
+  <text x="734" y="251" font-size="11" fill="#555">or forklift, then a restart</text>
+  <text x="20" y="300" font-size="13" font-weight="bold" fill="#123d63">on the microscope</text>
+  <rect x="10" y="308" width="980" height="196" rx="4" fill="#ffffff" stroke="#666"/>
+  <rect x="620" y="326" width="220" height="60" rx="4" fill="#e9f2fa" stroke="#1f6fb2" stroke-width="2"/>
+  <text x="730" y="345" font-size="13" text-anchor="middle" fill="#123d63" font-weight="bold">Firmware server</text>
+  <text x="730" y="361" font-size="11" text-anchor="middle" fill="#444">/firmware/version.json</text>
+  <text x="730" y="376" font-size="11" text-anchor="middle" fill="#444">and the images</text>
+  <path d="M620,356 L542,356" fill="none" stroke="#1f6fb2" stroke-width="1.6" marker-end="url(#b)"/>
+  <rect x="300" y="326" width="240" height="60" rx="4" fill="#e9f2fa" stroke="#1f6fb2" stroke-width="2"/>
+  <text x="420" y="345" font-size="13" text-anchor="middle" fill="#123d63" font-weight="bold">ImSwitch</text>
+  <text x="420" y="361" font-size="11" text-anchor="middle" fill="#444">compares each board with version.json</text>
+  <text x="420" y="376" font-size="11" text-anchor="middle" fill="#444">20 s after its start</text>
+  <path d="M420,386 L420,418" fill="none" stroke="#1f6fb2" stroke-width="1.6" marker-end="url(#b)"/>
+  <text x="430" y="407" font-size="11" fill="#555">USB</text>
+  <rect x="300" y="420" width="240" height="60" rx="4" fill="#f4f4f4" stroke="#666" stroke-width="1"/>
+  <text x="420" y="446.5" font-size="13" text-anchor="middle" fill="#222">Main board</text>
+  <text x="420" y="462.5" font-size="11" text-anchor="middle" fill="#444">HAT+</text>
+  <path d="M540,450 L618,450" fill="none" stroke="#1f6fb2" stroke-width="1.6" marker-end="url(#b)"/>
+  <text x="552" y="443" font-size="11" fill="#555">CAN bus</text>
+  <rect x="620" y="420" width="220" height="60" rx="4" fill="#f4f4f4" stroke="#666" stroke-width="1"/>
+  <text x="730" y="446.5" font-size="13" text-anchor="middle" fill="#222">Motor, laser, light boards</text>
+  <text x="730" y="462.5" font-size="11" text-anchor="middle" fill="#444">one after the other</text>
+  <text x="28" y="346" font-size="12" fill="#222">The microscope looks for a new</text>
+  <text x="28" y="363" font-size="12" fill="#222">pallet by itself, but somebody has</text>
+  <text x="28" y="380" font-size="12" fill="#222">to install it. The boards follow</text>
+  <text x="28" y="397" font-size="12" fill="#222">without a further step when the</text>
+  <text x="28" y="414" font-size="12" fill="#222">protocol number has changed,</text>
+  <text x="28" y="431" font-size="12" fill="#222">else from the update dialog.</text>
+</svg>
