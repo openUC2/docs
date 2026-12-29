@@ -23,11 +23,9 @@ Put the controller in pairing mode by first pressing and holding the *Share/Turb
 
 ![Bluetooth controller pairing](./controller-bluetooth-pairing.png)
 
-In ImSwitch go to *settings* and select *Updates* from the dropdown menu. This brings you to the *ImSwitch UI - SystemUpate* page.
+In ImSwitch open **System**, then the tab **Board & firmware**, and scroll to **UC2 Hardware Control**.
 
-![ImSwitch-settings-bluetooth-pairing](./ImSwitch-settings-bluetooth-pairing.png)
-
-Toggle the button *Enable UC2 hardware control* to on. The button *Bluetooth Pairing* becomes now available (blue). Click the button and pairing starts.
+Switch *Enable UC2 hardware control* on. The button *Bluetooth Pairing* becomes now available (blue). Click the button and pairing starts.
 
 ![ImSwitch-settings-bluetooth-pairing2](./ImSwitch-settings-bluetooth-pairing2.png)
 
@@ -40,3 +38,9 @@ After succesful pairing the light bar of the *game controller* stops blinking an
 Use the joystick R3 to move X and Y axis.
 Use the joystick R4 to move coarse Z.
 Use the L2 and R2 button to move fine Z.
+
+An axis belongs to whoever moves it at the moment. While ImSwitch moves an axis, the controller cannot take it over, and during a scan the controller is locked completely, so nobody can shift the stage by accident. It works again as soon as the scan is paused, stopped or over. If you hold a stick at the moment when ImSwitch starts a move, the move of ImSwitch replaces yours; let go of the stick once, and it works again.
+
+:::warning
+The [Z limit](../calibrate-objective/README.md#z-limit) that keeps the lenses off the sample does not hold for the controller, because it talks to the motors directly. Watch the objective when you move Z with it.
+:::

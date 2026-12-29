@@ -9,7 +9,7 @@ Homing reestablishes the stage's reference position, when needed.
 
 ## When to do this
 
-Homing is typically performed after power-up and recommended after hitting an endstop or any mechanical collision.  
+Home the stage after switching the microscope on, and after it hit an endstop or anything else. Without power the motors lose their positions, and they count from zero wherever they stand. ImSwitch homes the axes that the setup file names by itself when it starts.
 
 ## How to home
 
@@ -19,8 +19,7 @@ Use one of the following options to home:
 
 ![Live-view-home-all](./Live-view-home-all.png)
 
-- In the *live view* app use the button *home* for each axes to home only this axis.  
-`IMPORTANT`: Move stage in Z high enough to make sure objective does not collide with stage.
+- In the *live view* app use the button *home* for each axes to home only this axis. Before X or Y is homed, ImSwitch moves Z away from the sample as far as the [Z limit](../calibrate-objective/README.md#z-limit) asks for. Until Z itself was homed it does not know where that is: home Z first.
 
 ![Live-view-home-individual](./Live-view-home-individual.png)
 

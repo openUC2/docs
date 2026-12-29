@@ -129,7 +129,7 @@ refused move ends it.
 
 On the serial line of the CAN master: `{"task":"/gpio_get"}` and
 `{"task":"/gpio_act","mode":0,"threshold":200,"calibrate":1}` (all fields optional); a trip or
-clear arrives as `{"gpio":{"event":1,"trip":1,...}}`. UC2-REST wraps them in `ESP32.gpio`
+clear arrives as `{"event":"gpio","trip":1,...}`. UC2-REST wraps them in `ESP32.gpio`
 (`get_status`, `set_threshold`, `set_mode`, `rezero`, `register_collision_callback`).
 
 The virtual microscope simulates the sensor (contact when the virtual Z passes 300 µm), so the
