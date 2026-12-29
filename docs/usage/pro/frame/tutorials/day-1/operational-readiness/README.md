@@ -17,13 +17,13 @@ If you purchased and received a machine directly from openUC2, then the correct 
 Here, we will find the name of the correct hardware configuration file for your machine.
 
 First, [open ImSwitch](../first-connection/README.md#open-imswitch).
-Click on the settings icon in the upper-right corner of the page in order to open the settings menu, and click on the "ImSwitch Backend Settings" menu item:
+Click on the settings icon in the upper-right corner of the page in order to open the settings menu, and click on **System & connection**:
 
-![ImSwitch app: settings menu: ImSwitch Backend Settings](./ImSwitch-Backend-Settings.png)
+![ImSwitch app: settings menu with the item System & connection](./settings-menu.png)
 
-This will open a settings page which shows the name of the currently-selected hardware configuration file:
+This will open a page with several tabs. The tab **Setup file** shows the name of the currently-selected hardware configuration file:
 
-![imswitch-settings-backend-JSON-config](./imswitch-settings-backend-JSON-config.png)
+![ImSwitch app: the tab Setup file with the name of the current configuration](./setup-file.png)
 
 In the screenshot above, you can see that the current configuration is called `FRAME0007-long-comfort-3229`. The syntax of the machine specific hardware configuration file consists the serial number `FRAME0007` and the the RPI machine name `long-comfort-3229`.
 
@@ -43,33 +43,25 @@ To home, please, refer to the following instructions on [Homing](../../../guides
 
 The specific hardware configuration of your machine consists of cameras (e.g. a WideField camera in the Brightfield optical module) and 1-2 objectives. For each given optical configuration (e.g. WideField Camera + Objective in Position 1) a Pixel Size calibration was performed as part of openUC2 factory tests.
 
-To see the current calibration you have two options.
-*Option 1:* In the *live view* App on the right handside scroll down to where objectives can be switched. For the active objective all parameters including pixel calibration are displayed. See an example for 2 objectives below.
+You can see the current calibration in two places.
 
-![Objective-Pos1-Live-View](./Objective-Pos1-Live-View.png)
+In the app *Live View*, the section **Objective** on the right side names the objective that is in the beam, with its magnification, its NA and its pixel size:
 
-![Objective-Pos2-Live-View](./Objective-Pos2-Live-View.png)
+![The section Objective of the Live View](./live-view-objective.png)
 
-*Option 2:* In the App navigation sidebar on the left go to the App *FRAME Settings* (how to enable this app see ). Choose the tab *Objective Controller*. The settings for both objectives including Pixel Size are displayed at the top.
+The app **Objective Controller** has a card for each objective, which shows the pixel size next to everything else that ImSwitch has stored about it. You find the same page as a tab of the app **FRAME Settings**. If neither of the two apps is in the list on the left, switch it on in the *App Manager*.
 
-![Im-Switch-App-Sidebar](./Im-Switch-App-Sidebar.png)
-
-![Objective-Controller-App-settings](./Objective-Controller-App-settings.png)
+![The card of an objective, with its pixel size](../../../guides/day-2/calibrate-objective/objectives-card.png)
 
 For information on how to perform and verify pixel size calibration on your machine, please, go to [Pixel Calibration](../../../guides/day-2/calibrate-pixel-size/README.md)!
 
 ## View stored Objective Information and Calibration
 
-In the App sidebar menu on the left go to the App *FRAME Settings*. Choose the tab *Objective Controller*.
-At the very top you will see information for both objectives and also which is the *current objective*.
+The same card shows two stored positions for each objective. **In focus at Z** is the height at which a sample is sharp. **In the beam at A** is the position of the objective holder, the A axis, that brings this objective into the beam. ImSwitch uses both when you switch between the objectives.
 
-![Objective-controller-Pos1](./Objective-controller-Pos1.png)
+Above the cards, the **Z limit** shows how close the objectives may come to the sample. If this part of the page says that something is missing, for example a working distance, please fill it in before you use an objective with a high magnification: ImSwitch cannot protect an objective that it knows too little about.
 
-Now scroll to the bottom (ignore the rest). You will see stored calibration values for A-Axis and Z-Axis for both objective positions. Z determines the focus. The A-Axis value moves the objective holder and thus both objectives into correct position.
-
- ![objective-calibration-values](./objective-calibration-values.png)
-
- For information on how to perform objective calibration on your machine, please, refer to [Objective Calibration](../../../guides/day-2/calibrate-objective/README.md)!
+For information on how to perform objective calibration on your machine, please, refer to [Objective Calibration](../../../guides/day-2/calibrate-objective/README.md)!
 
 ## Axis Backlash - good to know
 
