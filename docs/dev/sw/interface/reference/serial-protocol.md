@@ -1,111 +1,122 @@
 ---
 title: Serial protocol
 sidebar_position: 1
-description: Transport, framing, qid and acknowledgement rules of the UC2 ESP32 JSON serial interface.
+description: How a program talks to a UC2 board over its serial port – lines, replies, ends, events and refusals of protocol 3.
 ---
 
 # Serial protocol
 
-*Reference. Every UC2 firmware build (standalone, CAN master, CAN satellite) exposes this protocol on its USB port.*
+*Reference. Every UC2 board speaks this protocol on its USB port: a single board, the main board of a CAN bus and each satellite.*
 
-## Transport
+This page describes protocol 3. A program that follows it always knows whether the board has taken a command, how a move has ended, and why something was refused. UC2-REST and ImSwitch speak the protocol for you, so you need this page only for a program of your own or to read what goes over the cable. A board with older firmware answers with lines like `++` and `--`; [Move to protocol 3](../how-to/move-to-protocol-3.md) tells what to do then.
+
+<div className="gross">
+
+![Six exchanges on one sheet: connect, move, stop, refused, scan and event](../img/serial-protocol.svg)
+
+</div>
+
+*Six exchanges between a program, UC2-REST, the main board and a motor board.*
+
+## Lines {#lines}
+
+In both directions one line is one JSON object, without line breaks inside. A release image sends nothing else on the port. A debug image also prints log lines, which do not start with `{`, so skip those.
 
 | Item | Value |
 |---|---|
-| Port | ESP32 UART0 via USB-UART bridge (CP2102 / CH340), or native USB-CDC on ESP32-S3 (XIAO) |
-| Baud | 115200 8N1 default; **921600** on `UC2_canopen_master` (HAT+) and the motor/PS4 satellites; ignored on native USB-CDC |
-| Reset | Opening the port toggles DTR/RTS and reboots most ESP32 boards. Wait ~2 s and discard the boot output. |
-| Max request | 8191 bytes |
-| Queues | 16 requests in, 10 replies out. Overflow is dropped **silently**. |
-| Execution | One request at a time, in order. Blocking handlers (CAN scan, SDO reads, `delay`) stall the queue. |
+| Port | USB serial converter of the board (CP2102, CH340), or the native USB port of an ESP32-S3 (XIAO) |
+| Speed | 921600 baud on the HAT+ (`UC2_canopen_master`), 115200 on the UC2 v3 and v4; without meaning on a native USB port |
+| Longest line | 8191 bytes |
+| Waiting requests | 16; one more is refused with `busy` |
 
-## Request
+Opening the port restarts most ESP32 boards. The board sends `{"event":"start"}` when it is ready, after 2 to 5 s. If your program connects to a board that was already running, this line does not come, so ask with `/state_get` until an answer arrives. Release the reset lines properly: a program that sets DTR and RTS one by one can hold the board in reset. pyserial's defaults are right.
 
-One compact JSON object per line:
+Every request has a `task`, the name of the command, and a `qid`, a positive number that you count up and do not use twice:
 
 ```json
-{"task":"/motor_act","qid":7,"motor":{"steppers":[{"stepperid":1,"position":1000,"speed":5000}]}}
+{"task":"/state_get","qid":1}
 ```
 
-| Key | Required | Meaning |
+A request without a `qid` runs too, but its reply has `"qid":0`, and a move without one never tells you that it has ended. A line that is no JSON object is dropped. The board cannot answer it, because it does not know the `qid`, so it counts such lines in `dropped` of `/state_get`.
+
+## Reply, end and event {#acknowledgements}
+
+The board sends three kinds of line, and one key tells them apart.
+
+| Kind | Has | Comes |
 |---|---|---|
-| `task` | yes | Endpoint, e.g. `/motor_act`. List: [Serial commands](./serial-commands.md) |
-| `qid` | no | Request id, integer > 0. Echoed by most replies, used for completion tracking. |
-| *other* | — | Endpoint-specific parameters. |
+| reply | `qid` and `ok` | exactly once per request, as soon as it is checked |
+| end | `qid` and `end` | exactly once per accepted move, jog, homing or scan, when it is over |
+| event | `event`, no `qid` | when something happens that you did not ask for |
 
-Parser rules:
-
-- Bytes before the first `{` are ignored. The frame ends at the matching `}` (string-aware brace counting).
-- **A newline inside an object discards it.** Pretty-printed JSON is rejected.
-- Several objects per line are accepted.
-- Batch: `{"tasks":[{...},{...}],"nTimes":N}` runs each sub-task N times. Each sub-task replies separately; a top-level `qid` is not inherited.
-
-## Reply framing
-
-```text
-++
-{"steppers":[{"stepperid":1,"isDone":0}],"qid":7}
---
-```
-
-- Every framed reply is `++\n<one-line JSON>\n--\n` **followed by a NUL byte** (`0x00`). Strip NULs before parsing.
-- Everything outside `++`/`--` is log output (boot messages, ESP-IDF logs, debug builds). Ignore it.
-- Exceptions (unframed): `/b` → `++{'b':0}--` (single quotes, not JSON), CAN-OTA progress lines (`{"ota_rx":…}`), boot line `{'setup':'done'}`.
-
-## Acknowledgements
-
-The reply vocabulary is not uniform. Check the field that the endpoint actually returns.
-
-| Pattern | Endpoints | Success means |
-|---|---|---|
-| `{"qid":q,"success":s}` | simple handlers (buzzer, signal, heat, fan, dac, qid_*) | `s = 1` if qid > 0. **`s = 0` if no qid was sent**, `-1` on error |
-| `{"return":r,"qid":q}` | motor, home, laser, LED, TMC, state_act | `r = 1` (LED/TMC local: `r` = qid) |
-| `{"ok":true}` | digital I/O, gpio, i2c | `ok` |
-| `{"success":true}` | galvo (local) | boolean |
-| `{"status":"ok"}` | `/can_act` | `ok`, `saved`, `rebooting` |
-| `{"error":"…"}` | parser and routing errors | — |
-| `{"qid":-1,"success":-1}` | unknown `task`, or missing required keys | the request qid is lost |
-
-Replies **without** `qid`: `/laser_act`, `/ledarr_act`, all `*_get` except `/state_get` and `/galvo_get`, `/tmc_*`, `/state_act`, `/can_get`, `/can_act` (except scan), `/route_*`, `/config_*`, `/modules_get`. Match these by order or by content.
-
-### Completion (`QidRegistry`)
-
-Motor moves, laser and LED commands register their `qid`. When all axes of a `qid` have stopped, the firmware sends:
+A move therefore looks like this. The reply says that the move has started, the end where it stopped and why:
 
 ```json
-{"qid":7,"state":"done"}
+{"task":"/motor_act","qid":5,"motor":{"steppers":[{"stepperid":1,"position":1000,"speed":20000}]}}
+{"qid":5,"ok":1}
+{"qid":5,"end":"reached","steppers":[{"stepperid":1,"position":1000,"end":"reached"}]}
 ```
 
-| State | When |
+The reply always comes before the end, and neither is ever dropped. The end can follow at once, for example when the axis stands at its target already. Requests are answered one after the other, in the order in which they came. Only the bus scan, which takes about a second, lets later requests pass, so that a Stop does not have to wait.
+
+| `end` | Means |
 |---|---|
-| `done` | all axes stopped |
-| `timeout` | **30 s after registration**, even if the move is still running; the later `done` is suppressed |
-| `paused` / `error` | `/qid_pause`, failure |
+| `reached` | the axis is at its target, or homed |
+| `stopped` | a Stop ended it |
+| `limit` | an end switch closed; the axis can now go away from it, but not on |
+| `replaced` | a newer command took the axis over |
+| `timeout` | homing found no end switch in the time you gave |
+| `error` | the axis did not get there, or its motor board has not answered for 3 s |
 
-8 slots, `qid` must be > 0. Query with `{"task":"/qid_state","qid":7}`.
+With several axes in one request, the request ends when all of them are over. Its `end` is `reached` if all arrived, else the word of the first axis that did not.
 
-## Unsolicited messages
+## Refusals {#refusals}
 
-| Message | Sent when |
+With `"ok":0` the board has done nothing. `error` is one word for your program and `message` a sentence for people:
+
+```json
+{"qid":6,"ok":0,"error":"limit","message":"axis 1 stands on the end switch of its minus side"}
+```
+
+| `error` | Means |
 |---|---|
-| `{"steppers":[{"stepperid":1,"position":p,"isDone":1}],"qid":q}` | an axis stops (local or CAN). At boot with `qid:-1`, on hard-limit trip with `qid:-3` |
-| `{"home":{"stepperid":1,"status":"done"\|"timeout","pos":p},"qid":q}` | homing finished |
-| `{"laser":{"LASERid":1,"LASERval":512,"isDone":1},"qid":q}` | local laser value applied |
-| `{"cam":1,"frame":n}` / `{"stagescan":true,…}` | stage-scan trigger / end |
-| `{"strobesweep":{…}}` / `{"strobesweep":true,…}` | strobed-sweep batches / end |
-| `{"emergency":{"active":1,"reason":"estop"},"qid":0}` | E-stop input changed |
-| `{"gpio":{"event":1,…}}`, `{"ptz":{"event":1,…}}` | GPIO / PTZ satellite event (CAN master only) |
-| `{"axisEvent":{…}}` | closed-loop axis fault (EMCY 0xFF01–0xFF07 from a satellite) |
-| `{"message":{"key":k,"data":v}}` | `/message_act`, dial, gamepad |
+| `bad_request` | the request makes no sense as it is, for example a move without a speed |
+| `unknown_task` | this image has no such command |
+| `busy` | not now: a scan or an update runs, or too many requests wait |
+| `limit` | an end switch locks this direction |
+| `unreachable` | the board on the CAN bus that does this did not answer, or its firmware does not fit |
+| `estop` | the emergency stop is pressed |
 
-No periodic heartbeat is sent. Use `/state_get` to probe.
+A Stop is never refused for one of these reasons. If a motor board does not confirm it within half a second, the reply is `unreachable`, and you must assume that the motor still turns. `/ota_start` has words of its own, because it is followed by raw bytes instead of lines; see [Firmware updates](../explanation/firmware-update.md).
 
-## Errors
+## The first request {#first-request}
 
-| Reply | Cause |
-|---|---|
-| `{"error":"Malformed JSON - unterminated object"}` | newline inside an object |
-| `{"error":"Malformed JSON - frame timeout"}` | > 2 s between bytes of one object |
-| `{"error":"Input buffer overflow"}` | object > 8191 bytes |
-| `{"error":"Failed to parse JSON"}` | invalid JSON |
-| `{"qid":-1,"success":-1}` | unknown `task` or missing required keys |
+Ask `/state_get` first, and go on only if `uc2` is the number your program was written for:
+
+```json
+{"task":"/state_get","qid":1}
+{"qid":1,"ok":1,"uc2":3,"firmware":"v2026.2.0","image":"esp32_UC2_canopen_master_release.bin","board":"UC2_canopen_master","role":"master","node":1,"node_default":1,"mac":"AA:BB:CC:DD:EE:FF","uptime":12,"heap":132328,"dropped":0}
+```
+
+`uc2` is the number of the protocol. It goes up with every change that an older program, or an older board on the bus, would get wrong. The main board and all boards on its CAN bus must have the same number: a main board does not move the motor of a node with another one, but it can update it. The bus scan names the number of every node.
+
+## Events {#events}
+
+Events come without a request. If your program reads too slowly, the board drops events, never replies or ends, and the next event then has `lost`, the number of events that are missing before it.
+
+| `event` | Fields | Comes when |
+|---|---|---|
+| `start` | | the board has started and takes requests |
+| `position` | `stepperid`, `position` | an axis has come to rest that you did not move, for example after the gamepad; also the first report of an axis after a start |
+| `estop` | `active` | the emergency stop was pressed or released |
+| `gpio` | `node`, `estop`, `trip`, … | an input of the GPIO node changed |
+| `cam` | `frame` | a stage scan has triggered the camera, or the host should do it now |
+| `sweep` | `n`, `x` | a strobed sweep: numbers of its pictures and the position of each |
+| `axis` | `axis`, `fault`, `posErrSteps`, … | an axis with an encoder has a fault; over CAN also the `node` |
+| `encoder`, `calibration`, `encoder_table` | | answers of the closed loop, when asked for |
+| `laser`, `led` | `LASERid`, `LASERval`; `state` | the gamepad has switched a light |
+| `message` | `key`, `data` | a button of the gamepad: 1 triangle, 2 cross, 3 circle, 4 square |
+| `ptz`, `ptz_raw`, `ptz_frame` | | the PTZ keyboard |
+| `temperature` | `what`, `state`, `meanC`, `maxC` | the illumination board gets hot, or is cool again |
+
+The positions of a running move are not among them. Ask `/motor_get` as often as you need: an axis on the bus reports to the main board every 10 ms while it moves, and the answer takes about 15 ms. ImSwitch asks ten times a second.

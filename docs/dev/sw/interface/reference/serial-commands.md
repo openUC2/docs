@@ -1,347 +1,371 @@
 ---
 title: Serial commands
 sidebar_position: 2
-description: All JSON endpoints of the UC2 ESP32 firmware with keys, defaults, examples and replies.
+description: All commands of the UC2 firmware with keys, defaults, examples and replies (protocol 3).
 ---
 
 # Serial commands
 
-*Reference. Request and reply framing: [Serial protocol](./serial-protocol.md). Which board routes what to CAN: [Boards, roles & node IDs](./boards-and-node-ids.md).*
+*Reference. What a reply, an end and an event are: [Serial protocol](./serial-protocol.md). Which board does what: [Boards, roles & node IDs](./boards-and-node-ids.md).*
 
-Keys marked **new** exist on firmware branch `feature/strobed-sweep` (2026-09-29) and are not yet on `main`.
+A command is the same on every board. If the motor, the laser or the LED array sits on another board of the CAN bus, the main board passes the command on; see [Native, CANopen and hybrid operation](../explanation/operating-modes.md). The examples leave out the `qid` where it adds nothing, but send one with every request. A plain success, `{"qid":4,"ok":1}`, is not repeated below.
 
-On a CAN master, motor, home, laser, LED, galvo, TMC and digital I/O commands are routed per device id: either to a local driver or as SDO writes to a satellite. The JSON is the same in both cases. Differences are noted as *local* / *remote*.
+## All commands {#endpoints}
 
-## Endpoint index
-
-| Endpoint | Purpose | Builds |
+| Command | Does | On |
 |---|---|---|
-| [`/motor_act`](#motor_act), [`/motor_get`](#motor_get) | move, stop, configure axes; positions | motor |
-| [`/home_act`](#home_act), `/home_get` | homing | motor |
-| [`/laser_act`](#laser_act), `/laser_get` | laser PWM, strobe | laser |
-| [`/ledarr_act`](#ledarr_act), `/ledarr_get` | LED array | LED |
-| [`/galvo_act`](#galvo_act), `/galvo_get` | galvo scanner | galvo |
-| [`/tmc_act`](#tmc_act), `/tmc_get` | TMC2209 driver settings | TMC |
-| [`/state_get`](#state_get), [`/state_act`](#state_act), `/modules_get`, `/b` | identity, restart, bus power, busy flag | all |
-| [`/config_get`](#config), `/config_set`, `/config_reset` | NVS runtime config | all |
-| [`/can_get`](#can_get), [`/can_act`](#can_act) | CAN status, scan, node IDs, raw SDO | CANopen |
-| [`/route_get`](#route), `/route_set` | local/remote routing table | all |
-| [`/ota_start`](#ota_start) | firmware update of a satellite over CAN | `UC2_canopen_master` |
-| [`/digitalout_act`](#digital-io), `/digitalout_get`, `/digitalin_get` | digital I/O, local or on node 60 | all |
-| [`/gpio_act`](#digital-io), `/gpio_get`, `/i2c_act`, `/i2c_get` | GPIO satellite: E-stop, collision ADC, I2C bridge | all |
-| [`/qid_state`](#qid), `/qid_pause`, `/qid_resume` | qid tracking | all |
-| [misc](#misc) | buzzer, signal LED, message, heat, fan, status OLED, DAC, Bluetooth, joystick, PTZ | per build |
+| [`/state_get`](#state_get), [`/state_act`](#state_act), `/modules_get` | who the board is; restart, bus power | every board |
+| [`/motor_act`](#motor_act), [`/motor_get`](#motor_get) | move, jog, stop, scan, settings; where the axes are | boards that move motors |
+| [`/home_act`](#home_act) | homing | the same |
+| [`/laser_act`](#laser_act), `/laser_get` | lasers and other lights with one channel | boards with lasers, HAT+ |
+| [`/ledarr_act`](#ledarr_act), `/ledarr_get` | LED array | boards with LEDs, HAT+ |
+| [`/galvo_act`](#galvo_act), `/galvo_get` | galvo scanner | galvo board, HAT+ |
+| [`/tmc_act`](#tmc_act), `/tmc_get` | motor drivers | boards with TMC2209, HAT+ |
+| [`/config_get`](#config), `/config_set`, `/config_reset` | settings that survive a restart | every board |
+| [`/can_get`](#can_get), [`/can_act`](#can_act) | state of the CAN bus, bus scan, node ids | boards with CAN |
+| [`/route_get`](#route), `/route_set` | which board has which device | every board |
+| [`/ota_start`](#ota_start) | update of a board over the CAN bus | HAT+ |
+| [`/digitalout_act`](#digital-io), `/digitalin_get`, `/gpio_act`, `/gpio_get`, `/i2c_act`, `/i2c_get` | inputs, outputs, crash sensor, I²C | GPIO board, HAT+, UC2 v3 and v4 |
+| [`/display_act`](#display), `/display_get` | status display | HAT+, LED panel |
+| [others](#misc) | buzzer, status light, fan, temperature, heater, DAC, Bluetooth | depends on the board |
 
-Declared in `Endpoints.h` but **not dispatched** (reply `{"qid":-1,"success":-1}`): `/motor_setcalibration`, `/config_act`, `/dac_get`, `/encoder_act|get`, `/linearencoder_act|get`, `/readanalogin_act|get`, `/bt_remove`, `/bt_paireddevices`, `/resetnv`. Endpoints such as `/led_act`, `/motor_set`, `/laser_set`, `/objective_act`, `/wifi/*` do not exist.
+Every other name is refused with `unknown_task`. That includes commands of older firmware such as `/qid_state`, `/home_get` and `/b`.
 
-## Motor
+## Motors
 
 ### `/motor_act` {#motor_act}
 
 ```json
 {"task":"/motor_act","qid":5,"motor":{"steppers":[
-  {"stepperid":1,"position":1000,"speed":20000,"acceleration":100000,"isabs":0}]}}
+  {"stepperid":1,"position":1000,"speed":20000,"acceleration":100000}]}}
+{"task":"/motor_act","qid":6,"motor":{"steppers":[{"stepperid":2,"isforever":1,"speed":-5000}]}}
+{"task":"/motor_act","qid":7,"motor":{"steppers":[{"stepperid":2,"isStop":1}]}}
 ```
 
-Per-axis keys in `motor.steppers[]`:
+The first request moves to a position, the second one jogs until it is stopped, the third one stops.
 
-| Key | Type | Default | Notes |
-|---|---|---|---|
-| `stepperid` | int | — | 0 = A, 1 = X, 2 = Y, 3 = Z. Ids without a route are skipped. |
-| `position` | int | 0 | steps |
-| `speed` | int | 0 | steps/s; sign = direction for `isforever` |
-| `acceleration` | int | previous (initially 40000) | steps/s². `accel` and `isaccel` are **ignored**. |
-| `isabs` | 0/1 | 0 | absolute target |
-| `isforever` | 0/1 | 0 | jog until stopped |
-| `isStop` | 0/1 | 0 | stop this axis |
-| `closedloop`, `axismode`, `axisreset`, `calibrate`, `encmonitor`, `enctable` | int | — | closed-loop axis builds only |
+| Key of an axis | Meaning |
+|---|---|
+| `stepperid` | 0 = A, 1 = X, 2 = Y, 3 = Z. Always needed |
+| `position` | the target in steps. It is always absolute; for a relative move add it to the position that you know |
+| `speed` | steps per second, above 0. For a jog its sign is the direction |
+| `acceleration` | steps per second². Without it the last value of this axis applies, after a start 40000 |
+| `isforever` | 1 = jog |
+| `isStop` | 1 = stop |
+| `axismode`, `axisreset`, `calibrate`, `closedloop` | closed loop, only on boards for axes with a linear encoder |
 
-Replies: ack `{"steppers":[{"stepperid":1,"isDone":0}],"qid":5}`, per-axis `{"steppers":[{"stepperid":1,"position":1000,"isDone":1}],"qid":5}`, then `{"qid":5,"state":"done"}`. The local done can arrive before the ack.
+Several axes in one request start together. A Stop and a move do not fit into one request, and an axis can be named only once. The reply to a Stop comes when the axes stand and has their positions, for example `"steppers":[{"stepperid":2,"position":-812}]`. If something refuses one axis, none of them starts.
 
-Top-level configuration keys (same endpoint, no `motor` object needed; reply `{"qid":q,"return":1}`):
+A long move is paused with a Stop and goes on when you send the same move again, because its target is absolute.
 
-| Key | Example | Notes |
+#### Settings {#motor-settings}
+
+These keys stand beside `task`, not inside `motor`:
+
+| Key | Sets |
+|---|---|
+| `"isen":1` | all motor drivers on or off |
+| `"isenauto":1` | drivers off while the motor stands |
+| `"hardlimits":{"steppers":[{"stepperid":1,"enabled":1,"polarity":1}]}` | end switches; `polarity` is the level of the pressed switch |
+| `"hardlimits":{"steppers":[{"stepperid":1,"clear":1}]}` | frees a direction that an end switch has locked |
+| `"joysticklock":1` | the gamepad moves nothing until you send 0 or the board restarts |
+| `"joystickdir":{"steppers":[{"stepperid":1,"inverted":1}]}` | direction of the gamepad |
+| `"speedmult":{"steppers":[{"stepperid":1,"multiplier":75}]}` | speed of the gamepad |
+| `"setpos":{"steppers":[{"stepperid":1,"posval":0}]}` | the number of the present position |
+| `"setdir":{"steppers":[{"stepperid":1,"dir":1}]}` | turns the axis round, also after a restart |
+
+`setpos` and `setdir` work only at the USB port of the board that has the motor. A HAT+ refuses them and names the node.
+
+#### Stage scan {#stagescan}
+
+The board goes from place to place by itself, switches the lights and triggers the camera. It needs no computer between two pictures:
+
+```json
+{"task":"/motor_act","qid":9,"stagescan":{"xStart":0,"yStart":0,"xStep":500,"yStep":500,"nX":10,"nY":10,
+ "speed":20000,"acceleration":1000000,"tPre":50,"tTrig":1,"tPost":50,"illumination":[0,100,0,0,0],"led":0}}
+{"qid":9,"ok":1}
+{"event":"cam","frame":0}
+{"qid":9,"end":"reached","frames":100,"steppers":[{"stepperid":1,"position":4500},{"stepperid":2,"position":4500}]}
+```
+
+| Key | Default | Meaning |
 |---|---|---|
-| `isen` | `{"isen":1}` | enable drivers; also sent to remote axes |
-| `isenauto` | `{"isenauto":1}` | auto-enable when moving (local) |
-| `setpos` | `{"setpos":{"steppers":[{"stepperid":1,"posval":0}]}}` | set position counter. Local only; `posval` is required. |
-| `setdir` | `{"setdir":{"steppers":[{"stepperid":1,"setdir":1}]}}` | invert direction, persisted. Per-axis key is `setdir`. |
-| `hardlimits` | `{"hardlimits":{"steppers":[{"stepperid":1,"enabled":1,"polarity":0}]}}` | endstop as hard limit; `{"clear":1}` re-arms. Forwarded to remote axes. |
-| `joystickdir` | `{"joystickdir":{"steppers":[{"stepperid":1,"inverted":1}]}}` | |
-| `speedmult` | `{"speedmult":{"steppers":[{"stepperid":1,"multiplier":2}]}}` | joystick speed scale |
+| `xStart`, `yStart`, `zStart` | where the axis stands | first position; 0 is the position 0 |
+| `xStep`, `yStep`, `zStep`, `nX`, `nY`, `nZ` | 0, 1 | the grid. `nZ` and `zStep` alone make a focus stack |
+| `coordinates` | | places instead of a grid: `[{"x":100,"y":200},{"x":300,"y":400,"z":10}]` |
+| `speed`, `acceleration` | 20000, 1000000 | of all moves |
+| `tPre`, `tTrig`, `tPost` | 0, 1, 0 | ms from light on to the trigger, length of the trigger pulse, exposure |
+| `illumination`, `led` | all 0 | brightness of lasers 0 to 4 and of the LED array; one picture for each that is not 0 |
+| `zicZac` | 1 | 0 = every row in the same direction |
+| `nonstop` | 0 | 1 = triggers on the way instead of stopping at each place |
+| `hostTrigger` | 0 | 1 = the computer triggers the camera, see below |
 
-Jog and stop:
+| While it runs | Does |
+|---|---|
+| `{"stagescan":{"paused":1}}`, `{"paused":0}` | waits before the next move with the lights off, and goes on |
+| `{"stagescan":{"stopped":1}}` | ends it; a Stop for one of its axes does the same |
+| `{"stagescan":{"triggered":17}}` | with `hostTrigger`: the picture for the event `cam` with frame 17 has been triggered |
 
-```json
-{"task":"/motor_act","motor":{"steppers":[{"stepperid":2,"isforever":1,"speed":-5000}]}}
-{"task":"/motor_act","motor":{"steppers":[{"stepperid":2,"isStop":1}]}}
-```
+One scan runs at a time. Meanwhile everything that would move an axis is refused with `busy`. The scan ends at the first move that does not arrive and at a light that does not switch. Its end then has the reason, and `frames` says how many pictures were triggered.
 
-#### Stage scan
+#### Strobed sweep {#strobesweep}
 
-```json
-{"task":"/motor_act","qid":7,"stagescan":{"xStart":0,"yStart":0,"xStep":500,"yStep":500,"nX":10,"nY":10,
- "tPre":50,"tPost":50,"tTrig":1,"speed":20000,"acceleration":1000000,"illumination":[0,100,0,0,0],"led":0,"zicZac":1}}
-{"task":"/motor_act","stagescan":{"coordinates":[{"x":100,"y":200},{"x":300,"y":400,"z":10}],"tPre":50,"tPost":50}}
-{"task":"/motor_act","stagescan":{"stopped":1}}
-```
-
-`xStart`/`yStart`/`zStart` = 0 means current position. `illumination[i]` = laser id i intensity. Pushes `{"cam":1,"frame":n}` per trigger and `{"stagescan":true,"frames":N,"aborted":0,"success":1,"qid":7}` at the end. Every point also emits a `steppers` done message with `qid:0`.
-
-#### Focus scan
-
-`{"focusscan":{"zStart","zStep","nZ","tPre","tTrig","tPost","led","illumination":[…],"speed","acceleration"}}`. Speed and acceleration are floored at 20000 and 1 000 000. End: `{"focusscan":{},"qid":q,"success":1}`.
-
-#### Strobed sweep (new)
-
-Constant-speed move with a camera trigger every `periodUs` and an optional laser flash per frame, synchronised over CAN SYNC.
+One axis moves at constant speed, and the camera is triggered at fixed intervals. A laser can flash for some microseconds in each picture, so that the image stays sharp:
 
 ```json
-{"task":"/motor_act","qid":9,"strobesweep":{"axis":1,"target":50000,"speed":20000,"periodUs":33333,"trigUs":100,
- "laser":4,"delayUs":1200,"widthUs":20,"latch":1,"report":16,"maxFrames":0}}
+{"task":"/motor_act","qid":10,"strobesweep":{"axis":1,"target":50000,"speed":20000,"periodUs":33333,"trigUs":100,
+ "laser":4,"delayUs":1200,"widthUs":20}}
 {"task":"/motor_act","strobesweep":{"stopped":1}}
 ```
 
-| Key | Range |
-|---|---|
-| `axis` | 0–3 |
-| `periodUs` | 2000–10 000 000, ≥ `trigUs` + 500 |
-| `trigUs` | 1–10000 (default 100) |
-| `laser` | −1 (none) … 9; `delayUs`+`widthUs` only together with a laser |
-| `report` | latched positions per report batch, 1–64 |
+| Key | Default | Range |
+|---|---|---|
+| `axis`, `target`, `speed` | 1, 0, 20000 | axis 0 to 3; target in steps, speed in steps per second |
+| `periodUs` | 33333 | 2000 to 10,000,000, and at least `trigUs` + 500 |
+| `trigUs` | 100 | 1 to 10,000 |
+| `laser`, `delayUs`, `widthUs` | −1 = none | laser 0 to 9; start and length of the flash after the trigger |
+| `latch`, `report` | 1, 16 | 1 = the position of each picture is sent, `report` of them per event (1 to 64) |
+| `maxFrames` | 0 = no limit | number of pictures |
 
-Replies `{"qid":9,"return":1}`, then `{"strobesweep":{"n":[…],"x":[…]}}` batches and `{"strobesweep":true,"frames":…,"aborted":0,"success":1,"qid":9}`.
+The event `sweep` brings the numbers `n` and the positions `x` of the pictures. The end has `frames`, `camera` (trigger pulses), `flashes`, `positions`, `latch` and `strobe`.
 
 ### `/motor_get` {#motor_get}
 
-| Request | Reply |
-|---|---|
-| `{"task":"/motor_get","qid":1}` | `{"motor":{"steppers":[{"stepperid":1,"position":-1500,"isRunning":0,"isforever":0,"hardLimitEnabled":0,…}]},"qid":1}` |
-| `{"task":"/motor_get","position":1}` | positions only |
-| `{"task":"/motor_get","qid":2,"motor":{"steppers":[{"stepperid":1}]}}` | `{"steppers":[{"stepperid":1,"position":p,"isRunning":0,"isDone":1}],"qid":2}` (CAN builds; older firmware: no qid); `isDone:-1` = no route |
+```json
+{"task":"/motor_get","qid":11}
+{"qid":11,"ok":1,"scan":0,"steppers":[{"stepperid":1,"position":123456,"moving":0,"homed":1,"limit":0,"fresh":1}]}
+```
 
-On a CAN master every call first reads `0x2001` from each remote axis over SDO (≈ 10–30 ms per axis).
+The reply has one entry for each axis that this board can move. There is nothing to select.
+
+| Field | Meaning |
+|---|---|
+| `position` | steps; `null` until the motor board has reported once |
+| `moving` | 1 = the motor turns, or a command is still open |
+| `homed` | 1 = homed since the motor board has started |
+| `limit` | the side that an end switch locks: −1, 1, or 0 for none |
+| `fresh` | 0 = the motor board has not reported for 2 s |
+| `scan` | 1 = a stage scan or a sweep runs |
 
 ### `/home_act` {#home_act}
 
 ```json
-{"task":"/home_act","qid":3,"home":{"steppers":[{"stepperid":1,"timeout":20000,"speed":15000,"direction":-1,"endstoppolarity":1}]}}
+{"task":"/home_act","qid":12,"home":{"steppers":[{"stepperid":1,"speed":15000,"direction":-1,"timeout":20000}]}}
+{"qid":12,"ok":1}
+{"qid":12,"end":"reached","steppers":[{"stepperid":1,"position":0,"end":"reached"}]}
 ```
 
-| Key | Default | Notes |
-|---|---|---|
-| `timeout` | — | ms; send it, 0 times out immediately |
-| `speed` | — | steps/s |
-| `direction` | — | −1 / 1 |
-| `endstoppolarity` | −1 | 0 = NO, 1 = NC, −1 = keep configured |
-| `endstoprelease` | 0 | steps; *remote only* |
-| `endoffset`, `maxspeed` | 0 | *local only* |
-| `hardhome` | 0 | **new**. 1 = home, drive 1000 steps into the stop, back off 3000, home again |
+The axis drives to its end switch, goes off it again and calls that place 0.
 
-All values must be numbers (`"hardhome":true` reads as 0). Replies `{"return":1,"qid":3}`, then `{"home":{"stepperid":1,"status":"done","pos":0},"qid":3}`. `/home_get` returns the parameters of the local axes; on a CAN master it returns an error.
-
-## Laser {#laser_act}
-
-```json
-{"task":"/laser_act","LASERid":1,"LASERval":512,"qid":4}
-{"task":"/laser_act","LASERid":1,"LASERval":512,"LASERFreq":5000,"LASERRes":10}
-{"task":"/laser_act","LASERid":1,"LASERval":99,"servo":1}
-```
-
-| Key | Notes |
+| Key | Meaning |
 |---|---|
-| `LASERid` | 0–4. Required. |
-| `LASERval` | Required. Raw PWM duty: local 0 … 2^`LASERRes`−1 (default 10 bit → 1023); remote u16 0–65535 |
-| `LASERFreq`, `LASERRes` | PWM frequency (Hz), resolution (bits); local only |
-| `LASERdespeckle`, `LASERdespecklePeriod` | despeckle amplitude / period; local only |
-| `servo` | presence switches the channel to 50 Hz servo mode |
+| `speed` | steps per second, above 0. Needed |
+| `direction` | −1 or 1, the side of the switch. Needed |
+| `timeout` | ms until it gives up with the end `timeout`. Needed |
+| `endstoppolarity` | level of the pressed switch, 0 or 1; without it the stored one |
+| `endoffset` | steps to go after homing; must point away from the switch |
+| `hardhome` | 1 = first squares up an axis with two motors at its mechanical stop |
 
-Reply `{"return":1}` (no qid, also on local failure), then `{"qid":4,"state":"done"}`. Without both `LASERid` and `LASERval` the reply is `{"qid":-1,"success":-1}`.
-
-Strobe (**new**): one flash per CAN SYNC, used by the strobed sweep. One channel at a time.
+## Lasers {#laser_act}
 
 ```json
-{"task":"/laser_act","LASERid":4,"strobe":{"enable":1,"delayUs":1200,"widthUs":20},"qid":4}
+{"task":"/laser_act","LASERid":1,"LASERval":512}
+{"task":"/laser_act","LASERid":4,"strobe":{"enable":1,"delayUs":1200,"widthUs":20}}
 ```
 
-Reply `{"strobe":{"supported":1,"enabled":1,"remote":1,"node":30,"delayUs":1200,"widthUs":20,"count":0},"return":1,"qid":4}`.
+| Key | Meaning |
+|---|---|
+| `LASERid` | 0 to 4. Needed |
+| `LASERval` | brightness, 0 = off. 1024 is fully on at the usual resolution of 10 bits; `/laser_get` returns this value as `LASERmax` |
+| `LASERFreq`, `LASERRes` | PWM frequency in Hz and resolution in bits; only for a laser on this board |
+| `LASERdespeckle`, `LASERdespecklePeriod` | amplitude and period of the despeckling; only for a laser on this board |
+| `servo` | 1 = the channel drives a servo, `LASERval` is its angle; only for a laser on this board |
+| `strobe` | one flash per picture of a strobed sweep; one laser at a time |
 
-`/laser_get` reports ids 1–3 of the local board only.
+With `"ok":1` the board that has the light has taken the value. `unreachable` means that it has not confirmed it, so the light can have any state. `/laser_get` lists all lasers with `LASERval` and, for those on the CAN bus, `node`, `LASERmax`, `LASERRes` and `LASERFreq`, or `error` for a node that does not answer.
 
 ## LED array {#ledarr_act}
 
 ```json
-{"task":"/ledarr_act","qid":6,"led":{"action":"fill","r":255,"g":255,"b":255}}
+{"task":"/ledarr_act","led":{"action":"fill","r":255,"g":255,"b":255}}
 {"task":"/ledarr_act","led":{"action":"single","ledIndex":12,"r":0,"g":0,"b":255}}
 {"task":"/ledarr_act","led":{"action":"halves","region":"left","r":255,"g":0,"b":0}}
 {"task":"/ledarr_act","led":{"action":"rings","radius":3,"r":0,"g":255,"b":0}}
 {"task":"/ledarr_act","led":{"action":"off"}}
 ```
 
-| `action` | Extra keys | Local | Remote |
-|---|---|---|---|
-| `off`, `fill`, `on` | `r g b` | ✓ | ✓ |
-| `single` | `ledIndex` | ✓ | ✓ |
-| `halves` | `region`: left, right, top, bottom | ✓ | ✓ |
-| `rings`, `circles` | `radius` | ✓ | ✓ |
-| `status` | `status`: idle, busy, warn, error, success, rainbow | ✓ | — |
-| *(any)* | `brightness`, `patternId`, `patternSpeed`, `led_array:[{"r","g","b"},…]` | — | ✓ |
+| `action` | More keys |
+|---|---|
+| `off`, `fill`, `on` | `r`, `g`, `b`, 0 to 255 |
+| `single` | `ledIndex`, `r`, `g`, `b` |
+| `halves` | `region`: `left`, `right`, `top` or `bottom` |
+| `rings`, `circles` | `radius` |
+| `status` | `status`: `idle`, `busy`, `warn`, `error`, `success`, `rainbow`, `on`, `off`. Only for an array on this board |
+| any, on a board of the CAN bus | `brightness`, `patternId`, `patternSpeed`, `led_array` with `[{"r":1,"g":2,"b":3}, …]` |
 
-Reply `{"return":…}` (local: the qid or −1; remote: 1/0), then `{"qid":6,"state":"done"}`. `/ledarr_get` → `{"led":{"isOn":true,"count":64}}` (local only).
+`"node":31` sends the command to that LED board instead of the usual one. `/ledarr_get` returns `{"led":{"isOn":true,"count":64}}` for an array on this board; one on another board cannot be read.
 
 ## Galvo {#galvo_act}
 
 ```json
-{"task":"/galvo_act","qid":1,"config":{"nx":256,"ny":256,"x_min":500,"x_max":3500,"y_min":500,"y_max":3500,
+{"task":"/galvo_act","config":{"nx":256,"ny":256,"x_min":500,"x_max":3500,"y_min":500,"y_max":3500,
  "sample_period_us":1,"pre_samples":4,"fly_samples":16,"line_settle_samples":0,"enable_trigger":1,"bidirectional":false}}
 {"task":"/galvo_act","galvo":{"x":2048,"y":2048}}
 {"task":"/galvo_act","points":[{"x":1024,"y":2048,"dwell_us":1000}],"laser_trigger":"AUTO"}
 {"task":"/galvo_act","stop":true}
 ```
 
-DAC range 0–4095, up to 256 points. *Local only:* `trig_delay_us`, `trig_width_us`, `frame_count`, `apply_x_lut`, `x_lut`, `overscan_samples`, `laser_blanking`, `save`, `auto_start`; also `hw_pixel_clock` up to v2026.1.0-beta.0 (newer firmware sends it over CAN). Local reply `{"success":true}`; remote `{"return":1,"qid":1}`. `/galvo_get` returns running state and config.
+The first request starts a scan, the second one goes to a place, the third one visits a list of up to 256 places, and the last one stops. `"circle":{"r":300,"freq_hz":250}` draws a circle, with `cx`, `cy`, `rx`, `ry`, `points`, `turns`, `trigger_every` and `phase_deg` if you need them. Positions are values of the converter from 0 to 4095. At the USB port of the galvo board itself `config` also takes `trig_delay_us`, `trig_width_us`, `frame_count`, `apply_x_lut`, `x_lut`, `overscan_samples` and `laser_blanking`. `/galvo_get` returns the present position and whether a scan runs.
 
-## TMC2209 {#tmc_act}
+## Motor drivers {#tmc_act}
 
 ```json
 {"task":"/tmc_act","axis":1,"msteps":16,"rms_current":600,"sgthrs":100,"semin":5,"semax":2,"blank_time":24,"toff":4}
 {"task":"/tmc_get","axis":1}
 ```
 
-`axis` is the driver index (0–3; out-of-range silently becomes 0). Further keys: `stall_value`, `sedn`, `tcoolthrs`, `tpwmthrs_sps`, `en_spreadcycle`, `hstrt`, `hend`, `hold_mult_pct`, `reset`, `calibrate`. Zero values are ignored. *Remote* forwards only `msteps`, `rms_current`, `sgthrs`, `semin`, `semax`, `blank_time`, `toff`. Multiple drivers on one UART: **new**. `/tmc_get` reports `rmscurr` (not `rms_current`) and is local only.
+The settings of the TMC2209 of one axis: micro-steps, current in mA, and thresholds of the driver. They are stored on the board that has the driver. A value that is missing or 0 stays as it is. At the USB port of that board there are more keys: `stall_value`, `sedn`, `tcoolthrs`, `tpwmthrs_sps`, `en_spreadcycle`, `hstrt`, `hend`, `hold_mult_pct`, `reset` and `calibrate`. `/tmc_get` works only there; a HAT+ refuses it.
 
-## State and configuration
+## State and settings
 
 ### `/state_get` {#state_get}
 
-```json
-{"task":"/state_get","qid":1}
-```
-
-Reply `{"state":{"identifier_name":"UC2_Feather","identifier_version":"…","identifier_image":"esp32_UC2_canopen_master_release.bin","pindef":"UC2_canopen_master","CAN_SLAVE":1,…},"qid":1}`. Selectors (one per request): `"isBusy":1`, `"heap":1`, `"power":1`, `"estop":1`.
+| Field | Meaning |
+|---|---|
+| `uc2` | number of the protocol, here 3 |
+| `firmware`, `image`, `board` | version, name of the image, name of the board |
+| `role` | `standalone`, `master` (main board of a CAN bus) or `node` |
+| `node`, `node_default` | id on the CAN bus, and the id that the image has by itself |
+| `mac` | address of the chip, the same for the whole life of the board |
+| `uptime`, `heap` | seconds since the start, free memory in bytes |
+| `dropped` | lines since the start that were no JSON object |
+| `power` | HAT+: 1 = the CAN bus has power |
+| `estop` | boards with an emergency stop: `active`, `polarity`, and `raw`, the level of the pin |
 
 ### `/state_act` {#state_act}
 
-| Key | Effect |
+| Key | Does |
 |---|---|
-| `restart` | reboot (no reply). With `"busrestart":1` the CAN bus power is cycled first. With `"nodeId":n` on a master: reboot satellite n. |
-| `power` | 0/1, CAN bus power (HAT+) |
-| `estopPolarity` | 0/1 |
-| `buzzer` | 0/1 |
-| `ota` | 1 = start WiFi AP + ArduinoOTA on **this** board |
-| `delay` | block the command queue for n ms |
-| `isBusy` | set busy flag |
-| `resetPrefs` | clear NVS and reboot |
+| `"restart":1` | restarts the board after the reply. With `"busrestart":1` it cuts the power of the CAN bus first, so that all boards restart |
+| `"restart":1,"nodeId":11` | restarts that board of the CAN bus |
+| `"power":0` | power of the CAN bus off, or on with 1 (HAT+) |
+| `"estopPolarity":1` | level of the pressed emergency stop |
+| `"resetPrefs":1` | forgets the stored settings of the board and restarts |
 
-Reply `{"return":1}`. `/modules_get` → `{"modules":{"motor":1,"laser":1,…,"strobesweep":1}}`. `/b` → `++{'b':0}--` (laser busy flag only).
+`/modules_get` lists what the image contains, for example `{"modules":{"motor":1,"laser":1,"strobesweep":1}}`.
 
-### `/config_*` {#config}
+### `/config_get`, `/config_set`, `/config_reset` {#config}
 
-| Request | Effect |
+| Request | Does |
 |---|---|
-| `{"task":"/config_get"}` | module flags + `canRole` (0 standalone, 1 master, 2 slave), `canNodeId`, `canMotorAxis` |
-| `{"task":"/config_set","canRole":1,"canNodeId":1}` | merge keys into NVS; reboot to apply |
-| `{"task":"/config_reset"}` | erase config, reboot |
+| `{"task":"/config_get"}` | returns which parts of the image are in use, `canRole` (0 without CAN, 1 main board, 2 node), `canNodeId` and `canMotorAxis` |
+| `{"task":"/config_set","canRole":2,"canNodeId":14}` | stores the named values; they apply from the next start on |
+| `{"task":"/config_reset"}` | forgets the stored values and restarts |
 
-NVS values override the build defaults. They survive CAN firmware updates and `pio run -t upload`; a full web-flasher image (written from 0x0) resets them.
+Stored values win over those of the image. They survive an update over the CAN bus and one over USB with an app image. A merged image, written from address 0x0, erases them.
 
-## CAN (CANopen builds)
+## CAN bus
 
 ### `/can_get` {#can_get}
 
 ```json
-{"nodeId":1,"canRole":1,"nmtState":5,"nmtStateStr":"OPERATIONAL","bus":{"txErr":0,"rxErr":0,"txFailed":0,"busOffCount":0,"state":"running"}}
+{"qid":13,"ok":1,"nodeId":1,"canRole":1,"nmtState":5,"nmtStateStr":"OPERATIONAL",
+ "bus":{"txErr":0,"rxErr":0,"txFailed":0,"busOffCount":0,"state":"running"}}
 ```
+
+The error counters stay at 0 on a healthy bus. Rising numbers point to a missing terminating resistor or a loose cable.
 
 ### `/can_act` {#can_act}
 
-The first matching key wins.
-
-| Request | Effect / reply |
+| Request | Does |
 |---|---|
-| `{"scan":true,"qid":1}` | list routed nodes + GPIO/PTZ node, read their identity: `{"master":{…},"scan":[{"canId":11,"deviceTypeStr":"motor","statusStr":"idle","fwVersion":"…","fwImage":"…","mac":"…"}],"count":n,"qid":1}` |
-| `{"scan":true,"probeRange":true,"from":1,"to":127}` | additionally probe every node seen on the bus |
-| `{"restart":0}` / `{"restart":11}` | reboot the master / satellite 11 (SDO `0x2507`) |
-| `{"setRemoteNodeId":12,"target":11}` | change satellite 11 to 12 (SDO `0x250A`, persisted). Optional `"expectMac":"AA:…"` |
-| `{"setRemoteNodeId":12,"byMac":"AA:BB:CC:DD:EE:FF"}` | change the node with this MAC |
-| `{"nodeId":11}` | set **this** board's node ID (NVS) and restart CANopen |
-| `{"sdo":{"node":11,"index":8193,"sub":2,"op":"r","type":"i32"}}` | raw expedited SDO; `index` is **decimal**; `op` r/w; `type` u8, u16, u32, i32; `value` for writes |
+| `{"scan":true}` | lists every board on the bus |
+| `{"scan":true,"probeRange":false}` | lists only the boards that a route names |
+| `{"restart":11}` | restarts node 11; 0 is this board |
+| `{"setRemoteNodeId":12,"target":11}` | gives node 11 the id 12. With `"expectMac":"AA:…"` only if the address fits |
+| `{"setRemoteNodeId":12,"byMac":"AA:BB:CC:DD:EE:FF"}` | gives the board with this address the id 12 |
+| `{"nodeId":11}` | gives **this** board another id |
+| `{"sdo":{"node":11,"index":8193,"sub":2,"op":"r","type":"i32"}}` | reads (`r`) or writes (`w`, with `value`) an entry of the [object dictionary](./canopen-object-dictionary.md). `index` is decimal; `type` is `u8`, `u16`, `u32` or `i32` |
+
+A scan takes about a second. It returns this board as `master` and one entry per node:
+
+```json
+{"qid":14,"ok":1,"master":{"canId":1,"fwVersion":"v2026.2.0","fwImage":"esp32_UC2_canopen_master_release.bin","mac":"AA:BB:CC:DD:EE:FF","uc2":3},
+ "scan":[{"canId":11,"deviceTypeStr":"motor","status":0,"statusStr":"idle","fwVersion":"v2026.2.0","fwImage":"esp32_seeed_xiao_esp32s3_can_slave_motor_release.bin","mac":"…","uc2":3},
+         {"canId":20,"deviceTypeStr":"laser","status":1,"statusStr":"unreachable"}],"count":2}
+```
+
+`uc2` is the protocol of the node. If it is not 3, that board needs new firmware: the main board refuses its motors until then.
 
 ### `/route_get`, `/route_set` {#route}
 
+A route says where a device is: on this board, on a node of the CAN bus, or nowhere.
+
 ```json
 {"task":"/route_get"}
-{"task":"/route_set","type":"MOTOR","id":4,"where":"REMOTE","nodeId":14,"subAxis":0,"persist":1}
-{"task":"/route_set","type":"LASER","id":5,"where":"REMOTE","nodeId":14,"subAxis":1,"persist":1}
+{"task":"/route_set","type":"MOTOR","id":0,"where":"REMOTE","nodeId":14,"subAxis":0,"persist":1}
 {"task":"/route_set","reset":1}
 ```
 
 | Key | Meaning |
 |---|---|
-| `type` | MOTOR, LASER, LED, GALVO, HOME, TMC. A **MOTOR** route also sets HOME and TMC for that id. |
-| `id` | logical id (`stepperid`, `LASERid`), 0–63; motor ids up to 9 on the HAT+ |
-| `where` | LOCAL, REMOTE, OFF |
-| `nodeId` | CAN node, 1–127 (REMOTE) |
-| `subAxis` | axis/channel on that node = OD sub − 1, 0–3. Default: `id` |
-| `persist` | 1 = save in NVS, restored at boot. Otherwise RAM only |
-| `reset` | 1 = forget all saved routes and rebuild the build defaults |
+| `type` | `MOTOR`, `LASER`, `LED`, `GALVO`, `HOME` or `TMC`. `MOTOR` also sets the routes for homing and driver of that axis |
+| `id` | the `stepperid` or `LASERid` |
+| `where` | `LOCAL`, `REMOTE` or `OFF` |
+| `nodeId`, `subAxis` | for `REMOTE`: the node, 1 to 127, and the axis or channel on it, 0 to 3 |
+| `persist` | 1 = keep it after a restart |
+| `reset` | 1 = forget all stored routes |
 
-Both return the table as a bare array: `[{"type":"motor","id":4,"where":"remote","nodeId":14,"subAxis":0,"saved":true},…]`. Invalid values return `{"error":"…"}`. Example setup: [Standalone v4 as CAN satellite](../how-to/standalone-v4-as-satellite.md).
+Both commands return the whole table: `"routes":[{"type":"motor","id":0,"where":"remote","nodeId":14,"subAxis":0,"saved":true}, …]`. An example is [Standalone v4 as CAN satellite](../how-to/standalone-v4-as-satellite.md).
 
 ### `/ota_start` {#ota_start}
 
-Binary firmware upload to a satellite through the HAT+ master. Use a tool: [Update firmware over CAN](../how-to/update-firmware-over-can.md).
-
 ```json
-{"task":"/ota_start","ota":{"nodeId":11,"size":1048576,"crc32":"0x1A2B3C4D"}}
+{"task":"/ota_start","qid":15,"ota":{"nodeId":11,"size":1048576,"crc32":"0x1A2B3C4D"}}
 ```
 
-Reply `{"ota_status":"ready","chunkSize":4096,…}`. The host then streams raw 4096-byte chunks; each is acked with an unframed `{"ota_rx":bytes}`. End: `{"ota_status":"success"}` or `{"ota_status":"error","error":"…"}`.
+This starts the update of a node with the new image in raw bytes after it. Use a [tool](../how-to/update-firmware-over-can.md) for it; how the exchange goes is in [Firmware updates](../explanation/firmware-update.md).
 
-## Digital I/O, GPIO satellite, I2C bridge {#digital-io}
+## Inputs, outputs and the GPIO board {#digital-io}
 
-Add `"node":60` to address the GPIO satellite from a CAN master.
+`"node":60` names the GPIO board on the CAN bus. A HAT+ needs it for the digital inputs and outputs; the crash sensor and the I²C bus it finds there without it. On a UC2 v3 or v4 leave `node` out to use the board's own pins.
 
 | Request | Reply |
 |---|---|
-| `{"task":"/digitalout_act","digitaloutid":1,"digitaloutval":1}` | `{"digitaloutid":1,"digitaloutval":1,"ok":true}`. `-1` = pulse. |
-| `{"task":"/digitalin_get","digitalinid":1}` | local `{"digitalin":{"digitalinid":1,"digitalinval":0}}`; remote flat `{"node":60,"digitalinid":1,"digitalinval":0,"ok":true}` |
-| `{"task":"/gpio_get","node":60}` | `{"gpio":{"mode","mean","sigma","filtered","raw","threshold","trip","estop",…},"ok":true}` |
-| `{"task":"/gpio_act","threshold":200,"sensitivity":3,"mode":"auto"}` | collision detector; also `reference`, `calibrate:1` |
-| `{"task":"/i2c_act","node":60,"addr":68,"write":[36,0],"read":6,"delay":10,"stop":1}` | `{"status":2,"ok":true,"data":[…]}`; write ≤ 35 bytes, read ≤ 40 |
+| `{"task":"/digitalout_act","digitaloutid":1,"digitaloutval":1}` | the same two values. −1 makes a short pulse |
+| `{"task":"/digitalin_get","digitalinid":1}` | `{"digitalin":{"digitalinid":1,"digitalinval":0}}`, from a node without the outer `digitalin` |
+| `{"task":"/gpio_get","node":60}` | `{"gpio":{"mode":0,"mean":1801,"sigma":3,"filtered":1802,"threshold":200,"trip":0,"estop":0, …}}` |
+| `{"task":"/gpio_act","node":60,"threshold":200,"sensitivity":3,"mode":"auto"}` | settings of the crash sensor; also `reference` and `calibrate` |
+| `{"task":"/i2c_act","node":60,"addr":68,"write":[36,0],"read":6,"delay":10}` | `{"status":2,"data":[ … ]}`; at most 35 bytes to write and 40 to read |
 
-Trigger outputs (local): `digitalout1IsTrigger`, `digitalout1TriggerDelayOn`, `digitalout1TriggerDelayOff` (also 2, 3), `digitaloutistriggerreset`.
+A change of an input comes as the event `gpio`, the emergency stop of the board that you talk to as the event `estop`.
 
-## qid tracking {#qid}
+## Status display {#display}
 
-`{"task":"/qid_state","qid":7}` → `{"qid":7,"state":"busy|done|paused|timeout|error|unknown"}` followed by `{"qid":7,"success":1}`. `/qid_pause` stops the local motors of a qid; `/qid_resume` restarts them with the remaining steps.
+```json
+{"task":"/display_act","display":{"name":"openuc2-metal-slope-23501","status":"Scanning 12/340","progress":3}}
+```
 
-## Misc {#misc}
-
-| Endpoint | Keys |
-|---|---|
-| `/buzzer_act` | `{"buzzer":{"freq":2000,"duration":100,"beeps":1,"gap":80}}`, `{"preset":"…"}`, `{"stop":1}` |
-| `/signal_act` (alias `/indicator_act`), `/signal_get` | `{"signal":{"status":"idle","brightness":64,"primary":{"color":"#00FF00"}}}` |
-| `/message_act` | `{"message":{"key":1,"value":2}}` → push `{"message":{"key":1,"data":2}}` |
-| `/heat_act`, `/heat_get`, `/ds18b20_*` | `active`, `target`, `Kp`, `Ki`, `Kd` (integers), `timeout`, `heat_updaterate` |
-| `/fan_act`, `/fan_get`, `/temp_get`, `/temp_act` | `{"fan":{"mode","wiper","kick","curve"}}` |
-| `/display_act`, `/display_get` | `{"display":{"name","status","progress","on","flip","contrast","splash"}}`, see [Status OLED](#display) |
-| `/dac_act` | `dac_channel`, `frequency`, `offset`, `amplitude`, `divider`, `phase`, `invert`, `dac_value` |
-| `/bt_scan`, `/bt_connect`, `/bt_disconnect` | PS4/PS3 pairing; no reply |
-| `/joystick_act`, `/ptz_act` | only on the PS4 / PTZ bridge boards themselves |
-
-### Status OLED {#display}
-
-`UC2_canopen_master` builds drive an optional 0.91" 128x32 SSD1306 on the HAT's I2C bus (GPIO21/22, address 0x3C or 0x3D, found automatically; without a panel `/display_get` reports `present:0` and the module probes again every 10 s). The master shows the firmware version for 10 s after power-up, then a title line (the device name, `openuc2` until one is set), a status line and the firmware version, or a progress bar. Text wider than the display scrolls on the ESP.
-
-| Key (inside `"display"`) | Meaning | Kept after reboot |
+| Key in `display` | Meaning | After a restart |
 |---|---|---|
-| `name` | title line; the host sends its hostname = Wi-Fi SSID. `""` restores `openuc2` | yes |
-| `status` | status line, e.g. the running experiment step. `""` clears | no |
-| `progress` | 0-100 shows a bar in place of the version line, `-1` hides it | no |
-| `on` | `0` switches the panel and its charge pump off, `1` on | yes |
-| `flip` | `1` rotates the picture by 180 degrees | yes |
-| `contrast` | 0-255, default 143 | yes |
-| `splash` | `1` replays the firmware-version screen | no |
+| `name` | upper line; `""` brings back `openuc2` | stays |
+| `status` | line for messages; `""` clears it | empty |
+| `progress` | bar from 0 to 100; −1 hides it | hidden |
+| `on`, `flip`, `contrast` | panel on or off, picture upside down, 0 to 255 | stays |
+| `splash` | 1 shows the firmware version again | |
 
-`{"task":"/display_get"}` returns `{"display":{present,on,addr,name,status,progress,fw,flip,contrast,splash},"qid":n}` (the request's qid, which the host needs to match the reply); `/modules_get` lists `"display":1` on firmware that has it. Text is plain ASCII (UC2-REST transliterates). From Python: `ESP32.display.set_name(...)`, `set_status("Scanning 12/340", progress=3)`, `off()`. In ImSwitch, any controller can emit `commChannel.sigDisplayStatus(text, progress)`; `UC2ConfigController` sends the device name at startup and throttles the status line to 2 updates per second. Wiring, device name and troubleshooting: [Status display (OLED)](../how-to/status-display.md).
+A HAT+ finds an SSD1306 panel with 128 × 32 pixels at address 0x3C or 0x3D by itself. `/display_get` returns the same keys, and `"present":0` when there is none. With `"node":32` the command goes to the LED panel, which has more keys. Wiring and faults: [Status display (OLED)](../how-to/status-display.md).
+
+## Others {#misc}
+
+| Command | Keys |
+|---|---|
+| `/buzzer_act` | `{"buzzer":{"freq":2000,"duration":100,"beeps":3,"gap":80}}`, `{"buzzer":{"preset":"error"}}`, `{"buzzer":{"stop":true}}` |
+| `/signal_act`, `/signal_get` | the status light: `{"signal":{"status":"idle","brightness":64}}` |
+| `/fan_act`, `/fan_get` | `{"fan":{"mode":"auto"}}`, `{"fan":{"mode":"manual","wiper":48}}`, `{"fan":{"curve":[[35,127],[55,48],[75,0]]}}` |
+| `/temp_get` | temperatures of the board in °C, `null` without a sensor |
+| `/heat_act`, `/heat_get`, `/ds18b20_get` | heater: `active`, `target`, `Kp`, `Ki`, `Kd`, `timeout` |
+| `/dac_act` | `dac_channel`, `frequency`, `offset`, `amplitude`, `divider`, `phase`, `invert`, `dac_value` |
+| `/message_act` | `{"message":{"key":1,"value":0}}` makes the board send the event of a gamepad button |
+| `/bt_scan`, `/bt_connect`, `/bt_disconnect` | gamepad over Bluetooth: `mac`, `psx` |
+| `/joystick_act`, `/joystick_get`, `/ptz_act`, `/ptz_get` | only at the USB port of the gamepad or PTZ board itself |
