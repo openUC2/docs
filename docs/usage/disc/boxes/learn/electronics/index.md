@@ -191,8 +191,8 @@ Inbetriebnahme ESP32 ─► Motor-Z-Stage manuell ─► PS4-Controller / Joysti
 ### 7. Programmierung – Python / JavaScript
 
 **Einstieg / Phänomen**
-- *Was passiert, wenn du auf der WebSerial-Testseite `{"task":"/motor_act","motor":{"steppers":[{"stepperid":3,"position":100,"speed":1000}]}}` sendest?*
-- *Woran erkennst du in der Antwort zwischen `++` und `--`, dass der Befehl angekommen ist?*
+- *Was passiert, wenn du auf der WebSerial-Testseite `{"task":"/motor_act","qid":1,"motor":{"steppers":[{"stepperid":3,"position":100,"speed":1000}]}}` sendest? Und was, wenn du dieselbe Zeile noch einmal sendest?*
+- *Woran erkennst du in den Antworten, dass der Befehl angekommen ist, und woran, dass der Motor am Ziel ist?*
 
 **Aufbau / Entwicklungsumgebung**
 - *Wie installierst du `pyserial` bzw. das Paket `UC2-REST` (`import uc2rest`) und testest die USB-Verbindung in einem Jupyter-Notebook?*

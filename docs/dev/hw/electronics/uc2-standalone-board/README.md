@@ -149,12 +149,14 @@ Rev. H needs the UART to set microstepping, so flash the hybrid firmware even if
 Serial is 115200 baud over USB-C. A first test:
 
 ```json
-{"task":"/state_get"}
-{"task":"/motor_act","motor":{"steppers":[{"stepperid":1,"position":1000,"speed":2000,"isabs":0}]}}
-{"task":"/laser_act","LASERid":1,"LASERval":512}
+{"task":"/state_get","qid":1}
+{"task":"/motor_act","qid":2,"motor":{"steppers":[{"stepperid":1,"position":1000,"speed":2000}]}}
+{"task":"/laser_act","qid":3,"LASERid":1,"LASERval":512}
 ```
 
-More in [First serial command](../../../sw/interface/tutorials/first-serial-command.md) and the [serial command reference](../../../sw/interface/reference/serial-commands.md).
+The second line moves the X motor to position 1000. Positions are absolute: sent once more, nothing moves, and position 0 brings it back. The third line switches laser 1 on; `"LASERval":0` switches it off.
+
+To check the whole board in one go, let the computer do it: [Test a board](../../../sw/interface/how-to/test-a-board.md). More in [First serial command](../../../sw/interface/tutorials/first-serial-command.md) and the [serial command reference](../../../sw/interface/reference/serial-commands.md).
 
 ## Before you plug things in
 

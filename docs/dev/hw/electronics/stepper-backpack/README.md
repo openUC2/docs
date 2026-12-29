@@ -102,8 +102,10 @@ Flash it as described in [Flashing the firmware](../flashing.md), then give the 
 A quick test over USB, without a master:
 
 ```json
-{"task":"/motor_act","motor":{"steppers":[{"stepperid":1,"position":1000,"speed":2000,"isabs":0}]}}
+{"task":"/motor_act","qid":1,"motor":{"steppers":[{"stepperid":1,"position":1000,"speed":2000}]}}
 ```
+
+The motor goes to position 1000, counted from where the board started; position 0 brings it back. On its own USB port the motor of every backpack is `stepperid` 1, whatever axis it drives in the microscope.
 
 ## Revisions
 

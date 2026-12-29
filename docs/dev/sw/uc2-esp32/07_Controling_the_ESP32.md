@@ -5,7 +5,7 @@ title: Controlling the UC2e
 
 ## Controlling the ESP32
 
-All clients (Python, browser, Android app, ImSwitch) send the same one-line JSON commands over USB serial, e.g. `{"task":"/state_get","qid":1}`, and read framed JSON replies. The name "UC2-REST" is historical: there is no WiFi or HTTP interface. Details: [Serial protocol](../interface/reference/serial-protocol.md), first steps: [First serial command](../interface/tutorials/first-serial-command.md).
+All clients (Python, browser, Android app, ImSwitch) send the same one-line JSON commands over USB serial, e.g. `{"task":"/state_get","qid":1}`, and read one-line JSON replies. The name "UC2-REST" is historical: there is no WiFi or HTTP interface. Details: [Serial protocol](../interface/reference/serial-protocol.md), first steps: [First serial command](../interface/tutorials/first-serial-command.md).
 
 ![](./IMAGES/UC2eConnectivity.png)
 
@@ -24,10 +24,10 @@ pip install UC2-REST
 
 ```python
 import uc2rest
-esp = uc2rest.UC2Client(serialport="/dev/ttyUSB0", baudrate=115200)  # HAT+: baudrate=921600
+esp = uc2rest.UC2Client(serialport="auto", baudrate=115200)  # HAT+: baudrate=921600
 ```
 
-If the given port does not exist, the client tries to auto-detect the board. Walkthrough: [Python first steps](../interface/tutorials/python-first-steps.md), API: [uc2rest reference](../interface/reference/python-uc2rest.md).
+With `"auto"` the client takes the first UC2 board that answers; a port that you name is the only one it tries. Walkthrough: [Python first steps](../interface/tutorials/python-first-steps.md), API: [uc2rest reference](../interface/reference/python-uc2rest.md).
 
 <p align="center">
 <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Jupyter_logo.svg/207px-Jupyter_logo.svg.png" width="60"/>
