@@ -66,7 +66,7 @@ Use the row **Stored focus** under the live picture. Each press moves Z by 10 or
 
 ## After switching the microscope on {#home-z}
 
-Without power the motors lose their positions, and until Z was homed nobody knows how close the lenses are to the sample. The page shows a yellow note in that case. Z then only moves away from the sample, and the turret does not turn.
+The motors do not notice when an axis is moved while the power is off. Until Z was homed nobody knows how close the lenses are to the sample. The page shows a yellow note in that case. Z then only moves away from the sample, and the turret does not turn.
 
 Press **Home Z** in this note. Z drives to its home switch, away from the sample, and counts from there again. Make sure that nothing is in its way.
 

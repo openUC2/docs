@@ -9,7 +9,7 @@ Homing reestablishes the stage's reference position, when needed.
 
 ## When to do this
 
-Home the stage after switching the microscope on, and after it hit an endstop or anything else. Without power the motors lose their positions, and they count from zero wherever they stand. ImSwitch homes the axes that the setup file names by itself when it starts.
+Home the stage after switching the microscope on, and after it hit an endstop or anything else. The motors count on from their last positions, and they do not notice when an axis was moved by hand while the power was off. ImSwitch homes the axes that the setup file names by itself when it starts.
 
 ## How to home
 
