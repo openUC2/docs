@@ -5,7 +5,7 @@
     <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker>
     <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f6fb2"/></marker>
     <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1c7c3c"/></marker>
-    <marker id="n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6b75"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#a85400"/></marker><marker id="n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6b75"/></marker>
   </defs>
 
   <!-- lifelines -->
@@ -41,11 +41,9 @@
   <text x="131.0" y="169" font-size="12" text-anchor="middle" font-family="Menlo, Consolas, monospace" fill="#222">a Move</text>
   <path d="M696,216 L570,216" fill="none" stroke="#5d6b75" stroke-width="1.6" marker-end="url(#n)"/>
   <text x="631.0" y="209" font-size="12" text-anchor="middle" fill="#222">position, moving</text>
-  <path d="M200,232 L562,232" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
-  <text x="383.0" y="225" font-size="12" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace" fill="#222">{"task":"/motor_get","qid":3}</text>
-  <path d="M566,262 L204,262" fill="none" stroke="#1f6fb2" stroke-width="1.6" marker-end="url(#b)"/>
-  <text x="383.0" y="255" font-size="12" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace" fill="#1f6fb2">{"qid":3,"ok":1,"steppers":[{…"moving":1}]}</text>
-  <text x="383.0" y="278" font-size="12" text-anchor="middle" fill="#555">on the way nothing is sent by itself: ask</text>
+  <path d="M566,246 L204,246" fill="none" stroke="#a85400" stroke-width="1.6" marker-end="url(#o)"/>
+  <text x="383.0" y="239" font-size="12" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace" fill="#a85400">{"event":"position","steppers":[{…"moving":1}]}</text>
+  <text x="383.0" y="262" font-size="12" text-anchor="middle" fill="#555">20 times a second, without asking</text>
   <path d="M696,302 L570,302" fill="none" stroke="#5d6b75" stroke-width="1.6" marker-end="url(#n)"/>
   <text x="631.0" y="295" font-size="12" text-anchor="middle" fill="#222">arrived, its id</text>
   <path d="M566,318 L204,318" fill="none" stroke="#1c7c3c" stroke-width="1.6" marker-end="url(#g)"/>

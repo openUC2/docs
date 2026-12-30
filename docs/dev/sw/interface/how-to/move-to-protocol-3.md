@@ -68,7 +68,7 @@ The compensation of backlash and the travel limits have left the package. They b
 | `{"qid":-1,"success":-1}` | `"ok":0` with `error` and `message` |
 | `"isabs":0`, relative by default | `position` is always absolute; `"isabs":0` is refused |
 | `/motor_get` with a selection, `isRunning` | one form for all axes, `moving` |
-| `{"steppers":[{"stepperid":1,"isDone":1}]}` without a request | `{"event":"position","stepperid":1,"position":1000}` |
+| `{"steppers":[{"stepperid":1,"isDone":1}]}` without a request | `{"event":"position","steppers":[{"stepperid":1,"position":1000,"moving":0}]}`, also on the way |
 | `focusscan` | `stagescan` with `nZ` and `zStep` |
 | `xStart:0` means "here" | 0 is the position 0; leave the key out for "here" |
 | nested reply of `/state_get`, `pindef`, `identifier_name` | flat reply with `uc2`, `firmware`, `image`, `board`, `role` |

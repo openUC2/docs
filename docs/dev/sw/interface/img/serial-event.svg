@@ -27,7 +27,7 @@
   <path d="M696,98 L570,98" fill="none" stroke="#5d6b75" stroke-width="1.6" marker-end="url(#n)"/>
   <text x="631.0" y="91" font-size="12" text-anchor="middle" fill="#222">position, id 0</text>
   <path d="M566,112 L204,112" fill="none" stroke="#a85400" stroke-width="1.6" marker-end="url(#o)"/>
-  <text x="383.0" y="105" font-size="12" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace" fill="#a85400">{"event":"position","stepperid":1,…}</text>
+  <text x="383.0" y="105" font-size="12" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace" fill="#a85400">{"event":"position","steppers":[…]}</text>
   <text x="383.0" y="128" font-size="12" text-anchor="middle" fill="#555">somebody else has moved X, here with the gamepad</text>
   <path d="M200,112 L66,112" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
   <text x="131.0" y="105" font-size="12" text-anchor="middle" font-family="Menlo, Consolas, monospace" fill="#222">callback</text>

@@ -145,7 +145,7 @@ Events come without a request. If your program reads too slowly, the board drops
 | `event` | Fields | Comes when |
 |---|---|---|
 | `start` | | the board has started and takes requests |
-| `position` | `stepperid`, `position` | an axis has come to rest that you did not move, for example after the gamepad; also the first report of an axis after a start |
+| `position` | `steppers`: `stepperid`, `position`, `moving` | axes have moved since the last one, whoever moves them: 20 times a second on the way, and once when they stand; also the first report of an axis after a start |
 | `estop` | `active` | the emergency stop was pressed or released |
 | `gpio` | `node`, `estop`, `trip`, … | an input of the GPIO node changed |
 | `cam` | `frame` | a stage scan has triggered the camera, or the host should do it now |
@@ -157,4 +157,4 @@ Events come without a request. If your program reads too slowly, the board drops
 | `ptz`, `ptz_raw`, `ptz_frame` | | the PTZ keyboard |
 | `temperature` | `what`, `state`, `meanC`, `maxC` | the illumination board gets hot, or is cool again |
 
-The positions of a running move are not among them. Ask `/motor_get` as often as you need: an axis on the bus reports to the main board every 10 ms while it moves, and the answer takes about 15 ms. ImSwitch asks ten times a second.
+So you can follow a move, a scan or the gamepad without asking, as with the automatic position report of G-code controllers. `/motor_get` tells the positions at any other time, for example when your program starts.
