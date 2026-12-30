@@ -69,7 +69,7 @@ print(move.wait(), move.positions)                   # reached {1: 1000.0, 2: 50
 | `stop(axes=None)` | stops these axes or all, from any thread, and returns where they stand |
 | `home(axes, speed, direction, timeout=20, polarity=None, offset=0, hard=False, wait=True)` | drives to the end switch and calls it 0. `timeout` in seconds |
 | `state(axes=None)` | asks the board: an `AxisState` per axis with `position`, `moving`, `homed`, `limit`, `fresh` |
-| `position`, `moving`, `homed` | the same as last reported, without asking. The board reports 20 times a second while an axis moves |
+| `position`, `moving`, `homed` | the same as last reported, without asking. The board reports 5 times a second while an axis moves |
 | `scan(xstart, xstep, nx, …, coordinates=None, illumination=(), led=0, tsettle=5, tExposure=50, wait=False)` | [stage scan](./serial-commands.md#stagescan) on the board |
 | `pause_scan(True)`, `pause_scan(False)`, `stop_scan()` | waits, goes on, ends it |
 | `sweep(axis, target, speed, period_us, laser=None, delay_us=None, width_us=None, on_frames=None)` | [strobed sweep](./serial-commands.md#strobesweep) |
@@ -104,7 +104,7 @@ The board sends events when something happens that your program did not ask for.
 
 | Register | Called with |
 |---|---|
-| `motor.register_callback("me", fn)` | `fn(positions)` whenever the board has reported new positions, 20 times a second while an axis moves |
+| `motor.register_callback("me", fn)` | `fn(positions)` whenever the board has reported new positions, 5 times a second while an axis moves |
 | `move(…, on_end=fn)` | `fn(move)` when this move is over |
 | `camera_trigger.register_callback("me", fn)` | `fn(info)` for each picture of a stage scan, with `info["frame"]` |
 | `message.register_callback(1, fn)` | `fn(data)` for a button of the gamepad: 1 triangle, 2 cross, 3 circle, 4 square |

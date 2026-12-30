@@ -145,7 +145,7 @@ Events come without a request. If your program reads too slowly, the board drops
 | `event` | Fields | Comes when |
 |---|---|---|
 | `start` | | the board has started and takes requests |
-| `position` | `steppers`: `stepperid`, `position`, `moving` | axes have moved since the last one, whoever moves them: 20 times a second on the way, and once when they stand; also the first report of an axis after a start |
+| `position` | `steppers`: `stepperid`, `position`, `moving` | axes have moved since the last one, whoever moves them: 5 times a second on the way, and once when they stand; also the first report of an axis after a start |
 | `estop` | `active` | the emergency stop was pressed or released |
 | `gpio` | `node`, `estop`, `trip`, … | an input of the GPIO node changed |
 | `cam` | `frame` | a stage scan has triggered the camera, or the host should do it now |

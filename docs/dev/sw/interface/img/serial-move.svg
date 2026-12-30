@@ -43,7 +43,7 @@
   <text x="631.0" y="209" font-size="12" text-anchor="middle" fill="#222">position, moving</text>
   <path d="M566,246 L204,246" fill="none" stroke="#a85400" stroke-width="1.6" marker-end="url(#o)"/>
   <text x="383.0" y="239" font-size="12" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace" fill="#a85400">{"event":"position","steppers":[{…"moving":1}]}</text>
-  <text x="383.0" y="262" font-size="12" text-anchor="middle" fill="#555">20 times a second, without asking</text>
+  <text x="383.0" y="262" font-size="12" text-anchor="middle" fill="#555">5 times a second, without asking</text>
   <path d="M696,302 L570,302" fill="none" stroke="#5d6b75" stroke-width="1.6" marker-end="url(#n)"/>
   <text x="631.0" y="295" font-size="12" text-anchor="middle" fill="#222">arrived, its id</text>
   <path d="M566,318 L204,318" fill="none" stroke="#1c7c3c" stroke-width="1.6" marker-end="url(#g)"/>
