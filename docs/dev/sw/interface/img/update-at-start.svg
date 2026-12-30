@@ -31,7 +31,7 @@
   <path d="M380,276 L380,302" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
   <text x="388" y="294" font-size="12" fill="#555">no, older</text>
   <rect x="230" y="304" width="300" height="64" rx="4" fill="#f4f4f4" stroke="#666" stroke-width="1"/>
-  <text x="380" y="324" font-size="13" text-anchor="middle" fill="#222">20 s later: get the images</text>
+  <text x="380" y="324" font-size="13" text-anchor="middle" fill="#222">“Update now”: get the images</text>
   <text x="380" y="340" font-size="12" text-anchor="middle" fill="#444">from the firmware server on the microscope,</text>
   <text x="380" y="356" font-size="12" text-anchor="middle" fill="#444">or from a release on GitHub</text>
   <path d="M380,368 L380,390" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
@@ -67,15 +67,15 @@
   <text x="663" y="608" font-size="13" text-anchor="middle" fill="#222">first failure</text>
   <text x="663" y="624" font-size="12" text-anchor="middle" fill="#444">The web page names the</text>
   <text x="663" y="640" font-size="12" text-anchor="middle" fill="#444">board and the reason.</text>
-  <text x="663" y="656" font-size="12" text-anchor="middle" fill="#444">One try per start; the</text>
-  <text x="663" y="672" font-size="12" text-anchor="middle" fill="#444">update window and a USB</text>
-  <text x="663" y="688" font-size="12" text-anchor="middle" fill="#444">cable work at any time.</text>
+  <text x="663" y="656" font-size="12" text-anchor="middle" fill="#444">It can be started again;</text>
+  <text x="663" y="672" font-size="12" text-anchor="middle" fill="#444">other ways in the window</text>
+  <text x="663" y="688" font-size="12" text-anchor="middle" fill="#444">and a USB cable work, too.</text>
   <path d="M530,590 L572,590" fill="none" stroke="#333" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#a)"/>
   <path d="M530,670 L572,670" fill="none" stroke="#333" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#a)"/>
   <rect x="8" y="566" width="178" height="104" rx="4" fill="#ffffff" stroke="#666" stroke-width="1"/>
-  <text x="97" y="590" font-size="13" text-anchor="middle" fill="#222">Switched off with</text>
+  <text x="97" y="590" font-size="13" text-anchor="middle" fill="#222">Without the question</text>
   <text x="97" y="606" font-size="12" text-anchor="middle" fill="#444">"autoUpdateFirmware":</text>
-  <text x="97" y="622" font-size="12" text-anchor="middle" fill="#444">false in uc2Config of the</text>
-  <text x="97" y="638" font-size="12" text-anchor="middle" fill="#444">setup: then ImSwitch only</text>
-  <text x="97" y="654" font-size="12" text-anchor="middle" fill="#444">opens the window.</text>
+  <text x="97" y="622" font-size="12" text-anchor="middle" fill="#444">true in uc2Config of the</text>
+  <text x="97" y="638" font-size="12" text-anchor="middle" fill="#444">setup starts it by itself,</text>
+  <text x="97" y="654" font-size="12" text-anchor="middle" fill="#444">20 s after ImSwitch.</text>
 </svg>

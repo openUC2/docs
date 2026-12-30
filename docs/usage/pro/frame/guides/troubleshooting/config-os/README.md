@@ -23,9 +23,9 @@ Each Notion folder has screenshots to reuse.
 
 The electronics and ImSwitch have to speak the same version of their protocol. ImSwitch checks this every time it starts, and tells you in a window when there is no stage, laser or LED.
 
-### "The microscope gets a new firmware"
+### "The microscope needs a new firmware"
 
-The software is newer than the firmware on the boards, for example after an update of the operating system. You do not have to do anything: the update starts by itself and takes about a minute for each board. Keep the power and the USB cable connected. ImSwitch restarts at the end. As after switching the microscope on, it may home the focus and the lens changer then, so keep the stage clear.
+The software is newer than the firmware on the boards, for example after an update of the operating system. Press **Update now**. It takes about a minute for each board. Keep the power and the USB cable connected. ImSwitch restarts at the end. As after switching the microscope on, it may home the focus and the lens changer then, so keep the stage clear.
 
 ### "The microscope is not connected"
 

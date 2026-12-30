@@ -428,7 +428,7 @@ Grouped by theme; field lists are exhaustive per the dataclass, required fields
 
 | Key | Default | Meaning |
 |---|---|---|
-| `autoUpdateFirmware` | true | boards whose protocol is older than ImSwitch's get the matching firmware after the start, without a question. With `false` the web app asks |
+| `autoUpdateFirmware` | false | with `true`, boards whose protocol is older than ImSwitch's get the matching firmware after the start, without a question. Otherwise the web app asks |
 | `checkFirmwareOnConnect` | false | compare the versions once after the start and offer an update |
 | `firmwareServerUrl` | – | server with the images and `version.json`. Without it, the one that the operating system brings along (`http://host.docker.internal/firmware`) |
 | `firmwareRelease` | – | take the images from a GitHub release instead: `"latest"`, or a tag such as `"v2026.0.0-beta.4"` |

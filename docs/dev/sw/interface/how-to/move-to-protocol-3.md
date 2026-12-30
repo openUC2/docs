@@ -12,7 +12,7 @@ With protocol 3 a UC2 board answers every command exactly once, says how each mo
 
 ## Do I need to do anything? {#who}
 
-If you use ImSwitch from the pallet, no. The new version brings its firmware along and flashes all boards by itself, as described in [Firmware updates](../explanation/firmware-update.md).
+If you use ImSwitch from the pallet, one click. The new version brings its firmware along and asks after its start; **Update now** flashes all boards, as described in [Firmware updates](../explanation/firmware-update.md).
 
 If you have a program of your own, look at how it reaches the board. With UC2-REST you update the package and change some calls. With own JSON lines you change how they are read and a few keys. If you want to stay with the old version for now, keep firmware and package as they are and pin the package with `pip install "uc2-rest<0.3"`.
 

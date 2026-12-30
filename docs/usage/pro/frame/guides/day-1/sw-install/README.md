@@ -28,9 +28,9 @@ No update is installed without this step. A unit keeps the versions it was teste
 
 ## Update the firmware
 
-After a pallet upgrade the boards may still have a firmware that the new ImSwitch cannot talk to. ImSwitch then updates them by itself: 20 seconds after its start a window says **The microscope gets a new firmware** and shows how far it is. This takes about a minute per board. Until it is done there is no stage, laser or lamp.
+After a pallet upgrade the boards may still have a firmware that the new ImSwitch cannot talk to. A window then says **The microscope needs a new firmware**. Press **Update now**, and it shows how far it is. This takes about a minute per board. Until it is done there is no stage, laser or lamp.
 
-![The window that ImSwitch shows during an automatic update: two boards are done, motor 11 is being updated, five are waiting](./firmware-update.png)
+![The window that ImSwitch shows during the update: two boards are done, motor 11 is being updated, five are waiting](./firmware-update.png)
 *The numbers are those of the boards on the CAN bus: motor 10 moves the objective slider, 11 is X, 12 is Y and 13 is Z.*
 
 :::warning

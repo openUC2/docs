@@ -74,7 +74,7 @@ python -c "import uc2rest; print(uc2rest.__file__)"
 
 ### 3. Update UC2-ESP32 Firmware
 
-**By ImSwitch:** boards whose protocol is older than that of ImSwitch are updated automatically after its start, when ImSwitch has a source of images: a firmware server, or a release on GitHub. Any other update is started on **System & connection → Board & firmware**. [Firmware updates](../../../interface/explanation/firmware-update.md) describes both.
+**By ImSwitch:** boards whose protocol is older than that of ImSwitch have to be updated before they work. The web app asks after the start, and **Update now** does all of them when ImSwitch has a source of images: a firmware server, or a release on GitHub. Any other update is started on **System & connection → Board & firmware**. [Firmware updates](../../../interface/explanation/firmware-update.md) describes both.
 
 **Over USB (all boards):** use the [web flasher](https://youseetoo.github.io/flasher.html) in Chrome or Edge: pick the board (FRAME HAT+: the CANopen master, `UC2_canopen_master`), connect, flash. Close ImSwitch first; it holds the serial port. Board and image names: [Boards, roles & node IDs](../../../interface/reference/boards-and-node-ids.md).
 

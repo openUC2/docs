@@ -20,20 +20,20 @@ ImSwitch brings no firmware of its own. It asks the *firmware server*, a small w
 
 ## At the start of ImSwitch {#at-start}
 
-ImSwitch looks at the main board first. If its firmware speaks another protocol, or if a satellite does, it flashes them by itself 20 seconds after its start. Meanwhile the web app shows a window, **The microscope gets a new firmware**, with every board and how far it is. The window can be hidden; the update goes on.
+ImSwitch looks at the main board first. If its firmware speaks another protocol, or if a satellite does, there is no stage, laser or LED, and the web app asks: **The microscope needs a new firmware**. **Update now** flashes every board that needs it. Meanwhile the window shows every board and how far it is. The window can be hidden; the update goes on.
 
 <div className="gross">
 
-![What ImSwitch checks at its start and when it flashes by itself](../img/update-at-start.svg)
+![What ImSwitch checks at its start and what an update does](../img/update-at-start.svg)
 *What ImSwitch checks at its start.*
 
 </div>
 
-First it switches the lights off, because a board that starts again does not know what was on before. Then come the main board over USB and the satellites over the CAN bus, one after the other. A FRAME with nine boards takes about eight minutes. If one of them fails, ImSwitch stops there and says so, and it does not try again until its next start. At the end it restarts itself, homes the axes again if the setup says so, and works with the new firmware.
+First it switches the lights off, because a board that starts again does not know what was on before. Then come the main board over USB and the satellites over the CAN bus, one after the other. A FRAME with nine boards takes about eight minutes. If one of them fails, ImSwitch stops there and says so, and the update can be started again. At the end it restarts itself, homes the axes again if the setup says so, and works with the new firmware.
 
 A newer version with the same protocol is never installed by itself. You find it in the web app on the page **Board & firmware** and start it there. In that case the satellites come first and the main board last.
 
-To switch the automatic update off, set `"autoUpdateFirmware": false` in the setup file; see [config JSON](../../../../usage/pro/frame/reference/config-json/README.md).
+To have boards that do not fit updated without the question, 20 seconds after the start, set `"autoUpdateFirmware": true` in the setup file; see [config JSON](../../../../usage/pro/frame/reference/config-json/README.md).
 
 ## Over the CAN bus {#over-can}
 
@@ -69,4 +69,4 @@ A new firmware release does not reach a running microscope by itself, and that i
 
 </div>
 
-After the installation the microscope restarts, ImSwitch finds the new images on the firmware server, and then flashes the boards if they need it. Going back to an older pallet is not automatic. ImSwitch never puts a board back that is newer than itself, so flash the older firmware by hand, the main board first.
+After the installation the microscope restarts, ImSwitch finds the new images on the firmware server, and asks whether to flash the boards if they need it. Going back to an older pallet is not automatic. ImSwitch never puts a board back that is newer than itself, so flash the older firmware by hand, the main board first.
