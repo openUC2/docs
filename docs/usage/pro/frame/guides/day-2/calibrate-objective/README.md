@@ -23,7 +23,7 @@ At the top it shows the lens that is in the light path, next to the live picture
 
 ![The card of a lens](./objectives-card.png)
 
-Fill in the upper part of the card first when a lens is new. The working distance is printed on the lens as "WD". **Choose from the lens list…** fills in the typical values of common lenses, which you compare with the print on yours. The calibration itself is about the two stored positions below: the height at which the lens is in focus, and the position of the turret that brings it into the light path.
+Fill in the upper part of the card first when a lens is new. The working distance is printed on the lens as "WD". **Choose from the lens list…** fills in the typical values of common lenses, which you compare with the print on yours. With [stickers on the lenses](../objective-stickers/README.md) the overview camera reads which lens it is. The calibration itself is about the two stored positions below: the height at which the lens is in focus, and the position of the turret that brings it into the light path.
 
 ## Calibrate by hand {#by-hand}
 
