@@ -34,7 +34,8 @@ Per frame, numbered as in the diagram:
 4. The X motor node (node 11) latches its step count at the same point and sends it in
    TPDO3 (COB-ID 0x380 + node).
 5. The master batches `{n, x}` reports to ImSwitch. ImSwitch pairs each frame by the
-   camera's trigger index and places it at `x + v-D`.
+   camera's trigger index and places it where the stage was D after the trigger, interpolated
+   between the latched positions.
 
 The time-critical work runs in `CAN_ctrl_task` (priority 5), which already wakes on the
 TWAI hardware alert and sees every raw frame before the CANopen stack does. The remaining
@@ -68,7 +69,9 @@ the whole window, so the enclosure must be nearly dark.
 
 ## Using it
 
-- **Switch:** the Strobe checkbox next to Prescan in the well selector, or "Strobed
+For operators: [use the strobed prescan](../../../../../usage/pro/frame/guides/day-2/strobed-prescan/README.md).
+
+- **Switch:** "Strobed prescan" in the Prescan options of the well selector, or "Strobed
   sweep" in the stage map settings. Both set `prescanStrobe`; `startPrescan?strobe=true`
   does the same. The start message says whether strobing runs, or why not.
 - **Timing panel:** the tune button next to the checkbox holds flash width, flash
@@ -92,6 +95,22 @@ the whole window, so the enclosure must be nearly dark.
 | Dropped frames at the target rate | 0 |
 | Motion blur at 30 mm/s | ≤ 1 px |
 | LED state after stop, error, bus-off or reset | off |
+
+## Measured
+
+On a FRAME with the LED board Rev. F, the 4x and a tissue section in focus (2026-12-31), without the
+trigger cable:
+
+| | Result |
+|---|---|
+| Trigger by the computer | 3 to 5 ms after the board's, so the window is 40 ms and a frame takes 62 ms |
+| Flashes at 25 mm/s, 5 lines of 15 mm | 11.4 s, no frame lost (light on: 9.6 s) |
+| Detail kept against a still frame | 84 to 90 % along the movement, 87 to 92 % across it |
+| Offset between neighbouring lines | 8 to 18 µm (median), up to 95 µm at the ends of a line. The position is interpolated between the latched ones now; calculated again from the same data: ±17 µm |
+| Brightness | 21 % of full scale with 20 µs at gain 0 |
+
+Not measured yet: a sweep with the trigger cable, and one with the new placement. More about the pictures:
+[why the light flashes](../../../../../usage/pro/frame/explanations/strobed-scan/README.md).
 
 ## Open risks, measured first (WP0)
 

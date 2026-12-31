@@ -26,7 +26,7 @@ In **performance mode**, a switch in the output settings of an experiment, ImSwi
 
 In a fast scan ImSwitch sends the whole row to the stage and collects the frames afterwards. It knows the position of each frame because the triggers are tied to the step count. The CAN bus carries commands, not timing, so the trigger pulse is made in the firmware and travels on its own cable.
 
-The lamp board of the ID10–ID20 range keeps the light free of flicker with a current regulator that switches slowly. Its shortest flash is about 40 ms, which limits the speed of a fast scan. A later board revision flashes faster.
+The lamp board of the ID10–ID20 range keeps the light free of flicker with a current regulator that switches slowly. Its shortest flash is about 40 ms, which limits the speed of a fast scan. The later board Rev. F flashes for 20 µs: [why the light flashes](../strobed-scan/README.md).
 
 ## Putting tiles together
 

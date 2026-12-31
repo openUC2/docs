@@ -71,6 +71,8 @@ For stop-motion imaging while the stage moves, Rev. F can overdrive the white LE
 - The LED is rated 120 mA DC and 240 mA pulsed. Keep pulses at 10 to 20 µs and the duty cycle below 1 %.
 - Pull DIM_WLED low first (driver off), then fire STROBE from a hardware timer (RMT or MCPWM). A software delay is not precise enough and a stuck-high pin kills the LED.
 - R105 is fitted with 0 Ω for maximum light. 1 to 4.7 Ω lowers the peak.
+- **Remove C304.** This capacitor (100 nF) is left over from the thermistor input and is still on the gate of Q101. With it the edges of the pulse take several µs, and a short flash is weak or missing.
+- Measured on one board with C304 still fitted: flashes of 2, 5, 10 and 20 µs gave 0, 6, 15 and 29 counts (12 bit). During the flash the LED was 1.6 times as bright as in normal operation at full power. The current above would suggest 3 to 5 times.
 
 ## Solder jumpers
 
@@ -88,7 +90,7 @@ For stop-motion imaging while the stage moves, Rev. F can overdrive the white LE
 | Bus | CANopen, 500 kbit/s, node 30 |
 | USB | serial JSON over USB-CDC |
 
-The pin map still lists D8 as the fourth thermistor. Strobe on D8 is a Rev. F hardware feature.
+The pin map has D8 as STROBE (Rev. F). On older boards the same pin is the fourth thermistor.
 
 Flash it as described in [Flashing the firmware](../flashing.md). Test commands, over USB or through the master:
 
