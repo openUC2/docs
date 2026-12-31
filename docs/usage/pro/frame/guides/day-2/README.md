@@ -23,6 +23,7 @@ Recipes for operators who already know the FRAME, grouped into calibration and o
 
 - [Autofocus](./autofocus/README.md)
 - [Strobed prescan](./strobed-prescan/README.md)
+- [Trigger cable to the camera](./trigger-cable/README.md)
 - [Homing](./homing/README.md)
 - [Work with a well plate](./well-plates/README.md)
 - [Use the game controller](./controller/README.md)

@@ -71,8 +71,16 @@ For stop-motion imaging while the stage moves, Rev. F can overdrive the white LE
 - The LED is rated 120 mA DC and 240 mA pulsed. Keep pulses at 10 to 20 µs and the duty cycle below 1 %.
 - Pull DIM_WLED low first (driver off), then fire STROBE from a hardware timer (RMT or MCPWM). A software delay is not precise enough and a stuck-high pin kills the LED.
 - R105 is fitted with 0 Ω for maximum light. 1 to 4.7 Ω lowers the peak.
-- **Remove C304.** This capacitor (100 nF) is left over from the thermistor input and is still on the gate of Q101. With it the edges of the pulse take several µs, and a short flash is weak or missing.
-- Measured on one board with C304 still fitted: flashes of 2, 5, 10 and 20 µs gave 0, 6, 15 and 29 counts (12 bit). During the flash the LED was 1.6 times as bright as in normal operation at full power. The current above would suggest 3 to 5 times.
+- **Remove C304.** This capacitor (100 nF) is left over from the thermistor input and is still on the gate of Q101. With it the flash starts late, and a flash of 2 µs is missing.
+- Measured on one board, flashes of 2, 5, 10 and 20 µs, in counts of a 12-bit camera:
+
+  | | 2 µs | 5 µs | 10 µs | 20 µs |
+  |---|---|---|---|---|
+  | with C304 | 0 | 6 | 15 | 29 |
+  | without C304 | 3 | 6 | 13 | 25 |
+
+  Without C304 the light follows the length of the flash from the start. It does not fall off within 20 µs, so the 12 V supply holds.
+- **The flash is about 1.4 times as bright as normal operation at full power (100 mA), not 3 to 5 times.** C304 is not the reason, it was about the same with it (1.6). LEDs give less light per mA at a higher current, and the light measured fits a peak current of 0.15 to 0.2 A (an estimate from the light, not measured). To be sure, measure the voltage across R103 (1 Ω) with an oscilloscope: 100 mV are 100 mA. R105 is 0 Ω already, so only a longer flash or a higher supply voltage gives more light.
 
 ## Solder jumpers
 

@@ -106,10 +106,12 @@ trigger cable:
 | Trigger by the computer | 3 to 5 ms after the board's, so the window is 40 ms and a frame takes 62 ms |
 | Flashes at 25 mm/s, 5 lines of 15 mm | 11.4 s, no frame lost (light on: 9.6 s) |
 | Detail kept against a still frame | 84 to 90 % along the movement, 87 to 92 % across it |
-| Offset between neighbouring lines | 8 to 18 µm (median), up to 95 µm at the ends of a line. The position is interpolated between the latched ones now; calculated again from the same data: ±17 µm |
+| Offset between neighbouring lines at 25 mm/s | median 17 µm, at most 42 µm (15 × 4 mm). At 7.8 mm/s: 14 and 27 µm |
+| The same with positions interpolated between the latched ones | median 32 µm, up to 169 µm at the ends of a line. The place at the flash therefore comes from a ramp fitted to the latched positions (`rampPlaces` in `StageMapController.py`); it met them within 14 µm |
+| What is left | alternates with the direction of travel and hardly depends on the speed: play of the axis, and the camera's tilt of 0.6° (10 µm) |
 | Brightness | 21 % of full scale with 20 µs at gain 0 |
 
-Not measured yet: a sweep with the trigger cable, and one with the new placement. More about the pictures:
+Not measured yet: a sweep with the trigger cable. More about the pictures:
 [why the light flashes](../../../../../usage/pro/frame/explanations/strobed-scan/README.md).
 
 ## Open risks, measured first (WP0)

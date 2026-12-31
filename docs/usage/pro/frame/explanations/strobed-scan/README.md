@@ -47,14 +47,14 @@ On a FRAME with the 4x objective, the LED board Rev. F and a stained tissue sect
 
 Detail along the movement is kept about as well as across it, so the movement adds no blur that we could see.
 
-Neighbouring lines were shifted against each other by 8 to 18 µm in the middle of a line, and by up to 95 µm at its ends, where the stage speeds up and slows down. ImSwitch did not take that into account. It does now. Calculated again from the stored positions of this scan, about ±17 µm remain. A new scan with this correction has not been made yet.
+Neighbouring lines fit to within 17 µm in the typical case and 42 µm at most, measured with a second tissue section at 25 mm/s. At 7.8 mm/s it was 14 µm and 27 µm. At the ends of a line the stage speeds up and slows down. ImSwitch calculates this ramp from the stored positions and puts each picture where the stage really was. Without that, the ends were off by 100 µm and more.
 
 ## Limits {#limits}
 
 - **It needs the LED board Rev. F.** Older boards dim the LED with a regulator that switches too slowly for a short flash. On those the prescan runs with the light on, as before.
 - **The light of one flash is little.** It has to do in 20 µs what the lamp otherwise does in the whole exposure. At full power and without camera gain the flash filled 21 % of the camera's range. That is enough for an overview with the 4x. A longer flash is brighter, and blurs more.
 - **It is for the overview.** The scan of the tissue itself still stops for each picture, or uses [performance mode](../how-scanning-works/README.md#who).
-- **A trigger cable makes it faster.** Without the cable between the electronics and the camera, the computer starts each picture. That comes 3 to 5 ms late and not always equally so, and the window has to be longer: 40 ms, one picture every 62 ms. The pictures are as sharp, because the flash is still timed by the boards.
+- **A [trigger cable](../../guides/day-2/trigger-cable/README.md) makes it faster.** Without the cable between the electronics and the camera, the computer starts each picture. That comes 3 to 5 ms late and not always equally so, and the window has to be longer: 40 ms, one picture every 62 ms. The pictures are as sharp, because the flash is still timed by the boards.
 
 ## Related
 

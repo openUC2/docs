@@ -13,7 +13,7 @@ description: Switch on the prescan with one LED flash per picture, with or witho
 - The LED board Rev. F, with a firmware that can flash. ImSwitch says so in its log when yours cannot, and runs the normal prescan.
 - A slide in focus with the prescan objective, normally the 4x.
 - Little other light: close the cover, switch off the room light near the stage.
-- The trigger cable between the electronics and the camera, if you have one. It also works without.
+- The [trigger cable](../trigger-cable/README.md) between the electronics and the camera, if you have one. It also works without.
 
 ## Switch it on
 
@@ -40,7 +40,7 @@ Press *Prescan*. The light flashes while the stage moves. Afterwards the LED is 
 
 | What you see | What to do |
 |---|---|
-| "Trigger cable missing: the board's trigger does not reach the camera" | Connect the cable, or press **Trigger by the computer** in the message and start the prescan again. |
+| "Trigger cable missing: the board's trigger does not reach the camera" | [Check the cable](../trigger-cable/README.md#test), or press **Trigger by the computer** in the message and start the prescan again. |
 | Pictures with a dark part at the top or bottom | The flash comes while not all rows are open. Calibrate again. Without a cable the window must be 40 ms: at 30 ms, 12 of 100 pictures were dark or only partly lit. |
 | Everything is dark | Raise the *Flash width* or the gain of the camera. At 25 mm/s each 20 µs of flash add 0.5 µm of blur. |
 | Bright stripes, or slanted edges | Other light reaches the camera. Close the cover. |
