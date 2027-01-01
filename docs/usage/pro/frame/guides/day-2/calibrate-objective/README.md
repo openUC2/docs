@@ -56,6 +56,8 @@ A new sample can lie higher or lower than the one before. Press **Another sample
 ImSwitch knows the sample only from these measurements. A thicker slide that it was not told about can still be touched. The game controller is not limited at all, because it talks to the motors directly.
 :::
 
+All the rules, the settings for the sample holder and what the protection cannot do are in [How the lens protection works](../../../explanations/lens-protection/README.md).
+
 ## Z stops before the picture is sharp {#stored-focus}
 
 This happens when a sample lies higher than the one before, or after a lens was exchanged: the limit still belongs to the old focus. You do not have to switch the protection off for it.
