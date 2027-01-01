@@ -15,7 +15,7 @@ The light source above the sample. Four concentric rings of addressable RGB LEDs
 | Current revision | Rev. F, 2026-10-21 (adds the strobe switch). Rev. D and E are in shipped FRAMEs. |
 | Controller | Seeed XIAO ESP32-S3 |
 | RGB LEDs | 136 × SK6812-EC20 in 4 rings |
-| White LED | 3-chip 2835, constant current 100 mA (ZXLD1350), PWM dimmed |
+| White LED | 3-chip 2835, constant current (ZXLD1350), nominal 100 mA, PWM dimmed. [Full setting: about 200 mA](#white-led-full-setting) |
 | Supply | 12 V from the bus. On-board buck (TPS54560) makes 4.7 V / 5 A for the LEDs |
 | Firmware | `UC2_canopen_slave_led`, in the [web flasher](../flashing.md) as "LED / illumination satellite" |
 | CAN node | 30. One node for both: the rings are the LED array, the white LED is laser id 4 on the masters. |
@@ -80,7 +80,26 @@ For stop-motion imaging while the stage moves, Rev. F can overdrive the white LE
   | without C304 | 3 | 6 | 13 | 25 |
 
   Without C304 the light follows the length of the flash from the start. It does not fall off within 20 µs, so the 12 V supply holds.
-- **The flash is about 1.4 times as bright as normal operation at full power (100 mA), not 3 to 5 times.** C304 is not the reason, it was about the same with it (1.6). LEDs give less light per mA at a higher current, and the light measured fits a peak current of 0.15 to 0.2 A (an estimate from the light, not measured). To be sure, measure the voltage across R103 (1 Ω) with an oscilloscope: 100 mV are 100 mA. R105 is 0 Ω already, so only a longer flash or a higher supply voltage gives more light.
+- **The flash is about 1.4 times as bright as the lamp at its full setting, and about 2.5 times as bright as the LED at 100 mA.** The full setting is probably not 100 mA but about 200 mA, see [below](#white-led-full-setting). The light fits a peak current of about 0.3 A, as designed. This current is calculated from the light, not measured.
+- C304 is not the reason (it was 1.6 times with it), and neither is the rise time of the LED: then the short flashes would be missing light. R105 is 0 Ω already, so more light needs a longer flash or a higher supply voltage.
+
+## White LED: full setting
+
+**The full setting probably drives the LED with about 200 mA. It is rated for 120 mA DC.** Until this is measured on your board, keep the lamp at or below 45 % (920 of 2047) when it stays on.
+
+The driver (ZXLD1350) has an analog dimming input, ADJ: 1.25 V give the nominal 100 mA, and 2.5 V give 200 mA ([data sheet](https://www.diodes.com/datasheet/download/ZXLD1350.pdf), pages 2 and 15). DIM_WLED comes from a 3.3 V pin through 10 kΩ, so 100 mA are reached at 38 % already.
+
+The light agrees with that. Relative to the setting of 25 %:
+
+| Setting | 25 % | 50 % | 100 % |
+|---|---|---|---|
+| measured, on two days | 1 | 1.8 | 2.8 |
+| expected with 68, 130 and 200 mA | 1 | 1.8 | 2.6 |
+| expected with 25, 50 and 100 mA | 1 | 2.1 | 4.1 |
+
+The expected values use the light curve in the data sheet of the LED, continued above 120 mA.
+
+To measure the current, measure the voltage between TP106 (+12 V) and TP109. This is the voltage across R103 (1 Ω): 100 mV are 100 mA. Use a multimeter with the lamp on, and an oscilloscope for the flash.
 
 ## Solder jumpers
 
