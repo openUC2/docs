@@ -45,7 +45,7 @@ It comes with a lot of options so let us first look at them one by one:
 `Attention` Be careful with that option, especially in Z, to avoid the risk of the objective colliding with the sample or the stage!
 - Below this top row you find a column for each axis with a similar set of options. Use the "+" and "-" symbol to move the corresponding axis. The stage will move with the selected step size (marked green, e.g. 1000um for X Axis), so before pressing make sure you have selected the correct step size. You can also enter any desired step size into the square window at the buttom of each column. Just double-click and enter the value.
 - You can also *Home* or *Stop* each axis individually.
-- In the bottom row you can change the *global speed* for all axes. The default is "20.000". And you can *Home all* or *Stop all*.
+- In the bottom row you can change the *global speed* for all axes. It is in mm/s, and the default is 6.25 mm/s. Versions of ImSwitch before January 2027 show it in motor steps per second: 20,000 steps/s are 6.25 mm/s. And you can *Home all* or *Stop all*.
 
 Let us come back to our task of centering the structure in the orange circle. Refering to the sample coordinate system as depicted above we need to move in negative X and Y to center the structure (`Note` Step size is not selected adequately in below image probably 10um or 100um would work best in above case).    
 
