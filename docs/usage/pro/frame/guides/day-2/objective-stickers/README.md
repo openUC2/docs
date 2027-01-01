@@ -23,13 +23,7 @@ All of this is wrong if another lens is mounted than ImSwitch thinks. The usual 
 
 ## Print the stickers {#print}
 
-In the folder of ImSwitch:
-
-```bash
-uv run --extra dev python scripts/lens_tag_sheet.py
-```
-
-This writes `lens-tags.pdf` for A4, with four copies of each number: two for the lens and two spare ones.
+**[Download the sheet with the stickers (PDF, A4)](./lens-tags.pdf)**. It has every lens of the [list](#list), with four copies of each number: two for the lens and two spare ones.
 
 ![The upper half of the sheet with the stickers](./sheet.png)
 
@@ -85,7 +79,13 @@ Afterwards compare the working distance with the "WD" on the lens. The list has 
 
 ### Add a lens {#add}
 
-The list is the file `imswitch/_data/objectives.json`. Add a line with the values of your lens and the next free number as `tag`, up to 49, and print the sheet again. Never give a number that is already on a lens to another one. If the lens is a common one, please send us the line as a pull request, so that the number means the same on every FRAME.
+The list is the file `imswitch/_data/objectives.json`. Add a line with the values of your lens and the next free number as `tag`, up to 49, and make a new sheet in the folder of ImSwitch:
+
+```bash
+uv run --extra dev python scripts/lens_tag_sheet.py
+```
+
+This writes `lens-tags.pdf`. Never give a number that is already on a lens to another one. If the lens is a common one, please send us the line as a pull request, so that the number means the same on every FRAME.
 
 ## How well it works {#results}
 
@@ -105,4 +105,4 @@ ImSwitch does not read the stickers by itself, for example at the start or after
 ## Related
 
 - [Calibrate an objective](../calibrate-objective/README.md)
-- [The Z limit](../calibrate-objective/README.md#z-limit)
+- [How the lens protection works](../../../explanations/lens-protection/README.md)
