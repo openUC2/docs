@@ -68,9 +68,9 @@ The thermistors are 10 kΩ NTCs on the board, buffered by an LM324. Up to Rev. D
 For stop-motion imaging while the stage moves, Rev. F can overdrive the white LED in short pulses. A MOSFET (Q101, gate on D8) pulls the LED cathode straight to ground and bypasses the constant-current driver.
 
 - The peak current is not regulated. It is (12 V − V<sub>f</sub>) / (R103 + R105 + LED), roughly 0.3 to 0.5 A depending on the LED.
-- The LED is rated 120 mA DC and 240 mA pulsed. Keep pulses at 10 to 20 µs and the duty cycle below 1 %.
+- The LED is rated 120 mA DC and 240 mA pulsed. Keep the duty cycle below 1 %, and the pulses at 20 µs or shorter as long as R105 is 0 Ω.
 - Pull DIM_WLED low first (driver off), then fire STROBE from a hardware timer (RMT or MCPWM). A software delay is not precise enough and a stuck-high pin kills the LED.
-- R105 is fitted with 0 Ω for maximum light. 1 to 4.7 Ω lowers the peak.
+- **For flashes longer than 20 µs, fit 4.7 Ω for R105** (size 0402). The board comes with 0 Ω, for maximum light. 4.7 Ω lowers the peak from about 0.3 A to about 0.2 A, which is within the pulse rating of the LED. It costs about 30 % of the light, but a flash of 60 µs then still gives about twice the light of 20 µs with 0 Ω. These values are calculated and not yet measured.
 - **Remove C304.** This capacitor (100 nF) is left over from the thermistor input and is still on the gate of Q101. With it the flash starts late, and a flash of 2 µs is missing.
 - Measured on one board, flashes of 2, 5, 10 and 20 µs, in counts of a 12-bit camera:
 
@@ -101,7 +101,7 @@ How it was measured: the exposure time was 40 ms for every picture and the gain 
 - **The LED is fast enough.** With a slow rise, the short flashes would be missing light and the line would meet zero at a positive length. It meets zero at −0.4 µs, as if each flash were 0.4 µs longer than its setting.
 - **The supply holds for 60 µs.** The longer flashes are not darker per microsecond than the short ones.
 - **The brightness varies by about 5 %** (standard deviation) from flash to flash, and the steady lamp by less than 0.1 %. Most of it is a change between two levels about 10 % apart, each lasting roughly 10 to 25 s. The cause is not known. The flash current is not regulated, so a change of the 12 V supply by about 0.2 V would be enough (estimated).
-- The firmware limits the flash to 20 µs (`STROBE_MAX_WIDTH_US` in the [pin map](https://github.com/youseetoo/uc2-esp32/blob/main/main/config/UC2_canopen_slave_led/PinConfig.h)). The series above 20 µs used a test build with a limit of 60 µs. How long the LED withstands such flashes has not been tested: the calculated peak current of 0.3 A is above its pulse rating of 240 mA.
+- The firmware limits the flash to 20 µs (`STROBE_MAX_WIDTH_US` in the [pin map](https://github.com/youseetoo/uc2-esp32/blob/main/main/config/UC2_canopen_slave_led/PinConfig.h)). This is so up to the release v2026.01.20; [uc2-esp32#143](https://github.com/youseetoo/uc2-esp32/pull/143) raises it to 60 µs. The series above 20 µs used a test build with that limit, and R105 = 0 Ω. How long the LED withstands such flashes has not been tested: the calculated peak current of 0.3 A is above its pulse rating of 240 mA.
 - A longer flash blurs more while the stage moves. At 25 mm/s the stage moves 0.5 µm in 20 µs and 1.5 µm in 60 µs.
 
 ## White LED: full setting
