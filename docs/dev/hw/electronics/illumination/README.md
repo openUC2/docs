@@ -80,8 +80,29 @@ For stop-motion imaging while the stage moves, Rev. F can overdrive the white LE
   | without C304 | 3 | 6 | 13 | 25 |
 
   Without C304 the light follows the length of the flash from the start. It does not fall off within 20 µs, so the 12 V supply holds.
-- **The flash is about 1.4 times as bright as the lamp at its full setting, and about 2.5 times as bright as the LED at 100 mA.** The full setting is probably not 100 mA but about 200 mA, see [below](#white-led-full-setting). The light fits a peak current of about 0.3 A, as designed. This current is calculated from the light, not measured.
-- C304 is not the reason (it was 1.6 times with it), and neither is the rise time of the LED: then the short flashes would be missing light. R105 is 0 Ω already, so more light needs a longer flash or a higher supply voltage.
+- **The flash is 2.5 times as bright as the lamp at its 100 mA setting**, and only about 1.4 times as bright as the lamp at its full setting. The full setting is probably not 100 mA but about 200 mA, see [below](#white-led-full-setting). The light fits a peak current of about 0.3 A, as designed. This current is calculated from the light, not measured.
+- C304 is not the reason (it was 1.6 times with it), and neither is the rise time of the LED, see [the next section](#light-against-the-length-of-the-flash). R105 is 0 Ω already, so more light needs a longer flash or a higher supply voltage.
+
+### Light against the length of the flash
+
+**The light grows in proportion to the length of the flash, from 1 µs to 60 µs. A flash of 60 µs gives 2.9 times the light of 20 µs.**
+
+![Mean over the pixels against the length of the flash, 1 to 60 µs: a straight line with 4.9 counts per µs. The lamp at the 100 mA setting gives 1.9 counts per µs.](./img/flash-length.svg)
+
+*Points: mean of 15 flashes. Vertical lines: standard deviation. Line of the lamp: from exposures of 100 to 600 µs. Measured on 2027-01-01 on one board (Rev. F without C304).*
+
+| Flash | 1 µs | 2 µs | 5 µs | 10 µs | 20 µs | 30 µs | 40 µs | 50 µs | 60 µs |
+|---|---|---|---|---|---|---|---|---|---|
+| Mean (counts) | 6.6 | 12.2 | 26.3 | 49.8 | 100.7 | 145.4 | 199.5 | 239.6 | 294.5 |
+| Standard deviation | 0.4 | 0.2 | 1.2 | 2.5 | 3.8 | 7.8 | 9.0 | 12.1 | 19.1 |
+
+How it was measured: the exposure time was 40 ms for every picture and the gain 12 dB, with one flash in each exposure and no other light. The stage stood still. The value is the mean over the green pixels in the middle of the picture, minus the mean of dark pictures. Each length had 3 series of 5 flashes, in random order.
+
+- **The LED is fast enough.** With a slow rise, the short flashes would be missing light and the line would meet zero at a positive length. It meets zero at −0.4 µs, as if each flash were 0.4 µs longer than its setting.
+- **The supply holds for 60 µs.** The longer flashes are not darker per microsecond than the short ones.
+- **The brightness varies by about 5 %** (standard deviation) from flash to flash, and the steady lamp by less than 0.1 %. Most of it is a change between two levels about 10 % apart, each lasting roughly 10 to 25 s. The cause is not known. The flash current is not regulated, so a change of the 12 V supply by about 0.2 V would be enough (estimated).
+- The firmware limits the flash to 20 µs (`STROBE_MAX_WIDTH_US` in the [pin map](https://github.com/youseetoo/uc2-esp32/blob/main/main/config/UC2_canopen_slave_led/PinConfig.h)). The series above 20 µs used a test build with a limit of 60 µs. How long the LED withstands such flashes has not been tested: the calculated peak current of 0.3 A is above its pulse rating of 240 mA.
+- A longer flash blurs more while the stage moves. At 25 mm/s the stage moves 0.5 µm in 20 µs and 1.5 µm in 60 µs.
 
 ## White LED: full setting
 
