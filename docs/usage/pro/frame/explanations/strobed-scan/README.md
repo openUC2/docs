@@ -1,7 +1,7 @@
 ---
 sidebar_label: Why the light flashes
 sidebar_position: 21
-description: Why the FRAME can flash its LED once per picture during the prescan, how the flash is timed, and what that did to the pictures of a tissue slide.
+description: Why the FRAME can flash its LED once per picture while the stage moves, how the flash is timed, and what that did to the pictures of a tissue slide.
 ---
 
 # Why the light flashes during a scan
@@ -49,11 +49,30 @@ Detail along the movement is kept about as well as across it, so the movement ad
 
 Neighbouring lines fit to within 17 µm in the typical case and 42 µm at most, measured with a second tissue section at 25 mm/s. At 7.8 mm/s it was 14 µm and 27 µm. At the ends of a line the stage speeds up and slows down. ImSwitch calculates this ramp from the stored positions and puts each picture where the stage really was. Without that, the ends were off by 100 µm and more.
 
+## The scan itself with flashes {#scan}
+
+The same flash can take the pictures of a scan. The stage then travels through each line of fields without a stop. Switch it on in one of two places:
+
+- **Multi-dimensional acquisition**, step *Output*: switch on *Performance mode*, then choose *The stage keeps moving, a flash takes the picture* under *At each field*.
+- **Slide Scanner**, *How to scan*: open *More settings* and tick *Strobed scan*.
+
+Before the first scan, calibrate the flash with the objective of the scan: the button with the sliders beside the switch. Without a trigger cable, tick *The computer triggers the camera* there.
+
+What is different from a scan that stops:
+
+- It works with one light. The length of the flash sets the brightness, not the exposure time.
+- The flash limits the speed. ImSwitch lets a picture move by one pixel at most while the light is on. With the 20x objective that is 2 mm/s with a flash of 60 µs, and 6 mm/s with 20 µs.
+- The height stays the same during one way of the stage. ImSwitch splits a line where the focus map differs by more than the depth of field allows.
+- Each picture is placed where the stage was at its flash. That is less exact than a stage at rest. With the 20x objective, let the fields overlap by 10 % and use the fine stitching (Ashlar) when you see seams.
+- A long scan is as fast as the drive saves the pictures. On an SD card that is about one picture per second.
+
+This is new and has been tested with a simulated stage and camera only. Try it on a small area first, and compare it with a scan that stops.
+
 ## Limits {#limits}
 
 - **It needs the LED board Rev. F.** Older boards dim the LED with a regulator that switches too slowly for a short flash. On those the prescan runs with the light on, as before.
 - **The light of one flash is little.** It has to do in 20 µs what the lamp otherwise does in the whole exposure. At full power and without camera gain the flash filled 21 % of the camera's range. That is enough for an overview with the 4x. A longer flash is brighter, and blurs more.
-- **It is for the overview.** The scan of the tissue itself still stops for each picture, or uses [performance mode](../how-scanning-works/README.md#who).
+- **It is made for the overview.** The scan of the tissue itself normally stops for each picture. It can be strobed too: [the scan itself with flashes](#scan).
 - **A [trigger cable](../../guides/day-2/trigger-cable/README.md) makes it faster.** Without the cable between the electronics and the camera, the computer starts each picture. That comes 3 to 5 ms late and not always equally so, and the window has to be longer: 40 ms, one picture every 62 ms. The pictures are as sharp, because the flash is still timed by the boards.
 
 ## Related
