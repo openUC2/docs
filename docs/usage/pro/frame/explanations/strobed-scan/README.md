@@ -66,7 +66,7 @@ What is different from a scan that stops:
 - Each picture is placed where the stage was at its flash. That is less exact than a stage at rest. With the 20x objective, let the fields overlap by 10 % and use the fine stitching (Ashlar) when you see seams.
 - A long scan is as fast as the drive saves the pictures. On an SD card that is about one picture per second.
 
-This is new and has been tested with a simulated stage and camera only. Try it on a small area first, and compare it with a scan that stops.
+This is new. So far only the camera was real in our tests; the stage and the flash were simulated. Try it on a small area first, and compare it with a scan that stops.
 
 ## Limits {#limits}
 
