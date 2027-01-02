@@ -327,7 +327,7 @@ import numpy as np
 import time
 
 ### Connect the LED array to the computer and try to find it
-port = "unknown"
+port = "auto"
 ESP32 = uc2rest.UC2Client(serialport=port, baudrate=115200, DEBUG=False)
 
 ### Create LedMatrix object, pass a reference to your “parent” that has post_json()
@@ -415,12 +415,12 @@ import numpy as np
 import time
 
 ### initialize the LED Array
-port = "unknown"
+port = "auto"
 ###ESP32 = uc2rest.UC2Client(serialport=port, baudrate=115200, DEBUG=True)
 ### sometimes the automatic detection doesn'T work with this board, then find out the port number
 ### (e.g. COM3, /dev/cu.usbmodem101, /dev/ttyUSB0  or something - actually the one that you used for flashing on youseetoo.github.io
 port = "/dev/cu.usbmodem101"
-ESP32 = uc2rest.UC2Client(serialport=port, baudrate=115200, DEBUG=True, skipFirmwareCheck=True)
+ESP32 = uc2rest.UC2Client(serialport=port, baudrate=115200, DEBUG=True)
 ### Create LedMatrix object, pass a reference to your “parent” that has post_json()
 my_led_matrix = ESP32.led
 

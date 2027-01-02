@@ -38,7 +38,7 @@ Everything happens in the *Wellplate* app. The steps build on the tutorial [Run 
 - *Prescan with* chooses the objective for the prescan, normally the 4x. If another objective is in the beam, the FRAME switches to the prescan objective, with its stored focus and exposure, and back afterwards.
 - Press *Prescan*. The stage sweeps the selected slides line by line at full speed, and the overview appears under the plate map line by line. Two slides take about 4 minutes. Leave the stage alone while it runs.
 - The first lines may look shifted sideways while the prescan runs. The FRAME measures the delay between the camera and the moving stage on the way, and lays the early lines out again when the prescan ends.
-- *Strobe*, next to the buttons, only works on FRAMEs whose electronics flash the LED for every frame. Otherwise leave it as it is.
+- *Strobed prescan*, under the three dots next to *Prescan*, gives sharper overviews on FRAMEs with the LED board Rev. F: [use the strobed prescan](../../../guides/day-2/strobed-prescan/README.md). Otherwise leave it off.
 - If the *Stage Map* app is still mapping, the prescan stops it and says so.
 
 ## Step 4: Detect tissue

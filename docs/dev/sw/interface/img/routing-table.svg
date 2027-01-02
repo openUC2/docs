@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 590" width="760" height="590" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="How the board builds its routing table when it starts">
+  <title>How the board builds its routing table when it starts</title>
+  <rect x="0" y="0" width="760" height="590" fill="#ffffff"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker>
+  </defs>
+  <rect x="222" y="12" width="300" height="48" rx="4" fill="#f4f4f4" stroke="#666" stroke-width="1"/>
+  <text x="372" y="32.5" font-size="14" text-anchor="middle" fill="#222">At the start, for every device</text>
+  <text x="372" y="49.5" font-size="12" text-anchor="middle" fill="#444">4 motors, 5 lasers, LED array, galvo</text>
+  <path d="M372,60 L372,82" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+  <path d="M372,82 L527,126 L372,170 L217,126 z" fill="#ffffff" stroke="#1f6fb2" stroke-width="1.6"/>
+  <text x="372" y="122" font-size="13" text-anchor="middle" fill="#123d63">Does PinConfig.h of the</text>
+  <text x="372" y="138" font-size="13" text-anchor="middle" fill="#123d63">board set a ROUTE_… for it?</text>
+  <path d="M527,126 L563,126" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="534" y="119" font-size="12" fill="#555">yes</text>
+  <rect x="565" y="98" width="172" height="56" rx="4" fill="#e9f2fa" stroke="#1f6fb2" stroke-width="2"/>
+  <text x="651" y="122" font-size="13" text-anchor="middle" fill="#123d63" font-weight="bold">as it says</text>
+  <text x="651" y="138" font-size="12" text-anchor="middle" fill="#444">here, on a node, or off</text>
+  <path d="M372,170 L372,196" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="380" y="188" font-size="12" fill="#555">no</text>
+  <path d="M372,196 L527,238 L372,280 L217,238 z" fill="#ffffff" stroke="#1f6fb2" stroke-width="1.6"/>
+  <text x="372" y="234" font-size="13" text-anchor="middle" fill="#123d63">Is there a pin for it</text>
+  <text x="372" y="250" font-size="13" text-anchor="middle" fill="#123d63">on this board?</text>
+  <path d="M527,238 L563,238" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="534" y="231" font-size="12" fill="#555">yes</text>
+  <rect x="565" y="210" width="172" height="56" rx="4" fill="#e9f2fa" stroke="#1f6fb2" stroke-width="2"/>
+  <text x="651" y="234" font-size="13" text-anchor="middle" fill="#123d63" font-weight="bold">local</text>
+  <text x="651" y="250" font-size="12" text-anchor="middle" fill="#444">the board drives it itself</text>
+  <path d="M372,280 L372,306" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="380" y="298" font-size="12" fill="#555">no</text>
+  <path d="M372,306 L527,348 L372,390 L217,348 z" fill="#ffffff" stroke="#1f6fb2" stroke-width="1.6"/>
+  <text x="372" y="344" font-size="13" text-anchor="middle" fill="#123d63">Is the board the master</text>
+  <text x="372" y="360" font-size="13" text-anchor="middle" fill="#123d63">of a CAN bus?</text>
+  <path d="M527,348 L563,348" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="534" y="341" font-size="12" fill="#555">yes</text>
+  <rect x="565" y="314" width="172" height="68" rx="4" fill="#e9f2fa" stroke="#1f6fb2" stroke-width="2"/>
+  <text x="651" y="336" font-size="13" text-anchor="middle" fill="#123d63" font-weight="bold">on the usual node</text>
+  <text x="651" y="352" font-size="12" text-anchor="middle" fill="#444">motors 10 to 13, laser 20,</text>
+  <text x="651" y="368" font-size="12" text-anchor="middle" fill="#444">light 30, galvo 40</text>
+  <path d="M217,348 L182,348" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="196" y="341" font-size="12" fill="#555">no</text>
+  <rect x="12" y="320" width="168" height="56" rx="4" fill="#fff8e6" stroke="#c9a227" stroke-width="1"/>
+  <text x="96" y="344" font-size="13" text-anchor="middle" fill="#222">off</text>
+  <text x="96" y="360" font-size="12" text-anchor="middle" fill="#444">requests are refused</text>
+  <line x1="737" y1="126" x2="750" y2="126" stroke="#333" stroke-width="1.6"/>
+  <line x1="737" y1="238" x2="750" y2="238" stroke="#333" stroke-width="1.6"/>
+  <line x1="737" y1="348" x2="750" y2="348" stroke="#333" stroke-width="1.6"/>
+  <line x1="750" y1="126" x2="750" y2="412" stroke="#333" stroke-width="1.6"/>
+  <line x1="96" y1="376" x2="96" y2="412" stroke="#333" stroke-width="1.6"/>
+  <line x1="96" y1="412" x2="750" y2="412" stroke="#333" stroke-width="1.6"/>
+  <path d="M372,412 L372,434" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+  <rect x="212" y="436" width="320" height="64" rx="4" fill="#ffffff" stroke="#666" stroke-width="1"/>
+  <text x="372" y="456.5" font-size="14" text-anchor="middle" fill="#222">Saved routes replace these</text>
+  <text x="372" y="473.5" font-size="12" text-anchor="middle" fill="#444">/route_set with "persist":1,</text>
+  <text x="372" y="489.5" font-size="12" text-anchor="middle" fill="#444">for example motor 4 on node 14</text>
+  <path d="M372,500 L372,522" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+  <rect x="212" y="524" width="320" height="52" rx="4" fill="#e9f2fa" stroke="#1f6fb2" stroke-width="2"/>
+  <text x="372" y="546.5" font-size="14" text-anchor="middle" fill="#123d63" font-weight="bold">Routing table</text>
+  <text x="372" y="563.5" font-size="12" text-anchor="middle" fill="#444">one row per device; /route_get shows it</text>
+</svg>

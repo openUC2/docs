@@ -15,7 +15,7 @@ Both packages are ImSwitch dependencies. Serial is the default, for standalone b
 "rs232devices": {
   "ESP32": {
     "managerName": "ESP32Manager",
-    "managerProperties": { "serialport": "/dev/ttyUSB0", "baudrate": 921600, "debug": false }
+    "managerProperties": { "serialport": "auto", "baudrate": 921600, "debug": false }
   }
 },
 "positioners": {
@@ -42,22 +42,20 @@ Both packages are ImSwitch dependencies. Serial is the default, for standalone b
 
 | `ESP32Manager` key | Default | Meaning |
 |---|---|---|
-| `serialport` | — | Required. E.g. `/dev/ttyUSB0`, `COM3`. A path that does not exist starts auto-detection (`/dev/ttyUSB*`, `/dev/ttyACM*`, CH340/CP2102 ports). |
+| `serialport` | `auto` | `auto`: ImSwitch asks every USB serial port and takes the first UC2 board that answers. Or one port, such as `/dev/ttyUSB0` or `COM3`. A name that this computer does not have, as in a setup file from another one, counts as `auto`. |
 | `baudrate` | 115200 | **921600 for the HAT+ master** (`UC2_canopen_master`); 115200 for standalone boards |
 | `debug` | false | log every serial line |
-| `override_firmwarecheck` | false | skip the `/state_get` probe when connecting |
 | `deviceID` | — | auto-detect only ports whose USB serial number / hwid contains this string |
-| `requireMaster` | false | skip boards whose `pindef` does not contain `master` (keeps auto-detection off USB-connected satellites) |
-| `identity` | `UC2_Feather` | passed to `uc2rest`, not checked |
-| `host`, `port` | — | ignored: WiFi/HTTP was removed from `uc2rest`. Old `host_` entries do nothing. |
+| `requireMaster` | false | skip boards whose `role` is not `master` (keeps the search off satellites that are connected by USB as well) |
+| `override_firmwarecheck`, `identity`, `host`, `port`, `host_` | — | from older versions, not read any more |
 
 | Device manager | Keys read from `managerProperties` |
 |---|---|
-| `ESP32StageManager` | `rs232device`; per axis (X shown, same for Y/Z/A): `stepsizeX`, `minX`/`maxX`, `backlashX`, `maxSpeedX`, `initialSpeedX`, `homeSpeedX`, `homeDirectionX`, `homeEndstoppolarityX`, `homeTimeoutX`, `homeOnStartX`, `homeXenabled`, TMC `mstepsX`, `rms_currentX`, … (sent only if `mstepsX` is set), `joystickInvertedX`, `speedMultiplierX`; `isEnable`, `enableauto`, `isCoreXY`, `isDualaxis` |
+| `ESP32StageManager` | `rs232device`; per axis (X shown, same for Y/Z/A): `stepsizeX`, `minX`/`maxX`, `maxSpeedX`, `initialSpeedX`, `homeSpeedX`, `homeDirectionX`, `homeEndstoppolarityX`, `homeTimeoutX`, `homeOnStartX`, `homeXenabled`, TMC `mstepsX`, `rms_currentX`, … (sent only if `mstepsX` is set), `joystickInvertedX`, `speedMultiplierX`; `isEnable`, `enableauto`, `isCoreXY`, `isDualaxis` |
 | `ESP32LEDLaserManager` | `rs232device`, `channel_index` (int, the firmware `LASERid`: 1–3 on a standalone board; on the HAT+ master 0–3 = laser board, 4 = LED board), optional `laser_despeckle_amplitude`, `laser_despeckle_period` |
 | `ESP32LEDMatrixManager` | `rs232device`, `Nx`, `Ny` (default 4 × 4), optional `SpecialPattern1`, `SpecialPattern2` |
 
-Fixed names: the serial entry must be called `ESP32` (UC2Config, temperature and I2C-sensor controllers look it up by that name), and the LED matrix `ESP32 LEDMatrix` (on both paths).
+The serial entry must be called `ESP32`: firmware updates and the temperature and I2C-sensor controllers look it up by that name.
 
 ## CANopen: `UC2CANOpenManager`
 
@@ -108,15 +106,16 @@ The `UC2CANOpen*` device managers read the same keys as their serial counterpart
 |---|---|
 | Serial link and firmware | `curl -k "https://localhost:8001/imswitch/api/UC2ConfigController/getFirmwareInfo"` → `connected`, `serialport`, `pindef` (`UC2_canopen_master` on FRAME), `fwVersion` |
 | Active ping | `.../UC2ConfigController/uc2_board_is_connected?strict=true` |
-| Without ImSwitch (stop it first) | `uc2rest.UC2Client(serialport=..., baudrate=...).state.get_firmware_info()` |
+| Without ImSwitch (stop it first) | `python -m unittest -v uc2rest.boardtest`: [Test a board](../../../interface/how-to/test-a-board.md) |
 | CAN nodes present | `uc2can scan --timeout 3`, or `candump can0` (heartbeats `0x700 + node`) |
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| `connected: false`, no reply | wrong baud rate | 921600 for the HAT+ master, 115200 for standalone boards |
+| `connected: false`, no reply | wrong baud rate, cable or power | 921600 for the HAT+ master, 115200 for standalone boards. The web app says **The microscope is not connected** and offers **Search all ports** |
+| No stage, laser or LED; the web app says that the firmware does not fit | a board with another protocol number | wait for the automatic update, or start it on **System & connection → Board & firmware** ([Firmware updates](../../../interface/explanation/firmware-update.md)) |
 | `Permission denied` on `/dev/ttyUSB0` | user not in `dialout` | `sudo usermod -aG dialout $USER`, log in again |
 | `Device or resource busy` | port held by another process (second ImSwitch, serial monitor, web flasher, script) | close it; one process per port |
-| ImSwitch talks to a satellite instead of the master | auto-detection found another USB board | set `serialport`, or `requireMaster: true` / `deviceID` |
+| ImSwitch talks to a satellite instead of the master | the search found another USB board first | set `serialport`, or `requireMaster: true` / `deviceID` |
 | CAN axis, laser or LED does nothing; SDO timeouts in the log | node ID mismatch, or `can0` down | set node IDs; `ip -details link show can0` |
 | `uc2canopen is not installed` | missing package | `pip install uc2canopen` |
 

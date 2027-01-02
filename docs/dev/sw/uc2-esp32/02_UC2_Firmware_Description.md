@@ -273,10 +273,10 @@ By standardizing these functions across different controllers, the firmware achi
 USB serial at 115200 baud 8N1; **921600** on `UC2_canopen_master` (HAT+). Native USB-CDC boards (XIAO ESP32-S3) ignore the baud rate. Send one compact JSON object per line, without line breaks inside the object:
 
 ```json
-{"task":"/motor_act","qid":1,"motor":{"steppers":[{"stepperid":1,"position":1000,"speed":5000,"isabs":0}]}}
+{"task":"/motor_act","qid":1,"motor":{"steppers":[{"stepperid":1,"position":1000,"speed":5000}]}}
 ```
 
-Each reply is one JSON line between a `++` line and a `--` line; everything outside these markers is log output. Commands that carry a `qid` report completion with `{"qid":1,"state":"done"}`.
+The board answers with one JSON object per line as well: exactly one reply, `{"qid":1,"ok":1}`, and for a motion one `{"qid":1,"end":"reached",…}` when it is over. A line that is no JSON is log output.
 
-- Framing, `qid`, acknowledgements and errors: [Serial protocol](../interface/reference/serial-protocol.md)
+- Lines, `qid`, replies, ends and errors: [Serial protocol](../interface/reference/serial-protocol.md)
 - All endpoints and keys: [Serial commands](../interface/reference/serial-commands.md)

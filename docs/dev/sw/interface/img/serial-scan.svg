@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="A stage scan: the main board does it alone and reports every picture">
+  <title>A stage scan: the main board does it alone and reports every picture</title>
+  <rect x="0" y="0" width="760" height="400" fill="#ffffff"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f6fb2"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1c7c3c"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#a85400"/></marker>
+    <marker id="n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6b75"/></marker>
+  </defs>
+
+  <!-- lifelines -->
+  <line x1="62" y1="62" x2="62" y2="392" stroke="#999" stroke-width="1" stroke-dasharray="5 5"/>
+  <rect x="8.0" y="12" width="108" height="50" rx="4" fill="#ffffff" stroke="#666" stroke-width="1"/>
+  <text x="62" y="33.5" font-size="14" text-anchor="middle" fill="#222">Your program</text>
+  <text x="62" y="50.5" font-size="12" text-anchor="middle" fill="#444">ImSwitch, a script</text>
+  <line x1="200" y1="62" x2="200" y2="392" stroke="#999" stroke-width="1" stroke-dasharray="5 5"/>
+  <rect x="142.0" y="12" width="116" height="50" rx="4" fill="#ffffff" stroke="#666" stroke-width="1"/>
+  <text x="200" y="33.5" font-size="14" text-anchor="middle" fill="#222">UC2-REST</text>
+  <text x="200" y="50.5" font-size="12" text-anchor="middle" fill="#444">on the computer</text>
+  <line x1="566" y1="62" x2="566" y2="392" stroke="#999" stroke-width="1" stroke-dasharray="5 5"/>
+  <rect x="506.0" y="12" width="120" height="50" rx="4" fill="#e9f2fa" stroke="#1f6fb2" stroke-width="2"/>
+  <text x="566" y="33.5" font-size="14" text-anchor="middle" fill="#123d63" font-weight="bold">Main board</text>
+  <text x="566" y="50.5" font-size="12" text-anchor="middle" fill="#444">on USB</text>
+  <line x1="696" y1="62" x2="696" y2="392" stroke="#999" stroke-width="1" stroke-dasharray="5 5"/>
+  <rect x="642.0" y="12" width="108" height="50" rx="4" fill="#e9f2fa" stroke="#1f6fb2" stroke-width="2"/>
+  <text x="696" y="33.5" font-size="14" text-anchor="middle" fill="#123d63" font-weight="bold">Other boards</text>
+  <text x="696" y="50.5" font-size="12" text-anchor="middle" fill="#444">motors and light</text>
+  <path d="M62,98 L196,98" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="131.0" y="91" font-size="12" text-anchor="middle" font-family="Menlo, Consolas, monospace" fill="#222">motor.scan(…)</text>
+  <path d="M200,98 L562,98" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="383.0" y="91" font-size="12" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace" fill="#222">{"task":"/motor_act","qid":7,"stagescan":{…}}</text>
+  <path d="M566,128 L204,128" fill="none" stroke="#1f6fb2" stroke-width="1.6" marker-end="url(#b)"/>
+  <text x="383.0" y="121" font-size="12" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace" fill="#1f6fb2">{"qid":7,"ok":1}</text>
+  <rect x="150" y="146" width="602" height="190" rx="4" fill="none" stroke="#1f6fb2" stroke-dasharray="4 3"/>
+  <text x="162" y="165" font-size="13" font-weight="bold" fill="#123d63">for every picture</text>
+  <path d="M566,186 L692,186" fill="none" stroke="#5d6b75" stroke-width="1.6" marker-end="url(#n)"/>
+  <text x="631.0" y="179" font-size="12" text-anchor="middle" fill="#222">move, light on</text>
+  <path d="M696,212 L570,212" fill="none" stroke="#5d6b75" stroke-width="1.6" marker-end="url(#n)"/>
+  <text x="631.0" y="205" font-size="12" text-anchor="middle" fill="#222">arrived, light is on</text>
+  <text x="576" y="236" font-size="12" fill="#555">pulse on the trigger</text>
+  <text x="576" y="251" font-size="12" fill="#555">pin of the camera</text>
+  <path d="M566,224 L204,224" fill="none" stroke="#a85400" stroke-width="1.6" marker-end="url(#o)"/>
+  <text x="383.0" y="217" font-size="12" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace" fill="#a85400">{"event":"cam","frame":0}</text>
+  <path d="M200,262 L562,262" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="383.0" y="255" font-size="12" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace" fill="#222">…"qid":8,"stagescan":{"triggered":0}}</text>
+  <text x="383.0" y="278" font-size="12" text-anchor="middle" fill="#555">only without a cable: the computer has triggered</text>
+  <path d="M566,308 L204,308" fill="none" stroke="#1f6fb2" stroke-width="1.6" marker-end="url(#b)"/>
+  <text x="383.0" y="301" font-size="12" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace" fill="#1f6fb2">{"qid":8,"ok":1}</text>
+  <path d="M566,308 L692,308" fill="none" stroke="#5d6b75" stroke-width="1.6" marker-end="url(#n)"/>
+  <text x="631.0" y="301" font-size="12" text-anchor="middle" fill="#222">light off</text>
+  <path d="M566,366 L204,366" fill="none" stroke="#1c7c3c" stroke-width="1.6" marker-end="url(#g)"/>
+  <text x="383.0" y="359" font-size="12" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace" fill="#1c7c3c">{"qid":7,"end":"reached","frames":9,…}</text>
+  <text x="383.0" y="382" font-size="12" text-anchor="middle" fill="#555">the end of the scan</text>
+  <path d="M200,366 L66,366" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="131.0" y="359" font-size="12" text-anchor="middle" font-family="Menlo, Consolas, monospace" fill="#222">wait(): "reached"</text>
+</svg>

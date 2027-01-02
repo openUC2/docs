@@ -74,6 +74,8 @@ python -c "import uc2rest; print(uc2rest.__file__)"
 
 ### 3. Update UC2-ESP32 Firmware
 
+**By ImSwitch:** boards whose protocol is older than that of ImSwitch have to be updated before they work. The web app asks after the start, and **Update now** does all of them when ImSwitch has a source of images: a firmware server, or a release on GitHub. Any other update is started on **System & connection → Board & firmware**. [Firmware updates](../../../interface/explanation/firmware-update.md) describes both.
+
 **Over USB (all boards):** use the [web flasher](https://youseetoo.github.io/flasher.html) in Chrome or Edge: pick the board (FRAME HAT+: the CANopen master, `UC2_canopen_master`), connect, flash. Close ImSwitch first; it holds the serial port. Board and image names: [Boards, roles & node IDs](../../../interface/reference/boards-and-node-ids.md).
 
 **CAN satellites (motor, laser, LED, galvo boards on FRAME):** update them in place over the bus, no USB cable needed: [Update firmware over CAN](../../../interface/how-to/update-firmware-over-can.md).
@@ -94,13 +96,13 @@ python -c "import imswitch; print(imswitch.__version__)"
 import uc2rest
 
 esp = uc2rest.UC2Client(serialport="/dev/ttyUSB0", baudrate=115200)  # HAT+ master: 921600
-print(esp.state.get_firmware_info())  # name, version, fwVersion, fwImage, date, pindef, isMaster
+print(esp.state.get_state())  # "uc2" (protocol), "firmware" (version), "image", "board", "role", "node"
 esp.close()
 ```
 
 While ImSwitch runs, it reports the same data at `UC2ConfigController/getFirmwareInfo` ([how](./UC2-REST.md)).
 
-There is no fixed compatibility matrix. ImSwitch declares the minimum `uc2-rest` and `uc2canopen` versions in its `pyproject.toml`; keep ImSwitch, the Python packages and the firmware on releases from the same period.
+ImSwitch, `uc2-rest` and the firmware of every board need the same protocol number; it is `uc2` in the output above, and 3 at the moment. A client refuses a board with another number instead of guessing, and its message names both numbers. ImSwitch declares the `uc2-rest` and `uc2canopen` versions that it needs in its `pyproject.toml`. When you come from an older protocol: [Move to protocol 3](../../../interface/how-to/move-to-protocol-3.md).
 
 ## Automated Update Scripts
 

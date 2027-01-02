@@ -45,7 +45,7 @@ The ESP32 pin is a 3.3 V output. Industrial cameras such as the HIKROBOT models 
 
 Only the trigger *into* the camera (Line 0) is implemented. Camera outputs (Line 1, Line 2) are not wired on this revision.
 
-Cable for HIKROBOT cameras: opto input, pin 2 (yellow), to the SMA centre. Opto ground, pin 5 (white), to the SMA shield.
+Cable for HIKROBOT cameras: opto input, pin 2 (yellow), to the SMA centre. Opto ground, pin 5 (white in our cable, green in the data sheet), to the SMA shield. With photo and test: [connect the trigger cable](../../../../usage/pro/frame/guides/day-2/trigger-cable/README.md).
 
 ## Fan
 

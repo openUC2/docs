@@ -132,17 +132,13 @@ risk.
 **(a) Hard-fails to construct → cleanly absent from `/getAvailableControllers`.**
 Only two features actually behave this way today:
 - **Objective**: gated by the `"Objective"` **`availableWidgets`** entry, not by
-  `objective` section content — `ObjectiveManager` is defensive and falls back to a
-  hard-coded default objective set if `objective` is `null`
-  (`ObjectiveManager.py:20-45`). `ObjectiveController.__init__` does
+  `objective` section content — without one `ObjectiveManager` has two empty slots and
+  no turret motor. `ObjectiveController.__init__` does
   `self._master.objectiveManager`, which raises `AttributeError` only if
   `"Objective"` was missing from `availableWidgets` in the first place.
-- **LEDMatrix**: `LEDMatrixController.__init__`
-  (`imswitch/imcontrol/controller/controllers/LEDMatrixController.py:11-24`) does a
-  **hard-coded lookup** `self._master.LEDMatrixsManager._subManagers['ESP32 LEDMatrix']`.
-  This raises `KeyError` — and the controller fails to construct — unless a device
-  in `LEDMatrixs` is named **exactly** `"ESP32 LEDMatrix"`. A real LED matrix
-  configured under any other name is silently treated the same as "not configured."
+- **LEDMatrix**: `LEDMatrixController.__init__` raises `ValueError` — and the controller
+  fails to construct — when `LEDMatrixs` is empty. The names are free (until 2026-12 one
+  had to be exactly `"ESP32 LEDMatrix"`).
 
 **(b) Constructs successfully, degrades gracefully — still counts as "available."**
 `FocusLockController`, `FOVLockController` do a plain `if setupInfo.focusLock is
@@ -300,7 +296,7 @@ before trusting this column**, since "gates" here means "the key must be in
 | `detectors` | `Dict[str, DetectorInfo]` | `{}` | — (always on) | n/a | Cameras. Name → device config (§3.2). |
 | `lasers` | `Dict[str, LaserInfo]` | `{}` | — | n/a | Laser lines. |
 | `LEDs` | `Dict[str, LEDInfo]` | `{}` | — | n/a | Single-channel LEDs (as opposed to LED matrices). |
-| `LEDMatrixs` | `Dict[str, LEDMatrixInfo]` | `{}` | `ExtendedLEDMatrix` (frontend, via `requiredControllers`) | Controller **hard-fails** unless a device is named exactly `"ESP32 LEDMatrix"` (§2.3a) — a real matrix under any other name is treated as absent too. | Addressable LED matrices (illumination patterns, DPC). |
+| `LEDMatrixs` | `Dict[str, LEDMatrixInfo]` | `{}` | `ExtendedLEDMatrix` (frontend, via `requiredControllers`) | Controller **hard-fails** without any (§2.3a). | Addressable LED matrices (illumination patterns, DPC) and light strips. The first one with more than one row is the lamp. `managerProperties.ledNodeId`: CAN node of a second LED board. |
 | `positioners` | `Dict[str, PositionerInfo]` | `{}` | — | n/a | Motorized stage axes. |
 | `galvoScanners` | `Dict[str, GalvoScannerInfo]` | `{}` | `GalvoScanner` (frontend) | n/a | Galvo-mirror laser scanners. |
 | `flimLabs` | `dict?` | `null` | — | n/a | Persisted FLIM LABS bridge settings (browser-side panel state; free-form, written by the controller, not hand-authored). |
@@ -309,7 +305,7 @@ before trusting this column**, since "gates" here means "the key must be in
 | `slm` | `SLMInfo?` | `null` | `SLM` |  |  |
 | `sim` | `SIMInfo?` | `null` | `SIM` | Bucket (b): controller shows a Qt-only error, still counts as "available." No `appRegistry.js` entry — legacy-only, not reachable from the React frontend at all. |  |
 | `dpc` | `DPCInfo?` | `null` | `DPC` | Bucket (b): controller just logs a warning, doesn't even return early. `appRegistry.js`'s `dpcController` gate rides entirely on `LEDMatrixController`+`DPCController` presence, **not** on `dpc` content. | ⚠ see §5 for real-world field-name/type mismatches. |
-| `objective` | `ObjectiveInfo?` | `null` | `Objective` | Bucket (a) *by proxy*: `ObjectiveManager` defensively falls back to a built-in default objective set if `null` — the real gate is the `"Objective"` key being in `availableWidgets` at all, not this field. | Motorized objective/lens turret. |
+| `objective` | `ObjectiveInfo?` | `null` | `Objective` | Bucket (a) *by proxy*: `null` means no turret and no objective that is known — the real gate is the `"Objective"` key being in `availableWidgets` at all, not this field. | Motorized objective/lens turret. |
 | `nidaq` | `NidaqInfo` | `NidaqInfo()` | `NIDAQ` | n/a (never Optional) | ⚠ declared twice in `SetupInfo.py` (lines 825 and 916, identical) — harmless (second wins) but worth cleaning up. |
 | `roiscan` | `ROIScanInfo?` | `null` | `ROIScan` | Bucket (c): manager ignores content entirely. |  |
 | `lightsheet` | `LightsheetInfo?` | `null` | `Lightsheet` | Manager checks `is None` and returns gracefully (bucket b). Marker-only class today (no fields) — no `appRegistry.js` `requiredControllers` either, so its nav entry is always shown. |  |
@@ -324,7 +320,7 @@ before trusting this column**, since "gates" here means "the key must be in
 | `Lepmon` | `LepmonInfo?` | `null` | `Lepmon` | Bucket (c): content-agnostic manager. `appRegistry.js` has a `lepmon` entry but no `requiredControllers`. | Marker-only class. |
 | `PixelCalibration` | `PixelCalibrationInfo?` | `null` | *always constructed* | n/a | Per-detector affine calibration; single source of truth for pixel size + flip. |
 | `experiment` | `ExperimentInfo?` | `null` | `Experiment` |  | Also holds OMERO upload settings. |
-| `uc2Config` | `UC2ConfigInfo?` | `null` | — | n/a | Marker-only class; UC2Manager is always constructed regardless. |
+| `uc2Config` | `UC2ConfigInfo?` | `null` | — | n/a | Firmware updates, encoder axes and the collision sensor, see [below](#uc2config). UC2Manager is always constructed regardless. |
 | `ism` | `ISMInfo?` | `null` | — | Same bucket-(b) pattern as `sim`; not in `MasterController`'s gate list, no `appRegistry.js` entry. |  |
 | `focusLock` | `FocusLockInfo?` | `null` | — (not in `MasterController`'s availableWidgets gate list) | Bucket (b): controller does a plain `return` on `None`, still counts as "available." No `appRegistry.js` `requiredControllers` — nav button always visible. | ⚠ several required fields commonly omitted — see §5. |
 | `arkitekt` | `ArkitektInfo?` | `null` | `Arkitekt` | Also requires `hasattr(masterController, "arkitektManager")` guard in `ImConMainController.py:80-86` (skips gracefully if the `arkitekt_next` package isn't installed). |  |
@@ -385,13 +381,20 @@ Grouped by theme; field lists are exhaustive per the dataclass, required fields
 (no default) are marked **bold**.
 
 **Optics / calibration**
-- `ObjectiveInfo`: **`pixelsizes`, `NAs`, `magnifications`, `objectiveNames`,
-  `objectivePositions`** (all parallel lists, one entry per objective slot),
-  `zPositions`, `homeDirection`, `homePolarity`, `homeSpeed`, `homeAcceleration`,
-  `moveSpeed`, `calibrateOnStart`, `active`.
-- `PixelCalibrationInfo`: `affineCalibrations` (per-detector 2×3 affine matrix +
-  metrics, normally written by the calibration wizard, not hand-authored),
-  `defaultAffineMatrix`.
+- `ObjectiveInfo`: `slots`, one record per slot of the objective slider, with everything
+  about the lens in it: `name`, `magnification`, `NA`, `immersion`, `turretA` (µm on
+  axis A), `focusZ` (µm on the reference sample, `null`: never stored), `xyOffset` (µm),
+  `workingDistanceMm`, `noseDiameterMm`, `exposureMs`, `gain`, `cameras` (camera name →
+  the measured 2×3 matrix, or a plain number for a pixel size that was typed). For the
+  [Z limit](../../guides/day-2/calibrate-objective/README.md#z-limit) that keeps the lenses
+  off the sample: `protect` (default true), `retractUm`, `glassUm`, `holder`. For the slider's
+  motor: `homeDirection`, `homePolarity`, `homeSpeed`, `homeAcceleration`, `moveSpeed`,
+  `calibrateOnStart`, `active`. Files from before December 2026, with one list per value
+  (`objectiveNames`, `zPositions`, …), are converted when they are read; the first save
+  keeps the old file as `<name>.json.before-objective-records`.
+- `PixelCalibrationInfo`: `cameras`, the same for cameras that do not look through an
+  objective (the overview camera, stands without objectives). Written by the calibration,
+  not by hand.
 - `FocusLockInfo`: **`camera`, `positioner`, `updateFreq`, `cropCenter`,
   `cropSize`, `piKp`, `piKi`, `focusLockMetric`, `laserName`, `laserValue`**,
   `fovWidth`, `fovCenter`, `calibrationData`. See §5 — several "required" fields
@@ -416,10 +419,24 @@ Grouped by theme; field lists are exhaustive per the dataclass, required fields
   `deconvolveActionHash`.
 - `SiLA2Info`: `enabled`, `serverName/Description/Host/Port/Version`, `vendorUrl`.
 - `HyphaInfo` / `WebRTCInfo` / `MockXXInfo` / `JetsonNanoInfo` / `LightsheetInfo` /
-  `ROIScanInfo` / `StresstestInfo` / `WorkflowInfo` / `FlowStopInfo` / `LepmonInfo` /
-  `UC2ConfigInfo`: marker-only classes today (no fields) — their entire purpose in
+  `ROIScanInfo` / `StresstestInfo` / `WorkflowInfo` / `FlowStopInfo` / `LepmonInfo`:
+  marker-only classes today (no fields) — their entire purpose in
   the JSON is the *key's presence* (or `availableWidgets` membership), not any
   field inside them. An empty `{}` is the normal/expected value.
+
+#### `uc2Config`: firmware, encoder axes, collision sensor {#uc2config}
+
+| Key | Default | Meaning |
+|---|---|---|
+| `autoUpdateFirmware` | false | with `true`, boards whose protocol is older than ImSwitch's get the matching firmware after the start, without a question. Otherwise the web app asks |
+| `checkFirmwareOnConnect` | false | compare the versions once after the start and offer an update |
+| `firmwareServerUrl` | – | server with the images and `version.json`. Without it, the one that the operating system brings along (`http://host.docker.internal/firmware`) |
+| `firmwareRelease` | – | take the images from a GitHub release instead: `"latest"`, or a tag such as `"v2026.0.0-beta.4"` |
+| `firmwareGithubRepo` | – | the repository of `firmwareRelease`. Without it, `youseetoo/uc2-esp32` |
+| `axisNodes` | – | CAN node of each axis with an encoder, for example `{"X": 11}`. Without it A = 10, X = 11, Y = 12, Z = 13 |
+| `collisionAutoStopOnStart` | false | arm the [collision sensor](../../guides/day-2/collision-sensor/README.md) at every start |
+
+What an update does step by step: [Firmware updates](../../../../../dev/sw/interface/explanation/firmware-update.md).
 
 **Device/system metadata**
 - `InstrumentInfo`: display `name`, `microscopeType`, `manufacturer`, `model`,
@@ -453,7 +470,7 @@ Concrete examples pulled from the example configs, to show the range:
   "rs232device": "ESP32", "isEnable": true, "enableauto": false,
   "stepsizeX": 0.396, "stepsizeY": 0.396, "stepsizeZ": 0.3125,
   "homeSpeedX": 10000, "homeDirectionX": -1, "homeEndstoppolarityX": 1,
-  "backlashX": 0, "initialSpeed": {"X": 15000, "Y": 15000, "Z": 15000, "A": 15000}
+  "initialSpeed": {"X": 15000, "Y": 15000, "Z": 15000, "A": 15000}
 }
 
 // HikCamManager (detectors.*.managerProperties) — FRAME.json
@@ -494,14 +511,12 @@ temperature and I2C-sensor controllers look it up by that name.
 
 | Key | Default | Meaning |
 |---|---|---|
-| `serialport` | — | Required. A path that does not exist starts auto-detection. |
+| `serialport` | `auto` | `auto`: the first UC2 board found. A name that this computer does not have counts as `auto` |
 | `baudrate` | 115200 | **921600 on FRAME** (HAT+ master `UC2_canopen_master`) |
 | `debug` | false | log every serial line |
-| `override_firmwarecheck` | false | skip the `/state_get` probe on connect |
 | `deviceID` | — | auto-detect only ports whose USB serial number / hwid contains this string |
-| `requireMaster` | false | skip boards whose `pindef` does not contain `master` |
-| `identity` | `UC2_Feather` | passed through, not checked |
-| `host`, `port`, `host_` | — | ignored; WiFi/HTTP was removed from `uc2rest` |
+| `requireMaster` | false | skip boards whose `role` is not `master` |
+| `override_firmwarecheck`, `identity`, `host`, `port`, `host_` | — | from older versions, not read any more |
 
 **`UC2CANOpenManager`** (CANopen via `uc2canopen`; device managers `UC2CANOpenStageManager`,
 `UC2CANOpenLaserManager`, `UC2CANOpenLEDMatrixManager`).

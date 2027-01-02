@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 352" width="760" height="352" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="A move: one reply when it has started, one end when it is over">
+  <title>A move: one reply when it has started, one end when it is over</title>
+  <rect x="0" y="0" width="760" height="352" fill="#ffffff"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f6fb2"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1c7c3c"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#a85400"/></marker><marker id="n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6b75"/></marker>
+  </defs>
+
+  <!-- lifelines -->
+  <line x1="62" y1="62" x2="62" y2="344" stroke="#999" stroke-width="1" stroke-dasharray="5 5"/>
+  <rect x="8.0" y="12" width="108" height="50" rx="4" fill="#ffffff" stroke="#666" stroke-width="1"/>
+  <text x="62" y="33.5" font-size="14" text-anchor="middle" fill="#222">Your program</text>
+  <text x="62" y="50.5" font-size="12" text-anchor="middle" fill="#444">ImSwitch, a script</text>
+  <line x1="200" y1="62" x2="200" y2="344" stroke="#999" stroke-width="1" stroke-dasharray="5 5"/>
+  <rect x="142.0" y="12" width="116" height="50" rx="4" fill="#ffffff" stroke="#666" stroke-width="1"/>
+  <text x="200" y="33.5" font-size="14" text-anchor="middle" fill="#222">UC2-REST</text>
+  <text x="200" y="50.5" font-size="12" text-anchor="middle" fill="#444">on the computer</text>
+  <line x1="566" y1="62" x2="566" y2="344" stroke="#999" stroke-width="1" stroke-dasharray="5 5"/>
+  <rect x="506.0" y="12" width="120" height="50" rx="4" fill="#e9f2fa" stroke="#1f6fb2" stroke-width="2"/>
+  <text x="566" y="33.5" font-size="14" text-anchor="middle" fill="#123d63" font-weight="bold">Main board</text>
+  <text x="566" y="50.5" font-size="12" text-anchor="middle" fill="#444">on USB</text>
+  <line x1="696" y1="62" x2="696" y2="344" stroke="#999" stroke-width="1" stroke-dasharray="5 5"/>
+  <rect x="642.0" y="12" width="108" height="50" rx="4" fill="#e9f2fa" stroke="#1f6fb2" stroke-width="2"/>
+  <text x="696" y="33.5" font-size="14" text-anchor="middle" fill="#123d63" font-weight="bold">Motor board</text>
+  <text x="696" y="50.5" font-size="12" text-anchor="middle" fill="#444">on the CAN bus</text>
+  <path d="M62,98 L196,98" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="131.0" y="91" font-size="12" text-anchor="middle" font-family="Menlo, Consolas, monospace" fill="#222">motor.move(…)</text>
+  <path d="M200,98 L562,98" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="383.0" y="91" font-size="12" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace" fill="#222">{"task":"/motor_act","qid":2,"motor":{…}}</text>
+  <text x="383.0" y="114" font-size="12" text-anchor="middle" fill="#555">in it {"stepperid":1,"position":1000,"speed":20000}</text>
+  <path d="M566,136 L692,136" fill="none" stroke="#5d6b75" stroke-width="1.6" marker-end="url(#n)"/>
+  <text x="631.0" y="129" font-size="12" text-anchor="middle" fill="#222">values, id, start</text>
+  <path d="M696,162 L570,162" fill="none" stroke="#5d6b75" stroke-width="1.6" marker-end="url(#n)"/>
+  <text x="631.0" y="155" font-size="12" text-anchor="middle" fill="#222">each confirmed</text>
+  <path d="M566,176 L204,176" fill="none" stroke="#1f6fb2" stroke-width="1.6" marker-end="url(#b)"/>
+  <text x="383.0" y="169" font-size="12" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace" fill="#1f6fb2">{"qid":2,"ok":1}</text>
+  <text x="383.0" y="192" font-size="12" text-anchor="middle" fill="#555">the move has started</text>
+  <path d="M200,176 L66,176" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="131.0" y="169" font-size="12" text-anchor="middle" font-family="Menlo, Consolas, monospace" fill="#222">a Move</text>
+  <path d="M696,216 L570,216" fill="none" stroke="#5d6b75" stroke-width="1.6" marker-end="url(#n)"/>
+  <text x="631.0" y="209" font-size="12" text-anchor="middle" fill="#222">position, moving</text>
+  <path d="M566,246 L204,246" fill="none" stroke="#a85400" stroke-width="1.6" marker-end="url(#o)"/>
+  <text x="383.0" y="239" font-size="12" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace" fill="#a85400">{"event":"position","steppers":[{…"moving":1}]}</text>
+  <text x="383.0" y="262" font-size="12" text-anchor="middle" fill="#555">5 times a second, without asking</text>
+  <path d="M696,302 L570,302" fill="none" stroke="#5d6b75" stroke-width="1.6" marker-end="url(#n)"/>
+  <text x="631.0" y="295" font-size="12" text-anchor="middle" fill="#222">arrived, its id</text>
+  <path d="M566,318 L204,318" fill="none" stroke="#1c7c3c" stroke-width="1.6" marker-end="url(#g)"/>
+  <text x="383.0" y="311" font-size="12" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace" fill="#1c7c3c">{"qid":2,"end":"reached","steppers":[…]}</text>
+  <text x="383.0" y="334" font-size="12" text-anchor="middle" fill="#555">the end of the move with qid 2</text>
+  <path d="M200,318 L66,318" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="131.0" y="311" font-size="12" text-anchor="middle" font-family="Menlo, Consolas, monospace" fill="#222">wait(): "reached"</text>
+</svg>

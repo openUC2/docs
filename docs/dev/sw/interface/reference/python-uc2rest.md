@@ -1,107 +1,124 @@
 ---
 title: Python – uc2rest (serial)
 sidebar_position: 5
-description: UC2-REST Python client for the serial JSON interface – constructor, return values, working methods per module, CAN helpers.
+description: The Python client for the serial port – connecting, exceptions, moves, scans and all other devices of a UC2 board.
 ---
 
 # Python – `uc2rest` (serial)
 
-*Reference. Repo: [openUC2/UC2-REST](https://github.com/openUC2/UC2-REST). Sends the [serial commands](./serial-commands.md) and parses the framed replies.*
+*Reference. Repo: [openUC2/UC2-REST](https://github.com/openUC2/UC2-REST). It sends the [serial commands](./serial-commands.md) and turns the replies into Python values.*
+
+With `uc2rest` 0.3 a call returns after the board has answered, a move tells how it ended, and a refusal is an exception that says why. This version needs firmware with protocol 3. Programs for older versions have to change a few calls; [Move to protocol 3](../how-to/move-to-protocol-3.md) lists them.
 
 ```bash
-pip install UC2-REST          # import name: uc2rest; Python ≥ 3.7 (uc2rest.aio: ≥ 3.9)
+pip install uc2-rest          # import name: uc2rest
 ```
 
-## Client
+## Connecting {#client}
 
 ```python
 import uc2rest
-esp = uc2rest.UC2Client(serialport="/dev/ttyUSB0", baudrate=115200)
+esp = uc2rest.UC2Client(serialport="/dev/ttyUSB0", baudrate=921600)
 ```
 
-| Argument | Default | Notes |
+| Argument | Default | Meaning |
 |---|---|---|
-| `serialport` | `None` | Required. A port that does not exist → auto-detection. `None` → no connection at all. |
-| `baudrate` | 115200 | **921600 for the HAT+ master** (`UC2_canopen_master`) |
-| `DEBUG` | False | log raw lines |
-| `skipFirmwareCheck` | False | skip the `/state_get` probe on connect |
-| `device_id` | None | auto-detect only ports whose serial number / hwid contains this string |
-| `requireMaster` | False | reject boards whose `pindef` does not contain "master" |
-| `host`, `port` | — | ignored (WiFi/HTTP removed) |
+| `serialport` | `None` | name of the port. `None` or `"auto"` takes the first port with a UC2 board, `"mock"` a simulated board |
+| `baudrate` | 115200 | 921600 for the HAT+, 115200 for the UC2 v3 and v4 |
+| `device_id` | `None` | only the board whose USB serial number contains this text |
+| `requireMaster` | `False` | only the main board of a CAN bus |
+| `NLeds` | 64 | number of LEDs in `esp.led` |
+| `DEBUG` | `False` | writes every line to the logger `uc2rest` |
 
-Connecting pulses DTR/RTS (board reset), waits ≤ 2 s, then starts one reader thread. Live state: `esp.serial.is_connected` (`esp.is_connected` is a snapshot from construction). `esp.close()` stops the thread.
+The client is connected when the constructor returns; that takes up to 5 s, because opening the port restarts most boards. A port that you name is never replaced by another one. `esp.is_connected` tells whether the board is there at this moment, `esp.connect()` connects again, and `esp.close()` lets go of the port. On the main board of a CAN bus, `esp.outdated_nodes` lists the boards whose firmware does not fit.
 
-## Return values
+Without hardware, `UC2Client(serialport="mock")` gives you a board that answers like a real one. The tests of UC2-REST use it.
 
-| Call | Returns |
+## Exceptions {#exceptions}
+
+| Exception | Raised when |
 |---|---|
-| blocking, reply received | `list` of reply dicts, e.g. `[{"steppers":[…],"qid":3}, …]` |
-| non-blocking (`is_blocking=False`, `getReturn=False`) | the `qid` (`int`) |
-| no reply within **1 s** | `"No response received"`; the **next** blocking call then returns `"communication interrupted…"` |
+| `NoAnswer` | there is no board, or it did not answer in time. What you asked for may have happened all the same |
+| `Refused` | the board did not do it. `.error` is one of the [words of the protocol](./serial-protocol.md#refusals), for example `busy` or `limit`, and `.reply` the whole answer |
+| `FirmwareMismatch` | the firmware speaks another protocol. The text says what is on the board and how to flash the right one |
 
-Replies without `qid` (see [list](./serial-protocol.md#acknowledgements)) cannot be matched: blocking calls to those endpoints return the timeout string even when the board answered. Use `getReturn=False` for them.
+All three are kinds of `uc2rest.UC2Error`:
 
-Raw access: `esp.post_json("/can_get", {}, getReturn=False)` or `esp.serial.sendMessage('{"task":"/state_get"}')`.
+```python
+try:
+    esp.motor.move({"X": 1000}, speed=20000)
+except uc2rest.Refused as e:
+    print(e.error, e)          # limit   axis 1 stands on the end switch of its plus side
+```
 
-## Methods that match the firmware
+## Motors {#motor}
 
-Axes: a name or the firmware `stepperid`: `"A"`/0, `"X"`/1, `"Y"`/2, `"Z"`/3, `"B"`–`"G"`/4–9 (4–9 are usually CAN axes, see [`/route_set`](./serial-commands.md#route)). `motor.set_axis_ids({"T": 6})` adds or remaps names; unknown names and ids outside 0–9 raise `ValueError`. Per-axis state (`stepSize`, `direction`, `backlash`, `currentPosition`) is an array indexed by `stepperid`. `steps` are in physical units (`steps × stepSize`, default `stepSize = 1`).
+Axes are called by name or `stepperid`: `"A"` or 0, `"X"` or 1, `"Y"` or 2, `"Z"` or 3. `esp.motor.set_axis_ids({"T": 0})` gives an axis another name. Positions are steps until you call `setup_motor`, then they are in your unit:
 
-| Module | Method | Endpoint |
-|---|---|---|
-| `motor` | `move_x/y/z/a(steps, speed, acceleration=None, is_blocking=False, is_absolute=False)` | `/motor_act` |
-| | `move_axis_by_name(axis, steps, speed, …)`, `move_axes({axis: steps}, speed=v or {axis: v}, …)` — any axis | `/motor_act` |
-| | `move_xy`, `move_az`, `move_xyza(steps=(a,x,y,z), speed=(…))`, `move_stepper(...)` (arrays indexed by `stepperid`) | `/motor_act` |
-| | `move_forever(speed={axis: v})`; a tuple `(a,x,y,z)` sends those 4 axes | `/motor_act` |
-| | `stop(axis=None)` — one axis, a list, or A/X/Y/Z plus every axis commanded so far | `/motor_act` `isStop` |
-| | `get_position(axis=None)` → array indexed by `stepperid` (zeros where unknown); `axis=[…]` asks for those axes (needed for CAN ids) | `/motor_get` |
-| | `set_position(axis, position)` | `setpos` |
-| | `set_motor_enable(enable, enableauto)` | `isen` / `isenauto` |
-| | `set_hard_limits(axis, enabled, polarity)`, `clear_hard_limit(axis)` | `hardlimits` |
-| | `set_joystick_direction`, `set_speed_multiplier` | `joystickdir`, `speedmult` |
-| | `start_stage_scanning(...)`, `stop_stage_scanning()`, `wait_for_stagescan_complete()` | `stagescan` |
-| | `startFocusScanning(...)`, `stopFocusScanning()` | `focusscan` |
-| | `start_strobe_sweep(axis, target, speed, period_us, trig_us, laser, delay_us, width_us, …)`, `stop_strobe_sweep()` | `strobesweep` (new) |
-| | `set_tmc_parameters(axis, msteps, rms_current, sgthrs, semin, semax, blank_time, toff)` | `/tmc_act` (no qid → non-blocking only) |
-| | `setup_motor(axis, minPos, maxPos, stepSize, backlash)` | Python-side scaling only |
-| `home` | `home(axis=<name or id>, endstoptimeout=20000, speed, direction, endstoppolarity, isBlocking, hardhome=False)` | `/home_act` |
-| | `home_xy(...)` | `/home_act` |
-| `laser` | `set_laser(channel, value)` — channel 1–3 or `"R"/"G"/"B"`, 4 = CAN illumination; raw PWM | `/laser_act` |
-| | `set_strobe(channel, enable, delay_us, width_us)` | `/laser_act` `strobe` (new) |
-| | `set_servo(channel, value)` | `/laser_act` `servo` |
-| `led` | `send_LEDMatrix_full((r,g,b))`, `_off()`, `_single(indexled, (r,g,b))`, `_halves(region, (r,g,b))`, `_rings(radius, …)`, `_circles(radius, …)`, `_array(pattern)`, `_status(status)` | `/ledarr_act` |
-| `galvo` | `set_galvo_scan(nx, ny, x_min, …)`, `stop_galvo_scan()`, `set_position(x, y)`, `get_galvo_status()`, `set_arbitrary_points(points)` | `/galvo_act`, `/galvo_get` |
-| `state` | `get_state()`, `get_firmware_info()`, `is_master()`, `get_power()`, `get_estop()`, `espRestart()` | `/state_get`, `/state_act` |
-| | `set_power(0/1)` (no qid → non-blocking) | `/state_act` |
-| | `register_emergency_callback(fn)`, `is_emergency_active()` | push `emergency` |
-| `digitalout` / `digitalin` | `set_digitalout(id, val)` (−1 = pulse), `set_trigger(...)`, `get_digitalin(id)` | local only (no `node`) |
-| `gpio`, `i2c` | `get_status(node)`, `set_threshold`, `calibrate`, …; `transaction(addr, write, read, node)`, `scan(node)` | `/gpio_*`, `/i2c_*` |
-| `fan` | `get_fan()`, `get_temp()`, `set_mode(mode, wiper)` | `/fan_*`, `/temp_get` |
-| `display` | `get_display()` → `{present, on, addr, name, status, progress, fw, flip, contrast, splash}` (`{}` without the module), `is_present()` | `/display_get` |
-| | `set_name(name)`, `set_status(text, progress=None)`, `set_progress(0-100)`, `clear_status()`, `show_splash()` — ASCII only, longer text scrolls on the ESP | `/display_act` |
-| | `on()`, `off()`, `set_on(bool)`, `set_flip(bool)`, `set_contrast(0-255)` — stored on the ESP | `/display_act` |
-| `can` | `scan(timeout=5)` → result also in `can.scanResults` | `/can_act` `scan` |
-| | `reboot_remote(can_address=N)` (non-blocking) | `/can_act` `restart` |
-| | `set_remote_node_id(new_id, target=old, isBlocking=False)`, `assign_node_id_by_mac(mac, new_id)` | `/can_act` `setRemoteNodeId` |
-| `canota` | `start_can_streaming_ota_blocking(can_id, firmware_path, progress_callback=None)` → `bool` | `/ota_start` + binary stream |
+```python
+esp.motor.setup_motor("X", stepSize=0.3125)          # µm per step
+move = esp.motor.move({"X": 1000, "Y": 500}, speed=20000, wait=False)
+print(esp.motor.state("X")["X"])                     # AxisState(position=412.5, moving=True, homed=True, limit=0, fresh=True)
+print(move.wait(), move.positions)                   # reached {1: 1000.0, 2: 500.0}
+```
 
-## Push callbacks
-
-Callbacks run on the reader thread. Keep them short.
-
-| Register | Fires on |
+| Call | Does |
 |---|---|
-| `motor.register_callback(0, fn)` | `steppers` → `fn(positions[A,X,Y,Z])` |
-| `laser.register_callback(0, fn)` | `laser` |
-| `motor.register_stagescan_callback(fn)`, `register_strobesweep_callback(fn)`, `register_axis_event_callback(fn)` | `stagescan`, `strobesweep`, `axisEvent` |
-| `camera_trigger.register_callback(key, fn)` | `cam` frames |
-| `message.register_callback(key, fn)` | `message` (keys 0–9) |
-| `state.register_emergency_callback(fn)` | `emergency` |
-| `gpio.register_collision_callback(fn)` | `gpio` events |
-| `esp.serial.register_callback(fn, "key")` | any top-level key |
+| `move(targets, speed=20000, acceleration=None, absolute=True, wait=True, timeout=None, on_end=None)` | moves axes together, `{axis: position}`. Speeds are steps/s, one for all or `{axis: value}` |
+| `jog(speeds)` | turns axes until they are stopped, `{axis: speed}` |
+| `stop(axes=None)` | stops these axes or all, from any thread, and returns where they stand |
+| `home(axes, speed, direction, timeout=20, polarity=None, offset=0, hard=False, wait=True)` | drives to the end switch and calls it 0. `timeout` in seconds |
+| `state(axes=None)` | asks the board: an `AxisState` per axis with `position`, `moving`, `homed`, `limit`, `fresh` |
+| `position`, `moving`, `homed` | the same as last reported, without asking. The board reports 5 times a second while an axis moves |
+| `scan(xstart, xstep, nx, …, coordinates=None, illumination=(), led=0, tsettle=5, tExposure=50, wait=False)` | [stage scan](./serial-commands.md#stagescan) on the board |
+| `pause_scan(True)`, `pause_scan(False)`, `stop_scan()` | waits, goes on, ends it |
+| `sweep(axis, target, speed, period_us, laser=None, delay_us=None, width_us=None, on_frames=None)` | [strobed sweep](./serial-commands.md#strobesweep) |
+| `setup_motor(axis, stepSize, direction=None)` | units per step; −1 turns the axis round |
+| `set_motor_enable(enable, enableauto)`, `set_hard_limits(axis, enabled, polarity)`, `clear_hard_limit(axis)` | drivers and end switches |
+| `lock_joystick(True)`, `set_joystick_direction(axis, inverted)`, `set_speed_multiplier(axis, multiplier)` | the gamepad |
+| `set_tmc_parameters(axis, msteps, rms_current, …)` | motor driver |
+| `set_position(axis, position)`, `get_tmc_parameters(axis)` | only at the USB port of the board with the motor |
 
-## Do not use
+`move`, `jog`, `home`, `scan` and `sweep` return a `Move`. Its `end` is `None` while it runs and then one of `reached`, `stopped`, `limit`, `replaced`, `timeout` or `error`. `positions` says where the axes stand, `result` is all that the board said at the end, and `wait(timeout)` waits for it. A move that ends early raises nothing, so look at `end`.
 
-These methods call endpoints or keys the firmware does not have, or fail in Python:
+## All other devices {#devices}
 
-`home.home_x/y/z/a()` with default arguments (sends `"timeout": null`), `home.stop_home()` (starts homing), `motor.set_motor_acceleration`, `set_motor`, `set_motor_currentPosition`, `setTrigger`, `*soft_limits*`, `get_motor(s)`, `get_hard_limits`, `get_tmc_parameters`, `isBusy`, `startStageScanning`, `stopStageScanning`, the closed-loop helpers (`setAxisMode`, `getAxisFeedback`, …), `can.get_available_devices`, `canota.start_ota_update` and `start_*_ota`, `message.trigger_message`, `state.set_state`, `led.set_led`, `laser.set_laserpin`, `analog.*`, `objective.*` (except `home`), `gripper.*`, `rotator.*`, `lcd.*`, `camera.*`, `wifi.*`, `modules.*`.
+| Object | Calls |
+|---|---|
+| `laser` | `set_laser(channel, value, is_blocking=False)`: channel 0 to 4 or `"R"`, `"G"`, `"B"`; with `is_blocking=True` a refusal raises `Refused`, else it goes to the log; `get_laser()`, `get_laser_max(channel)`, `set_strobe(channel, enable, delay_us, width_us)`, `set_servo(channel, value)` |
+| `led` | `send_LEDMatrix_full((r, g, b))`, `_off()`, `_single(index, (r, g, b))`, `_halves(region, (r, g, b))`, `_rings(radius, …)`, `_circles(radius, …)`, `_array(pattern)`, `_status(status)`. `esp.get_led(31, Nx=41, Ny=1)` is another LED board |
+| `galvo` | `set_galvo_scan(nx, ny, x_min, …)`, `set_circle(r, freq_hz, …)`, `set_position(x, y)`, `set_arbitrary_points(points)`, `stop_galvo_scan()`, `get_galvo_status()` |
+| `state` | `get_state()` → the [reply of `/state_get`](./serial-commands.md#state_get), `espRestart()`, `set_power(1)`, `get_power()`, `get_estop()`, `is_emergency_active()` |
+| `digitalin`, `digitalout` | `get_digitalin(id)`, `set_digitalout(id, value)`, `sendTrigger(id)`: pins of this board |
+| `gpio`, `i2c` | crash sensor and I²C of the GPIO board: `get_status()`, `set_threshold(200)`, `calibrate()`; `transaction(addr, write, read)` |
+| `display` | `set_name(text)`, `set_status(text, progress)`, `clear_status()`, `off()`, `set_contrast(143)`; `panel(node=32)` is the LED panel |
+| `fan`, `temperature` | `get_fan()`, `set_mode("manual", 48)`; temperatures |
+| `can` | `scan()` → list of the boards on the bus, also in `can.scanResults`; `reboot_remote(11)`, `set_remote_node_id(12, target=11)`, `assign_node_id_by_mac(mac, 12)` |
+| `canota` | `start_can_streaming_ota_blocking(can_id, path, progress_callback)`: update over the CAN bus |
+
+For a command without a method of its own there is `esp.post_json("/can_get")`. It returns the reply as a dictionary.
+
+## Callbacks {#push-callbacks}
+
+The board sends events when something happens that your program did not ask for. All callbacks run one after the other in a thread of their own, so a slow one delays the others but not the replies.
+
+| Register | Called with |
+|---|---|
+| `motor.register_callback("me", fn)` | `fn(positions)` whenever the board has reported new positions, 5 times a second while an axis moves |
+| `move(…, on_end=fn)` | `fn(move)` when this move is over |
+| `camera_trigger.register_callback("me", fn)` | `fn(info)` for each picture of a stage scan, with `info["frame"]` |
+| `message.register_callback(1, fn)` | `fn(data)` for a button of the gamepad: 1 triangle, 2 cross, 3 circle, 4 square |
+| `laser.register_callback(1, fn)` | when the gamepad switches this laser |
+| `state.register_emergency_callback(fn)` | emergency stop pressed or released |
+| `gpio.register_collision_callback(fn)` | crash sensor |
+| `esp.serial.register_callback(fn, "start")` | `fn(event)` for any [event](./serial-protocol.md#events), here the start of the board |
+
+`uc2rest.aio.AsyncUC2Client` offers the same for programs with `asyncio`:
+
+```python
+from uc2rest.aio import AsyncUC2Client
+
+async with await AsyncUC2Client.create(serialport="mock") as esp:
+    await esp.move_axis("X", 1000)
+    print(await esp.get_positions())
+```

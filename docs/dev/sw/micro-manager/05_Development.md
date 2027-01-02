@@ -51,8 +51,9 @@ Settings that rarely change (default stepper ids, step size, speeds, timeouts, t
 
 ## Protocol
 
-The adapter talks to the firmware with the JSON commands described in
-[Sending commands](../uc2-esp32/051_Sending_Commands_via_Python.md):
+The adapter speaks the serial protocol of firmware from before December 2026. The points below describe that
+protocol; what protocol 3 has in their place is in
+[Move to protocol 3](../interface/how-to/move-to-protocol-3.md).
 
 - Every command carries a query id (`"qid"`), which the firmware sends back in its answers; that's how answers are
   matched to commands. Firmware without query ids still works.

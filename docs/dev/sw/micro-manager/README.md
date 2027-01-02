@@ -34,11 +34,15 @@ which triggers the camera at every point. See [Stage sequencing](./03_Stage_Sequ
 
 - **Micro-Manager 2.0** nightly build. The adapter must be built for the same device interface version as
   Micro-Manager (nightly builds from 2026 use version 75).
-- **UC2 ESP32 board** with current firmware ([youseetoo/uc2-esp32](https://github.com/youseetoo/uc2-esp32)).
+- **UC2 ESP32 board** with firmware from before protocol 3 ([youseetoo/uc2-esp32](https://github.com/youseetoo/uc2-esp32)).
   The adapter was tested with firmware `UC2_Feather v2026.0.0-beta.4` (environment
   `esp32_UC2_canopen_standalone_v4`). Older firmware without query ids (`qid`) also works, with less precise
   error reporting.
 - **Windows, macOS or Linux.** It's tested on Windows 11.
+
+:::note Protocol 3
+The adapter speaks the serial protocol of firmware from before December 2026. It does not work with firmware that has protocol 3 (`"uc2":3` in the reply to `/state_get`): keep the board on an older release, or use [Python](../interface/tutorials/python-first-steps.md) or ImSwitch. What changed: [Move to protocol 3](../interface/how-to/move-to-protocol-3.md).
+:::
 
 ## Which version you get
 

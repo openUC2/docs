@@ -22,7 +22,7 @@ Loading `openUC2-Hub` fails after about 5 seconds with a message that the board 
 ## Wrong firmware name
 
 The hub expects the firmware to report the name `UC2_Feather`. Other names are refused with an "incorrect firmware"
-error. Current firmware builds report this name; very old or custom firmware may not.
+error. Firmware with [protocol 3](./README.md#requirements) no longer reports a name, and the adapter does not work with it. Very old or custom firmware may not report it either.
 
 ## The openUC2 devices are missing in the wizard
 

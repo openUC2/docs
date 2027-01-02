@@ -40,9 +40,8 @@ before homing (firmware from 2026-11-30).
 - **Calibrate**: the axis moves back and forth to measure counts per step and backlash. It asks
   first; make sure the axis is free.
 
-Below the table, **Latest faults** lists the faults since ImSwitch started: axis, fault, position
-error and the number (qid) of the move it stopped. A blocking move that a fault ends returns at
-once instead of waiting for its timeout.
+Below the table, **Latest faults** lists the faults since ImSwitch started: time, axis, fault and
+position error. A move that a fault ends is over at once, and whatever waited for it is told so.
 
 The axes are addressed by their CAN node: A = 10, X = 11, Y = 12, Z = 13. Another wiring goes into
 the setup file as `"uc2Config": {"axisNodes": {"X": 11}}`.
@@ -58,7 +57,8 @@ the setup file as `"uc2Config": {"axisNodes": {"X": 11}}`.
 | `getAxisEncoderEvents` | the latest faults; also pushed as the socket signal `sigAxisEncoderEvent` |
 
 A fault arrives on the serial line as
-`{"axisEvent":{"axis":1,"fault":"STALL","posErrSteps":-142,"qid":57,...}}`. On a CAN master the
-board's CANopen emergency message is turned into the same line, with `node`, `stepperid` and the
-`qid` of the last move sent to that node. UC2-REST keeps the events in `ESP32.motor.axis_events`
-and the fault that ended the last blocking move in `ESP32.motor.last_move_fault`.
+`{"event":"axis","axis":1,"fault":"STALL","posErrSteps":-142,...}`. On a CAN master the board's
+CANopen emergency message is turned into the same line, with its `node`. The move itself ends with
+`"end":"error"` ([serial protocol](../../../../../../dev/sw/interface/reference/serial-protocol.md)).
+UC2-REST keeps the events in `ESP32.motor.axis_events`, and the move that it returned has
+`end == "error"`.

@@ -94,10 +94,10 @@ The source-code can be found [here](https://github.com/youseetoo/uc2-esp32)
 3. Once connected, test the system by sending a simple command:
 
 ```json
-{"task":"/motor_act","motor":{"steppers":[{"stepperid":3,"position":-1000,"speed":1000,"isabs":0}]}}
+{"task":"/motor_act","motor":{"steppers":[{"stepperid":3,"position":-1000,"speed":1000,"isabs":1}]}}
 ```
 
-This command will move the Z-axis motor by -1000 steps (1 full rotation) at a speed of 1000 steps per second. Each step corresponds to a movement of 300nm when using microstepping. You’ll see the motor rotate, adjusting the focus.
+This command moves the Z-axis motor to position -1000 at a speed of 1000 steps per second. A board that was just flashed stands at position 0, so the motor makes 1000 steps (1 full rotation). Each step corresponds to a movement of 300nm when using microstepping. To move back, send the command with `"position":0`. You’ll see the motor rotate, adjusting the focus.
 
 > **Note:** Ensure the command string has no line breaks.
 

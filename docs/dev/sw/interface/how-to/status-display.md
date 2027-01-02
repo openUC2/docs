@@ -44,11 +44,11 @@ You can plug the display in after the HAT+ has started: while no panel answers, 
 ## 2. Check
 
 ```json
-{"task":"/display_get"}
+{"task":"/display_get","qid":1}
 ```
 
 ```json
-{"display":{"present":1,"on":1,"addr":60,"name":"","status":"","progress":-1,"fw":"v2026.0.0-beta.4","flip":0,"contrast":143,"splash":0},"qid":1}
+{"qid":1,"ok":1,"display":{"present":1,"on":1,"addr":60,"name":"","status":"","progress":-1,"fw":"v2026.0.0-beta.4","flip":0,"contrast":143,"splash":0}}
 ```
 
 `present:1` means the panel answered (`addr` 60 = 0x3C). `present:0` means the firmware has the module but sees no panel: check the wiring, the supply, and `i2cdetect -y 1` on the Pi (JP101/JP102 closed, [HAT+ v2](../../../hw/electronics/hat-plus/v2/README.md#132-sensors-i2c)), which then lists `3c`. To replay the boot screen: `{"task":"/display_act","display":{"splash":1}}`.
@@ -64,7 +64,7 @@ Other ways to set it:
 | How | |
 |---|---|
 | Environment variable `UC2_DEVICE_NAME` | ImSwitch sends this instead of the hostname |
-| ImSwitch → **System → Board & firmware → Status Display → Send device name** | looks the name up again and sends it |
+| ImSwitch → **System & connection → Board & firmware → Status Display → Send device name** | looks the name up again and sends it |
 | Python | `esp.display.set_name("my-frame")` |
 | Serial | `{"task":"/display_act","display":{"name":"my-frame"}}` (`""` brings back `openuc2`) |
 
@@ -99,18 +99,17 @@ All three are stored on the ESP and survive a reboot.
 | Rotate by 180° (other mounting orientation) | **Rotate picture by 180°** | `esp.display.set_flip(True)` | `{"flip":1}` |
 | Brightness 0-255, default 143 | – | `esp.display.set_contrast(40)` | `{"contrast":40}` |
 
-In ImSwitch the card is on **System → Board & firmware → Status Display**. It only appears when the firmware has the display module, and it says *OLED detected* or *no OLED found*. The same switches exist as REST calls on `UC2ConfigController`: `getDisplayState`, `setDisplayEnabled`, `setDisplayFlip`, `setDisplayName`, `updateDisplayDeviceName`.
+In ImSwitch the card is on **System & connection → Board & firmware → Status Display**. It only appears when the firmware has the display module, and it says *OLED detected* or *no OLED found*. The same switches exist as REST calls on `UC2ConfigController`: `getDisplayState`, `setDisplayEnabled`, `setDisplayFlip`, `setDisplayName`, `updateDisplayDeviceName`.
 
 ## Troubleshooting
 
 | Symptom | Cause and fix |
 |---|---|
-| Card missing in ImSwitch, `/display_get` unanswered | Firmware without the display module (see the note at the top). After flashing, press **Send device name** or restart ImSwitch: ImSwitch stops sending to a board it found without the module. |
+| Card missing in ImSwitch, `/display_get` refused | Firmware without the display module (see the note at the top). After flashing, press **Send device name** or restart ImSwitch: ImSwitch stops sending to a board it found without the module. |
 | *no OLED found*, `present:0` | Wiring, supply or pin order. Plug in, wait 10 s, ask again. |
 | Dark but `present:1`, `on:0` | Switched off. **Display on** in ImSwitch or `{"on":1}`. |
 | Upside down | Rotate switch / `{"flip":1}`. |
 | Shows `openuc2` instead of the name | ImSwitch has not sent one yet (not running, board not connected), or it could not read the host's name. Check the `/etc/hostname` mount, or set `UC2_DEVICE_NAME`. |
 | Status line stays on an old text | A text sent with `status` stays until it is replaced or `""` is sent. ImSwitch clears it at the end of an experiment. |
-| `display_get` from your own code returns nothing | The reply must carry the request's `qid`; firmware from before 2026-11-18 did not. `uc2rest` still finds the reply, but only after its 1 s timeout. Update the firmware. |
 
 Reference: [`/display_act` and `/display_get`](../reference/serial-commands.md#display) - [`uc2rest` `display`](../reference/python-uc2rest.md).

@@ -8,7 +8,7 @@ description: Let the HAT+ master drive the four motors and the lasers of a stand
 
 *How-to. The HAT+ master drives the v4's motors and lasers over CAN. The motor satellites 10–13 stay where they are.*
 
-Needs firmware with multi-axis satellite support on **both** boards (after `feature/strobed-sweep` 3c86acd).
+Both boards need firmware with [protocol 3](./move-to-protocol-3.md).
 
 | Device | CAN node | Id on the HAT+ (`stepperid` / `LASERid`) | OD sub on the node |
 |---|---|---|---|
@@ -58,24 +58,23 @@ Web tool: **Configure CAN → Routing → Standalone v4 as satellite → Apply**
 ```
 
 ```json
-{"steppers":[{"stepperid":5,"isDone":0}],"qid":2}
-{"steppers":[{"stepperid":5,"position":1000,"isDone":1}],"qid":2}
-{"qid":2,"state":"done"}
+{"qid":2,"ok":1}
+{"qid":2,"end":"reached","steppers":[{"stepperid":5,"position":1000,"end":"reached"}]}
 ```
 
 ```json
 {"task":"/laser_act","LASERid":5,"LASERval":512}
 {"task":"/home_act","qid":3,"home":{"steppers":[{"stepperid":5,"timeout":20000,"speed":15000,"direction":-1}]}}
-{"task":"/motor_get","motor":{"steppers":[{"stepperid":4},{"stepperid":5}]}}
+{"task":"/motor_get","qid":4}
 ```
 
-Laser values are raw PWM of the v4 (10 bit: 0–1023). Web tool: **Test → show CAN ids**.
+The axis goes to step 1000, and `/motor_get` lists the axes 4 to 7 with the others. Laser values are raw PWM of the v4 (10 bit: 0 to 1024). Web tool: **Test → show CAN ids**.
 
 Python (`uc2rest`, motor ids 4–7 = axes B–E):
 
 ```python
-esp.motor.move_axis_by_name("C", 1000, speed=5000, is_blocking=True)   # stepperid 5
-esp.motor.get_position(axis=["B", "C", "D", "E"])
+esp.motor.move({"C": 1000}, speed=5000)                    # stepperid 5, to step 1000
+esp.motor.state(["B", "C", "D", "E"])
 esp.laser.set_laser(channel=5, value=512)
 ```
 
@@ -96,15 +95,12 @@ ImSwitch: add the v4 as a second positioner on the same board. Its axes B–E ma
 ## How it works
 
 - The master sends the usual SDO writes to node 14 with sub = `subAxis` + 1 and command bit `subAxis`. The v4 (`CAN_MULTI_AXIS_SLAVE`) maps OD axis k to its local axis k. Lasers are per channel anyway.
-- Feedback: the v4 sends one status frame per axis on COB-ID `0x480 + 14` = `0x48E` ([format](../reference/canopen-object-dictionary.md#pdos)), on change and every 500 ms. The master matches it to the route (node 14, `subAxis`) and reports `isDone`, `qid` done and homing results.
+- Feedback: the v4 sends one status frame per axis on COB-ID `0x480 + 14` = `0x48E` ([format](../reference/canopen-object-dictionary.md#pdos)), on change and every 500 ms. The master matches it to the route (node 14, `subAxis`), and it carries the id of the command, so the master knows when a move is over and sends its `end`.
 
 ## Limits
 
 - Motor ids on the HAT+ go up to 9.
-- The bare `{"task":"/motor_get"}` lists axes 0–3; ask for 4–7 explicitly (filtered form above, `get_position(axis=[…])`).
 - ImSwitch's web UI shows X/Y/Z/A of the first stage only. Drive B–E through the REST API (`PositionerController/movePositioner?positionerName=SatelliteStage&axis=C&dist=1000`) or Python.
 - The v4 does not evaluate its hard-limit switches in this build (same as when it is a master).
 - The v4 has no OTA partition: update it over USB, not over CAN.
-- RPDOs from nodes 10–13 overwrite the v4's `0x2001/0x2004/0x2016` slots. Read v4 positions from the `0x48E` frames, not by SDO; the HAT+ master already does.
 - Do not let the HAT+ and the v4's USB serial command the v4 at the same time.
-- SDO reads of `0x2001/0x2004/0x2016` on the v4 can return data of nodes 10–13 (their TPDO1 lands in the same slots). Use the `0x48E` frames or the master's `/motor_get`.

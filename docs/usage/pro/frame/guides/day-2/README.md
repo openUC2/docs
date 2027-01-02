@@ -15,12 +15,15 @@ Recipes for operators who already know the FRAME, grouped into calibration and o
 ## Calibration
 
 - [Calibrate an objective](./calibrate-objective/README.md)
+- [Stickers that say which objective is mounted](./objective-stickers/README.md)
 - [Calibrate pixel size](./calibrate-pixel-size/README.md)
 - [Calibrate the stage (backlash, rotation)](./calibrate-stage/README.md)
 
 ## Operation
 
 - [Autofocus](./autofocus/README.md)
+- [Strobed prescan](./strobed-prescan/README.md)
+- [Trigger cable to the camera](./trigger-cable/README.md)
 - [Homing](./homing/README.md)
 - [Work with a well plate](./well-plates/README.md)
 - [Use the game controller](./controller/README.md)

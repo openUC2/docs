@@ -317,7 +317,7 @@ The `imcontrol_options.json` file defines:
 }
 ```
 
-The LED-matrix controller looks the device up by the exact name `ESP32 LEDMatrix`.
+The name of the matrix is free. If a setup has several, the first one with more than one row is the lamp.
 
 ## Communication Settings
 
@@ -327,7 +327,7 @@ The LED-matrix controller looks the device up by the exact name `ESP32 LEDMatrix
 "ESP32": {
   "managerName": "ESP32Manager",
   "managerProperties": {
-    "serialport": "/dev/ttyUSB0",
+    "serialport": "auto",
     "baudrate": 115200,
     "debug": false
   }
@@ -336,15 +336,15 @@ The LED-matrix controller looks the device up by the exact name `ESP32 LEDMatrix
 
 | Key | Notes |
 |---|---|
-| `serialport` | Linux `/dev/ttyUSB0`, Windows `COM3`, macOS `/dev/cu.SLAB_USBtoUART` or `/dev/cu.wchusbserial*`. A path that does not exist starts auto-detection. |
+| `serialport` | `auto` finds the board on any port. Or its name: Linux `/dev/ttyUSB0`, Windows `COM3`, macOS `/dev/cu.SLAB_USBtoUART` or `/dev/cu.wchusbserial*`. |
 | `baudrate` | 115200 for standalone boards; **921600 for the FRAME HAT+ master** (`UC2_canopen_master`) |
-| `debug`, `override_firmwarecheck`, `deviceID`, `requireMaster` | optional, see [Connect ImSwitch to UC2 electronics](../02_Usage/UC2-REST.md) |
+| `debug`, `deviceID`, `requireMaster` | optional, see [Connect ImSwitch to UC2 electronics](../02_Usage/UC2-REST.md) |
 
 Keep the entry name `ESP32`; other controllers look it up by that name. For CANopen (`UC2CANOpenManager`) see the same page.
 
 ### WiFi/Network Communication
 
-Removed. `uc2rest` talks serial only and ignores `host`/`port`; existing `host_` entries are inert and can be deleted.
+Removed. `uc2rest` talks serial only; existing `host`, `port` and `host_` entries are not read and can be deleted.
 
 ## Configuration Templates
 

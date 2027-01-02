@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 868" width="760" height="868" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="The path of one request through the firmware, from the line on the port to the reply and the end">
+  <title>The path of one request through the firmware, from the line on the port to the reply and the end</title>
+  <rect x="0" y="0" width="760" height="868" fill="#ffffff"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f6fb2"/></marker>
+  </defs>
+
+  <!-- reading -->
+  <rect x="60" y="12" width="280" height="48" rx="4" fill="#f4f4f4" stroke="#666" stroke-width="1"/>
+  <text x="200" y="32.5" font-size="14" text-anchor="middle" fill="#222">A line arrives on the port</text>
+  <text x="200" y="49.5" font-size="12" text-anchor="middle" fill="#444">read to its end, at most 8 KB</text>
+  <path d="M200,60 L200,82" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+  <path d="M200,83 L305,114 L200,145 L95,114 z" fill="#ffffff" stroke="#1f6fb2" stroke-width="1.6"/>
+  <text x="200" y="118" font-size="13" text-anchor="middle" fill="#123d63">a JSON object?</text>
+  <path d="M305,114 L418,114" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="316" y="107" font-size="12" fill="#555">no</text>
+  <rect x="420" y="90" width="250" height="48" rx="4" fill="#fff8e6" stroke="#c9a227" stroke-width="1"/>
+  <text x="545" y="110" font-size="13" text-anchor="middle" fill="#222">dropped, no reply</text>
+  <text x="545" y="126" font-size="12" text-anchor="middle" fill="#444">counted in dropped of /state_get</text>
+  <path d="M200,145 L200,171" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="208" y="163" font-size="12" fill="#555">yes</text>
+  <path d="M200,172 L305,203 L200,234 L95,203 z" fill="#ffffff" stroke="#1f6fb2" stroke-width="1.6"/>
+  <text x="200" y="207" font-size="13" text-anchor="middle" fill="#123d63">room in the queue?</text>
+  <path d="M305,203 L418,203" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="316" y="196" font-size="12" fill="#555">no, 16 wait</text>
+  <rect x="420" y="181" width="250" height="44" rx="4" fill="#fff8e6" stroke="#c9a227" stroke-width="1"/>
+  <text x="545" y="207" font-size="13" text-anchor="middle" fill="#222">refused: busy</text>
+  <path d="M200,234 L200,260" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="208" y="252" font-size="12" fill="#555">yes</text>
+  <rect x="60" y="262" width="280" height="48" rx="4" fill="#f4f4f4" stroke="#666" stroke-width="1"/>
+  <text x="200" y="282.5" font-size="14" text-anchor="middle" fill="#222">Requests run one after the other</text>
+  <text x="200" y="299.5" font-size="12" text-anchor="middle" fill="#444">only a bus scan lets later ones pass</text>
+
+  <!-- who does it -->
+  <line x1="200" y1="310" x2="200" y2="330" stroke="#333" stroke-width="1.6"/>
+  <line x1="125" y1="330" x2="634" y2="330" stroke="#333" stroke-width="1.6"/>
+  <path d="M125,330 L125,350" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+  <path d="M380,330 L380,350" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+  <path d="M634,330 L634,350" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+  <rect x="8" y="352" width="238" height="80" rx="4" fill="#e9f2fa" stroke="#1f6fb2" stroke-width="2"/>
+  <text x="127" y="372.5" font-size="14" text-anchor="middle" fill="#123d63" font-weight="bold">Motion</text>
+  <text x="127" y="389.5" font-size="12" text-anchor="middle" fill="#444">/motor_act, /home_act, /motor_get</text>
+  <text x="127" y="405.5" font-size="12" text-anchor="middle" fill="#444">checks emergency stop, scan, update,</text>
+  <text x="127" y="421.5" font-size="12" text-anchor="middle" fill="#444">node answers, end switch free</text>
+  <rect x="260" y="352" width="240" height="80" rx="4" fill="#e9f2fa" stroke="#1f6fb2" stroke-width="2"/>
+  <text x="380" y="372.5" font-size="14" text-anchor="middle" fill="#123d63" font-weight="bold">DeviceRouter</text>
+  <text x="380" y="389.5" font-size="12" text-anchor="middle" fill="#444">lasers, LEDs, galvo, motor drivers,</text>
+  <text x="380" y="405.5" font-size="12" text-anchor="middle" fill="#444">inputs and outputs, I2C, restart</text>
+  <text x="380" y="421.5" font-size="12" text-anchor="middle" fill="#444">and update of a node</text>
+  <rect x="514" y="352" width="238" height="80" rx="4" fill="#f4f4f4" stroke="#666" stroke-width="1"/>
+  <text x="633" y="372.5" font-size="14" text-anchor="middle" fill="#222">Only this board</text>
+  <text x="633" y="389.5" font-size="12" text-anchor="middle" fill="#444">state, configuration, bus scan,</text>
+  <text x="633" y="405.5" font-size="12" text-anchor="middle" fill="#444">routes, buzzer, display. Unknown</text>
+  <text x="633" y="421.5" font-size="12" text-anchor="middle" fill="#444">to all: refused, unknown_task</text>
+
+  <!-- where -->
+  <path d="M180,432 L180,454" fill="none" stroke="#1f6fb2" stroke-width="1.6" marker-end="url(#b)"/>
+  <path d="M380,432 L380,454" fill="none" stroke="#1f6fb2" stroke-width="1.6" marker-end="url(#b)"/>
+  <rect x="100" y="456" width="520" height="38" rx="4" fill="#e9f2fa" stroke="#1f6fb2" stroke-width="2"/>
+  <text x="360" y="479.5" font-size="14" text-anchor="middle" fill="#123d63" font-weight="bold">Routing table: where does this device sit?</text>
+  <path d="M190,494 L190,522" fill="none" stroke="#1f6fb2" stroke-width="1.6" marker-end="url(#b)"/>
+  <text x="198" y="513" font-size="12" fill="#555">here</text>
+  <path d="M390,494 L390,522" fill="none" stroke="#1f6fb2" stroke-width="1.6" marker-end="url(#b)"/>
+  <text x="398" y="513" font-size="12" fill="#555">on node n</text>
+  <path d="M552,494 L552,522" fill="none" stroke="#1f6fb2" stroke-width="1.6" marker-end="url(#b)"/>
+  <text x="560" y="513" font-size="12" fill="#555">off, or no row</text>
+  <rect x="92" y="524" width="196" height="80" rx="4" fill="#f4f4f4" stroke="#666" stroke-width="1"/>
+  <text x="190" y="544" font-size="13" text-anchor="middle" fill="#222">Controller on this board</text>
+  <text x="190" y="560" font-size="12" text-anchor="middle" fill="#444">FocusMotor, LaserController,</text>
+  <text x="190" y="576" font-size="12" text-anchor="middle" fill="#444">LedController, GalvoController</text>
+  <text x="190" y="592" font-size="12" text-anchor="middle" fill="#444">drive the pins</text>
+  <rect x="298" y="524" width="184" height="80" rx="4" fill="#e9f2fa" stroke="#1f6fb2" stroke-width="2"/>
+  <text x="390" y="544" font-size="13" text-anchor="middle" fill="#123d63" font-weight="bold">CAN bus, node n</text>
+  <text x="390" y="560" font-size="12" text-anchor="middle" fill="#444">values written one by one,</text>
+  <text x="390" y="576" font-size="12" text-anchor="middle" fill="#444">each confirmed. No answer:</text>
+  <text x="390" y="592" font-size="12" text-anchor="middle" fill="#444">refused, unreachable</text>
+  <rect x="492" y="524" width="134" height="80" rx="4" fill="#fff8e6" stroke="#c9a227" stroke-width="1"/>
+  <text x="559" y="552" font-size="13" text-anchor="middle" fill="#222">refused</text>
+  <text x="559" y="568" font-size="12" text-anchor="middle" fill="#444">for example</text>
+  <text x="559" y="584" font-size="12" text-anchor="middle" fill="#444">there is no axis 5</text>
+
+  <!-- reply -->
+  <line x1="190" y1="604" x2="190" y2="624" stroke="#333" stroke-width="1.6"/>
+  <line x1="390" y1="604" x2="390" y2="624" stroke="#333" stroke-width="1.6"/>
+  <line x1="552" y1="604" x2="552" y2="624" stroke="#333" stroke-width="1.6"/>
+  <line x1="690" y1="432" x2="690" y2="624" stroke="#333" stroke-width="1.6"/>
+  <line x1="190" y1="624" x2="690" y2="624" stroke="#333" stroke-width="1.6"/>
+  <path d="M420,624 L420,644" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+  <rect x="110" y="646" width="600" height="58" rx="4" fill="#ffffff" stroke="#666" stroke-width="1"/>
+  <text x="410" y="669" font-size="14" text-anchor="middle" font-weight="bold" fill="#123d63">Reply, exactly one per request</text>
+  <text x="410" y="691" font-size="12" text-anchor="middle" font-family="Menlo, Consolas, monospace" fill="#222">{"qid":7,"ok":1}   or   {"qid":7,"ok":0,"error":"limit",…}</text>
+
+  <!-- end -->
+  <path d="M40,432 L40,748" fill="none" stroke="#1f6fb2" stroke-width="1.6" marker-end="url(#b)"/>
+  <text x="48" y="640" font-size="12" fill="#555">a motion</text>
+  <text x="48" y="655" font-size="12" fill="#555">is open</text>
+  <rect x="8" y="750" width="250" height="62" rx="4" fill="#e9f2fa" stroke="#1f6fb2" stroke-width="2"/>
+  <text x="133" y="769" font-size="13" text-anchor="middle" fill="#123d63" font-weight="bold">Motion watches the axes</text>
+  <text x="133" y="785" font-size="12" text-anchor="middle" fill="#444">its own in every pass of the main</text>
+  <text x="133" y="801" font-size="12" text-anchor="middle" fill="#444">loop; a node reports every 10 ms</text>
+  <path d="M258,781 L308,781" fill="none" stroke="#1f6fb2" stroke-width="1.6" marker-end="url(#b)"/>
+  <rect x="310" y="750" width="400" height="62" rx="4" fill="#ffffff" stroke="#666" stroke-width="1"/>
+  <text x="510" y="775" font-size="14" text-anchor="middle" font-weight="bold" fill="#123d63">End, exactly one per move, jog, homing or scan</text>
+  <text x="510" y="797" font-size="12" text-anchor="middle" font-family="Menlo, Consolas, monospace" fill="#222">{"qid":7,"end":"reached","steppers":[…]}</text>
+  <path d="M420,704 L420,748" fill="none" stroke="#333" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#a)"/>
+  <text x="428" y="731" font-size="12" fill="#555">later, for a motion</text>
+  <line x1="710" y1="675" x2="734" y2="675" stroke="#333" stroke-width="1.6"/>
+  <line x1="710" y1="781" x2="734" y2="781" stroke="#333" stroke-width="1.6"/>
+  <path d="M734,675 L734,826" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+  <rect x="310" y="828" width="442" height="32" rx="4" fill="#f4f4f4" stroke="#666" stroke-width="1"/>
+  <text x="531" y="848" font-size="13" text-anchor="middle" fill="#222">One task writes both to the port, in this order</text>
+</svg>

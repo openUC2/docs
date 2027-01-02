@@ -1,80 +1,98 @@
 ---
 title: Python first steps (uc2rest)
 sidebar_position: 2
-description: Connect to a UC2 board with uc2rest, move axes, switch laser and LED, home, and receive position updates.
+description: Connect to a UC2 board with uc2rest, move axes, stop them, switch laser and LED, home, and follow a move.
 ---
 
 # Python first steps (`uc2rest`)
 
-*Tutorial, ~15 min. Same board as in [First serial command](./first-serial-command.md), now through the Python client.*
+*Tutorial, ~15 min. The same board as in [First serial command](./first-serial-command.md), now with the Python client.*
 
-**You need:** a UC2 board on USB with a motor on X (laser and LED optional), Python ≥ 3.8.
+At the end of this page you can move the axes of a board in µm, follow a move, stop it from another thread, and switch its lights. You need a UC2 board on a USB cable with a motor on X; a laser and an LED array are optional. Without a board, write `serialport="mock"` in the first step and use a simulated one.
 
 ## 1. Install and connect
 
 ```bash
-pip install UC2-REST
+pip install uc2-rest
 ```
 
 ```python
 import uc2rest
 
-esp = uc2rest.UC2Client(serialport="/dev/ttyUSB0", baudrate=115200)  # HAT+: baudrate=921600
-print(esp.serial.is_connected)          # True
-print(esp.state.get_firmware_info())    # name, version, pindef, isMaster, ...
+esp = uc2rest.UC2Client()                          # HAT+: UC2Client(baudrate=921600)
+state = esp.state.get_state()
+print(state["board"], state["firmware"], state["role"])
 ```
 
-The board resets when the port opens; the constructor waits for it.
+Without a port the client looks for the first UC2 board on USB. It returns when the board has answered, after up to 5 s. If there is none, or if its firmware does not fit, it raises an exception that says so.
 
-## 2. Move and read back
+## 2. Move
 
 ```python
-r = esp.motor.move_x(steps=1000, speed=5000, is_blocking=True)
-print(r)                                 # [ack, done] reply dicts
-print(esp.motor.get_position())          # indexed by stepperid: A, X, Y, Z, B…G
-
-esp.motor.move_xyza(steps=(0, 0, 0, 0), speed=(0, 5000, 5000, 0), is_absolute=True, is_blocking=True)
+esp.motor.setup_motor("X", stepSize=0.3125)        # µm per step of your stage
+move = esp.motor.move({"X": 1000}, speed=5000)     # to 1000 µm, 5000 steps per second
+print(move.end, move.positions["X"])               # reached 1000.0
+print(esp.motor.state("X")["X"].position)          # 1000.0
 ```
 
-`is_blocking=True` waits for the firmware's done message (timeout = estimated travel time + 2 s). Without it you get the `qid` back immediately.
-
-## 3. Watch positions arrive
+`move` waits until the axis stands. Its result says how the move has ended: `reached` is what you want, `limit` means that an end switch was in the way. Several axes go in one call, and `absolute=False` moves by a distance:
 
 ```python
-esp.motor.register_callback(0, lambda pos: print("pos", pos))
-esp.motor.move_y(steps=-2000, speed=8000)    # non-blocking; the callback prints when Y stops
+esp.motor.move({"X": 0, "Y": 0}, speed=5000)
+esp.motor.move({"X": -50}, absolute=False)
 ```
+
+## 3. Follow a move and stop it
+
+```python
+import time
+
+move = esp.motor.move({"X": 20000}, speed=5000, wait=False)
+for _ in range(10):
+    print(esp.motor.state("X")["X"])
+    time.sleep(0.1)
+print(esp.motor.stop())                            # where the axes stand now
+print(move.end)                                    # stopped
+```
+
+With `wait=False` the call returns as soon as the motor has started. `stop()` works from any thread and at any time, also while another part of your program waits for a move.
 
 ## 4. Light
 
 ```python
-esp.laser.set_laser(channel=1, value=512)    # raw PWM, 0..1023 on standalone boards
+esp.laser.set_laser(channel=1, value=512)          # 0 to 1024
 esp.laser.set_laser(channel=1, value=0)
 
 esp.led.send_LEDMatrix_full((255, 255, 255))
-esp.led.send_LEDMatrix_halves(region="left", intensity=(0, 0, 255))
+esp.led.send_LEDMatrix_halves("left", (0, 0, 255))
 esp.led.send_LEDMatrix_off()
 ```
 
+:::warning
+Wear the glasses that belong to your laser, or block the beam, before you switch it on.
+:::
+
 ## 5. Home X
 
+Do this only if the axis has an end switch and the way to it is free:
+
 ```python
-esp.home.home(axis=1, endstoptimeout=20000, speed=15000, direction=-1,
-              endstoppolarity=1, isBlocking=True)
+move = esp.motor.home("X", speed=5000, direction=-1, timeout=20)
+print(move.end)                                    # reached, or timeout if there was no switch
 ```
 
-Use `home.home()` with an integer axis. `endstoptimeout` is the firmware timeout in ms.
+The axis drives to its switch, and that place is 0 from now on. `direction` is the side of the switch. `timeout` is in seconds.
 
-## 6. Close
+## 6. Say what the board refuses
 
 ```python
+try:
+    esp.motor.move({"X": 1000, "Y": 0}, speed=5000)
+except uc2rest.Refused as e:
+    print(e.error, "-", e)                         # for example: unreachable - axis 2: node 12 does not answer
 esp.close()
 ```
 
-## What you learned
+If one axis of a move is refused, none of them starts. That way a stage never stands half way.
 
-- `UC2Client` wraps the serial protocol; modules (`motor`, `laser`, `led`, `home`, `state`, `can`, …) map to endpoints.
-- Blocking calls return the list of replies, non-blocking calls return the `qid`.
-- Firmware pushes (positions, E-stop, scan frames) arrive through callbacks.
-
-Next: [uc2rest reference](../reference/python-uc2rest.md) – all working methods and the ones to avoid.
+You can now move, stop, light and home, and you know that every call either did its job or tells you why not. The [reference of uc2rest](../reference/python-uc2rest.md) has everything else, among it scans that the board runs by itself. If something behaves strangely, [test the board](../how-to/test-a-board.md).

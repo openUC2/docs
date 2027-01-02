@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 632" width="760" height="632" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="One move in CANopen operation: the main board writes to the motor board and waits for its report">
+  <title>One move in CANopen operation: the main board writes to the motor board and waits for its report</title>
+  <rect x="0" y="0" width="760" height="632" fill="#ffffff"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f6fb2"/></marker>
+  </defs>
+
+  <!-- lifelines -->
+  <line x1="75" y1="62" x2="75" y2="620" stroke="#999" stroke-width="1" stroke-dasharray="5 5"/>
+  <rect x="10.0" y="12" width="130" height="50" rx="4" fill="#f4f4f4" stroke="#666" stroke-width="1"/>
+  <text x="75" y="33.5" font-size="14" text-anchor="middle" fill="#222">Host</text>
+  <text x="75" y="50.5" font-size="12" text-anchor="middle" fill="#444">ImSwitch, UC2-REST</text>
+  <line x1="295" y1="62" x2="295" y2="620" stroke="#999" stroke-width="1" stroke-dasharray="5 5"/>
+  <rect x="210.0" y="12" width="170" height="50" rx="4" fill="#e9f2fa" stroke="#1f6fb2" stroke-width="2"/>
+  <text x="295" y="33.5" font-size="14" text-anchor="middle" fill="#123d63" font-weight="bold">Main board, node 1</text>
+  <text x="295" y="50.5" font-size="12" text-anchor="middle" fill="#444">motor/Motion.cpp</text>
+  <line x1="620" y1="62" x2="620" y2="620" stroke="#999" stroke-width="1" stroke-dasharray="5 5"/>
+  <rect x="515.0" y="12" width="210" height="50" rx="4" fill="#e9f2fa" stroke="#1f6fb2" stroke-width="2"/>
+  <text x="620" y="33.5" font-size="14" text-anchor="middle" fill="#123d63" font-weight="bold">Motor board, node 11</text>
+  <text x="620" y="50.5" font-size="12" text-anchor="middle" fill="#444">FocusMotor, as in native operation</text>
+
+  <!-- start -->
+  <path d="M75,98 L291,98" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="85" y="91" font-size="12" font-family="Menlo, Consolas, monospace" fill="#222">{"task":"/motor_act",…}</text>
+  <text x="85" y="114" font-size="12" fill="#555">qid 5: X to 1000, 20000 steps/s</text>
+  <rect x="188" y="126" width="214" height="60" rx="4" fill="#fff8e6" stroke="#c9a227" stroke-width="1"/>
+  <text x="295" y="145" font-size="12" text-anchor="middle" fill="#444">No emergency stop, no scan,</text>
+  <text x="295" y="161" font-size="12" text-anchor="middle" fill="#444">node 11 answers, same protocol,</text>
+  <text x="295" y="177" font-size="12" text-anchor="middle" fill="#444">end switch on that side free?</text>
+  <path d="M295,218 L616,218" fill="none" stroke="#1f6fb2" stroke-width="1.6" marker-end="url(#b)"/>
+  <text x="305" y="211" font-size="12" fill="#222">0x2000  position 1000</text>
+  <path d="M295,243 L616,243" fill="none" stroke="#1f6fb2" stroke-width="1.6" marker-end="url(#b)"/>
+  <text x="305" y="236" font-size="12" fill="#222">0x2007  absolute</text>
+  <path d="M295,268 L616,268" fill="none" stroke="#1f6fb2" stroke-width="1.6" marker-end="url(#b)"/>
+  <text x="305" y="261" font-size="12" fill="#222">0x200B  not a jog</text>
+  <path d="M295,293 L616,293" fill="none" stroke="#1f6fb2" stroke-width="1.6" marker-end="url(#b)"/>
+  <text x="305" y="286" font-size="12" fill="#222">0x2002  speed 20000</text>
+  <text x="632" y="226" font-size="12" fill="#555">SDO writes:</text>
+  <text x="632" y="241" font-size="12" fill="#555">the node confirms</text>
+  <text x="632" y="256" font-size="12" fill="#555">each one. Nothing</text>
+  <text x="632" y="271" font-size="12" fill="#555">moves yet.</text>
+  <path d="M295,323 L616,323" fill="none" stroke="#1f6fb2" stroke-width="1.6" marker-end="url(#b)"/>
+  <text x="305" y="316" font-size="12" fill="#222">0x200F  id 17 for this command</text>
+  <path d="M295,348 L616,348" fill="none" stroke="#1f6fb2" stroke-width="1.6" marker-end="url(#b)"/>
+  <text x="305" y="341" font-size="12" fill="#222">0x2003  start</text>
+  <path d="M295,374 L79,374" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="91" y="367" font-size="12" font-family="Menlo, Consolas, monospace" fill="#222">{"qid":5,"ok":1}</text>
+  <text x="91" y="390" font-size="12" fill="#555">reply: checked and started</text>
+  <rect x="303" y="402" width="309" height="84" rx="4" fill="#f7fafd" stroke="#1f6fb2" stroke-dasharray="4 3"/>
+  <text x="315" y="421" font-size="13" font-weight="bold" fill="#123d63">every 10 ms while it moves</text>
+  <path d="M620,452 L299,452" fill="none" stroke="#1f6fb2" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#b)"/>
+  <text x="311" y="445" font-size="12" fill="#222">position, status, id 17</text>
+  <text x="315" y="475" font-size="12" fill="#555">/motor_get answers from these reports</text>
+  <rect x="632" y="402" width="122" height="84" rx="4" fill="#fff8e6" stroke="#c9a227" stroke-width="1"/>
+  <text x="693" y="425" font-size="12" text-anchor="middle" fill="#444">End switches and</text>
+  <text x="693" y="441" font-size="12" text-anchor="middle" fill="#444">encoder are here:</text>
+  <text x="693" y="457" font-size="12" text-anchor="middle" fill="#444">the axis stops</text>
+  <text x="693" y="473" font-size="12" text-anchor="middle" fill="#444">without the bus.</text>
+  <path d="M620,518 L299,518" fill="none" stroke="#1f6fb2" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#b)"/>
+  <text x="311" y="511" font-size="12" fill="#222">position 1000, reached, id 17</text>
+  <path d="M295,548 L79,548" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="87" y="541" font-size="12" font-family="Menlo, Consolas, monospace" fill="#222">{"qid":5,"end":"reached",…</text>
+  <text x="87" y="564" font-size="12" fill="#555">with the position of each axis</text>
+  <text x="309" y="543" font-size="12" fill="#555">The id says which command a report belongs to.</text>
+  <text x="309" y="559" font-size="12" fill="#555">0: somebody else has moved the axis.</text>
+  <text x="309" y="575" font-size="12" fill="#555">255: the motor board has restarted.</text>
+</svg>

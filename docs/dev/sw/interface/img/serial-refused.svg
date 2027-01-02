@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 168" width="760" height="168" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="A refused request: ok 0 with one of six words, and nothing moves">
+  <title>A refused request: ok 0 with one of six words, and nothing moves</title>
+  <rect x="0" y="0" width="760" height="168" fill="#ffffff"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f6fb2"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b3261e"/></marker>
+  </defs>
+
+  <!-- lifelines -->
+  <line x1="62" y1="62" x2="62" y2="160" stroke="#999" stroke-width="1" stroke-dasharray="5 5"/>
+  <rect x="8.0" y="12" width="108" height="50" rx="4" fill="#ffffff" stroke="#666" stroke-width="1"/>
+  <text x="62" y="33.5" font-size="14" text-anchor="middle" fill="#222">Your program</text>
+  <text x="62" y="50.5" font-size="12" text-anchor="middle" fill="#444">ImSwitch, a script</text>
+  <line x1="200" y1="62" x2="200" y2="160" stroke="#999" stroke-width="1" stroke-dasharray="5 5"/>
+  <rect x="142.0" y="12" width="116" height="50" rx="4" fill="#ffffff" stroke="#666" stroke-width="1"/>
+  <text x="200" y="33.5" font-size="14" text-anchor="middle" fill="#222">UC2-REST</text>
+  <text x="200" y="50.5" font-size="12" text-anchor="middle" fill="#444">on the computer</text>
+  <line x1="566" y1="62" x2="566" y2="160" stroke="#999" stroke-width="1" stroke-dasharray="5 5"/>
+  <rect x="506.0" y="12" width="120" height="50" rx="4" fill="#e9f2fa" stroke="#1f6fb2" stroke-width="2"/>
+  <text x="566" y="33.5" font-size="14" text-anchor="middle" fill="#123d63" font-weight="bold">Main board</text>
+  <text x="566" y="50.5" font-size="12" text-anchor="middle" fill="#444">on USB</text>
+  <line x1="696" y1="62" x2="696" y2="160" stroke="#999" stroke-width="1" stroke-dasharray="5 5"/>
+  <rect x="642.0" y="12" width="108" height="50" rx="4" fill="#e9f2fa" stroke="#1f6fb2" stroke-width="2"/>
+  <text x="696" y="33.5" font-size="14" text-anchor="middle" fill="#123d63" font-weight="bold">Motor board</text>
+  <text x="696" y="50.5" font-size="12" text-anchor="middle" fill="#444">on the CAN bus</text>
+  <path d="M62,98 L196,98" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="131.0" y="91" font-size="12" text-anchor="middle" font-family="Menlo, Consolas, monospace" fill="#222">motor.move(…)</text>
+  <path d="M200,98 L562,98" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="383.0" y="91" font-size="12" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace" fill="#222">{"task":"/motor_act","qid":6,"motor":{…}}</text>
+  <path d="M566,134 L204,134" fill="none" stroke="#1f6fb2" stroke-width="1.6" marker-end="url(#b)"/>
+  <text x="383.0" y="127" font-size="12" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace" fill="#1f6fb2">{"qid":6,"ok":0,"error":"limit","message":"…"}</text>
+  <text x="383.0" y="150" font-size="12" text-anchor="middle" fill="#555">nothing was started, and no end will follow</text>
+  <path d="M200,134 L66,134" fill="none" stroke="#b3261e" stroke-width="1.6" marker-end="url(#r)"/>
+  <text x="131.0" y="127" font-size="12" text-anchor="middle" font-family="Menlo, Consolas, monospace" fill="#b3261e">Refused: "limit"</text>
+  <text x="576" y="122" font-size="12" fill="#555">nothing goes to the</text>
+  <text x="576" y="137" font-size="12" fill="#555">motor</text>
+</svg>

@@ -51,10 +51,10 @@ If several boards share an ID, address by MAC (printed by `/can_act {"scan":true
 ```
 
 ```json
-{"scan":[{"canId":12,"deviceTypeStr":"motor","statusStr":"idle","fwImage":"esp32_UC2_canopen_slave_motor_release.bin","mac":"34:85:18:AA:BB:CC"}],"count":4,"qid":1}
+{"qid":1,"ok":1,"scan":[{"canId":12,"deviceTypeStr":"motor","statusStr":"idle","fwImage":"esp32_UC2_canopen_slave_motor_release.bin","mac":"34:85:18:AA:BB:CC","uc2":3}],"count":4}
 ```
 
-(shortened). `statusStr` `unreachable` = no frame from that node in the last 5 s.
+(shortened). `statusStr` `unreachable` = no frame from that node in the last 5 s. `uc2` has to be the number of the main board; if it is not, [update the satellite](./update-firmware-over-can.md), because the main board does not move its motor until then.
 
 ## 5. Check the route and move
 
@@ -63,7 +63,7 @@ If several boards share an ID, address by MAC (printed by `/can_act {"scan":true
 {"task":"/motor_act","qid":2,"motor":{"steppers":[{"stepperid":2,"position":500,"speed":5000}]}}
 ```
 
-On the HAT+ master, motor ids 0–3 already route to nodes 10–13. A single-axis motor on another node ID moves but reports no completion ([why](../explanation/architecture.md#feedback)). For a standalone v4 with four axes see [Standalone v4 as CAN satellite](./standalone-v4-as-satellite.md).
+The axis goes to step 500, and the end of the move says `reached`. On the HAT+ master, motor ids 0–3 already route to nodes 10–13. A single-axis motor on another node ID is refused with `unreachable` ([why](../explanation/architecture.md#feedback)). For a standalone v4 with four axes see [Standalone v4 as CAN satellite](./standalone-v4-as-satellite.md).
 
 ## Other satellite types
 
